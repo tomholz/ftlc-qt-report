@@ -9,7 +9,7 @@ Machine: 24 threads, 30 GB, x64 Linux. Every run of the fork, and of programs it
 
 **Do not use it unpatched.** The unmodified fork silently generates wrong code at `-O1` and above for a pattern Qt uses: `QDateTime` `<` and `>` gave wrong answers in our rate limiter. We found the cause and a one-line fix (below). The Linux code is hours old, and our tests found two wrong-code bugs in one day, so expect more.
 
-Worth telling the fork's author (not done when this was written):
+Told to the fork's author on #870 the same day:
 1. The two bugs (`repro/`, `small-struct-return.patch`; the weak-symbol case).
 2. That their two newest commits, which showed "essentially unchanged" on the Widgets example, save about 18% time and half the memory on a JSON-heavy application.
 
@@ -58,10 +58,12 @@ Our compiler does a full build (about 36 s) for each. Raw: `raw/fk-wg-*`. An edi
 ## The two fork bugs
 
 **1. Small struct returned from another file loses its sign (wrong code, `--separate`, `-O1` up)** [M]
-A function in another file returns a one-byte struct holding -1; the caller tests the whole 32-bit register instead of the byte. `Qt::weak_ordering` is such a struct, so `QDateTime` comparisons break. In `src/ir/mem2reg.cpp` the check for "upper bits may be junk" knows `Call` but not `Trunc(Call)`, the form a struct return takes. Reproducer `repro/a.cpp` + `repro/b.cpp`: expected `1 0`, fork prints `0 1`; also at the pristine tip. Whole-program mode is right. Fix: `small-struct-return.patch`.
+A function in another file returns a one-byte struct holding -1; the caller tests the whole 32-bit register instead of the byte. `Qt::weak_ordering` is such a struct, so `QDateTime` comparisons break. In `src/ir/mem2reg.cpp` the check for "upper bits may be junk" knows `Call` but not `Trunc(Call)`, the form a struct return takes. Reproducer `repro/struct-return/`: expected `1 0`, fork prints `0 1`; also at the pristine tip `13009c1`. Whole-program mode is right. Fix: `small-struct-return.patch`.
 
 **2. Weak functions** [M, on `fe1f8bc`; the tip still needs the link fix]
 An undefined weak function stops the link (`__interceptor_vfork` in Qt's `qprocess_unix.cpp`). Worse, calling a function that is *declared* weak and defined in another file silently returns 0 (`src/ir/lower.cpp`, weak call without a body). Our `weak-undefined.patch` only fixes the link. **The wrong-code part is not fixed**: with the fork, `QProcess` uses `fork` instead of `vfork`.
+
+**Checked later the same day at the fork's newer revision `e629f44`** (which merges upstream 0.5.2) [M]: bug 1 is gone, because the merge replaced that code in `mem2reg.cpp`, and our patch for it no longer applies. Bug 2 is still there: `repro/weak/` (two files) prints `0` instead of `42` with `--separate` at `-O0` and `-O3`, and `42` in whole-program mode. The application was not built at that revision. Both were reported to the fork's author in a [comment on #870](https://github.com/rysana-os/ftlc/issues/870#issuecomment-8165255366).
 
 ## Which patches are needed (tip `13009c1`) [M]
 
