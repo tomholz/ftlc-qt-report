@@ -1,0 +1,261 @@
+######## 384
+Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+open
+I was curious how FTLC manages to compile things so much faster than GCC and Clang, so I asked Astra to look into it. After a bit of back and forth and questioning things, it found some evidence suggesting that quite a few of the constraints that make FTLC unpleasant to use in real-world projects, e.g. the closed-world compilation model, might be relatively minor for compiler perf. This begs the question: Are conventional native object files, linking against static and dynamic libraries, standard ABIs and function pointers, runtime-loaded plugins, mixed-language projects, freestanding compilation, custom runtimes and linker scripts, etc., feasible without necessarily sacrificing most of FTLC's compilation speed after all?  It seems there's no architectural reason why FTLC couldn't become a drop-in GCC replacement while retaining its speedups. In fact, I had opus whip out a proof of concept which adds native object files, the standard C ABI and real function pointers (C on x86-64 Linux only, based on 0.4.25). Measuring compile times showed that large builds take only marginally longer. I've reviewed the results and applied a reasonable amount of critical thought and questioning to Astra's and Opus' methodology, though I admit I haven't read the code or checked every decision they made.
+In case this ends up being BS for some reason I didn't see, please lmk so I'm smarter next time ;)
+
+Slop warning:
+
+<html><head></head><body><p><em>AI-written summary. An AI agent wrote the patch and ran the tests; no human has audited the code.</em></p>
+<p>The attached patch adds an experimental <code>-fnative-abi</code> to FTLC 0.4.25: ordinary ELF objects, the System V ABI, real function addresses, <code>-fPIE</code>/<code>-fPIC</code>. <strong>It covers C on x86-64 Linux only.</strong> Without the flag, the nine test programs compile to the same bytes as with the release.</p>
+<p><strong>Compile time</strong>, <code>-O3</code>, one core, CPU time including a GNU ld link:</p>
+
+Project | Files | FTLC today | One native object | One object per file | Clang 19 ÷ FTLC today
+-- | -- | -- | -- | -- | --
+PostgreSQL server | 834 | 18.3 s | 1.14× | 1.70× | 8.8×
+SQLite | 2 | 1953 ms | 0.98× | 0.99× | 19.8×
+Lua | 33 | 580 ms | 0.98× | 1.18× | 8.5×
+Zstd | 27 | 676 ms | 1.23× | 1.53× | 23.5×
+LZ4 | 3 | 112 ms | 1.84× | 1.95× | 39.8×
+zlib | 12 | 73 ms | 1.71× | 2.77× | 25.6×
+KissFFT | 2 | 21 ms | 2.74× | 3.14× | 19.6×
+Median |   |   | 1.23× | 1.70× | 19.8×
+
+
+<ul>
+<li>PostgreSQL is 1.1 million lines of C. As one object it costs 14% more than today. Separate files cost more, probably because the shared headers are parsed again for each one.</li>
+<li>The largest ratios are on tiny builds, where fixed costs weigh most: 20–35 ms of linking, and starting the compiler and reading headers once per file.</li>
+<li>The LZ4 figure depends on its client: with LZ4's own fuzzer it is 1.08× and 1.14×.</li>
+<li>The six smaller programs run as fast as today's (not measured for PostgreSQL): within 3%, or 5% for Lua with <code>-fPIC</code>.</li>
+<li>Not fully like for like: FTLC today builds in its own libc, while the native mode parses glibc's headers and links glibc.</li>
+</ul>
+<p><strong>What works:</strong></p>
+<ul>
+<li>PostgreSQL's core regression suite passes 221 of 221 with a server built either way.</li>
+<li>The upstream test suites of SQLite (<code>veryquick</code>, 331,330 tests), Lua (including C modules loaded with <code>dlopen</code>), zlib, LZ4 and Zstd pass, built through their own makefiles.</li>
+<li>Small tests cover static and shared libraries, plugins, callbacks from libc, C++ callers, and a program without libc that uses its own linker script.</li>
+<li>7,980 random caller/callee programs against GCC and Clang showed no ABI mismatch, apart from cases where GCC and Clang disagree with each other.</li>
+</ul>
+<p><strong>What is missing or unproven:</strong></p>
+<ul>
+<li>Native C++ objects, exceptions and other architectures. Their cost was not measured.</li>
+<li>Debug information, unwind tables and symbol visibility.</li>
+<li>Complex integers, <code>_Complex long double</code>, <code>_Decimal</code> and by-value arguments aligned above 16 bytes are rejected with an error.</li>
+<li>A few unusual packed or bit-field structs are still passed differently from GCC (4 of 20,000 generated ones).</li>
+</ul>
+<p>The patch, raw timings, test logs and the full list of limits are in <code>native-abi/</code> in the zip.</p>
+<p>All results above are for 0.4.25. The zip also has the patch ported to 0.4.26, where the per-file median came out about the same (1.69×, against 1.65× for 0.4.25 in the same run). The port passed the smaller tests; the upstream test suites were not rerun on it.</p>
+<p>Related: #225 asks for native output for C++ and has an AArch64 patch. #205 is about function pointers shared with assembly.</p></body></html>
+
+[FTLC-audited-study-with-native-abi.zip](https://github.com/user-attachments/files/36883877/FTLC-audited-study-with-native-abi.zip)
+######## 541
+Incremental C and C++ compilation in FTLC on Apple silicon (technical report, not an issue)
+open
+I wanted to keep FTLC's one-command build and make a small edit cost roughly as much as compiling the file I changed and linking the result. I tried two approaches in a local patch for [FTLC 0.4.28](https://github.com/rysana-os/ftlc/tree/0.4.28). The main implementation, `--separate`, starts a **fresh process on every build**. A second experiment, `--live`, keeps one parsed unity build in memory. Both options come from the patch.
+
+The most useful result was the SQLite caller. Changing one SQL expression next to an unchanged 9 MB amalgamation took **177 ms with stock FTLC and 13 ms with the patch**. Editing the amalgamation itself took **101 ms**. Both edits rebuilt one of two files. The difference is what the compiler had to read and optimize inside that one file.
+
+The companion file [`ftlc-incremental-0.4.28.patch`](https://gist.github.com/pakompom/2134784a8c688c2e92794c306e31c93e) contains the implementation, runtime, CLI documentation and regression tests. The numbers below come from a compiler built by applying that patch to the release. Build instructions and the test programs are at the end.
+
+## Edit to linked executable
+
+Median wall time in milliseconds. Each cell includes compiler startup, compilation and the final link. I ran each executable after stopping the timer and checked that the edit changed its behavior. The last column divides Clang's median by the separate build's median.
+
+| Change | Sources rebuilt by `--separate` | Apple Clang 21 | Stock FTLC `--cache` | Patched FTLC `--cache` | Patched FTLC `--separate` | Clang / separate |
+|---|---:|---:|---:|---:|---:|---:|
+| Lua 5.4.8, integer `math.abs` | 1/33 | 84.9 | 104.6 | 102.8 | **17.7** | 4.8× |
+| zlib 1.3.1, `zlibCompileFlags` | 1/16 | 69.6 | 41.7 | 44.9 | **10.6** | 6.6× |
+| zlib 1.3.1, public version header | 16/16 | 271.7 | 44.0 | 49.8 | 47.1 | 5.8× |
+| Box2D 2.4.1, `b2World::Step` | 1/46 | 146.2 | 42.7 | 45.8 | **16.3** | 8.9× |
+| SQLite 3.46.1, caller query | 1/2 | 47.2 | 177.2 | 174.4 | **13.1** | 3.6× |
+| SQLite 3.46.1, amalgamation function | 1/2 | 6,856.5 | 171.8 | 180.4 | **100.8** | 68.0× |
+
+**Two comparisons matter.** The patched whole-program column controls for other compiler changes in the patch. On the SQLite caller, changing just the mode saved about 161 ms. For the amalgamation, most of the 68× difference against Clang already exists in stock FTLC. Switching modes on the patched compiler accounts for about 1.8×.
+
+The public zlib header changed the inputs to every file. The separate build lost its main advantage and the stock median was slightly lower. The measured ranges overlap substantially. For this sort of change I would use whole-program compilation, especially when cross-file inlining matters.
+
+### How I ran it
+
+- Apple M4 Pro, 8 performance cores and 4 efficiency cores, 24 GiB of memory, macOS 27.2.1, native arm64. Apple Clang 21.0.0 (`clang-2100.5.3.3`). FTLC reported `0.4.28 (a64-macos, experimental)` for both builds.
+- I bootstrapped stock and patched sources with the same source-built FTLC, regenerated each library image, and let each first-stage compiler build its own final executable at `-O3 -j8`. No PGO or extra runtime training. I used separate output paths and cache directories for each compiler, project and mode.
+- I used `-O3 -w -DNDEBUG`, GNU C11 or C++17 and absolute source paths. FTLC got the full ordered source list and `-j8` on each invocation. Clang started with eight parallel `-c` jobs at most. On a single-file edit it got the edited source **and the other existing objects in one driver invocation**. That gives Clang the dirty file for free. The header test rebuilt all its readers in parallel and linked them. No LTO, PCH, external compiler cache or build-system startup.
+- A monotonic timer surrounded the subprocess call, or the compile jobs and link for a batch. Saving the source edit and running the resulting program were outside it. Each edit introduced a new value, so an earlier executable for the same source text could not supply the answer. I rotated compiler order. Seven edits per Lua, zlib and Box2D row, three per SQLite row. I refreshed the Clang caller object before switching from the SQLite caller series to the amalgamation series.
+- I used `--time=json` on the separate source driver for counts. I left timing flags **off** on the ordinary `--cache` commands because [the stock cache key check](https://github.com/rysana-os/ftlc/blob/0.4.28/src/driver/main.cpp#L3491-L3498) disables result caching with either timing flag. Ordinary cache statistics showed hits on unchanged requests and misses on these edits.
+- The machine was shared. I extended the shorter tests from three to seven samples after seeing scheduling variation and kept the original samples. The separate-build ranges were 14.8–39.1 ms for Lua, 6.5–19.9 ms for the zlib source, 26.5–65.7 ms for its header, 15.2–24.7 ms for Box2D, 13.0–13.7 ms for the SQLite caller and 100.8–101.6 ms for the amalgamation. Small differences deserve little weight.
+
+**First build.** With empty project caches, the first builds in the order Clang / stock FTLC / separate FTLC took 510 / 100 / 69 ms for Lua, 368 / 89 / 44 ms for zlib, 641 / 100 / 119 ms for Box2D and 6,940 / 172 / 179 ms for SQLite. These were single observations with the filesystem cache left alone.
+
+**No change.** On three unchanged invocations per project, separate-build medians ranged from 5.6 to 11.4 ms. They compiled zero inputs and skipped the link. A build system can skip invoking Clang altogether on an unchanged tree, so I excluded that case from the speed ratios.
+
+## Where the rebuild stops
+
+In stock FTLC an ordinary `-c` object carries source and compilation settings for a later whole-program compile. That gives the optimizer visibility across files. The result cache can also return a previously built executable if the recorded inputs still match. When one source changes to a new value, the compiler has to reconstruct the program. In this release the [backend function memoization path](https://github.com/rysana-os/ftlc/blob/0.4.28/src/driver/main.cpp#L3279-L3291) is gated on x86-64. The stock arm64 runs reported zero function-code files.
+
+I used three different points at which work can stop.
+
+1. **Unchanged executable.** If the driver owns every link input, the ordered inputs, dependencies and output identity can establish that the existing executable is current. Return immediately.
+2. **Unchanged translation unit.** A translation unit is one source file after preprocessing. Store its optimized machine code with unresolved references. A clean unit skips lexing, parsing, semantic analysis, lowering, optimization and emission. The final link still runs after an edit.
+3. **Unchanged function in a large dirty unit.** Run the front end and the optimization passes that can change other functions. Look up individual functions at the point where the remaining work is local. A hit skips the remaining local optimization and AArch64 emission.
+
+For example, the SQLite caller edit takes path 2 for `sqlite3.c`. The amalgamation edit takes path 2 for the caller and path 3 for `sqlite3.c`. The first path applies to an immediate repeat of either command.
+
+### Choosing the work and scheduling it
+
+For a multi-file build, `src/driver/separate.cpp` keeps a directory beside the chosen output, for example `app.ftlc/`. The driver compiles each input independently and stores one object per source path and language. With at least eight source inputs it also makes a shared `runtime.o` containing frequently used out-of-line library helpers and their dependencies. Inline fast paths stay in callers. The linker drops unused helpers. This is why a report of 1/33 refers to source files, even though a runtime object also exists.
+
+The dependency file `deps` stores each observation once, indexed by kind and path. Each object owns a bit set saying which observations it used. On a warm request the driver checks the observations, sets bits for changes and intersects that mask with each object's mask. A header with a thousand readers needs one check for each distinct observation. The cost of the intersection is a scan of packed bytes per object. A very large sparse graph may eventually favor a different representation.
+
+The observations include file contents, search probes, file identity, canonical paths and directory listings. A failed search matters. If `first/pixel.bin` was absent and `second/pixel.bin` supplied a resource, creating the earlier candidate can change the program without touching the old file. The graph also records the produced object, so replacing or losing it invalidates its entry. Where a saved file stamp is usable it avoids reading the contents again. Otherwise the cache checks the contents.
+
+The command key includes the compiler's file identity, working directory, relevant options and build shape. Input######## 675
+`--cache`: after a one-line edit the rebuild takes about as long as a cold build, although nearly every function's code is reused
+open
+**Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
+
+This is about build time only; every result is correct. I build a Qt Widgets program from source in one command, as #152 advises. The program's own code is one small file, and everything else (Qt and the libraries it bundles) never changes between builds. With `--cache`, an unchanged build is instant, but any edit to the small file costs the full 31 s again. I would like to know whether reuse of front-end work is planned for x64-linux, and what you recommend until then.
+
+**Command:**
+
+```
+python3 gen.py p 400 20
+export FTLC_CACHE_DIR=$PWD/cache
+ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app                      # cold
+ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app                      # unchanged
+sed -i 's/s + 1);/s + 2);/' p/main.cpp
+ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app                      # main.cpp edited
+sed -i 's/s + 2);/s + 3);/' p/main.cpp
+FTLC_CACHE_VERIFY=1 ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app  # how much is reused
+```
+
+**Source:** `gen.py <dir> <files> <classes per file>` writes that many library files, each with small classes that use `std::vector`, `std::sort` and `std::string`, and a `main.cpp` that calls into every file. Every function is used. The edit changes one constant in `main`.
+
+```python
+import os, sys
+d, nf, nc = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+os.makedirs(d, exist_ok=True)
+for f in range(nf):
+    o = ["#include <algorithm>", "#include <string>", "#include <vector>", '#include "lib.h"']
+    for k in range(nc):
+        c = f"C{f}_{k}"
+        o += [f"struct {c} {{", "    int a, b;", "    int total(int x) const;",
+              f"    void fill(std::vector<{c}>& v, int x) const;", "    std::string name() const;", "};",
+              f"int {c}::total(int x) const {{ std::vector<{c}> v; fill(v, x); int s = 0;"
+              f" for (const {c}& e : v) s += e.a * b; return s + int(name().size()); }}",
+              f"void {c}::fill(std::vector<{c}>& v, int x) const {{ for (int i = 0; i < x; ++i) v.push_back({c}{{a + i, b}});"
+              f" std::sort(v.begin(), v.end(), [](const {c}& p, const {c}& q) {{ return p.a > q.a; }}); }}",
+              f"std::string {c}::name() const {{ return \"{c}:\" + std::to_string(a) + \"/\" + std::to_string(b); }}"]
+    o += [f"int lib{f}(int x) {{ int s = 0;"] + [f"    s += C{f}_{k}{{x, {k + 1}}}.total(x % 7 + 2);" for k in range(nc)] + ["    return s; }"]
+    open(f"{d}/lib{f}.cpp", "w").write("\n".join(o) + "\n")
+open(f"{d}/lib.h", "w").write("".join(f"int lib{f}(int x);\n" for f in range(nf)))
+open(f"{d}/main.cpp", "w").write('#include <cstdio>\n#include "lib.h"\nint main(int argc, char**) {\n    long s = 0;\n'
+    + "".join(f"    s += lib{f}(argc);\n" for f in range(nf)) + '    std::printf("%ld\\n", s + 1);\n    return 0;\n}\n')
+```
+
+**Got:** wall time in seconds, 24 cores. The edited build was run two or three times per size, with a new constant each time; the times agreed within 0.01 s.
+
+| Library files | Lines | Cold | Unchanged | `main.cpp` edited | Edited / cold |
+|---|---|---|---|---|---|
+| 100 | 20,707 | 0.46 | 0.00 | 0.36 | 78% |
+| 200 | 41,407 | 0.92 | 0.00 | 0.74 | 80% |
+| 400 | 82,807 | 1.92 | 0.00 | 1.54 | 80% |
+
+For 400 files the last command prints `function code cache: 16389 reused (verified), 16391 generated`: all but two functions are reused, yet the build is only 20% shorter. The time after an edit grows with the size of the part that did not change.
+
+For comparison, g++ 16.2.1 with one object per file: the full build takes 37.6 s with 24 jobs, so ftlc is 20 times faster there. Compiling the edited `main.cpp` and linking takes 0.23 s there, since nothing else is compiled again.
+
+Without the cache, `--time` gives for 400 files: lex 0.05 s, parse and analysis 0.84 s, lowering 0.10 s, optimisation and code generation 1.00 s. So about 1.0 s of the 1.54 s after an edit is front-end work on files that did not change. (With `--time` the edited build takes 1.99 s, as without a cache, so I could not get the phases of a cached build.)
+
+**On the Qt program** (Qt 6.12.1 Widgets, a label and a button, 808 inputs, `-O3`, 12 threads; 0.4.28 plus local fixes for issues I have reported, because the release cannot compile QtWidgets yet):
+
+| Build | Wall time | Peak memory |
+|---|---|---|
+| Cold | 31.1 s | 6.6 GB |
+| Unchanged | 0.1 s | 0.1 GB |
+| One string in `main.cpp` edited | 30.8 s, 30.7 s | 6.6 GB |
+
+After the edit, 34,711 of 49,287 functions are reused, and the time does not change. I have not looked at why the other functions are generated again. In this build reading, parsing and analysis take about 32 s of a 36 s run with `--time`, almost all of it on one thread.
+
+**Related:** #541 reports the same wish with a patch for arm64 macOS (separately compiled objects, and a live session). #249 is about work repeated between programs that share a library. This issue is the x64-linux case of one program whose small part changes.
+
+**What I tried:** a prototype on 0.4.26 that keeps a process waiting after it has analysed the unchanged files, and forks it for each build of the changed last file. With my other speed changes on, the rebuild of the Qt program after an edit to `main.cpp` took 3.6 s at `-O3`, against 11 s for a full build with the same changes. It needs the changed file to be last, holds 4.3 GB while waiting, and my first version miscompiled a program because C and C++ files shared types, so I would not suggest it as it is. For a larger Qt application (18 GB peak for a cold build) it did not fit in 31 GB.
+
+**Questions:**
+
+1. Is reuse of front-end work between builds planned for x64-linux, as a saved state, as #541's separate objects, or in another form?
+2. Until then, is there a way to build a large unchanging part once and a small changing part against it, that keeps the one-command model?
+
+######## 90
+Source files compiled in one command share state
+open
+When one command compiles several source files, they share one parser, so one file can see or change what another declared. Each file needs its own view.
+
+- [ ] An earlier file's header changes a template's type lookup (#8)
+- [ ] A repeated using-directive is lost in a later file (#37)
+- [ ] Identical types from two files are treated as different types (#41)
+- [ ] A C file gets a C++ file's view of a shared struct (#82)
+######## 870
+Building a Qt 6 application with 0.4.28: measurements, causes and reference patches (105 s and 18.4 GiB to 36 s and 10.5 GiB)
+open
+**Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
+
+This is an index, not a bug. It puts everything I have measured about building a large Qt application with ftlc in one place, so that the separate issues can be weighed against each other. The full report, the raw data, the patches and a kit that reproduces the smaller workload are here:
+
+**https://github.com/tomholz/ftlc-qt-report**
+
+Each finding that reproduces without Qt has its own issue with a reproducer for the released compiler; this issue only ranks them. Filed with it: #862 to #869, and comments on #391, #386 and #393. Close it whenever it stops being useful.
+
+## The workload
+
+[acquisition-qt](https://github.com/smallcatlabs/acquisition-qt), a Qt Widgets desktop program, built together with Qt 6.12.1, QtNetworkAuth, OpenSSL and its other libraries from source in one command at `-O3`: 993 C and C++ files plus 1,153 precompiled objects. Machine: 24 cores, 30 GB of usable memory, Linux.
+
+The released 0.4.28 cannot compile it. A Qt Widgets hello world needs six fixes (#116 in two cases, #119, #125, #183, and #211, which is silent wrong code); the application's own files need six more (#121/#147, #122, #184, #188, #202, #203). So the baseline below is 0.4.28 plus my correctness fixes. The [kit](https://github.com/tomholz/ftlc-qt-report/tree/main/kit) builds the Widgets hello world from a pristine `qtbase` checkout with any compiler you give it, without CMake: the released compiler stops with 283 errors, the patched ones build a working program.
+
+## Result
+
+Whole application, two runs each, idle machine:
+
+| | Wall time | Analysis (one thread) | Peak memory |
+|---|---|---|---|
+| Baseline | 104.1 / 105.1 s | 71.5 / 71.9 s | 18.4 GiB |
+| Everything below except delayed function bodies | 41.2 / 41.4 s | 25.5 / 25.3 s | 11.1 GiB |
+| Everything below | 36.2 / 34.9 s | 20.5 / 20.4 s | 10.5 GiB |
+
+Both pass every check I have: 19 QtCore tests print what the GCC builds print, the application's own 189 test programs pass all 3,424 checks, and the application starts and shows a first window identical to the baseline's. All runs were without network access; you need no account for the service the application talks to.
+
+Nothing was run on ftlc's own tests, because the release does not ship them. The patches are evidence and a starting point, not merge-ready code.
+
+## The changes, ranked by what each saves on the whole application
+
+Each alone over the baseline, one run each, except the first row (measured as a group) and delayed bodies (measured on top of that group).
+
+| Change | Time | Peak memory | Issue |
+|---|---|---|---|
+| Front-end and dispatcher changes: header memo, operator index and result memo, friend access checks, dispatcher cases | 50 s | 1.1 GiB | #493, #393, #391, #866, #867; [patches 04 to 13](https://github.com/tomholz/ftlc-qt-report/tree/main/patches) |
+| One token erase per `operator co_await`, each moving every later token (about 15 lines) | 16 s | none | #864 |
+| Share the generated thunks for function pointers between signatures that pass the same machine words | 8 s | 3.2 GiB | [memory chapter](https://github.com/tomholz/ftlc-qt-report/tree/main/memory) |
+| Free each part of the syntax tree once the last function in it is lowered | none | 2.3 GiB | [memory chapter](https://github.com/tomholz/ftlc-qt-report/tree/main/memory) |
+| Delayed function bodies (hides errors in unused functions; suggested only as an option) | 6 to 8 s | 1.2 GiB | [patch 14](https://github.com/tomholz/ftlc-qt-report/tree/main/patches); related: #421 |
+| `constexpr auto` variable template recomputed at every use | 5 to 6 s | 0.6 GiB | #863 |
+| Drop the nodes of a constant initialiser once its bytes are stored | none | 0.6 GiB | [memory chapter](https://github.com/tomholz/ftlc-qt-report/tree/main/memory) |
+| `__type_pack_element` is cubic over a pack | none | 0.3 GiB | #865 |
+
+## What the profiles and counters show
+
+- **Operator lookup is the largest single cost:** about 43% of analysis in the Widgets program (#493).
+- **Analysis outside function bodies is about 44% in the application.** Its largest parts are the `co_await` erase, class template instances that declarations ask for, and function-pointer dispatchers updated after every C++ file.
+- **Repeated headers are not what makes analysis slow:** declarations an earlier file already brought in are over half the tokens but 1.6% to 3.2% of analysis time. In the reading phase, half the time of the Widgets program is the macro-test replay of #393.
+- **The baseline's memory peak is at the end of lowering,** because every syntax tree is kept until all IR exists. 1.9 of the 4.0 GiB of trees is reachable from nothing.
+- **Generated dispatch functions are 76% of all functions lowered** in the application (688,756 of 902,018).
+- **Class template instances that are only named cost about 5 MB,** so #92 matters little for memory here.
+- **With everything on, the end of analysis and the back end are equally high;** the memory chapter lists what is large there (tokens 2.1 GB, one `Var` per parameter of bodiless functions 1.2 GB, function types 0.65 GB) as upper bounds.
+
+## Compared with GCC on the same files
+
+GCC 16.2.1 needs 84 to 85 s on 24 cores and about 2,000 CPU seconds to compile the same 991 source files, without linking. ftlc's baseline uses 184 CPU seconds for the whole build, 90 with everything on: 11 and 22 times less CPU per source line. But a GCC user with Qt already built waits 4 s after changing one file, and an ftlc user waits for the whole build again (#675).
+
+## Corrections to my earlier issues
+
+- **Timings quoted before this report used a compiler with a slow clean-up of my own** (from my fix for #203): about 20 s of the whole-application time. The baseline here does not have it.
+- **My trial fix for #190 had a regression:** it rejected 346 of 7,000 generated valid multi-file programs that the released compiler accepts. The [corrected version](https://github.com/tomholz/ftlc-qt-report/tree/main/blockers) rejects none.
+- **#139 and #132, closed as tracked in #90, still reproduce on 0.4.28.** #866 is the compile-time side of #139 for C++ files, with a note on why "build the dispatchers once at the end" broke a Qt program.
+

@@ -1,0 +1,11 @@
+--- a/src/ir/mem2reg.cpp
++++ b/src/ir/mem2reg.cpp
+@@ -274,6 +274,8 @@
+                             if (x->op == Op::Arg || x->op == Op::Call || x->op == Op::CallHi || x->op == Op::Bitcast)
+                                 return !narrow_mem || leaves(x->mem == Ty::I8, x->mem_signed);
+                             if (x->op == Op::Load) return narrow_mem && leaves(x->mem == Ty::I8, x->mem_signed);
++                            // A small aggregate returned or passed in a register arrives as Trunc(call): same arbitrary upper bits.
++                            if (x->op == Op::Trunc) return true;
+                             if (x->op == Op::Mul) return true;
+                             if (x->op != Op::Phi && x->op != Op::Select) return false;
+                             if (depth == 0) return true;

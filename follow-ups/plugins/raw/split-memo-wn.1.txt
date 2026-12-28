@@ -1,0 +1,7 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 11 errors, wall 22.2 s, CPU 20.7 user + 3.2 system s, 0.61 million page faults, peak memory 4.53 GiB
+full output: <qt>/scratch/report/plugins/wn/widgets-split-memo-wn.1.log
+  qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QFontEngine::FaceId' and 'QFontEngine::FaceId' to binary 'operator=='
+  qtbase/src/gui/rhi/qshader.cpp:412:36: error: invalid operands 'QShaderCode' and 'QShaderCode' to binary 'operator=='
+  qtbase/src/gui/rhi/qshader.cpp:835:31: error: invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='

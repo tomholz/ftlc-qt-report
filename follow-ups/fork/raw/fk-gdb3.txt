@@ -1,0 +1,6 @@
+All functions matching regular expression "GetNextSafeSend":
+
+File <qt>/scratch/forkbuild/agent/t/rlp2.cpp:
+342:	void RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void);
+All functions matching regular expression "operator<.*QDateTime":
+All functions matching regular expression "compareThreeWay.*QDateTime":

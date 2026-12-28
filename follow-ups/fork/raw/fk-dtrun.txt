@@ -1,0 +1,2 @@
+lt 1 0 0 cmp -1 1 0
+min 0 -60 add 11 max 60 upd 180

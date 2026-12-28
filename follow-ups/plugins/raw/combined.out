@@ -1,0 +1,24 @@
+base w 1: exit code 0, 0 errors, wall 54.7 s, CPU 56.7 user + 14.7 system s, 3.22 million page faults, peak memory 6.47 GiB
+base w 1: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+base wq 1: exit code 0, 0 errors, wall 27.0 s, CPU 35.2 user + 8.7 system s, 1.79 million page faults, peak memory 5.09 GiB
+base wq 1: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+memo w 1: exit code 0, 0 errors, wall 20.2 s, CPU 30.3 user + 5.3 system s, 1.05 million page faults, peak memory 5.00 GiB
+memo w 1: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+memo wq 1: exit code 0, 0 errors, wall 19.7 s, CPU 30.1 user + 5.2 system s, 1.03 million page faults, peak memory 4.96 GiB
+memo wq 1: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+l4 w 1: exit code 0, 0 errors, wall 11.9 s, CPU 22.1 user + 3.5 system s, 0.64 million page faults, peak memory 3.78 GiB
+l4 w 1: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+l4 wq 1: exit code 0, 0 errors, wall 11.5 s, CPU 21.9 user + 3.1 system s, 0.64 million page faults, peak memory 3.78 GiB
+l4 wq 1: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+base w 2: exit code 0, 0 errors, wall 52.8 s, CPU 55.7 user + 14.9 system s, 3.15 million page faults, peak memory 6.48 GiB
+base w 2: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+base wq 2: exit code 0, 0 errors, wall 26.6 s, CPU 35.3 user + 8.5 system s, 1.78 million page faults, peak memory 5.10 GiB
+base wq 2: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+memo w 2: exit code 0, 0 errors, wall 20.5 s, CPU 30.4 user + 5.5 system s, 1.02 million page faults, peak memory 5.00 GiB
+memo w 2: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+memo wq 2: exit code 0, 0 errors, wall 19.8 s, CPU 30.1 user + 5.6 system s, 1.01 million page faults, peak memory 4.94 GiB
+memo wq 2: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+l4 w 2: exit code 0, 0 errors, wall 12.1 s, CPU 22.2 user + 3.5 system s, 0.64 million page faults, peak memory 3.80 GiB
+l4 w 2: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+l4 wq 2: exit code 0, 0 errors, wall 11.8 s, CPU 21.9 user + 3.7 system s, 0.63 million page faults, peak memory 3.79 GiB
+l4 wq 2: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

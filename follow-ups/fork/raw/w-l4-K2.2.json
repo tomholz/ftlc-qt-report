@@ -1,0 +1,109 @@
+{
+"name": "w-l4-K2.2",
+"row": "l4",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "widgets",
+"mode": "S",
+"K": 2,
+"P": 3,
+"J": 8,
+"wall": 11.009642467019148,
+"cpu": 43.553253,
+"fail": 0,
+"procs": 3,
+"peak_sum_GiB": 4.487964630126953,
+"sum_rss_GiB": 6.767452239990234,
+"max_rss_GiB": 4.515968322753906,
+"longest": 11.0084571079351,
+"load_before": 2.79541015625,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 2,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.3517890959046781,
+"end": 0.35281346598640084,
+"cpu": 0.389044,
+"rss": 0.2645683288574219,
+"ph": {
+"lexed": 0.06291924498509616,
+"parsed": 0.3289283529156819,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.32893889595288783,
+"tokens freed": 0.32894077990204096,
+"lowered": 0.3339136108988896,
+"trees freed": 0.33394832094199955,
+"optimized": 0.3400376549689099
+},
+"err": []
+},
+{
+"i": 0,
+"n": 244,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 4.98164040397387,
+"end": 4.981653623050079,
+"cpu": 12.940047,
+"rss": 1.9869155883789062,
+"ph": {
+"lexed": 0.24097801791504025,
+"parsed": 3.4568402119912207,
+"rebuilt: virtual dispatch 25 MB, function pointers": 3.456852938979864,
+"tokens freed": 3.4568571269046515,
+"lowered": 3.598269815905951,
+"trees freed": 3.6036775339161977,
+"optimized": 4.8201870719203725
+},
+"err": [
+"UNDEF QIODevice::errorString() in QImageWriterPrivate::canWriteHelper()",
+"UNDEF QFileDevice::error() in QImageReaderPrivate::initHandler()",
+"UNDEF QLibrary::errorString() in QGuiApplicationPrivate::init()"
+]
+},
+{
+"i": 1,
+"n": 563,
+"first": "<qt>/qtbase/src/gui/kernel/qplatformtheme.cpp",
+"rc": 0,
+"wall": 11.0084571079351,
+"end": 11.008922834997065,
+"cpu": 30.224162,
+"rss": 4.515968322753906,
+"ph": {
+"lexed": 1.1064561399398372,
+"parsed": 7.201969212968834,
+"rebuilt: virtual dispatch 6 MB, function pointers": 7.201984048006125,
+"tokens freed": 7.202352465945296,
+"lowered": 7.487531638005748,
+"trees freed": 7.487807682948187,
+"optimized": 10.561817768961191
+},
+"err": [
+"UNDEF QImageReader::error() in QMoviePrivate::_q_loadNextFrame(bool)",
+"UNDEF QImageReader::errorString() in QMovie::lastErrorString()"
+]
+}
+],
+"frontend_done": 7.202434940030798,
+"sum_frontend_wall": 10.987737777875736,
+"sum_after_frontend_wall": 5.3541488299379125,
+"written_MB": 74.06084
+}

@@ -1,0 +1,10 @@
+  lex + preprocess   17710102.5 us
+  parse + sema       28360475.5 us
+  optimize + codegen 3313678.9 us
+  total              49891778.7 us
+peak 6783960 KB user 55.77 sys 10.40
+exit 0 wall 50.295911758 s
+program exit 0
+label 1
+color #223344
+

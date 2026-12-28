@@ -1,0 +1,17 @@
+--- ../../dl/src/backend/native.cpp	2026-12-28 14:43:34.777080549 -0600
++++ src/backend/native.cpp	2026-12-28 15:00:58.467027330 -0600
+@@ -577,6 +577,14 @@
+             if (!d->live) {
+                 if (!(d->sym.flags & Undefined)) place(d);
+                 else if (!resolve(d)) {
++                    // A weak declaration may stay undefined: its address is null. The parser reads the address of
++                    // a weak function from a data slot, which is zero already. A call can only be a guarded one.
++                    if ((d->sym.flags & (Weak | Code)) == (Weak | Code) && !try_link) {
++#if defined(FTL_ARCH_X64)
++                        if ((n->sym.flags & Code) && r.kind() == RelocKind::CallRel32) text[at - 1] = char(0x0f), text[at] = char(0x0b); // UD2
++#endif
++                        continue;
++                    }
+                     if (try_link) return false; // A new edge may require expanding a cached unit's roots.
+                     fatal("undefined symbol '{}' used by '{}'", d->name(), n->name());
+                 }

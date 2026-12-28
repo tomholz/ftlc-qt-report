@@ -1,0 +1,22 @@
+row l4s: <qt>/scratch/report/v050all/work/n/pack/build/ftlc FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1
+rc 0
+MEM lexed 2434 MB
+MEM parsed 9107 MB
+MEM rebuilt: virtual dispatch 58 MB, function pointers 479 MB
+MEM tokens freed 7652 MB
+MEM lowered 7922 MB
+MEM trees freed 5309 MB
+MEM optimized 9682 MB
+ftlc --time  <qt>/app/src/src/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   7734828.9 us   19.3%  █████
+    19 parallel loops, 19 threaded: work 1113731.6 us, took 85674.9 us
+  parse + sema       24420101.7 us   60.9%  ███████████████
+  lower to IR        1065751.1 us    2.7%  █
+    1 parallel loops, 1 threaded: work 776622.7 us, took 505194.0 us
+  optimize + codegen 5872915.7 us   14.6%  ████
+    164 parallel loops, 130 threaded: work 23866734.2 us, took 4734578.9 us
+  write object       1013755.2 us    2.5%  █
+    1 parallel loops, 1 threaded: work 54107.0 us, took 26488.3 us
+  total              40107352.5 us
+WALL 40.68 s CPU 67.41 sys 27.35 PEAK 10575088 KB minflt 4544897 majflt 1
+

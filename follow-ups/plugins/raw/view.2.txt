@@ -1,0 +1,14 @@
+ftlc --time  <qt>/scratch/report/stage/kit/hello.cpp, -O3, library from image (embedded)
+  lex + preprocess   19405819.6 us   29.3%  ███████
+    17 parallel loops, 17 threaded: work 701409.3 us, took 78780.7 us
+  parse + sema       42712278.4 us   64.5%  ███████████████
+  lower to IR         504465.8 us    0.8%  
+    2 parallel loops, 1 threaded: work 33500.8 us, took 351530.0 us
+  optimize + codegen 3475382.9 us    5.2%  █
+    142 parallel loops, 103 threaded: work 8390305.2 us, took 3136379.7 us
+  write object        159472.2 us    0.2%  
+    1 parallel loops, 1 threaded: work 16534.6 us, took 32455.0 us
+  total              66257419.0 us
+peak 7450560 KB user 67.82 sys 16.93
+exit 0 wall 66.652226279 s
+program exit -11

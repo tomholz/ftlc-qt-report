@@ -1,0 +1,61 @@
+available 19519 MB load 4.97
+{"name": "sep24a", "rc": 0, "wall": 13.053, "cpu": 255.7, "anon_peak_GiB": 3.7, "memory_peak_GiB": 3.8, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 2 s)
+exit code 0, 0 errors, wall 10.9 s, CPU 194.7 user + 43.4 system s, 2.47 million page faults, peak memory 0.52 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19252 MB load 9.19
+{"name": "sep12a", "rc": 0, "wall": 14.531, "cpu": 159.0, "anon_peak_GiB": 2.29, "memory_peak_GiB": 2.37, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 2 s)
+exit code 0, 0 errors, wall 12.4 s, CPU 130.3 user + 11.1 system s, 0.69 million page faults, peak memory 0.52 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19019 MB load 8.93
+{"name": "l4-a", "rc": 0, "wall": 12.084, "cpu": 38.5, "anon_peak_GiB": 4.04, "memory_peak_GiB": 4.56, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 1 s)
+exit code 0, 0 errors, wall 11.3 s, CPU 24.3 user + 6.0 system s, 0.85 million page faults, peak memory 4.05 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19763 MB load 7.71
+{"name": "l4s-a", "rc": 0, "wall": 14.193, "cpu": 42.1, "anon_peak_GiB": 4.29, "memory_peak_GiB": 4.78, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 1 s)
+exit code 0, 0 errors, wall 13.4 s, CPU 27.3 user + 6.6 system s, 1.00 million page faults, peak memory 4.29 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19729 MB load 6.22
+{"name": "base-a", "rc": 0, "wall": 55.124, "cpu": 79.6, "anon_peak_GiB": 6.51, "memory_peak_GiB": 7.89, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (0 compiled in 0 s)
+exit code 0, 0 errors, wall 55.1 s, CPU 58.3 user + 20.3 system s, 3.40 million page faults, peak memory 6.51 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19738 MB load 3.19
+{"name": "whole-a", "rc": 0, "wall": 92.927, "cpu": 130.8, "anon_peak_GiB": 11.12, "memory_peak_GiB": 12.7, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 1 s)
+exit code 0, 0 errors, wall 92.2 s, CPU 90.6 user + 31.0 system s, 5.04 million page faults, peak memory 11.12 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19768 MB load 1.85
+{"name": "sep24b", "rc": 0, "wall": 12.883, "cpu": 252.0, "anon_peak_GiB": 3.62, "memory_peak_GiB": 3.76, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 2 s)
+exit code 0, 0 errors, wall 10.8 s, CPU 194.4 user + 39.9 system s, 2.38 million page faults, peak memory 0.52 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19765 MB load 4.75
+{"name": "sep12b", "rc": 0, "wall": 14.617, "cpu": 159.8, "anon_peak_GiB": 2.35, "memory_peak_GiB": 2.38, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (144 compiled in 2 s)
+exit code 0, 0 errors, wall 12.5 s, CPU 130.6 user + 11.6 system s, 0.77 million page faults, peak memory 0.52 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19528 MB load 4.64
+{"name": "l4-b", "rc": 0, "wall": 11.243, "cpu": 30.5, "anon_peak_GiB": 4.04, "memory_peak_GiB": 4.56, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (0 compiled in 0 s)
+exit code 0, 0 errors, wall 11.2 s, CPU 24.3 user + 6.0 system s, 0.82 million page faults, peak memory 4.04 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19739 MB load 3.68
+{"name": "l4s-b", "rc": 0, "wall": 13.565, "cpu": 34.2, "anon_peak_GiB": 4.28, "memory_peak_GiB": 4.81, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (0 compiled in 0 s)
+exit code 0, 0 errors, wall 13.5 s, CPU 27.5 user + 6.4 system s, 0.99 million page faults, peak memory 4.28 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19726 MB load 7.69
+{"name": "base-b", "rc": 0, "wall": 55.061, "cpu": 79.7, "anon_peak_GiB": 6.54, "memory_peak_GiB": 7.98, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (0 compiled in 0 s)
+exit code 0, 0 errors, wall 55.0 s, CPU 58.4 user + 20.5 system s, 3.41 million page faults, peak memory 6.54 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+available 19754 MB load 4.54
+{"name": "whole-b", "rc": 0, "wall": 91.162, "cpu": 120.8, "anon_peak_GiB": 11.12, "memory_peak_GiB": 12.73, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}
+144 object files ready (0 compiled in 0 s)
+exit code 0, 0 errors, wall 91.1 s, CPU 90.7 user + 28.7 system s, 4.99 million page faults, peak memory 11.13 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+SESSION DONE

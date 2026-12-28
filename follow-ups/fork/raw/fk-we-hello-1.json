@@ -1,0 +1,1 @@
+{"name": "we-hello-1", "rc": 0, "wall": 0.428, "cpu": 0.7, "anon_peak_GiB": 0.6, "memory_peak_GiB": 0.91, "oom_kill": "0", "cmd": ["<qt>/scratch/forkbuild/agent/bin/sep24a", "--time", "-DQT_ASCII_CAST_WARNINGS", "-DQT_BUILDING_QT", "-DQT_BUILD_WIDGETS_LIB", "-DQT_CORE_LIB"]}

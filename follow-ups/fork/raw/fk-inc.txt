@@ -1,0 +1,60 @@
+g lt 1 0 0 cmp -1 1 0 | min 0 -60 add 11 max 60 upd 180 | 
+All functions matching regular expression "lt":
+
+File /tmp/x.cpp:
+7:	void lt(QDateTime~k&,QDateTime~k&)(void);
+Breakpoint 1 at 0x419720: file /tmp/x.cpp, line 7.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+
+Breakpoint 1, lt(QDateTime~k&,QDateTime~k&)(void) () at /tmp/x.cpp:7
+7	N bool lt(const QDateTime& a, const QDateTime& b) { return a < b; }
+#0  lt(QDateTime~k&,QDateTime~k&)(void) () at /tmp/x.cpp:7
+#1  0x0000000000404d3e in main () at /tmp/x.cpp:14
+=> 0x419720 <lt(QDateTime~k&,QDateTime~k&)(void)>:	sub    $0x8,%rsp
+   0x419724 <lt(QDateTime~k&,QDateTime~k&)(void)+4>:	call   0x48ee10 <compareThreeWay(QDateTime~k&,QDateTime~k&)>
+   0x419729 <lt(QDateTime~k&,QDateTime~k&)(void)+9>:	cmpl   $0x0,%fs:0xfffffffffffefdc0
+   0x419732 <lt(QDateTime~k&,QDateTime~k&)(void)+18>:	jne    0x419741 <lt(QDateTime~k&,QDateTime~k&)(void)+33>
+   0x419734 <lt(QDateTime~k&,QDateTime~k&)(void)+20>:	test   %al,%al
+   0x419736 <lt(QDateTime~k&,QDateTime~k&)(void)+22>:	setl   %al
+   0x419739 <lt(QDateTime~k&,QDateTime~k&)(void)+25>:	movzbl %al,%eax
+   0x41973c <lt(QDateTime~k&,QDateTime~k&)(void)+28>:	add    $0x8,%rsp
+   0x419740 <lt(QDateTime~k&,QDateTime~k&)(void)+32>:	ret
+   0x419741 <lt(QDateTime~k&,QDateTime~k&)(void)+33>:	xor    %eax,%eax
+   0x419743 <lt(QDateTime~k&,QDateTime~k&)(void)+35>:	add    $0x8,%rsp
+   0x419747 <lt(QDateTime~k&,QDateTime~k&)(void)+39>:	ret
+   0x419748 <lt(QDateTime~k&,QDateTime~k&)+40>:	add    %al,(%rax)
+   0x41974a <lt(QDateTime~k&,QDateTime~k&)+42>:	add    %al,(%rax)
+   0x41974c <lt(QDateTime~k&,QDateTime~k&)+44>:	add    %al,(%rax)
+   0x41974e <lt(QDateTime~k&,QDateTime~k&)+46>:	add    %al,(%rax)
+   0x419750 <lt(QDateTime~k&,QDateTime~k&)+48>:	add    %al,(%rax)
+   0x419752 <lt(QDateTime~k&,QDateTime~k&)+50>:	add    %al,(%rax)
+   0x419754 <lt(QDateTime~k&,QDateTime~k&)+52>:	add    %al,(%rax)
+   0x419756 <lt(QDateTime~k&,QDateTime~k&)+54>:	add    %al,(%rax)
+   0x419758 <lt(QDateTime~k&,QDateTime~k&)+56>:	add    %al,(%rax)
+   0x41975a <lt(QDateTime~k&,QDateTime~k&)+58>:	add    %al,(%rax)
+   0x41975c <lt(QDateTime~k&,QDateTime~k&)+60>:	add    %al,(%rax)
+   0x41975e <lt(QDateTime~k&,QDateTime~k&)+62>:	add    %al,(%rax)
+   0x419760 <lt(QDateTime~k&,QDateTime~k&)+64>:	add    %al,(%rax)
+   0x419762 <lt(QDateTime~k&,QDateTime~k&)+66>:	add    %al,(%rax)
+   0x419764 <lt(QDateTime~k&,QDateTime~k&)+68>:	add    %al,(%rax)
+   0x419766 <lt(QDateTime~k&,QDateTime~k&)+70>:	add    %al,(%rax)
+   0x419768 <lt(QDateTime~k&,QDateTime~k&)+72>:	add    %al,(%rax)
+   0x41976a <lt(QDateTime~k&,QDateTime~k&)+74>:	add    %al,(%rax)
+   0x41976c <lt(QDateTime~k&,QDateTime~k&)+76>:	add    %al,(%rax)
+   0x41976e <lt(QDateTime~k&,QDateTime~k&)+78>:	add    %al,(%rax)
+   0x419770 <lt(QDateTime~k&,QDateTime~k&)+80>:	add    %al,(%rax)
+   0x419772 <lt(QDateTime~k&,QDateTime~k&)+82>:	add    %al,(%rax)
+   0x419774 <lt(QDateTime~k&,QDateTime~k&)+84>:	add    %al,(%rax)
+   0x419776 <lt(QDateTime~k&,QDateTime~k&)+86>:	add    %al,(%rax)
+   0x419778 <lt(QDateTime~k&,QDateTime~k&)+88>:	add    %al,(%rax)
+   0x41977a <lt(QDateTime~k&,QDateTime~k&)+90>:	add    %al,(%rax)
+   0x41977c <lt(QDateTime~k&,QDateTime~k&)+92>:	add    %al,(%rax)
+   0x41977e <lt(QDateTime~k&,QDateTime~k&)+94>:	add    %al,(%rax)
+

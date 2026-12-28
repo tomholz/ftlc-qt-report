@@ -1,0 +1,154 @@
+{
+"name": "w-l4-K4.2",
+"row": "l4",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "widgets",
+"mode": "S",
+"K": 4,
+"P": 5,
+"J": 4,
+"wall": 8.171850049053319,
+"cpu": 42.278111,
+"fail": 0,
+"procs": 5,
+"peak_sum_GiB": 4.467353820800781,
+"sum_rss_GiB": 6.973011016845703,
+"max_rss_GiB": 2.781475067138672,
+"longest": 8.169442945974879,
+"load_before": 8.3671875,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 4,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.33653873892035335,
+"end": 0.3386367349885404,
+"cpu": 0.36499099999999995,
+"rss": 0.2531852722167969,
+"ph": {
+"lexed": 0.04054011998232454,
+"parsed": 0.3217668029246852,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.32178001292049885,
+"tokens freed": 0.32178614393342286,
+"lowered": 0.3245124489767477,
+"trees freed": 0.32455349795054644,
+"optimized": 0.32865313696675
+},
+"err": []
+},
+{
+"i": 0,
+"n": 107,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 3.400668937014416,
+"end": 3.4006819570204243,
+"cpu": 6.762084999999999,
+"rss": 1.0767250061035156,
+"ph": {
+"lexed": 0.17872673401143402,
+"parsed": 2.133735314011574,
+"rebuilt: virtual dispatch 11 MB, function pointers": 2.1337451670551673,
+"tokens freed": 2.133773737004958,
+"lowered": 2.2383881020359695,
+"trees freed": 2.240284188068472,
+"optimized": 3.3024513439740986
+},
+"err": []
+},
+{
+"i": 1,
+"n": 137,
+"first": "<qt>/qtbase/src/widgets/widgets/qtoolbutton.cpp",
+"rc": 0,
+"wall": 4.070193223073147,
+"end": 4.070645333034918,
+"cpu": 8.053131,
+"rss": 1.1890335083007812,
+"ph": {
+"lexed": 0.16601163102313876,
+"parsed": 2.4891383060021326,
+"rebuilt: virtual dispatch 6 MB, function pointers": 2.489147322019562,
+"tokens freed": 2.489398011006415,
+"lowered": 2.6687648170627654,
+"trees freed": 2.671614807099104,
+"optimized": 3.965694297105074
+},
+"err": [
+"UNDEF QIODevice::errorString() in QImageWriterPrivate::canWriteHelper()",
+"UNDEF QFileDevice::error() in QImageReaderPrivate::initHandler()",
+"UNDEF QLibrary::errorString() in QGuiApplicationPrivate::init()"
+]
+},
+{
+"i": 2,
+"n": 206,
+"first": "<qt>/qtbase/src/gui/kernel/qplatformtheme.cpp",
+"rc": 0,
+"wall": 4.962978824973106,
+"end": 4.963843384990469,
+"cpu": 10.118247,
+"rss": 1.6725921630859375,
+"ph": {
+"lexed": 0.2746045649982989,
+"parsed": 3.129974605049938,
+"rebuilt: virtual dispatch 2 MB, function pointers": 3.1299849760252982,
+"tokens freed": 3.130114116007462,
+"lowered": 3.3492418329697102,
+"trees freed": 3.350909568951465,
+"optimized": 4.873561971005984
+},
+"err": [
+"UNDEF qt_error_string(int) in QFileDevicePrivate::setError(int, int)",
+"UNDEF png_error(const png_struct_def*, const char*) in qpiw_write_fn(png_struct_def*, unsigned char*, unsigned long)",
+"UNDEF png_set_error_fn(png_struct_def*, void*, void(...)*, void(...)*) in QPNGImageWriter::writeImage(const QImage&, int, const QString&, int, int)"
+]
+},
+{
+"i": 3,
+"n": 357,
+"first": "<qt>/qtbase/src/corelib/io/qloggingcategory.cpp",
+"rc": 0,
+"wall": 8.169442945974879,
+"end": 8.170929944026284,
+"cpu": 16.979657,
+"rss": 2.781475067138672,
+"ph": {
+"lexed": 1.1289943219162524,
+"parsed": 5.105131980963051,
+"rebuilt: virtual dispatch 2 MB, function pointers": 5.105140347965062,
+"tokens freed": 5.108900532941334,
+"lowered": 5.315090840915218,
+"trees freed": 5.315375110018067,
+"optimized": 8.03919969801791
+},
+"err": [
+"UNDEF QIODevice::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF qErrnoWarning(int, const char*, ...) in qt_report_pthread_error(int, const char*, const char*)",
+"UNDEF QIOOperation::errorOccurred(int) in QIOOperationPrivate::setError(int)"
+]
+}
+],
+"frontend_done": 5.106618979014456,
+"sum_frontend_wall": 13.17974700895138,
+"sum_after_frontend_wall": 7.760075661004521,
+"written_MB": 72.571704
+}

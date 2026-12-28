@@ -1,0 +1,64 @@
+{
+"name": "e-one-mainwindow-base.2",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 1,
+"J": 24,
+"wall": 0.38521586800925434,
+"cpu": 0.935896,
+"fail": 0,
+"procs": 1,
+"peak_sum_GiB": 0.3277549743652344,
+"sum_rss_GiB": 0.3868522644042969,
+"max_rss_GiB": 0.3868522644042969,
+"longest": 0.38495746394619346,
+"load_before": 6.7060546875,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/ui/mainwindow.cpp",
+"rc": 0,
+"wall": 0.38495746394619346,
+"end": 0.38497138291131705,
+"cpu": 0.935896,
+"rss": 0.3868522644042969,
+"ph": {
+"lexed": 0.04786557797342539,
+"parsed": 0.33284519996959716,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3328595149796456,
+"tokens freed": 0.33287058293353766,
+"lowered": 0.34010133903939277,
+"trees freed": 0.34062949393410236,
+"optimized": 0.3772507749963552
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+}
+],
+"frontend_done": 0.33285911893472075,
+"sum_frontend_wall": 0.33284519996959716,
+"sum_after_frontend_wall": 0.052112263976596296,
+"written_MB": 1.035176
+}

@@ -1,0 +1,113 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        19.1 s
+  parse + sema            34.4 s
+  lower to IR              0.5 s
+  optimize + codegen       3.4 s
+  write object             0.2 s
+  total                   57.6 s
+exit code 0, 0 errors, wall 57.9 s, CPU 60.4 user + 15.6 system s, 3.36 million page faults, peak memory 6.48 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-base-w.1.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-base-w.1, 33081280 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 0.2 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-base-wq.1.log
+  ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/src/hb-config.hh' changed after 'objects-2f299ef65883/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.2 s
+  parse + sema            15.4 s
+  lower to IR              0.3 s
+  optimize + codegen       3.1 s
+  write object             0.2 s
+  total                   20.2 s
+exit code 0, 0 errors, wall 20.4 s, CPU 30.4 user + 5.7 system s, 1.07 million page faults, peak memory 5.00 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-memo-w.1.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-memo-w.1, 33073024 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 10 errors, wall 21.0 s, CPU 19.7 user + 3.1 system s, 0.60 million page faults, peak memory 4.45 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-memo-wq.1.log
+  qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QFontEngine::FaceId' and 'QFontEngine::FaceId' to binary 'operator=='
+  qtbase/src/gui/rhi/qshader.cpp:412:36: error: invalid operands 'QShaderCode' and 'QShaderCode' to binary 'operator=='
+  qtbase/src/gui/rhi/qshader.cpp:835:31: error: invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.1 s
+  parse + sema             7.2 s
+  lower to IR              0.3 s
+  optimize + codegen       2.9 s
+  write object             0.2 s
+  total                   11.8 s
+exit code 0, 0 errors, wall 12.0 s, CPU 22.0 user + 4.4 system s, 0.69 million page faults, peak memory 3.77 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-l4-w.1.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-l4-w.1, 31978752 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 7.9 s, CPU 7.4 user + 1.4 system s, 0.27 million page faults, peak memory 3.03 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-l4-wq.1.log
+  qtbase/src/corelib/serialization/qjsoncbor.cpp:52:18: error: no match for 'operator==' (operand types are 'QCborTag' and 'QCborKnownTags')
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        19.9 s
+  parse + sema            30.4 s
+  lower to IR              0.4 s
+  optimize + codegen       3.6 s
+  write object             0.2 s
+  total                   54.6 s
+exit code 0, 0 errors, wall 54.9 s, CPU 55.8 user + 16.7 system s, 3.17 million page faults, peak memory 6.47 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-base-w.2.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-base-w.2, 33081280 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         4.6 s
+  parse + sema            23.9 s
+  lower to IR              0.4 s
+  optimize + codegen       3.4 s
+  write object             0.2 s
+  total                   32.6 s
+exit code 0, 0 errors, wall 32.8 s, CPU 40.6 user + 10.1 system s, 1.83 million page faults, peak memory 5.08 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-base-wq.2.log
+program: <qt>/scratch/report/plugins/wq/widgets-cmp-base-wq.2, 33073024 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.2 s
+  parse + sema            22.6 s
+  lower to IR              0.3 s
+  optimize + codegen       3.2 s
+  write object             0.2 s
+  total                   27.5 s
+exit code 0, 0 errors, wall 27.8 s, CPU 33.9 user + 10.6 system s, 1.06 million page faults, peak memory 5.00 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-memo-w.2.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-memo-w.2, 33073024 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 10 errors, wall 21.2 s, CPU 19.6 user + 2.9 system s, 0.59 million page faults, peak memory 4.44 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-memo-wq.2.log
+  qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QFontEngine::FaceId' and 'QFontEngine::FaceId' to binary 'operator=='
+  qtbase/src/gui/rhi/qshader.cpp:412:36: error: invalid operands 'QShaderCode' and 'QShaderCode' to binary 'operator=='
+  qtbase/src/gui/rhi/qshader.cpp:835:31: error: invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.2 s
+  parse + sema             7.6 s
+  lower to IR              0.3 s
+  optimize + codegen       2.9 s
+  write object             0.1 s
+  total                   12.2 s
+exit code 0, 0 errors, wall 12.6 s, CPU 22.4 user + 3.8 system s, 0.67 million page faults, peak memory 3.77 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-l4-w.2.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-l4-w.2, 31978752 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 8.0 s, CPU 7.4 user + 1.2 system s, 0.26 million page faults, peak memory 3.01 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-l4-wq.2.log
+  qtbase/src/corelib/serialization/qjsoncbor.cpp:52:18: error: no match for 'operator==' (operand types are 'QCborTag' and 'QCborKnownTags')

@@ -1,0 +1,3 @@
+31 files 5 fail
+4 (1, 'qmap.h', "no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initializer list>)'") ['qabstractoauth2.cpp', 'qoauth1.cpp', 'qoauth2authorizationcodeflow.cpp', 'qoauth2deviceauthorizationflow.cpp']
+1 (1, 'qmap.h', "no matching member function for call to 'insert(<brace-enclosed initializer list>)'") ['qoauth1signature.cpp']

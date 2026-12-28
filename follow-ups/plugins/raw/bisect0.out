@@ -1,0 +1,14 @@
+config: exit code 0, 0 errors, wall 12.2 s, CPU 22.0 user + 4.1 system s, 0.70 million page faults, peak memory 3.80 GiB
+config: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+qnumeric_p: exit code 1, 1 errors, wall 0.1 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+qnumeric_p:   ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/config.h' changed after 'objects-82f358de9262/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again
+qloggingcategory: exit code 1, 1 errors, wall 0.0 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+qloggingcategory:   ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/config.h' changed after 'objects-82f358de9262/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again
+qobject_impl: exit code 1, 1 errors, wall 0.0 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+qobject_impl:   ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/config.h' changed after 'objects-82f358de9262/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again
+qplugin_p: exit code 1, 1 errors, wall 0.0 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+qplugin_p:   ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/config.h' changed after 'objects-82f358de9262/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again
+qlocking_p: exit code 1, 1 errors, wall 0.0 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+qlocking_p:   ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/config.h' changed after 'objects-82f358de9262/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again
+qrawfont_p: exit code 1, 1 errors, wall 0.0 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+qrawfont_p:   ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/config.h' changed after 'objects-82f358de9262/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again

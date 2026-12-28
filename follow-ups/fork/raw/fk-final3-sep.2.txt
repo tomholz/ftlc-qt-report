@@ -1,0 +1,3 @@
+ftlc: error: undefined symbol '__interceptor_vfork' used by '(anonymous48@8751a666f31d23e876efda4ce48fc817)::QChildProcess::QChildProcess'
+
+1 error

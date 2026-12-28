@@ -1,0 +1,1 @@
+ftlc: 1090/1365 compiled, scan 0.52 ms, compile 24010.93 ms, load 59.18 ms, link 116.16 ms

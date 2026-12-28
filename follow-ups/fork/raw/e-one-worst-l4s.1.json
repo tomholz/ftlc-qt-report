@@ -1,0 +1,65 @@
+{
+"name": "e-one-worst-l4s.1",
+"row": "l4s",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 1,
+"J": 24,
+"wall": 0.7854515549261123,
+"cpu": 3.6357369999999998,
+"fail": 0,
+"procs": 1,
+"peak_sum_GiB": 0.6572456359863281,
+"sum_rss_GiB": 0.676788330078125,
+"max_rss_GiB": 0.676788330078125,
+"longest": 0.785325997043401,
+"load_before": 4.45361328125,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/util/json_readers.cpp",
+"rc": 0,
+"wall": 0.785325997043401,
+"end": 0.7853388889925554,
+"cpu": 3.6357369999999998,
+"rss": 0.676788330078125,
+"ph": {
+"lexed": 0.03926811006385833,
+"parsed": 0.590586413978599,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5905997729860246,
+"tokens freed": 0.5906291480641812,
+"lowered": 0.6228837450034916,
+"trees freed": 0.6229361740406603,
+"optimized": 0.769355516997166
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(char~k*~k&,string~k&,)>(fstring<pack(char~k*~k&,string~k&,)>&, const char* const&, const std::string&)"
+]
+}
+],
+"frontend_done": 0.5905993059277534,
+"sum_frontend_wall": 0.590586413978599,
+"sum_after_frontend_wall": 0.194739583064802,
+"written_MB": 6.133544
+}

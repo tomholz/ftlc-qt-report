@@ -1,0 +1,11 @@
+ftlc --time  <qt>/scratch/forkbuild/agent/w/build/wrap/painting_qcolor.cpp, -O3, library from image (embedded)
+  lex + preprocess     15107.0 us   12.9%  ███
+    6 parallel loops, 6 threaded: work 22891.1 us, took 3136.9 us
+  parse + sema         87446.5 us   74.7%  ██████████████████
+  lower to IR           1094.9 us    0.9%  
+    1 parallel loops, 1 threaded: work 274.2 us, took 807.6 us
+  optimize + codegen   13160.5 us   11.2%  ███
+    35 parallel loops, 30 threaded: work 12082.0 us, took 12650.7 us
+  write object           256.8 us    0.2%  
+  total               117065.7 us
+ftlc: 1/808 compiled, scan 11.76 ms, compile 120.64 ms, load 0.06 ms, link 20.63 ms

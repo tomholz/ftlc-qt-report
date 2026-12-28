@@ -1,0 +1,6 @@
+144 object files ready (144 compiled in 2 s)
+one command: 664 C++ files + 144 objects
+exit code 0, 0 errors, wall 10.9 s, CPU 194.7 user + 43.4 system s, 2.47 million page faults, peak memory 0.52 GiB
+full output: <qt>/scratch/forkbuild/agent/w/widgets-sep24a.log
+program: <qt>/scratch/forkbuild/agent/w/widgets-sep24a, 25512000 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

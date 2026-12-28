@@ -1,0 +1,33 @@
+available 19743 MB load 3.24
+{"name": "app-obj-24.1", "rc": 0, "wall": 4.24, "cpu": 77.3, "anon_peak_GiB": 3.14, "memory_peak_GiB": 3.23, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-24.1", "24"]}
+available 19455 MB load 3.06
+{"name": "app-sep-24.1", "rc": 0, "wall": 22.89, "cpu": 473.8, "anon_peak_GiB": 8.24, "memory_peak_GiB": 9.16, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc"]}
+ftlc: 993/2146 compiled, scan 1.42 ms, compile 22715.09 ms, load 34.17 ms, link 98.28 ms
+available 19154 MB load 9.09
+{"name": "app-obj-12.1", "rc": 0, "wall": 4.436, "cpu": 50.3, "anon_peak_GiB": 2.4, "memory_peak_GiB": 2.55, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-12.1", "12"]}
+available 19038 MB load 9.40
+{"name": "app-sep-12.1", "rc": 0, "wall": 25.775, "cpu": 275.6, "anon_peak_GiB": 6.21, "memory_peak_GiB": 6.32, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc"]}
+ftlc: 993/2146 compiled, scan 1.45 ms, compile 25596.99 ms, load 39.52 ms, link 95.83 ms
+available 19067 MB load 10.29
+a-l4-one.1 WALL 35.76 s CPU 61.81 sys 25.47 PEAK 10150920 KB minflt 4267350 majflt 20 7.2 20.3 5.7 
+available 19751 MB load 7.26
+a-l4s-one.1 WALL 41.44 s CPU 67.39 sys 27.50 PEAK 10590540 KB minflt 4522460 majflt 1 8.5 24.5 6.0 
+available 19549 MB load 5.79
+a-base-one.1 WALL 143.45 s CPU 165.26 sys 50.08 PEAK 16280176 KB minflt 9425406 majflt 41 40.9 89.3 10.0 
+available 19757 MB load 2.39
+{"name": "app-obj-24.2", "rc": 0, "wall": 4.34, "cpu": 78.1, "anon_peak_GiB": 3.22, "memory_peak_GiB": 3.34, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-24.2", "24"]}
+available 19554 MB load 4.02
+{"name": "app-sep-24.2", "rc": 0, "wall": 23.153, "cpu": 479.2, "anon_peak_GiB": 8.38, "memory_peak_GiB": 9.28, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc"]}
+ftlc: 993/2146 compiled, scan 1.56 ms, compile 22978.53 ms, load 33.87 ms, link 96.60 ms
+available 19183 MB load 13.53
+{"name": "app-obj-12.2", "rc": 0, "wall": 4.456, "cpu": 50.5, "anon_peak_GiB": 2.46, "memory_peak_GiB": 2.57, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-12.2", "12"]}
+available 19181 MB load 14.53
+{"name": "app-sep-12.2", "rc": 0, "wall": 25.695, "cpu": 276.2, "anon_peak_GiB": 6.34, "memory_peak_GiB": 6.41, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc"]}
+ftlc: 993/2146 compiled, scan 1.40 ms, compile 25521.92 ms, load 36.28 ms, link 95.37 ms
+available 18904 MB load 12.81
+a-l4-one.2 WALL 35.61 s CPU 61.68 sys 25.81 PEAK 10195108 KB minflt 4267175 majflt 35 7.0 20.4 5.7 
+available 19702 MB load 8.53
+a-l4s-one.2 WALL 40.68 s CPU 67.41 sys 27.35 PEAK 10575088 KB minflt 4544897 majflt 1 7.7 24.4 5.9 
+available 19693 MB load 6.33
+a-base-one.2 WALL 142.80 s CPU 164.91 sys 50.85 PEAK 16266148 KB minflt 9344679 majflt 32 39.8 89.9 9.9 
+SESSION DONE

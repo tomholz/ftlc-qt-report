@@ -1,0 +1,240 @@
+{
+"name": "w-l4s-K8.2",
+"row": "l4s",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "widgets",
+"mode": "S",
+"K": 8,
+"P": 9,
+"J": 2,
+"wall": 7.133532598963939,
+"cpu": 51.115828,
+"fail": 0,
+"procs": 9,
+"peak_sum_GiB": 6.088523864746094,
+"sum_rss_GiB": 7.907825469970703,
+"max_rss_GiB": 1.7596206665039062,
+"longest": 7.1299714769702405,
+"load_before": 7.56201171875,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 8,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.3865125279407948,
+"end": 0.3897192879812792,
+"cpu": 0.408867,
+"rss": 0.24468994140625,
+"ph": {
+"lexed": 0.06312008097302169,
+"parsed": 0.37327044596895576,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3733455139445141,
+"tokens freed": 0.37447002390399575,
+"lowered": 0.37692352291196585,
+"trees freed": 0.3769488009857014,
+"optimized": 0.3804304809309542
+},
+"err": []
+},
+{
+"i": 1,
+"n": 49,
+"first": "<qt>/qtbase/src/widgets/widgets/qcheckbox.cpp",
+"rc": 0,
+"wall": 2.542456252966076,
+"end": 2.5429802290163934,
+"cpu": 3.823524,
+"rss": 0.6147308349609375,
+"ph": {
+"lexed": 0.122668701922521,
+"parsed": 1.4437459890032187,
+"rebuilt: virtual dispatch 3 MB, function pointers": 1.443814156926237,
+"tokens freed": 1.4439585799118504,
+"lowered": 1.549921554978937,
+"trees freed": 1.551675761002116,
+"optimized": 2.4442771609174088
+},
+"err": []
+},
+{
+"i": 0,
+"n": 58,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 3.055147805949673,
+"end": 3.055169131956063,
+"cpu": 4.724134,
+"rss": 0.7347297668457031,
+"ph": {
+"lexed": 0.18027640401851386,
+"parsed": 1.6585803109919652,
+"rebuilt: virtual dispatch 3 MB, function pointers": 1.6586465999716893,
+"tokens freed": 1.6589420889504254,
+"lowered": 1.7824050389463082,
+"trees freed": 1.784185791038908,
+"optimized": 2.983836177038029
+},
+"err": []
+},
+{
+"i": 3,
+"n": 87,
+"first": "<qt>/qtbase/src/widgets/graphicsview/qgraphicsscene.cpp",
+"rc": 0,
+"wall": 3.282177080051042,
+"end": 3.283558154013008,
+"cpu": 5.014395,
+"rss": 0.7185897827148438,
+"ph": {
+"lexed": 0.14305974100716412,
+"parsed": 1.779764082049951,
+"rebuilt: virtual dispatch 1 MB, function pointers": 1.779770113993436,
+"tokens freed": 1.7799494840437546,
+"lowered": 1.9293930600397289,
+"trees freed": 1.931296399096027,
+"optimized": 3.2139538360061124
+},
+"err": [
+"UNDEF QIODevice::errorString() in QImageWriterPrivate::canWriteHelper()",
+"UNDEF QFileDevice::error() in QImageReaderPrivate::initHandler()",
+"UNDEF QLibrary::errorString() in QGuiApplicationPrivate::init()"
+]
+},
+{
+"i": 2,
+"n": 50,
+"first": "<qt>/qtbase/src/widgets/widgets/qtoolbutton.cpp",
+"rc": 0,
+"wall": 3.3363054839428514,
+"end": 3.3372748469701037,
+"cpu": 5.1671309999999995,
+"rss": 0.7744026184082031,
+"ph": {
+"lexed": 0.14214104099664837,
+"parsed": 1.804080597939901,
+"rebuilt: virtual dispatch 3 MB, function pointers": 1.8040897359605879,
+"tokens freed": 1.8041677959263325,
+"lowered": 1.9471859029727057,
+"trees freed": 1.9504732260247692,
+"optimized": 3.272362720919773
+},
+"err": []
+},
+{
+"i": 4,
+"n": 91,
+"first": "<qt>/qtbase/src/gui/kernel/qplatformtheme.cpp",
+"rc": 0,
+"wall": 3.7934816910419613,
+"end": 3.79521371005103,
+"cpu": 6.219608,
+"rss": 0.8692817687988281,
+"ph": {
+"lexed": 0.15394503599964082,
+"parsed": 1.7736018509604037,
+"rebuilt: virtual dispatch 1 MB, function pointers": 1.7736121179768816,
+"tokens freed": 1.7739371709758416,
+"lowered": 1.9547164250398055,
+"trees freed": 1.956220772000961,
+"optimized": 3.7308034040033817
+},
+"err": [
+"UNDEF QFileDevice::error() in QPdfEngine::newPage()"
+]
+},
+{
+"i": 5,
+"n": 115,
+"first": "<qt>/qtbase/src/gui/text/qtextdocumentwriter.cpp",
+"rc": 0,
+"wall": 4.239158726995811,
+"end": 4.241298511973582,
+"cpu": 6.593997,
+"rss": 1.045440673828125,
+"ph": {
+"lexed": 0.20847719500306994,
+"parsed": 2.419847847078927,
+"rebuilt: virtual dispatch 0 MB, function pointers": 2.4198611039901152,
+"tokens freed": 2.4200122150359675,
+"lowered": 2.560358574031852,
+"trees freed": 2.5621080700075254,
+"optimized": 4.161233937018551
+},
+"err": [
+"UNDEF qt_error_string(int) in QFileDevicePrivate::setError(int, int)",
+"UNDEF png_error(const png_struct_def*, const char*) in qpiw_write_fn(png_struct_def*, unsigned char*, unsigned long)",
+"UNDEF png_set_error_fn(png_struct_def*, void*, void(...)*, void(...)*) in QPNGImageWriter::writeImage(const QImage&, int, const QString&, int, int)"
+]
+},
+{
+"i": 6,
+"n": 174,
+"first": "<qt>/qtbase/src/corelib/io/qloggingcategory.cpp",
+"rc": 0,
+"wall": 5.1250071679241955,
+"end": 5.127602064982057,
+"cpu": 8.187917,
+"rss": 1.1463394165039062,
+"ph": {
+"lexed": 0.4499642439186573,
+"parsed": 2.650103456922807,
+"rebuilt: virtual dispatch 1 MB, function pointers": 2.650110023911111,
+"tokens freed": 2.6537145789479837,
+"lowered": 2.8496258489321917,
+"trees freed": 2.8500725609483197,
+"optimized": 5.044261493952945
+},
+"err": [
+"UNDEF qErrnoWarning(int, const char*, ...) in qt_report_pthread_error(int, const char*, const char*)",
+"UNDEF QIOOperation::errorOccurred(int) in QIOOperationPrivate::setError(int)",
+"UNDEF qt_cbor_stream_set_error(QCborStreamReaderPrivate*, QCborError&) in QCborContainerPrivate::setErrorInReader(QCborStreamReader&, QCborError&)"
+]
+},
+{
+"i": 7,
+"n": 183,
+"first": "<qt>/qtbase/src/corelib/io/qstandardpaths_unix.cpp",
+"rc": 0,
+"wall": 7.1299714769702405,
+"end": 7.13283199199941,
+"cpu": 10.976254999999998,
+"rss": 1.7596206665039062,
+"ph": {
+"lexed": 0.7117248709546402,
+"parsed": 3.694281162926927,
+"rebuilt: virtual dispatch 0 MB, function pointers": 3.694292041938752,
+"tokens freed": 3.6973800419364125,
+"lowered": 3.908401601947844,
+"trees freed": 3.9089440719690174,
+"optimized": 7.027374643017538
+},
+"err": [
+"UNDEF QIODevice::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF QJsonParseError::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF QXmlStreamReader::errorString() in QMimeTypeParserBase::parse(QIODevice*, const QString&, QString*)"
+]
+}
+],
+"frontend_done": 3.697141677956097,
+"sum_frontend_wall": 17.597275743843056,
+"sum_after_frontend_wall": 15.29294246993959,
+"written_MB": 75.276008
+}

@@ -1,0 +1,1 @@
+{"name": "sep24b", "rc": 0, "wall": 12.883, "cpu": 252.0, "anon_peak_GiB": 3.62, "memory_peak_GiB": 3.76, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}

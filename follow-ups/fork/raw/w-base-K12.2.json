@@ -1,0 +1,314 @@
+{
+"name": "w-base-K12.2",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "widgets",
+"mode": "S",
+"K": 12,
+"P": 13,
+"J": 1,
+"wall": 10.770379216992296,
+"cpu": 96.210256,
+"fail": 1,
+"procs": 13,
+"peak_sum_GiB": 8.415882110595703,
+"sum_rss_GiB": 10.797569274902344,
+"max_rss_GiB": 1.5844993591308594,
+"longest": 10.763061222038232,
+"load_before": 6.66162109375,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 12,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.532003419008106,
+"end": 0.5402637480292469,
+"cpu": 0.524195,
+"rss": 0.2197723388671875,
+"ph": {
+"lexed": 0.04846336506307125,
+"parsed": 0.519339938997291,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5194291110383347,
+"tokens freed": 0.5197335269767791,
+"lowered": 0.5209087140392512,
+"trees freed": 0.5209286080207676,
+"optimized": 0.5251331860199571
+},
+"err": []
+},
+{
+"i": 9,
+"n": 119,
+"first": "<qt>/qtbase/src/corelib/io/qloggingcategory.cpp",
+"rc": 1,
+"wall": 5.75061939295847,
+"end": 5.7571008580271155,
+"cpu": 5.638856,
+"rss": 0.7543106079101562,
+"ph": {
+"lexed": 3.2229512439807877
+},
+"err": [
+"<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:1375:12: error: no matching function for call to 'find_if_not(const char*, const char*, bool(char))'",
+"<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:1380:16: error: no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'",
+"    note: 1 follow-on error suppressed"
+]
+},
+{
+"i": 2,
+"n": 33,
+"first": "<qt>/qtbase/src/widgets/widgets/qmainwindow.cpp",
+"rc": 0,
+"wall": 6.69096273498144,
+"end": 6.692434309050441,
+"cpu": 6.581441,
+"rss": 0.5953140258789062,
+"ph": {
+"lexed": 3.165267391013913,
+"parsed": 5.305831211968325,
+"rebuilt: virtual dispatch 6 MB, function pointers": 5.305943473009393,
+"tokens freed": 5.312049452913925,
+"lowered": 5.444000229937956,
+"trees freed": 5.445702165015973,
+"optimized": 6.5987043449422345
+},
+"err": []
+},
+{
+"i": 0,
+"n": 38,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 6.996869511087425,
+"end": 6.996882277075201,
+"cpu": 6.8609659999999995,
+"rss": 0.6544456481933594,
+"ph": {
+"lexed": 2.7197524750372395,
+"parsed": 5.338584337034263,
+"rebuilt: virtual dispatch 4 MB, function pointers": 5.338592584012076,
+"tokens freed": 5.342045578057878,
+"lowered": 5.499696101993322,
+"trees freed": 5.5014012129977345,
+"optimized": 6.920577687094919
+},
+"err": []
+},
+{
+"i": 5,
+"n": 67,
+"first": "<qt>/qtbase/src/gui/image/qa8image.cpp",
+"rc": 0,
+"wall": 7.1535359401023015,
+"end": 7.157127796090208,
+"cpu": 7.0083910000000005,
+"rss": 0.620147705078125,
+"ph": {
+"lexed": 3.1960547890048474,
+"parsed": 5.477825034991838,
+"rebuilt: virtual dispatch 1 MB, function pointers": 5.477832937031053,
+"tokens freed": 5.4880717700580135,
+"lowered": 5.625143896089867,
+"trees freed": 5.626513715018518,
+"optimized": 7.087748770019971
+},
+"err": [
+"UNDEF QIODevice::errorString() in QImageWriterPrivate::canWriteHelper()",
+"UNDEF QFileDevice::error() in QImageReaderPrivate::initHandler()",
+"UNDEF QLibrary::errorString() in QGuiApplicationPrivate::init()"
+]
+},
+{
+"i": 1,
+"n": 36,
+"first": "<qt>/build-ftlc24/src/widgets/.qt/rcc/qrc_qstyle.cpp",
+"rc": 0,
+"wall": 7.434354446013458,
+"end": 7.434912026044913,
+"cpu": 7.280374999999999,
+"rss": 0.7726058959960938,
+"ph": {
+"lexed": 3.030791527009569,
+"parsed": 5.682913503958844,
+"rebuilt: virtual dispatch 5 MB, function pointers": 5.682955552008934,
+"tokens freed": 5.68978028697893,
+"lowered": 5.841624855995178,
+"trees freed": 5.843654147000052,
+"optimized": 7.355839921045117
+},
+"err": []
+},
+{
+"i": 3,
+"n": 34,
+"first": "<qt>/qtbase/src/widgets/widgets/qtoolbutton.cpp",
+"rc": 0,
+"wall": 8.07367391709704,
+"end": 8.075826054089703,
+"cpu": 7.911025,
+"rss": 0.7217140197753906,
+"ph": {
+"lexed": 3.592925474047661,
+"parsed": 6.427808106993325,
+"rebuilt: virtual dispatch 8 MB, function pointers": 6.4278865290107206,
+"tokens freed": 6.433152232086286,
+"lowered": 6.583308306988329,
+"trees freed": 6.585925122024491,
+"optimized": 7.999333603074774
+},
+"err": []
+},
+{
+"i": 4,
+"n": 36,
+"first": "<qt>/qtbase/src/widgets/itemviews/qtableview.cpp",
+"rc": 0,
+"wall": 8.089264957932755,
+"end": 8.092152448021807,
+"cpu": 7.934467,
+"rss": 0.7543869018554688,
+"ph": {
+"lexed": 3.292143989005126,
+"parsed": 5.974553279927932,
+"rebuilt: virtual dispatch 2 MB, function pointers": 5.974640141939744,
+"tokens freed": 5.979428522987291,
+"lowered": 6.172155337990262,
+"trees freed": 6.173595339991152,
+"optimized": 8.008459654985927
+},
+"err": []
+},
+{
+"i": 7,
+"n": 57,
+"first": "<qt>/qtbase/src/gui/rhi/qshader.cpp",
+"rc": 0,
+"wall": 8.281742541003041,
+"end": 8.286525204079226,
+"cpu": 8.134492999999999,
+"rss": 0.7999305725097656,
+"ph": {
+"lexed": 3.3372453139163554,
+"parsed": 5.843883084948175,
+"rebuilt: virtual dispatch 0 MB, function pointers": 5.844020975986496,
+"tokens freed": 5.851682008942589,
+"lowered": 6.05057770491112,
+"trees freed": 6.051869732909836,
+"optimized": 8.201679155929014
+},
+"err": []
+},
+{
+"i": 6,
+"n": 67,
+"first": "<qt>/qtbase/src/gui/kernel/qplatformtheme.cpp",
+"rc": 0,
+"wall": 8.645762467989698,
+"end": 8.649945346056484,
+"cpu": 8.507276999999998,
+"rss": 0.8021659851074219,
+"ph": {
+"lexed": 3.8379095969721675,
+"parsed": 6.500989831984043,
+"rebuilt: virtual dispatch 1 MB, function pointers": 6.500996832968667,
+"tokens freed": 6.510696864919737,
+"lowered": 6.687307475018315,
+"trees freed": 6.688392478972673,
+"optimized": 8.563986351015046
+},
+"err": [
+"UNDEF QFileDevice::error() in QPdfEngine::newPage()"
+]
+},
+{
+"i": 8,
+"n": 82,
+"first": "<qt>/qtbase/src/gui/kernel/qaction.cpp",
+"rc": 0,
+"wall": 9.231639828067273,
+"end": 9.237168668070808,
+"cpu": 9.092354,
+"rss": 1.0548820495605469,
+"ph": {
+"lexed": 3.777649305993691,
+"parsed": 7.204025641083717,
+"rebuilt: virtual dispatch 0 MB, function pointers": 7.204041424090974,
+"tokens freed": 7.209247591090389,
+"lowered": 7.284414082067087,
+"trees freed": 7.285773060051724,
+"optimized": 9.148937057005242
+},
+"err": [
+"UNDEF qt_error_string(int) in QFileDevicePrivate::setError(int, int)",
+"UNDEF png_error(const png_struct_def*, const char*) in qpiw_write_fn(png_struct_def*, unsigned char*, unsigned long)",
+"UNDEF png_set_error_fn(png_struct_def*, void*, void(...)*, void(...)*) in QPNGImageWriter::writeImage(const QImage&, int, const QString&, int, int)"
+]
+},
+{
+"i": 11,
+"n": 104,
+"first": "<qt>/scratch/onecmd-cache/a8cca3de60ec/src/3rdparty/harfbuzz-ng/CMakeFiles/BundledHarfbuzz.dir/src/hb-blob.cc.o",
+"rc": 0,
+"wall": 10.268543949001469,
+"end": 10.276025118073449,
+"cpu": 10.130137,
+"rss": 1.4633941650390625,
+"ph": {
+"lexed": 1.211079853004776,
+"parsed": 3.9937322789337486,
+"rebuilt: virtual dispatch 0 MB, function pointers": 3.9937434459570795,
+"tokens freed": 4.003287384985015,
+"lowered": 4.426479127956554,
+"trees freed": 4.426513104932383,
+"optimized": 10.130390206933953
+},
+"err": []
+},
+{
+"i": 10,
+"n": 134,
+"first": "<qt>/qtbase/src/corelib/animation/qsequentialanimationgroup.cpp",
+"rc": 0,
+"wall": 10.763061222038232,
+"end": 10.769943403080106,
+"cpu": 10.606279,
+"rss": 1.5844993591308594,
+"ph": {
+"lexed": 3.6151914070360363,
+"parsed": 7.520791630027816,
+"rebuilt: virtual dispatch 2 MB, function pointers": 7.520797300967388,
+"tokens freed": 7.5309954970143735,
+"lowered": 7.644341971958056,
+"trees freed": 7.645415305974893,
+"optimized": 10.666624989942648
+},
+"err": [
+"UNDEF QIODevice::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF QJsonParseError::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF QXmlStreamReader::errorString() in QMimeTypeParserBase::parse(QIODevice*, const QString&, QString*)"
+]
+}
+],
+"frontend_done": 7.52767381106969,
+"sum_frontend_wall": 65.79027788084932,
+"sum_after_frontend_wall": 26.37113705347292,
+"written_MB": 71.55212
+}

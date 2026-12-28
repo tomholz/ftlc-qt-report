@@ -1,0 +1,20 @@
+--- a/src/corelib/plugin/qplugin_p.h
++++ b/src/corelib/plugin/qplugin_p.h
+@@ -47,7 +47,7 @@
+     F(QtPluginMetaDataKeys::IsDebug, "debug", "Debug-mode plugin")              \
+     /**/
+ 
+-namespace {
++/* was in an unnamed namespace: ftlc reads such a header again in every file */
+ struct DecodedArchRequirements
+ {
+     quint8 level;
+@@ -96,7 +96,7 @@
+ static_assert(decodeVersion1ArchRequirements(0x82) == DecodedArchRequirements{ 2, true });
+ static_assert(decodeVersion1ArchRequirements(0x84) == DecodedArchRequirements{ 4, true });
+ #endif
+-} // unnamed namespace
++ // unnamed namespace
+ 
+ class QPluginParsedMetaData
+ {

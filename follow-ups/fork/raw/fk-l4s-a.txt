@@ -1,0 +1,12 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.1 s
+  parse + sema             9.5 s
+  lower to IR              0.3 s
+  optimize + codegen       2.1 s
+  write object             0.2 s
+  total                   13.3 s
+exit code 0, 0 errors, wall 13.4 s, CPU 27.3 user + 6.6 system s, 1.00 million page faults, peak memory 4.29 GiB
+full output: <qt>/scratch/forkbuild/agent/w/widgets-l4s-a.log
+program: <qt>/scratch/forkbuild/agent/w/widgets-l4s-a, 33073024 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

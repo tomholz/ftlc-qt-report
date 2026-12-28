@@ -21,6 +21,10 @@ release does not ship one. Treat the patches as evidence and as a starting point
 > (#890), which is why its baseline is slower; its records are smaller, which is why the peak is lower. One of our
 > changes is no longer needed, the others save as much as before or more. The rest of this page is unchanged and
 > describes 0.4.28.
+>
+> **Follow-ups, 2026-12-28:** [`follow-ups/`](follow-ups/README.md) looks at the fork `pakompom/ftlc` (separate
+> machine-code objects: the application in 23 s with a 3.9 GiB peak, edits rebuilt in about a second) and at ftlc's
+> plugin system (no saving for this workload).
 
 ## The workload
 
@@ -243,6 +247,7 @@ indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (
 | [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
 | [`update/`](update/) | A script and a plan for repeating this on a new ftlc release, with its output for 0.4.28 as reference |
+| [`follow-ups/`](follow-ups/README.md) | Two later questions: the fork with separate compilation, and plugins |
 | [`update/0.5.0/`](update/0.5.0/README.md) | The same builds with ftlc 0.5.0: what the release changed, the baseline and all changes carried over, patches against 0.5.0 |
 
 ## Licence

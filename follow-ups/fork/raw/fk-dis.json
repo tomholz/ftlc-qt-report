@@ -1,0 +1,1 @@
+{"name": "dis", "rc": 0, "wall": 0.026, "cpu": 0.0, "anon_peak_GiB": 0.01, "memory_peak_GiB": 0.02, "oom_kill": "0", "cmd": ["bash", "<qt>/scratch/forkbuild/agent/dis.sh", "<qt>/scratch/forkbuild/agent/fk2b/build/ftlc", "<qt>/scratch/forkbuild/agent/t/rlp2.cpp", "<qt>/scratch/forkbuild/agent/dis/r.s"]}

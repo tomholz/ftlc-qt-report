@@ -1,0 +1,6 @@
+31 files 12 fail
+8 (1, 'string_literal.hpp', 'expression is not an integer constant') ['mainwindowhelpers.cpp', 'legacydatastore.cpp', 'currencymanager.cpp', 'gamedata.cpp', 'legacyreference.cpp', 'searchjson.cpp', 'json_readers.cpp', 'updatechecker.cpp']
+1 (1, 'get_name.hpp', "constexpr variable 'begin' must be initialized by a constant expression") ['buyoutmanager.cpp']
+1 (1, 'tradelink.cpp', "no matching function for call to 'write(trade_query::Query, std::string)'") ['tradelink.cpp']
+1 (1, 'json_writers.cpp', "no matching function for call to 'write_json(const poe::StashTab, std::string)'") ['json_writers.cpp']
+1 (1, 'oauthmanager.cpp', "no matching function for call to 'write_json(const OAuthToken, std::string)'") ['oauthmanager.cpp']

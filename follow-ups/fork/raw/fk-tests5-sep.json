@@ -1,0 +1,1 @@
+{"name": "tests5-sep", "rc": 0, "wall": 24.234, "cpu": 482.2, "anon_peak_GiB": 4.02, "memory_peak_GiB": 4.12, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk2b/build/ftlc", "<qt>/scratch/forkbuild/agent/app/acq_tests5", "<qt>/scratch/forkbuild/agent/app/objs-tests-2b", "24"]}

@@ -1,0 +1,17 @@
+['-ffunction-sections', '-fdata-sections', '-fcoroutines', '-fPIC', '-fvisibility=hidden', '-fvisibility-inlines-hidden', '-ftrivial-auto-var-init=pattern', '-fstack-protector-strong', '-fstack-clash-protection', '-fexceptions', '-mssse3', '-msse4.1', '-march=haswell', '-ftemplate-depth=2048']
+none 1 0 (expect 1 0) branch ok 
+all 1 0 (expect 1 0) branch ok 
+-ffunction-sections 1 0 (expect 1 0) branch ok 
+-fdata-sections 1 0 (expect 1 0) branch ok 
+-fcoroutines 1 0 (expect 1 0) branch ok 
+-fPIC 1 0 (expect 1 0) branch ok 
+-fvisibility=hidden 1 0 (expect 1 0) branch ok 
+-fvisibility-inlines-hidden 1 0 (expect 1 0) branch ok 
+-ftrivial-auto-var-init=pattern 1 0 (expect 1 0) branch ok 
+-fstack-protector-strong 1 0 (expect 1 0) branch ok 
+-fstack-clash-protection 1 0 (expect 1 0) branch ok 
+-fexceptions 1 0 (expect 1 0) branch ok 
+-mssse3 1 0 (expect 1 0) branch ok 
+-msse4.1 1 0 (expect 1 0) branch ok 
+-march=haswell 1 0 (expect 1 0) branch ok 
+-ftemplate-depth=2048 1 0 (expect 1 0) branch ok 

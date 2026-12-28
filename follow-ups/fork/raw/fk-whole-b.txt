@@ -1,0 +1,12 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        37.7 s
+  parse + sema            50.0 s
+  lower to IR              0.4 s
+  optimize + codegen       2.4 s
+  write object             0.2 s
+  total                   90.8 s
+exit code 0, 0 errors, wall 91.1 s, CPU 90.7 user + 28.7 system s, 4.99 million page faults, peak memory 11.13 GiB
+full output: <qt>/scratch/forkbuild/agent/w/widgets-whole-b.log
+program: <qt>/scratch/forkbuild/agent/w/widgets-whole-b, 32950528 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

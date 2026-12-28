@@ -1,0 +1,154 @@
+{
+"name": "a-l4-K4.1",
+"row": "l4",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "app",
+"mode": "S",
+"K": 4,
+"P": 5,
+"J": 4,
+"wall": 23.43554858805146,
+"cpu": 87.423914,
+"fail": 0,
+"procs": 5,
+"peak_sum_GiB": 7.253475189208984,
+"sum_rss_GiB": 13.34048080444336,
+"max_rss_GiB": 7.249092102050781,
+"longest": 23.43307117500808,
+"load_before": 7.66455078125,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 4,
+"n": 1,
+"first": "<qt>/app/src/src/main.cpp",
+"rc": 0,
+"wall": 0.2443581980187446,
+"end": 0.2460879540303722,
+"cpu": 0.26141899999999996,
+"rss": 0.18287277221679688,
+"ph": {
+"lexed": 0.05525269196368754,
+"parsed": 0.2283346870681271,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.22835388698149472,
+"tokens freed": 0.2283563039964065,
+"lowered": 0.23107239697128534,
+"trees freed": 0.23109786701388657,
+"optimized": 0.23965647001750767
+},
+"err": []
+},
+{
+"i": 1,
+"n": 133,
+"first": "<qt>/qtbase/src/widgets/kernel/qwindowcontainer.cpp",
+"rc": 0,
+"wall": 4.72261013800744,
+"end": 4.723158064065501,
+"cpu": 9.092977999999999,
+"rss": 1.3595161437988281,
+"ph": {
+"lexed": 0.2147752259625122,
+"parsed": 3.060040484997444,
+"rebuilt: virtual dispatch 14 MB, function pointers": 3.0600516570266336,
+"tokens freed": 3.0600775820203125,
+"lowered": 3.2137811729917303,
+"trees freed": 3.2160504090134054,
+"optimized": 4.573103128932416
+},
+"err": []
+},
+{
+"i": 2,
+"n": 312,
+"first": "<qt>/qtbase/src/widgets/graphicsview/qgraphicslayoutstyleinfo.cpp",
+"rc": 0,
+"wall": 7.679415010963567,
+"end": 7.68023889802862,
+"cpu": 15.576921,
+"rss": 2.2020530700683594,
+"ph": {
+"lexed": 0.3503445979440585,
+"parsed": 4.8758854729821905,
+"rebuilt: virtual dispatch 6 MB, function pointers": 4.875898101949133,
+"tokens freed": 4.875998160918243,
+"lowered": 5.131138426018879,
+"trees freed": 5.132854953990318,
+"optimized": 7.436301516951062
+},
+"err": [
+"UNDEF QLocalSocket::error() in QSocketAbstraction::__lambda2763::operator()(QLocalSocket*)",
+"UNDEF QHttpNetworkReplyPrivate::expectContent() in QHttpNetworkConnectionChannel::_q_error(int)",
+"UNDEF QHttpNetworkReplyPrivate::isChunked() in QHttpNetworkConnectionChannel::_q_error(int)"
+]
+},
+{
+"i": 0,
+"n": 369,
+"first": "<qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/CMakeFiles/QWaylandIntegrationPlugin.dir/main.cpp.o",
+"rc": 0,
+"wall": 8.859163547982462,
+"end": 8.859176372992806,
+"cpu": 17.576829,
+"rss": 2.3469467163085938,
+"ph": {
+"lexed": 0.533875185996294,
+"parsed": 5.636615580064245,
+"rebuilt: virtual dispatch 7 MB, function pointers": 5.636624692007899,
+"tokens freed": 5.6369186009978876,
+"lowered": 5.909862227039412,
+"trees freed": 5.91328162397258,
+"optimized": 8.69710006704554
+},
+"err": [
+"UNDEF QIODevice::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF QJsonParseError::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF QAbstractSocket::error() in QDtlsPrivateOpenSSL::writeDatagramEncrypted(QUdpSocket*, const QByteArray&)"
+]
+},
+{
+"i": 3,
+"n": 1331,
+"first": "<qt>/qtbase/src/network/access/qhttpnetworkheader.cpp",
+"rc": 0,
+"wall": 23.43307117500808,
+"end": 23.434263452072628,
+"cpu": 44.915767,
+"rss": 7.249092102050781,
+"ph": {
+"lexed": 5.76139084296301,
+"parsed": 14.186489286948927,
+"rebuilt: virtual dispatch 4 MB, function pointers": 14.186500458978117,
+"tokens freed": 14.212334638927132,
+"lowered": 15.30498572299257,
+"trees freed": 15.30531206796877,
+"optimized": 22.29053826397285
+},
+"err": [
+"UNDEF QImage::scanLine(int) in read_jpeg_image(QImage*, QSize&, QRect&, QRect&, int, void(...)*, jpeg_decompress_struct*, my_error_mgr*, bool)",
+"UNDEF QImage::setDotsPerMeterX(int) in read_jpeg_image(QImage*, QSize&, QRect&, QRect&, int, void(...)*, jpeg_decompress_struct*, my_error_mgr*, bool)",
+"UNDEF QImage::setDotsPerMeterY(int) in read_jpeg_image(QImage*, QSize&, QRect&, QRect&, int, void(...)*, jpeg_decompress_struct*, my_error_mgr*, bool)"
+]
+}
+],
+"frontend_done": 14.187681564013474,
+"sum_frontend_wall": 27.987365512060933,
+"sum_after_frontend_wall": 16.95125255791936,
+"written_MB": 170.570568
+}

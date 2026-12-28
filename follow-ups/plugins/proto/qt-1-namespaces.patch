@@ -1,0 +1,115 @@
+--- a/src/3rdparty/harfbuzz-ng/config.h
++++ b/src/3rdparty/harfbuzz-ng/config.h
+@@ -29,7 +29,7 @@
+ 
+ QT_USE_NAMESPACE
+ 
+-namespace {
++/* was in an unnamed namespace: ftlc reads such a header again in every file */
+ 
+ // We need to cast hb_atomic_int_t to QAtomicInt and pointers to
+ // QAtomicPointer instead of using QAtomicOps, otherwise we get a failed
+@@ -46,7 +46,7 @@
+     a.ref(); // Ordered memory semantics, so imposes a memory barrier at this point
+ }
+ 
+-} // namespace
++ // namespace
+ 
+ typedef int hb_atomic_int_impl_t;
+ #define HB_ATOMIC_INT_IMPL_INIT(V)             (V)
+--- a/src/corelib/global/qnumeric_p.h
++++ b/src/corelib/global/qnumeric_p.h
+@@ -148,7 +148,7 @@
+ }
+ 
+ #ifndef Q_QDOC
+-namespace {
++/* was in an unnamed namespace: ftlc reads such a header again in every file */
+ /*!
+     Returns true if the double \a v can be converted to type \c T, false if
+     it's out of range. If the conversion is successful, the converted value is
+@@ -431,7 +431,7 @@
+ {
+     return qMulOverflow<V2, T>(v1, r);
+ }
+-}
++
+ #endif // Q_QDOC
+ 
+ template <typename To, typename From>
+--- a/src/corelib/io/qloggingcategory.h
++++ b/src/corelib/io/qloggingcategory.h
+@@ -59,7 +59,7 @@
+     friend class QLoggingRegistry;
+ };
+ 
+-namespace { // allow different TUs to have different QT_NO_xxx_OUTPUT
++/* was in an unnamed namespace: ftlc reads such a header again in every file */
+ template <QtMsgType Which> struct QLoggingCategoryMacroHolder
+ {
+     static const bool IsOutputEnabled;
+@@ -104,7 +104,7 @@
+ #if defined(QT_NO_WARNING_OUTPUT)
+ template <> const bool QLoggingCategoryMacroHolder<QtWarningMsg>::IsOutputEnabled = false;
+ #endif
+-} // unnamed namespace
++ // unnamed namespace
+ 
+ #ifdef __FTLC__ // ftlc links all files as one program: Qt and applications must declare categories alike
+ #define QT_DECLARE_EXPORTED_QT_LOGGING_CATEGORY(name, export_macro) \
+--- a/src/corelib/kernel/qobject_impl.h
++++ b/src/corelib/kernel/qobject_impl.h
+@@ -12,13 +12,15 @@
+ #pragma qt_sync_stop_processing
+ #endif
+ 
++#ifndef QOBJECT_IMPL_H
++#define QOBJECT_IMPL_H
+ #include <QtCore/qmetatype.h>
+ 
+ QT_BEGIN_NAMESPACE
+ 
+ 
+ namespace QtPrivate {
+-    namespace { struct UniqueType; }
++    struct UniqueType; // was in an unnamed namespace
+     /*
+         Logic to statically generate the array of qMetaTypeId
+         ConnectionTypes<FunctionPointer<Signal>::Arguments>::types() returns an array
+@@ -56,3 +58,4 @@
+ 
+ 
+ QT_END_NAMESPACE
++#endif // QOBJECT_IMPL_H
+--- a/src/corelib/thread/qlocking_p.h
++++ b/src/corelib/thread/qlocking_p.h
+@@ -46,7 +46,7 @@
+ // so please use these functions only in ways which don't break this mechanical search & replace.
+ //
+ 
+-namespace {
++/* was in an unnamed namespace: ftlc reads such a header again in every file */
+ 
+ template <typename Mutex, typename Lock =
+ # if defined(__cpp_lib_scoped_lock) && __cpp_lib_scoped_lock >= 201703L
+@@ -73,7 +73,7 @@
+     return mutex ? Lock(*mutex) : Lock() ;
+ }
+ 
+-} // unnamed namespace
++ // unnamed namespace
+ 
+ QT_END_NAMESPACE
+ 
+--- a/src/gui/text/qrawfont_p.h
++++ b/src/gui/text/qrawfont_p.h
+@@ -26,7 +26,7 @@
+ 
+ QT_BEGIN_NAMESPACE
+ 
+-namespace { class CustomFontFileLoader; }
++class CustomFontFileLoader;
+ class Q_GUI_EXPORT QRawFontPrivate
+ {
+ public:

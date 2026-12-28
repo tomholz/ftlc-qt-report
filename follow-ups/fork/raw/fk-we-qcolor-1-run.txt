@@ -1,0 +1,4 @@
+QFontDatabase: Cannot find font directory /usr/local/Qt-6.12.1/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+label 1
+color #223344

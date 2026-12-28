@@ -1,0 +1,1 @@
+{"name": "wg-json_readers_cpp-1", "rc": 0, "wall": 1.152, "cpu": 4.0, "anon_peak_GiB": 0.71, "memory_peak_GiB": 0.76, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc"]}

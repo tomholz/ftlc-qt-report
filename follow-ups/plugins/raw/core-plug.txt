@@ -1,0 +1,14 @@
+ftlc --time  <qt>/scratch/report/plugins/w/build/src/corelib/Core_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   5667322.8 us   48.9%  ████████████
+    13 parallel loops, 13 threaded: work 381819.7 us, took 76237.9 us
+  parse + sema       5210871.0 us   44.9%  ███████████
+  lower to IR         109874.9 us    0.9%  
+    2 parallel loops, 1 threaded: work 1547.2 us, took 68577.5 us
+  optimize + codegen  584661.3 us    5.0%  █
+    87 parallel loops, 85 threaded: work 1590895.9 us, took 512254.8 us
+  write object         21870.6 us    0.2%  
+    1 parallel loops, 1 threaded: work 3203.1 us, took 24.0 us
+  total              11594600.6 us
+11.65 s 2007088 KB
+moc app::Counter 42 2 6
+qrc 2749240e093365cd004df428b4a3d3ddaa20b9e822ecb892523bacc7f27de785 text one

@@ -1,0 +1,1 @@
+{"name": "wg-item_h-2", "rc": 0, "wall": 3.635, "cpu": 32.8, "anon_peak_GiB": 3.03, "memory_peak_GiB": 3.08, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc"]}

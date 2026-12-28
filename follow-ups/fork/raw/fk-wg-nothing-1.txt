@@ -1,0 +1,11 @@
+ftlc --time  <qt>/app/src/src/main.cpp, -O3, library from image (embedded)
+  lex + preprocess     45818.2 us   22.2%  █████
+    6 parallel loops, 6 threaded: work 32641.1 us, took 4255.1 us
+  parse + sema        152765.1 us   73.9%  ██████████████████
+  lower to IR           1267.5 us    0.6%  
+    1 parallel loops, 1 threaded: work 105.9 us, took 776.5 us
+  optimize + codegen    6499.1 us    3.1%  █
+    38 parallel loops, 33 threaded: work 18811.4 us, took 5908.5 us
+  write object           336.5 us    0.2%  
+  total               206686.3 us
+ftlc: 1/2146 compiled, scan 43.27 ms, compile 222.61 ms, load 0.31 ms, link 51.57 ms

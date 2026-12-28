@@ -1,0 +1,65 @@
+{
+"name": "e-one-worst-base.1",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 1,
+"J": 24,
+"wall": 3.836445686989464,
+"cpu": 6.9232070000000006,
+"fail": 0,
+"procs": 1,
+"peak_sum_GiB": 1.4475440979003906,
+"sum_rss_GiB": 1.4694976806640625,
+"max_rss_GiB": 1.4694976806640625,
+"longest": 3.836192570044659,
+"load_before": 12.5322265625,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/util/json_readers.cpp",
+"rc": 0,
+"wall": 3.836192570044659,
+"end": 3.8362086300039664,
+"cpu": 6.9232070000000006,
+"rss": 1.4694976806640625,
+"ph": {
+"lexed": 0.03986365697346628,
+"parsed": 3.6189371349755675,
+"rebuilt: virtual dispatch 0 MB, function pointers": 3.6189518970204517,
+"tokens freed": 3.619003745028749,
+"lowered": 3.6333548120455816,
+"trees freed": 3.633521195035428,
+"optimized": 3.8124359210487455
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(char~k*~k&,string~k&,)>(fstring<pack(char~k*~k&,string~k&,)>&, const char* const&, const std::string&)"
+]
+}
+],
+"frontend_done": 3.6189531949348748,
+"sum_frontend_wall": 3.6189371349755675,
+"sum_after_frontend_wall": 0.21725543506909162,
+"written_MB": 7.798456
+}

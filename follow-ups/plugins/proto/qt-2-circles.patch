@@ -1,0 +1,211 @@
+--- a/src/corelib/kernel/qcoreapplication_platform.h
++++ b/src/corelib/kernel/qcoreapplication_platform.h
+@@ -16,7 +16,9 @@
+ 
+ #include <QtCore/qglobal.h>
+ #include <QtCore/qnativeinterface.h>
++#ifndef QCOREAPPLICATION_H // include circle: not entered again
+ #include <QtCore/qcoreapplication.h>
++#endif
+ 
+ #if defined(Q_OS_ANDROID) || defined(Q_QDOC)
+ #include <QtCore/qjnitypes.h>
+--- a/src/corelib/text/qbytearraylist.h
++++ b/src/corelib/text/qbytearraylist.h
+@@ -4,7 +4,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifndef QLIST_H // include circle: not entered again
+ #include <QtCore/qlist.h>
++#endif
+ 
+ #ifndef QBYTEARRAYLIST_H
+ #define QBYTEARRAYLIST_H
+--- a/src/corelib/text/qstringbuilder.h
++++ b/src/corelib/text/qstringbuilder.h
+@@ -2,7 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:critical reason:data-parser
+ 
++#ifndef QSTRING_H // include circle: not entered again
+ #include <QtCore/qstring.h>
++#endif
+ 
+ #ifndef QSTRINGBUILDER_H
+ #define QSTRINGBUILDER_H
+--- a/src/corelib/text/qstringconverter.h
++++ b/src/corelib/text/qstringconverter.h
+@@ -12,7 +12,9 @@
+ #define QSTRINGCONVERTER_H
+ 
+ #include <QtCore/qstringconverter_base.h>
++#ifndef QSTRING_H // include circle: not entered again
+ #include <QtCore/qstring.h>
++#endif
+ #include <QtCore/qstringbuilder.h>
+ 
+ QT_BEGIN_NAMESPACE
+--- a/src/corelib/text/qstring.h
++++ b/src/corelib/text/qstring.h
+@@ -1855,8 +1855,12 @@
+ 
+ QT_END_NAMESPACE
+ 
++#ifndef QSTRINGBUILDER_H // include circle: not entered again
+ #include <QtCore/qstringbuilder.h>
++#endif
++#ifndef QSTRINGCONVERTER_H // include circle: not entered again
+ #include <QtCore/qstringconverter.h>
++#endif
+ 
+ #ifdef Q_L1S_VIEW_IS_PRIMARY
+ #    undef Q_L1S_VIEW_IS_PRIMARY
+--- a/src/corelib/text/qstringlist.h
++++ b/src/corelib/text/qstringlist.h
+@@ -3,7 +3,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifndef QLIST_H // include circle: not entered again
+ #include <QtCore/qlist.h>
++#endif
+ 
+ #ifndef QSTRINGLIST_H
+ #define QSTRINGLIST_H
+--- a/src/corelib/tools/qlist.h
++++ b/src/corelib/tools/qlist.h
+@@ -1118,7 +1118,11 @@
+ 
+ QT_END_NAMESPACE
+ 
++#ifndef QBYTEARRAYLIST_H // include circle: not entered again
+ #include <QtCore/qbytearraylist.h>
++#endif
++#ifndef QSTRINGLIST_H // include circle: not entered again
+ #include <QtCore/qstringlist.h>
++#endif
+ 
+ #endif // QLIST_H
+--- a/src/corelib/tools/qtyperevision.h
++++ b/src/corelib/tools/qtyperevision.h
+@@ -166,5 +166,7 @@
+ 
+ #if !defined(QT_LEAN_HEADERS) || QT_LEAN_HEADERS < 2
+ // make QVersionNumber available from <QTypeRevision>
++#ifndef QVERSIONNUMBER_H // include circle: not entered again
+ #include <QtCore/qversionnumber.h>
+ #endif
++#endif
+--- a/src/gui/kernel/qguiapplication_platform.h
++++ b/src/gui/kernel/qguiapplication_platform.h
+@@ -17,7 +17,9 @@
+ #include <QtGui/qtguiglobal.h>
+ 
+ #include <QtCore/qnativeinterface.h>
++#ifndef QGUIAPPLICATION_H // include circle: not entered again
+ #include <QtGui/qguiapplication.h>
++#endif
+ 
+ #if QT_CONFIG(xcb)
+ typedef struct _XDisplay Display;
+--- a/src/gui/kernel/qoffscreensurface_platform.h
++++ b/src/gui/kernel/qoffscreensurface_platform.h
+@@ -15,7 +15,9 @@
+ //
+ 
+ #include <QtGui/qtguiglobal.h>
++#ifndef QOFFSCREENSURFACE_H // include circle: not entered again
+ #include <QtGui/qoffscreensurface.h>
++#endif
+ #include <QtCore/qnativeinterface.h>
+ 
+ #if defined(Q_OS_ANDROID)
+--- a/src/gui/kernel/qwindow_platform.h
++++ b/src/gui/kernel/qwindow_platform.h
+@@ -16,7 +16,9 @@
+ 
+ #include <QtGui/qtguiglobal.h>
+ #include <QtCore/qnativeinterface.h>
++#ifndef QWINDOW_H // include circle: not entered again
+ #include <QtGui/qwindow.h>
++#endif
+ 
+ #if defined(Q_OS_HARMONY) || defined(Q_QDOC)
+ #include <QtCore/qharmonyjsobjectref.h>
+--- a/src/gui/rhi/qrhi_platform.h
++++ b/src/gui/rhi/qrhi_platform.h
+@@ -14,7 +14,9 @@
+ // future versions of Qt.
+ //
+ 
++#ifndef QRHI_H // include circle: not entered again
+ #include <rhi/qrhi.h>
++#endif
+ 
+ #if QT_CONFIG(opengl)
+ #include <QtGui/qsurfaceformat.h>
+--- a/src/gui/text/qfontdatabase_p.h
++++ b/src/gui/text/qfontdatabase_p.h
+@@ -34,15 +34,16 @@
+     QFont::Style style;
+     QFont::StyleHint styleHint;
+     int script;
++    friend inline bool operator==(const QtFontFallbacksCacheKey &lhs, const QtFontFallbacksCacheKey &rhs) noexcept
++    {
++        return lhs.script == rhs.script &&
++                lhs.styleHint == rhs.styleHint &&
++                lhs.style == rhs.style &&
++                lhs.family == rhs.family;
++    }
+ };
+ 
+-inline bool operator==(const QtFontFallbacksCacheKey &lhs, const QtFontFallbacksCacheKey &rhs) noexcept
+-{
+-    return lhs.script == rhs.script &&
+-            lhs.styleHint == rhs.styleHint &&
+-            lhs.style == rhs.style &&
+-            lhs.family == rhs.family;
+-}
++
+ 
+ inline bool operator!=(const QtFontFallbacksCacheKey &lhs, const QtFontFallbacksCacheKey &rhs) noexcept
+ {
+--- a/src/widgets/kernel/qboxlayout.h
++++ b/src/widgets/kernel/qboxlayout.h
+@@ -6,7 +6,9 @@
+ #define QBOXLAYOUT_H
+ 
+ #include <QtWidgets/qtwidgetsglobal.h>
++#ifndef QLAYOUT_H // include circle: not entered again
+ #include <QtWidgets/qlayout.h>
++#endif
+ #ifdef QT_INCLUDE_COMPAT
+ #include <QtWidgets/qwidget.h>
+ #endif
+--- a/src/widgets/kernel/qgridlayout.h
++++ b/src/widgets/kernel/qgridlayout.h
+@@ -6,7 +6,9 @@
+ #define QGRIDLAYOUT_H
+ 
+ #include <QtWidgets/qtwidgetsglobal.h>
++#ifndef QLAYOUT_H // include circle: not entered again
+ #include <QtWidgets/qlayout.h>
++#endif
+ #ifdef QT_INCLUDE_COMPAT
+ #include <QtWidgets/qwidget.h>
+ #endif
+--- a/src/widgets/kernel/qlayout.h
++++ b/src/widgets/kernel/qlayout.h
+@@ -143,7 +143,11 @@
+ QT_END_NAMESPACE
+ 
+ //### support old includes
++#ifndef QBOXLAYOUT_H // include circle: not entered again
+ #include <QtWidgets/qboxlayout.h>
++#endif
++#ifndef QGRIDLAYOUT_H // include circle: not entered again
+ #include <QtWidgets/qgridlayout.h>
++#endif
+ 
+ #endif // QLAYOUT_H

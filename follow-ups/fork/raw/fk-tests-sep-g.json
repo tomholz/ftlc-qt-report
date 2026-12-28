@@ -1,0 +1,1 @@
+{"name": "tests-sep-g", "rc": 0, "wall": 30.502, "cpu": 619.0, "anon_peak_GiB": 15.47, "memory_peak_GiB": 15.57, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/acq_tests_g", "<qt>/scratch/forkbuild/agent/app/objs-tests2", "24"]}

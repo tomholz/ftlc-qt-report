@@ -1,0 +1,64 @@
+{
+"name": "e-one-mainwindow-l4s.1",
+"row": "l4s",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 1,
+"J": 24,
+"wall": 0.3784813950769603,
+"cpu": 0.906747,
+"fail": 0,
+"procs": 1,
+"peak_sum_GiB": 0.3434944152832031,
+"sum_rss_GiB": 0.3600654602050781,
+"max_rss_GiB": 0.3600654602050781,
+"longest": 0.3782241449225694,
+"load_before": 9.69873046875,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/ui/mainwindow.cpp",
+"rc": 0,
+"wall": 0.3782241449225694,
+"end": 0.37824148999061435,
+"cpu": 0.906747,
+"rss": 0.3600654602050781,
+"ph": {
+"lexed": 0.04717991000507027,
+"parsed": 0.3230726110050455,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3230870139086619,
+"tokens freed": 0.3230914130108431,
+"lowered": 0.3384244729531929,
+"trees freed": 0.33886559901293367,
+"optimized": 0.37067345099058
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+}
+],
+"frontend_done": 0.32308995607309043,
+"sum_frontend_wall": 0.3230726110050455,
+"sum_after_frontend_wall": 0.05515153391752392,
+"written_MB": 1.035176
+}

@@ -1,0 +1,269 @@
+Breakpoint 1 at 0x193b68a: file <qt>/scratch/forkbuild/agent/t/rlp2.cpp, line 400.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+********* Start testing of RateLimitPolicyTest *********
+Config: Using QtTest library 6.12.1, Qt 6.12.1 (x86_64-little_endian-lp64 static release build; by GCC ftlc), fedora 45
+PASS   : RateLimitPolicyTest::initTestCase()
+PASS   : RateLimitPolicyTest::parsesSingleRulePolicy()
+PASS   : RateLimitPolicyTest::parsesMultiRuleMultiItemPolicy()
+PASS   : RateLimitPolicyTest::statusReflectsWorstItem(ok)
+PASS   : RateLimitPolicyTest::statusReflectsWorstItem(borderline)
+[2026-12-28 15:33:22.855] [error] Rate limit policy 'test-policy/Ip[60s]' is VIOLATION)
+PASS   : RateLimitPolicyTest::statusReflectsWorstItem(violation)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(no-headers-at-all)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(missing-policy-name)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(empty-policy-name)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(missing-rules-list)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(empty-rules-list)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(empty-rule-name)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(missing-limit-header)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(missing-state-header)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(unequal-list-lengths)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(short-triplet)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(long-triplet)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(non-numeric-field)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(zero-hit-limit)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(zero-period)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(negative-state-hits)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(negative-restriction)
+PASS   : RateLimitPolicyTest::malformedHeadersFailToParse(mismatched-periods)
+
+Breakpoint 1, RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void) () at <qt>/scratch/forkbuild/agent/t/rlp2.cpp:400
+400	{auto r=compareThreeWay(next_send,t); signed char c; memcpy(&c,&r,1); std::fprintf(stderr,"DBG raw %d lt %d isless %d eq %d op %d gt %d min %d\n",c,int(r<0),int(r==Qt::weak_ordering::less),int(r==0),int(next_send<t),int(t>next_send),int(std::min(next_send,t)==next_send));}
+Dump of assembler code from 0x193b68a to 0x193ba0e:
+<qt>/scratch/forkbuild/agent/t/rlp2.cpp:
+400	{auto r=compareThreeWay(next_send,t); signed char c; memcpy(&c,&r,1); std::fprintf(stderr,"DBG raw %d lt %d isless %d eq %d op %d gt %d min %d\n",c,int(r<0),int(r==Qt::weak_ordering::less),int(r==0),int(next_send<t),int(t>next_send),int(std::min(next_send,t)==next_send));}
+=> 0x000000000193b68a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3402>:	lea    -0x568(%rbp),%rdi
+   0x000000000193b691 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3409>:	lea    -0x578(%rbp),%rsi
+   0x000000000193b698 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3416>:	call   0x17a6e20 <compareThreeWay(QDateTime~k&,QDateTime~k&)>
+   0x000000000193b69d <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3421>:	mov    %al,-0x581(%rbp)
+   0x000000000193b6a3 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3427>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b6ac <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3436>:	jne    0x193d1cc <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+10380>
+   0x000000000193b6b2 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3442>:	lea    -0x582(%rbp),%rdi
+   0x000000000193b6b9 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3449>:	lea    -0x581(%rbp),%rsi
+   0x000000000193b6c0 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3456>:	mov    $0x1,%edx
+   0x000000000193b6c5 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3461>:	call   0x4439b0 <memcpy>
+   0x000000000193b6ca <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3466>:	lea    -0x578(%rbp),%rdi
+   0x000000000193b6d1 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3473>:	lea    -0x568(%rbp),%rsi
+   0x000000000193b6d8 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3480>:	call   0x17a6e20 <compareThreeWay(QDateTime~k&,QDateTime~k&)>
+   0x000000000193b6dd <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3485>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b6e6 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3494>:	jne    0x193d17e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+10302>
+   0x000000000193b6ec <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3500>:	lea    -0x578(%rbp),%rcx
+   0x000000000193b6f3 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3507>:	lea    -0x568(%rbp),%rdx
+   0x000000000193b6fa <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3514>:	test   %eax,%eax
+   0x000000000193b6fc <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3516>:	mov    %rdx,%rdi
+   0x000000000193b6ff <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3519>:	cmovl  %rcx,%rdi
+
+<qt>/qtbase/src/corelib/time/qdatetime.h:
+666	    { return lhs.equals(rhs); }
+   0x000000000193b703 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3523>:	lea    -0x568(%rbp),%rsi
+   0x000000000193b70a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3530>:	call   0x15d66c0 <QDateTime::equals(QDateTime~k&)K>
+   0x000000000193b70f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3535>:	mov    %rax,-0x608(%rbp)
+   0x000000000193b716 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3542>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b71f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3551>:	jne    0x193d130 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+10224>
+
+667	    friend Q_CORE_EXPORT Qt::weak_ordering
+668	    compareThreeWay(const QDateTime &lhs, const QDateTime &rhs);
+669	    Q_DECLARE_WEAKLY_ORDERED_NON_NOEXCEPT(QDateTime)
+   0x000000000193b725 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3557>:	lea    -0x578(%rbp),%rdi
+   0x000000000193b72c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3564>:	lea    -0x568(%rbp),%rsi
+   0x000000000193b733 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3571>:	call   0x17a6e20 <compareThreeWay(QDateTime~k&,QDateTime~k&)>
+   0x000000000193b738 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3576>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b741 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3585>:	jne    0x193d0e2 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+10146>
+
+<qt>/qtbase/src/corelib/global/qcompare.h:
+336	    { return lhs.m_order >  0; }
+   0x000000000193b747 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3591>:	test   %eax,%eax
+   0x000000000193b749 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3593>:	setg   %r11b
+   0x000000000193b74d <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3597>:	movzbl %r11b,%r11d
+   0x000000000193b751 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3601>:	mov    %r11,-0x610(%rbp)
+
+<qt>/qtbase/src/corelib/time/qdatetime.h:
+669	    Q_DECLARE_WEAKLY_ORDERED_NON_NOEXCEPT(QDateTime)
+   0x000000000193b758 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3608>:	lea    -0x568(%rbp),%rdi
+   0x000000000193b75f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3615>:	lea    -0x578(%rbp),%rsi
+   0x000000000193b766 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3622>:	call   0x17a6e20 <compareThreeWay(QDateTime~k&,QDateTime~k&)>
+   0x000000000193b76b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3627>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b774 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3636>:	jne    0x193d094 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+10068>
+
+<qt>/qtbase/src/corelib/global/qcompare.h:
+328	    { return lhs.m_order <  0; }
+   0x000000000193b77a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3642>:	xor    %r14d,%r14d
+   0x000000000193b77d <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3645>:	test   %eax,%eax
+   0x000000000193b77f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3647>:	setl   %r14b
+   0x000000000193b783 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3651>:	movsbl -0x581(%rbp),%esi
+
+320	    { return lhs.m_order == 0; }
+   0x000000000193b78a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3658>:	xor    %r15d,%r15d
+   0x000000000193b78d <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3661>:	test   %esi,%esi
+   0x000000000193b78f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3663>:	sete   %r15b
+
+337	
+338	    friend constexpr bool operator>=(weak_ordering lhs,
+339	                                     QtPrivate::CompareAgainstLiteralZero) noexcept
+340	    { return lhs.m_order >= 0; }
+341	
+342	
+343	    friend constexpr bool operator==(QtPrivate::CompareAgainstLiteralZero,
+344	                                     weak_ordering rhs) noexcept
+345	    { return 0 == rhs.m_order; }
+346	
+347	    friend constexpr bool operator!=(QtPrivate::CompareAgainstLiteralZero,
+348	                                     weak_ordering rhs) noexcept
+349	    { return 0 != rhs.m_order; }
+350	
+351	    friend constexpr bool operator< (QtPrivate::CompareAgainstLiteralZero,
+352	                                     weak_ordering rhs) noexcept
+353	    { return 0 <  rhs.m_order; }
+354	
+355	    friend constexpr bool operator<=(QtPrivate::CompareAgainstLiteralZero,
+356	                                     weak_ordering rhs) noexcept
+357	    { return 0 <= rhs.m_order; }
+358	
+359	    friend constexpr bool operator> (QtPrivate::CompareAgainstLiteralZero,
+360	                                     weak_ordering rhs) noexcept
+361	    { return 0 > rhs.m_order; }
+362	
+363	    friend constexpr bool operator>=(QtPrivate::CompareAgainstLiteralZero,
+364	                                     weak_ordering rhs) noexcept
+365	    { return 0 >= rhs.m_order; }
+366	
+367	
+368	#ifdef __cpp_lib_three_way_comparison
+369	    friend constexpr std::weak_ordering
+370	    operator<=>(weak_ordering lhs, QtPrivate::CompareAgainstLiteralZero) noexcept
+371	    { return lhs; } // https://eel.is/c++draft/cmp.weakord#5
+372	
+373	    friend constexpr std::weak_ordering
+374	    operator<=>(QtPrivate::CompareAgainstLiteralZero, weak_ordering rhs) noexcept
+375	    { return QtOrderingPrivate::reversed(rhs); }
+376	#endif // __cpp_lib_three_way_comparison
+377	
+378	
+379	    friend constexpr bool operator==(weak_ordering lhs, weak_ordering rhs) noexcept
+380	    { return lhs.m_order == rhs.m_order; }
+   0x000000000193b793 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3667>:	xor    %ebx,%ebx
+   0x000000000193b795 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3669>:	cmp    %sil,0x2fe5754(%rip)        # 0x4920ef0 <Qt::qtshim_weak_ordering::less>
+   0x000000000193b79c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3676>:	sete   %bl
+
+328	    { return lhs.m_order <  0; }
+   0x000000000193b79f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3679>:	mov    %rsi,%r12
+   0x000000000193b7a2 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3682>:	shr    $0x1f,%r12d
+
+<qt>/scratch/forkbuild/agent/t/rlp2.cpp:
+400	{auto r=compareThreeWay(next_send,t); signed char c; memcpy(&c,&r,1); std::fprintf(stderr,"DBG raw %d lt %d isless %d eq %d op %d gt %d min %d\n",c,int(r<0),int(r==Qt::weak_ordering::less),int(r==0),int(next_send<t),int(t>next_send),int(std::min(next_send,t)==next_send));}
+   0x000000000193b7a6 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3686>:	movsbl -0x582(%rbp),%r13d
+   0x000000000193b7ae <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3694>:	lea    -0x560(%rbp),%rdi
+   0x000000000193b7b5 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3701>:	call   0x4432b0 <__ftl_fprint_open>
+   0x000000000193b7ba <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3706>:	lea    0x27dce60(%rip),%rdi        # 0x4118621
+   0x000000000193b7c1 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3713>:	mov    $0x8,%esi
+   0x000000000193b7c6 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3718>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b7cb <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3723>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b7d4 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3732>:	jne    0x193d046 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9990>
+   0x000000000193b7da <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3738>:	mov    %r13,%rdi
+   0x000000000193b7dd <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3741>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b7e2 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3746>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b7eb <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3755>:	jne    0x193cff8 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9912>
+   0x000000000193b7f1 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3761>:	lea    0x27dce32(%rip),%rdi        # 0x411862a
+   0x000000000193b7f8 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3768>:	mov    $0x4,%esi
+   0x000000000193b7fd <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3773>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b802 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3778>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b80b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3787>:	jne    0x193cfaa <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9834>
+   0x000000000193b811 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3793>:	mov    %r12,%rdi
+   0x000000000193b814 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3796>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b819 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3801>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b822 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3810>:	jne    0x193cf5c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9756>
+   0x000000000193b828 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3816>:	lea    0x27dce00(%rip),%rdi        # 0x411862f
+   0x000000000193b82f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3823>:	mov    $0x8,%esi
+   0x000000000193b834 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3828>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b839 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3833>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b842 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3842>:	jne    0x193cf0e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9678>
+   0x000000000193b848 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3848>:	mov    %rbx,%rdi
+   0x000000000193b84b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3851>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b850 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3856>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b859 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3865>:	jne    0x193cec0 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9600>
+   0x000000000193b85f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3871>:	lea    0x27dcdd2(%rip),%rdi        # 0x4118638
+   0x000000000193b866 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3878>:	mov    $0x4,%esi
+   0x000000000193b86b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3883>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b870 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3888>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b879 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3897>:	jne    0x193ce72 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9522>
+   0x000000000193b87f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3903>:	mov    %r15,%rdi
+   0x000000000193b882 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3906>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b887 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3911>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b890 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3920>:	jne    0x193ce24 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9444>
+   0x000000000193b896 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3926>:	lea    0x27dcda0(%rip),%rdi        # 0x411863d
+   0x000000000193b89d <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3933>:	mov    $0x4,%esi
+   0x000000000193b8a2 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3938>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b8a7 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3943>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b8b0 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3952>:	jne    0x193cdd6 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9366>
+   0x000000000193b8b6 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3958>:	mov    %r14,%rdi
+   0x000000000193b8b9 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3961>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b8be <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3966>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b8c7 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3975>:	jne    0x193cd88 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9288>
+   0x000000000193b8cd <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3981>:	lea    0x27dcd6e(%rip),%rdi        # 0x4118642
+   0x000000000193b8d4 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3988>:	mov    $0x4,%esi
+   0x000000000193b8d9 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3993>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b8de <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+3998>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b8e7 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4007>:	jne    0x193cd3a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9210>
+   0x000000000193b8ed <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4013>:	mov    -0x610(%rbp),%edi
+   0x000000000193b8f3 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4019>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b8f8 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4024>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b901 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4033>:	jne    0x193ccec <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9132>
+   0x000000000193b907 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4039>:	lea    0x27dcd39(%rip),%rdi        # 0x4118647
+   0x000000000193b90e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4046>:	mov    $0x5,%esi
+   0x000000000193b913 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4051>:	call   0x4432e0 <__ftl_put_str>
+   0x000000000193b918 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4056>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b921 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4065>:	jne    0x193cc9e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+9054>
+
+<qt>/qtbase/src/corelib/time/qdatetime.h:
+666	    { return lhs.equals(rhs); }
+   0x000000000193b927 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4071>:	movzbl -0x608(%rbp),%edi
+
+<qt>/scratch/forkbuild/agent/t/rlp2.cpp:
+400	{auto r=compareThreeWay(next_send,t); signed char c; memcpy(&c,&r,1); std::fprintf(stderr,"DBG raw %d lt %d isless %d eq %d op %d gt %d min %d\n",c,int(r<0),int(r==Qt::weak_ordering::less),int(r==0),int(next_send<t),int(t>next_send),int(std::min(next_send,t)==next_send));}
+   0x000000000193b92e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4078>:	call   0x443440 <__ftl_put_i32>
+   0x000000000193b933 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4083>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b93c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4092>:	jne    0x193cc50 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+8976>
+   0x000000000193b942 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4098>:	mov    %fs:0xfffffffffffefcc8,%rdi
+   0x000000000193b94b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4107>:	test   %rdi,%rdi
+   0x000000000193b94e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4110>:	jne    0x193ba8a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4426>
+   0x000000000193b954 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4116>:	mov    0x304f8ed(%rip),%r10        # 0x498b248 <__ftl_osb_hook>
+   0x000000000193b95b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4123>:	test   %r10,%r10
+   0x000000000193b95e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4126>:	jne    0x193e156 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+14358>
+   0x000000000193b964 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4132>:	cmpl   $0x0,0x3065c15(%rip)        # 0x49a1580 <__ftl_threaded>
+   0x000000000193b96b <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4139>:	jne    0x193b9ff <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4287>
+   0x000000000193b971 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4145>:	cmpq   $0x10000,0x3065c0c(%rip)        # 0x49a1588 <__ftl_olen>
+   0x000000000193b97c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4156>:	jne    0x193b99a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4186>
+   0x000000000193b97e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4158>:	call   0x443740 <__ftl_flush>
+   0x000000000193b983 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4163>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b98c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4172>:	je     0x193b99a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4186>
+   0x000000000193b98e <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4174>:	mov    -0x628(%rbp),%rbx
+   0x000000000193b995 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4181>:	jmp    0x193ba1c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4316>
+   0x000000000193b99a <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4186>:	mov    0x3065be7(%rip),%rsi        # 0x49a1588 <__ftl_olen>
+   0x000000000193b9a1 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4193>:	lea    0x1(%rsi),%rdi
+   0x000000000193b9a5 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4197>:	mov    %rdi,0x3065bdc(%rip)        # 0x49a1588 <__ftl_olen>
+   0x000000000193b9ac <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4204>:	lea    0x3055bcd(%rip),%rdi        # 0x4991580 <__ftl_obuf>
+   0x000000000193b9b3 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4211>:	movb   $0xa,(%rdi,%rsi,1)
+   0x000000000193b9b7 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4215>:	cmpl   $0x0,0x2fd6bd2(%rip)        # 0x4912590 <__ftl_obuf_mode>
+   0x000000000193b9be <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4222>:	je     0x193bb1f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4575>
+   0x000000000193b9c4 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4228>:	mov    -0x5f8(%rbp),%rdi
+   0x000000000193b9cb <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4235>:	lea    0x1(%rdi,%rsi,1),%rdi
+   0x000000000193b9d0 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4240>:	mov    $0x1,%esi
+   0x000000000193b9d5 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4245>:	call   0x443840 <__ftl_obuf_line>
+   0x000000000193b9da <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4250>:	test   %eax,%eax
+   0x000000000193b9dc <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4252>:	je     0x193bb1f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4575>
+   0x000000000193b9e2 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4258>:	call   0x443740 <__ftl_flush>
+   0x000000000193b9e7 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4263>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x000000000193b9f0 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4272>:	je     0x193bb1f <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4575>
+   0x000000000193b9f6 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4278>:	mov    -0x628(%rbp),%rbx
+   0x000000000193b9fd <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4285>:	jmp    0x193ba1c <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4316>
+   0x000000000193b9ff <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4287>:	movb   $0xa,-0x583(%rbp)
+   0x000000000193ba06 <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4294>:	lea    -0x583(%rbp),%rdi
+   0x000000000193ba0d <RateLimitPolicy::GetNextSafeSend(QDateTime~k&,deque<RateLimit::Event,allocator<RateLimit::Event>>~k&,unsigned long)(void)+4301>:	mov    $0x1,%esi
+End of assembler dump.

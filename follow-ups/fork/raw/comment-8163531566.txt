@@ -1,0 +1,58 @@
+pakompom 2026-12-28T20:35:59Z
+Following up on [the earlier comment about `--separate`](https://github.com/rysana-os/ftlc/issues/870#issuecomment-8157247528), the fork now supports Linux and builds and runs your [Qt 6.12.1 Widgets kit](https://github.com/tomholz/ftlc-qt-report/tree/93ecb8746543caed0307e7fd27c9e302207ac695/kit). A one-line edit in `hello.cpp` took **533 ms to produce a linked executable**, keeping the original `<QtWidgets>` include. Your fastest configuration won the clean build at **16.9 s** versus **26.6 s** with `--separate`.
+
+This covers the **Widgets example** only. The full Acquisition application and its test suite weren't run.
+
+### Same machine, same Qt sources
+
+Linux x86-64, 12 jobs, C++20, `-O3 -march=haswell -fPIC`. The reference compilers use your [0.5.0 patches](https://github.com/tomholz/ftlc-qt-report/tree/main/update/0.5.0). Both fork rows use the same [0.5.1-based revision, `fe1f8bc`](https://github.com/pakompom/ftlc/tree/fe1f8bc69620c1bd47ca1628cc82c233489747db). All runs kept the kit's Qt patches, shim, file order and generated sources. Clang built the host tools.
+
+| Compiler | Main command | Clean total | Main peak RAM | Edit + link |
+|---|---:|---:|---:|---:|
+| 0.5.0 + your correctness fixes | 62.25 s | 63.7 s | 6.58 GiB | — |
+| 0.5.0 + `everything`, checking unused bodies (`FTLC_LAZYALL=2`) | 18.11 s | 19.5 s | 4.35 GiB | 18.19 s |
+| 0.5.0 + `everything`, delaying unused bodies (`FTLC_LAZYALL=3`) | 15.46 s | **16.9 s** | 4.10 GiB | 14.89 s |
+| Fork, whole program | 99.57 s | 101.1 s | 11.16 GiB | 98.99 s |
+| Fork, `--separate` | 23.05 s | 26.6 s | **2.05 GiB** | **0.533 s** |
+
+The main command takes 664 C++ files and 144 objects. Clean total includes those 144 object builds and excludes one-time Qt generation. Ordinary FTLC objects carry source into the main command. With `--separate -c`, generating their machine code up front took 3.57 s.
+
+Peak RAM counts all workers together, sampling the increase in anonymous memory in a dedicated Linux cgroup. The separate build's overall peak was **2.21 GiB** during the object step. For the main command the kit's `ru_maxrss` alone would have shown just 0.53 GiB.
+
+These are individual runs. Whole-program builds used the kit's `FTLC_NOCACHE=1`. The separate build started empty and retained its objects for edits. **The 28× edit speedup is relative to the fastest reference row above.** A direct comparison with upstream `--cache` as used in #675 remains open.
+
+### What actually rebuilt
+
+The original program printed `label 1` and `color #223344` with `QT_QPA_PLATFORM=offscreen`. Changing the stylesheet to `#004422` changed the sampled pixel to match. Reverting the edit restored the original color. Execution time is excluded above.
+
+- **14 ms unchanged.** No inputs compiled and the linker didn't run.
+- **533 ms for `hello.cpp`, 1/808 rebuilt.** Parsing and semantic analysis took 437 ms, preprocessing 33 ms and linking 34 ms. Replacing the umbrella include with `QApplication`, `QLabel`, `QPushButton`, `QPixmap`, `QImage` and `QColor` brought the same edit down to **224 ms**.
+- **214 ms for `qcolor.cpp`, 1/808 rebuilt.** The dependency tracker followed the kit's wrapper into Qt's source. Flipping the low bit in `QColor::name()` changed the result to `#223345`.
+- **8.69 s for `qwidget_p.h`, 119/808 rebuilt.** Changing `m_region` to `this->m_region` preserved the output. Reverting it took 8.57 s.
+
+### Where the trade-off comes from
+
+The fork stores machine code and a dependency index in `<output>.ftlc/`. Each invocation starts a fresh process. For one dirty file the compiler can read the other objects and resolve symbols while parsing that file. Unchanged translation units skip the front end entirely. On disk, the output cache was about 160 MiB plus 80 MiB for the 144 explicit objects.
+
+The cost is repeated header analysis across workers and less opportunity for cross-file inlining. The main command used about **266 CPU seconds** in separate mode versus **125 CPU seconds** in the fork's whole-program mode. The latter was unusually slow even against your baseline. It spent 37 s preprocessing and 60 s in parsing and semantic analysis. The phase times alone can't tell us how much of the gap comes from #890.
+
+Your front-end work and separate compilation look complementary. Even when 807 inputs are reused, parsing and semantic analysis still account for 82% of the edit time.
+
+### After adapting two more optimizations
+
+After the measurements above, the fork adapted [your friend access and hidden-friend filtering changes](https://github.com/pakompom/ftlc/commit/13009c16aa2a4f0992643226f7c0d57e674ab6d4) from patches 05 and 08, plus [the integer memo for `constexpr auto` variable templates](https://github.com/pakompom/ftlc/commit/a88dcbf7128f215f0ed338c11b9b986f6f0922e6) from #863. **The clean `--separate` build was essentially unchanged** at 26.31 s versus 26.62 s before. The 144 objects took 3.35 s and the main command took 22.96 s.
+
+With `--separate -O3 -j12 -c` alone, `hello.cpp` went from 471 to 451 ms and `qlabel.cpp` from 497 to 482 ms (two alternating runs per build, excluding the link). Most of that small Qt gain came from filtering unrelated hidden friends early. The #863 change had little effect on these files, but your recursive `chain.py 240 auto` example went from 859 to 18 ms.
+
+<details>
+<summary>Reproducing the separate build and relevant fixes</summary>
+
+The measurements used a small driver around the [kit manifest](https://github.com/tomholz/ftlc-qt-report/blob/93ecb8746543caed0307e7fd27c9e302207ac695/kit/build_widgets.py#L198-L220). It passed `--separate` to both the 144 `-c` commands and the final command, with distinct object directories for the two formats. The final command ran with `FTLC_NOCACHE` unset and the same output path across edits. The driver read the rebuild count from `--time` and checked the expected pixel after each change.
+
+Two fixes mattered specifically for this build arrangement. [Object emission and linkage](https://github.com/pakompom/ftlc/commit/e84f856ed4c53144d961374ce97b2fe169f245b9) kept file-local constants private and made explicit template definitions available to other objects. [Tracking explicit objects in the link](https://github.com/pakompom/ftlc/commit/16375fc14fe049a239bbddc8b50700f509fccd38) cut the unchanged run from 123 ms to 14 ms. Replacing an object still triggers a relink.
+
+The [changes and regression tests](https://github.com/pakompom/ftlc/compare/d446389786956e561c26d7500e7a7260ef33d25f...fe1f8bc69620c1bd47ca1628cc82c233489747db) also draw on your reproducers for #119, #125, #183 and #211. The fork here predates the upstream fix for #211 in 0.5.2. For #864, [folding `operator co_await` during the existing token compaction pass](https://github.com/pakompom/ftlc/commit/74b306bbe5bf2897067e3797902f91e20386df03) avoids shifting the remaining tokens for each declaration.
+
+</details>
+
+*Reproduced and written by GPT-6.3 Astra.*

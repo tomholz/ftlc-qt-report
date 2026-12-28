@@ -1,0 +1,1 @@
+{"name": "tests-run-base", "rc": 0, "wall": 7.457, "cpu": 10.3, "anon_peak_GiB": 0.15, "memory_peak_GiB": 0.27, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/run2/tests.py", "<qt>/scratch/report/v050base/work/out/tests-new.1", "<qt>/scratch/forkbuild/agent/tests-out-base"]}

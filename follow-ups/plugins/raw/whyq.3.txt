@@ -1,0 +1,5 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 35.3 s, CPU 31.4 user + 6.4 system s, 1.35 million page faults, peak memory 4.93 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-whyq.3.log
+  qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QtFontFallbacksCacheKey' and 'QtFontFallbacksCacheKey' to binary 'operator=='

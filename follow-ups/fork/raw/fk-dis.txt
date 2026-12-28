@@ -1,0 +1,4 @@
+1 ftlc: error: --separate takes source or object inputs without instrumentation (use -c for dependencies)
+
+1 error
+

@@ -1,0 +1,62 @@
+{
+"name": "e-one-median-base.1",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 1,
+"J": 24,
+"wall": 0.1594298949930817,
+"cpu": 0.396027,
+"fail": 0,
+"procs": 1,
+"peak_sum_GiB": 0.21175384521484375,
+"sum_rss_GiB": 0.2197265625,
+"max_rss_GiB": 0.2197265625,
+"longest": 0.1592793120071292,
+"load_before": 9.212890625,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/ui/fieldvalidity.cpp",
+"rc": 0,
+"wall": 0.1592793120071292,
+"end": 0.15929229906760156,
+"cpu": 0.396027,
+"rss": 0.2197265625,
+"ph": {
+"lexed": 0.028707240941002965,
+"parsed": 0.13253832096233964,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.13255252095405012,
+"tokens freed": 0.1325569599866867,
+"lowered": 0.13575881998986006,
+"trees freed": 0.13584055996034294,
+"optimized": 0.1545790859963745
+},
+"err": []
+}
+],
+"frontend_done": 0.132551308022812,
+"sum_frontend_wall": 0.13253832096233964,
+"sum_after_frontend_wall": 0.026740991044789553,
+"written_MB": 0.428496
+}

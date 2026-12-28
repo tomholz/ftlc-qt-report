@@ -1,0 +1,7 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 77 errors, wall 66.2 s, CPU 57.1 user + 11.4 system s, 2.55 million page faults, peak memory 6.25 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-whyq.1.log
+  qtbase/src/gui/painting/qplatformbackingstore.h:80:13: error: 'operator==' is already declared in an inline namespace inside this one: this declaration is another function, and calls to it are ambiguo
+  qtbase/src/gui/painting/qplatformbackingstore.h:80:13: error: 'operator==' is already declared in an inline namespace inside this one: this declaration is another function, and calls to it are ambiguo
+  qtbase/src/gui/painting/qplatformbackingstore.h:80:13: error: 'operator==' is already declared in an inline namespace inside this one: this declaration is another function, and calls to it are ambiguo

@@ -1,0 +1,154 @@
+{
+"name": "w-base-K4.1",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "widgets",
+"mode": "S",
+"K": 4,
+"P": 5,
+"J": 4,
+"wall": 15.766251096036285,
+"cpu": 77.63009100000001,
+"fail": 0,
+"procs": 5,
+"peak_sum_GiB": 6.485599517822266,
+"sum_rss_GiB": 9.26611328125,
+"max_rss_GiB": 3.746074676513672,
+"longest": 15.763226291979663,
+"load_before": 1.880859375,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 4,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.38553670095279813,
+"end": 0.3878940719878301,
+"cpu": 0.404579,
+"rss": 0.2544822692871094,
+"ph": {
+"lexed": 0.04850470996461809,
+"parsed": 0.366538067930378,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3665571470046416,
+"tokens freed": 0.3666064420249313,
+"lowered": 0.36952193395700306,
+"trees freed": 0.36953928193543106,
+"optimized": 0.3740014259237796
+},
+"err": []
+},
+{
+"i": 0,
+"n": 107,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 10.489855636027642,
+"end": 10.489882785012014,
+"cpu": 14.276696,
+"rss": 1.5390090942382812,
+"ph": {
+"lexed": 5.574376386008225,
+"parsed": 9.157752379076555,
+"rebuilt: virtual dispatch 84 MB, function pointers": 9.157770503079519,
+"tokens freed": 9.166902813012712,
+"lowered": 9.266664179041982,
+"trees freed": 9.268957177991979,
+"optimized": 10.338412908022292
+},
+"err": []
+},
+{
+"i": 1,
+"n": 137,
+"first": "<qt>/qtbase/src/widgets/widgets/qtoolbutton.cpp",
+"rc": 0,
+"wall": 12.098584853927605,
+"end": 12.0995781699894,
+"cpu": 15.994335000000001,
+"rss": 1.5743484497070312,
+"ph": {
+"lexed": 6.253790529910475,
+"parsed": 10.701718441909179,
+"rebuilt: virtual dispatch 28 MB, function pointers": 10.701727184932679,
+"tokens freed": 10.711263709934428,
+"lowered": 10.76880911597982,
+"trees freed": 10.771128036896698,
+"optimized": 11.942367108887993
+},
+"err": [
+"UNDEF QIODevice::errorString() in QImageWriterPrivate::canWriteHelper()",
+"UNDEF QFileDevice::error() in QImageReaderPrivate::initHandler()",
+"UNDEF QLibrary::errorString() in QGuiApplicationPrivate::init()"
+]
+},
+{
+"i": 2,
+"n": 206,
+"first": "<qt>/qtbase/src/gui/kernel/qplatformtheme.cpp",
+"rc": 0,
+"wall": 14.317251043044962,
+"end": 14.318725817021914,
+"cpu": 20.245627,
+"rss": 2.1521987915039062,
+"ph": {
+"lexed": 6.911987578030676,
+"parsed": 12.282397869974375,
+"rebuilt: virtual dispatch 6 MB, function pointers": 12.282409677049145,
+"tokens freed": 12.296057110070251,
+"lowered": 12.378309287014417,
+"trees freed": 12.379707882064395,
+"optimized": 14.159082140075043
+},
+"err": [
+"UNDEF qt_error_string(int) in QFileDevicePrivate::setError(int, int)",
+"UNDEF png_error(const png_struct_def*, const char*) in qpiw_write_fn(png_struct_def*, unsigned char*, unsigned long)",
+"UNDEF png_set_error_fn(png_struct_def*, void*, void(...)*, void(...)*) in QPNGImageWriter::writeImage(const QImage&, int, const QString&, int, int)"
+]
+},
+{
+"i": 3,
+"n": 357,
+"first": "<qt>/qtbase/src/corelib/io/qloggingcategory.cpp",
+"rc": 0,
+"wall": 15.763226291979663,
+"end": 15.765147703001276,
+"cpu": 26.708854000000002,
+"rss": 3.746074676513672,
+"ph": {
+"lexed": 4.9770448580384254,
+"parsed": 12.075030056992546,
+"rebuilt: virtual dispatch 13 MB, function pointers": 12.07504223997239,
+"tokens freed": 12.093169688945636,
+"lowered": 12.219399275025353,
+"trees freed": 12.219718995969743,
+"optimized": 15.511956308037043
+},
+"err": [
+"UNDEF QIODevice::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF qErrnoWarning(int, const char*, ...) in qt_report_pthread_error(int, const char*, const char*)",
+"UNDEF QIOOperation::errorOccurred(int) in QIOOperationPrivate::setError(int)"
+]
+}
+],
+"frontend_done": 12.283872643951327,
+"sum_frontend_wall": 44.58343681588303,
+"sum_after_frontend_wall": 8.471017710049637,
+"written_MB": 72.753824
+}

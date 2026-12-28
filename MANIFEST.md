@@ -63,7 +63,10 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | **`verify`** | 32 | 46.2 kB | Running without network, comparing results, measuring; the folder layout that local scripts expect |
 | `verify/measuring/` | 5 | 3.9 kB | |
 | `verify/qtcore-tests/` | 19 | 7.2 kB | |
-| **Total** | **1253** | **28.65 MB** | |
+| **`follow-ups`** | 518 | 5.98 MB | Two later questions: the fork with separate compilation, and plugins |
+| `follow-ups/fork/` | 416 | 4.97 MB | The fork `pakompom/ftlc` on the application and the Widgets program: findings, patches, reproducer, scripts, raw output |
+| `follow-ups/plugins/` | 101 | 1.00 MB | Plugins: findings, prototypes, Qt header edits, raw output |
+| **Total** | **1771** | **34.62 MB** | |
 
 ## What was left out
 
@@ -71,5 +74,5 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 - Three dumps of allocation samples of the memory chapter (0.9, 1.6 and 5 MB).
 - The stored build commands (`w6.json`, `app-cmd.json`): they work only with our build folders. Raw logs under `final/raw/` show the commands.
 
-No file is larger than 0.4 MB. In all files `<qt>` stands for our working folder and `<home>` for the home folder.
+No file is larger than 0.5 MB. In all files `<qt>` stands for our working folder and `<home>` for the home folder.
 `blockers/raw/qtbase-working-tree.patch` changes Qt's source and falls under Qt's licences.

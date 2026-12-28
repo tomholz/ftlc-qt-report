@@ -1,0 +1,5 @@
+released 88 files, exit 0 4.5 s []
+moc built by released : same output 312 different 3 ; seconds one after the other: g++ build 20.8, ftlc build 24.9
+baseline 88 files, exit 0 4.3 s []
+moc built by baseline : same output 312 different 3 ; seconds one after the other: g++ build 19.8, ftlc build 25.1
+the 3 'different' files: both programs write nothing (No relevant classes found), checked with proto/moc_diff.py: all 315 are equal

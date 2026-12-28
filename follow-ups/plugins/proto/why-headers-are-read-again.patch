@@ -1,0 +1,80 @@
+--- a/src/front/preprocess.cpp	2026-12-28 10:45:15.083810836 -0600
++++ b/src/front/preprocess.cpp	2026-12-28 14:03:03.856429343 -0600
+@@ -4905,6 +4905,15 @@
+         return r;
+     }
+     Vec<u8> file_state;
++    void why(const char* k, u32 file, u32 line = 0) {
++        static const bool on = std::getenv("FTLC_WHY");
++        if (!on) return;
++        String nm; u32 ln = 0;
++        if (lex_options.line_map) if (const LineMapEntry* e = line_map_find(lex_options.line_map, program_files->first_line[file])) nm = String(e->file);
++        if (line) { if (const LineMapEntry* e = line_map_find(lex_options.line_map, line)) ln = line - e->first + e->orig_line, nm += " because " + String(e->file); }
++        std::fprintf(stderr, "WHY %s %s:%u open %zu\n", k, nm.c_str(), ln, open_reads.size());
++    }
++    u32 state_line = 0;
+     u8 file_state_of(u32 file) {
+         u32 id = program_files->id[file];
+         if (file_state.size() <= id) file_state.resize(program_files->id_file.size(), 0);
+@@ -4933,7 +4942,7 @@
+                 if (auto h = here.find(s[k].sym); h != here.end()) w = h->second;
+                 else if (const Macro* m = needs_expansion_check(s[k].sym) ? macros.find(s[k].sym) : nullptr)
+                     w = static_words(m->body.data(), m->body.size());
+-                if (w == 2) return 2;
++                if (w == 2) return state_line = s[k].line, 2;
+                 is_static |= w == 1;
+             }
+             if (t == Tok::KwNamespace && k + 1 < s.size() && s[k + 1].kind == Tok::LBrace) unnamed = true;
+@@ -4948,7 +4957,7 @@
+             if (t == Tok::Assign && parens == 0) init = true;
+             bool ends = t == Tok::Semi || (parens == 0 && (t == Tok::Assign || t == Tok::LBrace));
+             if (internal && ends && is_static && call && t == Tok::LBrace && !inside) *internal = true;
+-            if (ends && is_static && !is_const && !(call && t == Tok::LBrace) && (!inside || in_static)) return 2;
++            if (ends && is_static && !is_const && !(call && t == Tok::LBrace) && (!inside || in_static)) return state_line = s[k].line, 2;
+             if (t == Tok::LBrace) {
+                 bool open = !inside && ns && !call;
+                 if (!inside && !open) in_static = is_static && call;
+@@ -5099,6 +5108,7 @@
+         for (const Frame& f : frames)
+             if (program_files->id[f.file] == id) {
+                 for (usize k = open_reads.size(); k-- > 0 && read_file[open_reads[k].n] != id;) open_reads[k].kept = false;
++                why("cycle", file); why("from", cur_file);
+                 return true;
+             }
+         if (program_files->id[cur_file] == id) return true;
+@@ -5149,6 +5159,7 @@
+     u32 plain_n = 0;
+     void plain_read(u32 file) {
+         if (file_state_of(file) == 1) return;
++        why("plain", file);
+         plain_n = u32(read_file.size());
+         read_file.push_back(program_files->id[file]);
+         read_parent.push_back(open_reads.empty() ? 0 : open_reads.back().n);
+@@ -5170,6 +5181,7 @@
+             read_parent.push_back(open_reads.empty() ? 0 : open_reads.back().n),
+             read_guard_sym.push_back(g ? g : po || !bg ? ~0u : bg);
+         u32 id = program_files->id[file];
++        why(file_reads.contains(id) ? "reread" : "read", file);
+         unit_reads.insert(n);
+         if (!open_reads.empty()) read_log.push_back({read_guard_sym[n], n, 3, {}});
+         if (!open_reads.empty() && c == 0) read_nested[open_reads.back().n].push_back(n);
+@@ -5214,8 +5226,9 @@
+     }
+     void close_read() {
+         note_plain();
+-        if (usize b = open_reads.back().state_from; b < dst->size() && token_state(TokenSpan(dst->data() + b, dst->size() - b)) != 1)
+-            for (OpenRead& r : open_reads) r.kept = false;
++        if (usize b = open_reads.back().state_from; b < dst->size() && token_state(TokenSpan(dst->data() + b, dst->size() - b)) != 1) {
++            why("state", program_files->id_file[read_file[open_reads.back().n]], state_line), state_line = 0;
++            for (OpenRead& r : open_reads) r.kept = false; }
+         OpenRead r = std::move(open_reads.back());
+         open_reads.pop_back();
+         reads[r.n] = {r.log_from, u32(read_log.size())};
+@@ -5231,6 +5244,7 @@
+         // Also for a read that is not kept: the header around it may be kept (an include cycle), and depends on the same reads.
+         Vec<u32> own = own_of(r.n);
+         if (!own.empty() && read_internal(r.n)) {
++            why("internal", program_files->id_file[read_file[r.n]]);
+             r.kept = false;
+             for (OpenRead& o : open_reads) o.kept = false;
+         }

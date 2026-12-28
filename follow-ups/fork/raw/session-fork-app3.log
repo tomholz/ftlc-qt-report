@@ -1,0 +1,22 @@
+available 19760 MB load 1.67
+wa nothing-1 rc 0 wall 0.837 cpu 1.2 peak 0.82 | ftlc: 1/2146 compiled, scan 67.81 ms, compile 625.60 ms, load 0.36 ms, link 51.68 ms
+wa nothing-2 rc 0 wall 0.381 cpu 0.8 peak 0.8 | ftlc: 1/2146 compiled, scan 42.74 ms, compile 241.27 ms, load 0.22 ms, link 51.24 ms
+wa fieldvalidity_cpp-1 rc 0 wall 0.472 cpu 1.3 peak 0.65 | ftlc: 2/2146 compiled, scan 44.34 ms, compile 256.83 ms, load 18.26 ms, link 108.00 ms
+wa fieldvalidity_cpp-2 rc 0 wall 0.474 cpu 1.2 peak 0.64 | ftlc: 2/2146 compiled, scan 43.68 ms, compile 257.66 ms, load 20.56 ms, link 109.55 ms
+wa mainwindow_cpp-1 rc 0 wall 0.675 cpu 1.8 peak 0.65 | ftlc: 3/2146 compiled, scan 41.33 ms, compile 463.30 ms, load 18.99 ms, link 107.21 ms
+wa mainwindow_cpp-2 rc 0 wall 0.65 cpu 1.6 peak 0.65 | ftlc: 2/2146 compiled, scan 43.31 ms, compile 435.56 ms, load 19.43 ms, link 108.31 ms
+wa json_readers_cpp-1 rc 0 wall 4.329 cpu 7.6 peak 2.73 | ftlc: 3/2146 compiled, scan 44.58 ms, compile 4110.86 ms, load 21.66 ms, link 108.45 ms
+wa json_readers_cpp-2 rc 0 wall 4.174 cpu 7.0 peak 2.73 | ftlc: 2/2146 compiled, scan 42.41 ms, compile 3960.99 ms, load 19.55 ms, link 108.38 ms
+wa item_h-1 rc 0 wall 8.061 cpu 42.9 peak 5.16 | ftlc: 66/2146 compiled, scan 43.20 ms, compile 7853.72 ms, load 24.46 ms, link 95.60 ms
+wa item_h-2 rc 0 wall 8.106 cpu 42.0 peak 5.22 | ftlc: 66/2146 compiled, scan 43.42 ms, compile 7900.55 ms, load 23.26 ms, link 94.78 ms
+available 19507 MB load 2.51
+{"name": "app2-obj.1", "rc": 0, "wall": 4.412, "cpu": 78.2, "anon_peak_GiB": 3.16, "memory_peak_GiB": 3.29, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk2/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-fk2.1", "24"]}
+available 18569 MB load 9.16
+{"name": "app2-sep.1", "rc": 0, "wall": 20.554, "cpu": 410.9, "anon_peak_GiB": 3.77, "memory_peak_GiB": 4.5, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk2/build/ftlc"]}
+ftlc: 993/2146 compiled, scan 1.42 ms, compile 20348.77 ms, load 55.65 ms, link 96.81 ms
+available 19230 MB load 11.92
+{"name": "app2-obj.2", "rc": 0, "wall": 4.187, "cpu": 78.0, "anon_peak_GiB": 3.2, "memory_peak_GiB": 3.3, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk2/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-fk2.2", "24"]}
+available 19512 MB load 13.45
+{"name": "app2-sep.2", "rc": 0, "wall": 20.028, "cpu": 405.3, "anon_peak_GiB": 3.72, "memory_peak_GiB": 4.57, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk2/build/ftlc"]}
+ftlc: 993/2146 compiled, scan 1.43 ms, compile 19831.16 ms, load 55.82 ms, link 97.00 ms
+SESSION DONE

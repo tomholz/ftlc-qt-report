@@ -1,0 +1,1 @@
+{"name": "dup", "rc": 0, "wall": 20.43, "cpu": 467.3, "anon_peak_GiB": 7.97, "memory_peak_GiB": 8.11, "oom_kill": "0", "cmd": ["env", "FTLC_DUPNAMES=1", "python3", "<qt>/scratch/forkbuild/agent/app_scan_err.py", "<qt>/scratch/forkbuild/agent/fk3/build/ftlc", "24"]}

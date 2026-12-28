@@ -1,0 +1,70 @@
+   0x17a6e20 <compareThreeWay(QDateTime~k&,QDateTime~k&)>:	sub    $0x28,%rsp
+   0x17a6e24 <compareThreeWay(QDateTime~k&,QDateTime~k&)+4>:	mov    %fs:0x28,%r11
+   0x17a6e2d <compareThreeWay(QDateTime~k&,QDateTime~k&)+13>:	mov    %r11,0x18(%rsp)
+   0x17a6e32 <compareThreeWay(QDateTime~k&,QDateTime~k&)+18>:	mov    (%rdi),%r8
+   0x17a6e35 <compareThreeWay(QDateTime~k&,QDateTime~k&)+21>:	test   $0x1,%r8b
+   0x17a6e39 <compareThreeWay(QDateTime~k&,QDateTime~k&)+25>:	jne    0x17a6e41 <compareThreeWay(QDateTime~k&,QDateTime~k&)+33>
+   0x17a6e3b <compareThreeWay(QDateTime~k&,QDateTime~k&)+27>:	mov    0x4(%r8),%r9d
+   0x17a6e3f <compareThreeWay(QDateTime~k&,QDateTime~k&)+31>:	jmp    0x17a6e45 <compareThreeWay(QDateTime~k&,QDateTime~k&)+37>
+   0x17a6e41 <compareThreeWay(QDateTime~k&,QDateTime~k&)+33>:	movzbl %r8b,%r9d
+   0x17a6e45 <compareThreeWay(QDateTime~k&,QDateTime~k&)+37>:	and    $0x8,%r9d
+   0x17a6e49 <compareThreeWay(QDateTime~k&,QDateTime~k&)+41>:	cmp    $0x8,%r9d
+   0x17a6e4d <compareThreeWay(QDateTime~k&,QDateTime~k&)+45>:	jne    0x17a6ff4 <compareThreeWay(QDateTime~k&,QDateTime~k&)+468>
+   0x17a6e53 <compareThreeWay(QDateTime~k&,QDateTime~k&)+51>:	mov    (%rsi),%r9
+   0x17a6e56 <compareThreeWay(QDateTime~k&,QDateTime~k&)+54>:	test   $0x1,%r9b
+   0x17a6e5a <compareThreeWay(QDateTime~k&,QDateTime~k&)+58>:	jne    0x17a6e62 <compareThreeWay(QDateTime~k&,QDateTime~k&)+66>
+   0x17a6e5c <compareThreeWay(QDateTime~k&,QDateTime~k&)+60>:	mov    0x4(%r9),%r10d
+   0x17a6e60 <compareThreeWay(QDateTime~k&,QDateTime~k&)+64>:	jmp    0x17a6e66 <compareThreeWay(QDateTime~k&,QDateTime~k&)+70>
+   0x17a6e62 <compareThreeWay(QDateTime~k&,QDateTime~k&)+66>:	movzbl %r9b,%r10d
+   0x17a6e66 <compareThreeWay(QDateTime~k&,QDateTime~k&)+70>:	and    $0x8,%r10d
+   0x17a6e6a <compareThreeWay(QDateTime~k&,QDateTime~k&)+74>:	cmp    $0x8,%r10d
+   0x17a6e6e <compareThreeWay(QDateTime~k&,QDateTime~k&)+78>:	jne    0x17a7039 <compareThreeWay(QDateTime~k&,QDateTime~k&)+537>
+   0x17a6e74 <compareThreeWay(QDateTime~k&,QDateTime~k&)+84>:	test   $0x1,%r8b
+   0x17a6e78 <compareThreeWay(QDateTime~k&,QDateTime~k&)+88>:	jne    0x17a6e80 <compareThreeWay(QDateTime~k&,QDateTime~k&)+96>
+   0x17a6e7a <compareThreeWay(QDateTime~k&,QDateTime~k&)+90>:	mov    0x8(%r8),%r10
+   0x17a6e7e <compareThreeWay(QDateTime~k&,QDateTime~k&)+94>:	jmp    0x17a6e87 <compareThreeWay(QDateTime~k&,QDateTime~k&)+103>
+   0x17a6e80 <compareThreeWay(QDateTime~k&,QDateTime~k&)+96>:	mov    %r8,%r10
+   0x17a6e83 <compareThreeWay(QDateTime~k&,QDateTime~k&)+99>:	sar    $0x8,%r10
+   0x17a6e87 <compareThreeWay(QDateTime~k&,QDateTime~k&)+103>:	test   $0x1,%r9b
+   0x17a6e8b <compareThreeWay(QDateTime~k&,QDateTime~k&)+107>:	jne    0x17a6e93 <compareThreeWay(QDateTime~k&,QDateTime~k&)+115>
+   0x17a6e8d <compareThreeWay(QDateTime~k&,QDateTime~k&)+109>:	mov    0x8(%r9),%rcx
+   0x17a6e91 <compareThreeWay(QDateTime~k&,QDateTime~k&)+113>:	jmp    0x17a6e9a <compareThreeWay(QDateTime~k&,QDateTime~k&)+122>
+   0x17a6e93 <compareThreeWay(QDateTime~k&,QDateTime~k&)+115>:	mov    %r9,%rcx
+   0x17a6e96 <compareThreeWay(QDateTime~k&,QDateTime~k&)+118>:	sar    $0x8,%rcx
+   0x17a6e9a <compareThreeWay(QDateTime~k&,QDateTime~k&)+122>:	test   $0x1,%r8b
+   0x17a6e9e <compareThreeWay(QDateTime~k&,QDateTime~k&)+126>:	jne    0x17a6ea6 <compareThreeWay(QDateTime~k&,QDateTime~k&)+134>
+   0x17a6ea0 <compareThreeWay(QDateTime~k&,QDateTime~k&)+128>:	mov    0x4(%r8),%edx
+   0x17a6ea4 <compareThreeWay(QDateTime~k&,QDateTime~k&)+132>:	jmp    0x17a6eaa <compareThreeWay(QDateTime~k&,QDateTime~k&)+138>
+   0x17a6ea6 <compareThreeWay(QDateTime~k&,QDateTime~k&)+134>:	movzbl %r8b,%edx
+   0x17a6eaa <compareThreeWay(QDateTime~k&,QDateTime~k&)+138>:	test   $0x1,%r9b
+   0x17a6eae <compareThreeWay(QDateTime~k&,QDateTime~k&)+142>:	jne    0x17a6eb6 <compareThreeWay(QDateTime~k&,QDateTime~k&)+150>
+   0x17a6eb0 <compareThreeWay(QDateTime~k&,QDateTime~k&)+144>:	mov    0x4(%r9),%eax
+   0x17a6eb4 <compareThreeWay(QDateTime~k&,QDateTime~k&)+148>:	jmp    0x17a6eba <compareThreeWay(QDateTime~k&,QDateTime~k&)+154>
+   0x17a6eb6 <compareThreeWay(QDateTime~k&,QDateTime~k&)+150>:	movzbl %r9b,%eax
+   0x17a6eba <compareThreeWay(QDateTime~k&,QDateTime~k&)+154>:	cmp    %eax,%edx
+   0x17a6ebc <compareThreeWay(QDateTime~k&,QDateTime~k&)+156>:	jne    0x17a6ee4 <compareThreeWay(QDateTime~k&,QDateTime~k&)+196>
+   0x17a6ebe <compareThreeWay(QDateTime~k&,QDateTime~k&)+158>:	and    $0x30,%edx
+   0x17a6ec1 <compareThreeWay(QDateTime~k&,QDateTime~k&)+161>:	shr    $0x4,%edx
+   0x17a6ec4 <compareThreeWay(QDateTime~k&,QDateTime~k&)+164>:	cmp    $0x2,%edx
+   0x17a6ec7 <compareThreeWay(QDateTime~k&,QDateTime~k&)+167>:	jb     0x17a6fa7 <compareThreeWay(QDateTime~k&,QDateTime~k&)+391>
+   0x17a6ecd <compareThreeWay(QDateTime~k&,QDateTime~k&)+173>:	cmp    $0x4,%edx
+   0x17a6ed0 <compareThreeWay(QDateTime~k&,QDateTime~k&)+176>:	jae    0x17a7059 <compareThreeWay(QDateTime~k&,QDateTime~k&)+569>
+   0x17a6ed6 <compareThreeWay(QDateTime~k&,QDateTime~k&)+182>:	mov    0x10(%r9),%r9d
+   0x17a6eda <compareThreeWay(QDateTime~k&,QDateTime~k&)+186>:	cmp    0x10(%r8),%r9d
+   0x17a6ede <compareThreeWay(QDateTime~k&,QDateTime~k&)+190>:	je     0x17a6fa7 <compareThreeWay(QDateTime~k&,QDateTime~k&)+391>
+   0x17a6ee4 <compareThreeWay(QDateTime~k&,QDateTime~k&)+196>:	mov    %r10,%r8
+   0x17a6ee7 <compareThreeWay(QDateTime~k&,QDateTime~k&)+199>:	sub    %rcx,%r8
+   0x17a6eea <compareThreeWay(QDateTime~k&,QDateTime~k&)+202>:	jo     0x17a6fa7 <compareThreeWay(QDateTime~k&,QDateTime~k&)+391>
+   0x17a6ef0 <compareThreeWay(QDateTime~k&,QDateTime~k&)+208>:	mov    %r8,%r9
+   0x17a6ef3 <compareThreeWay(QDateTime~k&,QDateTime~k&)+211>:	neg    %r9
+   0x17a6ef6 <compareThreeWay(QDateTime~k&,QDateTime~k&)+214>:	cmovle %r8,%r9
+   0x17a6efa <compareThreeWay(QDateTime~k&,QDateTime~k&)+218>:	cmp    $0x6ddd000,%r9
+   0x17a6f01 <compareThreeWay(QDateTime~k&,QDateTime~k&)+225>:	ja     0x17a6fa7 <compareThreeWay(QDateTime~k&,QDateTime~k&)+391>
+   0x17a6f07 <compareThreeWay(QDateTime~k&,QDateTime~k&)+231>:	mov    %rdi,0x8(%rsp)
+   0x17a6f0c <compareThreeWay(QDateTime~k&,QDateTime~k&)+236>:	mov    %rsi,%rdi
+   0x17a6f0f <compareThreeWay(QDateTime~k&,QDateTime~k&)+239>:	call   0x1f2c9d0 <QDateTime::toMSecsSinceEpoch()K>
+   0x17a6f14 <compareThreeWay(QDateTime~k&,QDateTime~k&)+244>:	mov    0x8(%rsp),%rdi
+   0x17a6f19 <compareThreeWay(QDateTime~k&,QDateTime~k&)+249>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x17a6f22 <compareThreeWay(QDateTime~k&,QDateTime~k&)+258>:	jne    0x17a6f8c <compareThreeWay(QDateTime~k&,QDateTime~k&)+364>
+   0x17a6f24 <compareThreeWay(QDateTime~k&,QDateTime~k&)+260>:	mov    %rax,(%rsp)
+   0x17a6f28 <compareThreeWay(QDateTime~k&,QDateTime~k&)+264>:	call   0x1f2c9d0 <QDateTime::toMSecsSinceEpoch()K>

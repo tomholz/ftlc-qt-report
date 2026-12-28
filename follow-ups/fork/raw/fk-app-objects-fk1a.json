@@ -1,0 +1,1 @@
+{"name": "app-objects-fk1a", "rc": 0, "wall": 4.341, "cpu": 78.6, "anon_peak_GiB": 3.27, "memory_peak_GiB": 3.36, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs1", "24"]}

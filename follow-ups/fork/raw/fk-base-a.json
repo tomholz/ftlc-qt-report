@@ -1,0 +1,1 @@
+{"name": "base-a", "rc": 0, "wall": 55.124, "cpu": 79.6, "anon_peak_GiB": 6.51, "memory_peak_GiB": 7.89, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/kit/build_widgets.py", "--qtbase", "<qt>/scratch/report/kit/work/fresh/qtbase", "--work", "<qt>/scratch/forkbuild/agent/w"]}

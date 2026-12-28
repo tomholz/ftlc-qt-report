@@ -1,0 +1,143 @@
+{
+"name": "try",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "widgets",
+"mode": "S",
+"K": 0,
+"P": 4,
+"J": 1,
+"wall": 0.40828293398953974,
+"cpu": 1.3797519999999999,
+"fail": 0,
+"procs": 5,
+"peak_sum_GiB": 0.5820999145507812,
+"sum_rss_GiB": 0.7796745300292969,
+"max_rss_GiB": 0.22533798217773438,
+"longest": 0.40657095902133733,
+"load_before": 0.09814453125,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 3,
+"n": 1,
+"first": "<qt>/qtbase/src/plugins/platforms/offscreen/main.cpp",
+"rc": 0,
+"wall": 0.21576716902200133,
+"end": 0.2171228399965912,
+"cpu": 0.21332,
+"rss": 0.1285858154296875,
+"ph": {
+"lexed": 0.024784118053503335,
+"parsed": 0.12055408803280443,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.12057189596816897,
+"tokens freed": 0.1205742129823193,
+"lowered": 0.12576713401358575,
+"trees freed": 0.12580683699343354,
+"optimized": 0.20918145298492163
+},
+"err": []
+},
+{
+"i": 4,
+"n": 1,
+"first": "<qt>/scratch/onecmd-cache/a8cca3de60ec/src/3rdparty/libpng/CMakeFiles/BundledLibpng.dir/pngwio.c.o",
+"rc": 0,
+"wall": 0.019929729984141886,
+"end": 0.23751822498161346,
+"cpu": 0.019374,
+"rss": 0.027965545654296875,
+"ph": {
+"lexed": 0.010070692980661988,
+"parsed": 0.011853242991492152,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.011859252001158893,
+"tokens freed": 0.011863920954056084,
+"lowered": 0.012283902033232152,
+"trees freed": 0.012286687968298793,
+"optimized": 0.0175495189614594
+},
+"err": [
+"UNDEF png_error(png_struct_def*, char*) in png_write_data(png_struct_def*, unsigned char*, unsigned long)"
+]
+},
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.3466135279741138,
+"end": 0.3466520629590377,
+"cpu": 0.344802,
+"rss": 0.22533798217773438,
+"ph": {
+"lexed": 0.042710150009952486,
+"parsed": 0.3349556219764054,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.33496506698429585,
+"tokens freed": 0.3349687890149653,
+"lowered": 0.3358195200562477,
+"trees freed": 0.3358276670332998,
+"optimized": 0.3397745479596779
+},
+"err": []
+},
+{
+"i": 1,
+"n": 1,
+"first": "<qt>/qtbase/src/widgets/widgets/qpushbutton.cpp",
+"rc": 0,
+"wall": 0.3995819560950622,
+"end": 0.4000613320386037,
+"cpu": 0.39777599999999996,
+"rss": 0.21625137329101562,
+"ph": {
+"lexed": 0.03476656205020845,
+"parsed": 0.2741979400161654,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.27421996206976473,
+"tokens freed": 0.2742304829880595,
+"lowered": 0.28130361600778997,
+"trees freed": 0.2814362350618467,
+"optimized": 0.3937717709923163
+},
+"err": []
+},
+{
+"i": 2,
+"n": 1,
+"first": "<qt>/qtbase/src/corelib/text/qstring.cpp",
+"rc": 0,
+"wall": 0.40657095902133733,
+"end": 0.40763320098631084,
+"cpu": 0.40448,
+"rss": 0.1815338134765625,
+"ph": {
+"lexed": 0.027899428037926555,
+"parsed": 0.1449080960592255,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.1449176190653816,
+"tokens freed": 0.14491936704143882,
+"lowered": 0.1527717150747776,
+"trees freed": 0.15280002902727574,
+"optimized": 0.40023277106229216
+},
+"err": []
+}
+],
+"frontend_done": 0.3349941569613293,
+"sum_frontend_wall": 0.8864689890760928,
+"sum_after_frontend_wall": 0.5019943530205637
+}

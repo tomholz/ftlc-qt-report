@@ -1,0 +1,12 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.2 s
+  parse + sema             7.6 s
+  lower to IR              0.3 s
+  optimize + codegen       2.9 s
+  write object             0.1 s
+  total                   12.2 s
+exit code 0, 0 errors, wall 12.6 s, CPU 22.4 user + 3.8 system s, 0.67 million page faults, peak memory 3.77 GiB
+full output: <qt>/scratch/report/plugins/w/widgets-cmp-l4-w.2.log
+program: <qt>/scratch/report/plugins/w/widgets-cmp-l4-w.2, 31978752 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

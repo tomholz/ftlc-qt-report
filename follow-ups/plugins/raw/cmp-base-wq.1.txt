@@ -1,0 +1,5 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 0.2 s, CPU 0.0 user + 0.0 system s, 0.00 million page faults, peak memory 0.05 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-base-wq.1.log
+  ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/src/hb-config.hh' changed after 'objects-2f299ef65883/3rdparty_harfbuzz-ng_hb-dummy.cc.o' was compiled: compile it again

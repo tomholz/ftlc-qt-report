@@ -1,0 +1,5 @@
+header                               0.04 s      42 MB  program exit 0  plugin calls 0
+header-with-static                   1.69 s    1137 MB  program exit 0  plugin calls 0
+import-in-each-file                  2.55 s    1688 MB  program exit 0  plugin calls 1
+import-in-header                     0.03 s      67 MB  program exit 0  plugin calls 1
+import-in-header-with-static         0.05 s      61 MB  program exit 0  plugin calls 1

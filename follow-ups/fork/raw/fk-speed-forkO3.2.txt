@@ -1,0 +1,7 @@
+183 of 189 programs ok, 3402 checks passed
+tst_ratelimitmanager 9 Totals: 37 passed, 9 failed, 0 skipped, 0 blacklisted, 3013ms
+tst_ratelimitpolicy 9 Totals: 26 passed, 9 failed, 0 skipped, 0 blacklisted, 5ms
+tst_workerparse 1 Totals: 12 passed, 1 failed, 0 skipped, 0 blacklisted, 18ms
+tst_workerupdate 1 Totals: 131 passed, 1 failed, 0 skipped, 0 blacklisted, 7072ms
+tst_applogin.poe2LoginShowsItsCharacters 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 81ms
+tst_applogin.loginWithAnExpiredAccessTokenLogsIn 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 2213ms

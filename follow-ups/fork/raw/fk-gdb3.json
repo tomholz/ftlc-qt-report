@@ -1,0 +1,1 @@
+{"name": "gdb3", "rc": 0, "wall": 0.119, "cpu": 0.1, "anon_peak_GiB": 0.04, "memory_peak_GiB": 0.05, "oom_kill": "0", "cmd": ["gdb", "-batch", "-x", "<qt>/scratch/forkbuild/agent/g3.gdb", "<qt>/scratch/forkbuild/agent/app/acq_tests5"]}

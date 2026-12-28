@@ -1,0 +1,6 @@
+available 19435 MB load 4.87
+a-base-one.1 WALL 144.12 s CPU 165.73 sys 50.76 PEAK 16332636 KB minflt 9324245 majflt 11 39.9 91.0 9.8 
+available 19764 MB load 10.80
+a-l4-one.1 WALL 35.87 s CPU 61.74 sys 26.36 PEAK 10197720 KB minflt 4310327 majflt 0 6.8 20.2 6.0 
+available 19571 MB load 7.66
+{"name": "a-l4-K4.1", "row": "l4", "workload": "app", "mode": "S", "K": 4, "P": 5, "J": 4, "wall": 23.44, "cpu": 87.42, "fail": 0, "procs": 5, "peak_sum_GiB": 7.25, "sum_rss_GiB": 13.34, "max_rss_GiB": 7.25, "longest": 23.43, "load_before": 7.66, "oom": ["low", "0", "high", "0", "max", "0", "oom", "0", "oom_kill", "0", "oom_group_kill", "0", "sock_throttled", "0"], "frontend_done": 14.19, "sum_frontend_wall": 27.99, "sum_after_frontend_wall": 16.95, "written_MB": 170.57}

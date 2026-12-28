@@ -1,0 +1,49 @@
+141 of 189 programs ok, 1928 checks passed
+tst_corpusaudit -11 no totals
+tst_effectiveprice -11 no totals
+tst_item -11 no totals
+tst_itemlegacy -11 no totals
+tst_legacybuyoutimporter -11 no totals
+tst_itemdetailspanel -11 no totals
+tst_itemtooltiptext -11 no totals
+tst_mainwindow -11 no totals
+tst_payloads -11 no totals
+tst_poeapiclient -11 no totals
+tst_realm -11 no totals
+tst_search -11 no totals
+tst_shop -11 no totals
+tst_golden -11 no totals
+tst_filters -11 no totals
+tst_reconcile -11 no totals
+tst_userstoremigration -11 no totals
+tst_workerparse -11 no totals
+tst_workerupdate -11 no totals
+tst_wiretypes -11 no totals
+tst_applogin.poe2AsksForItsLeaguesOnceSignedIn -11 no totals
+tst_applogin.poe2AnswerIsKeptWhileAnotherRealmIsChosen -11 no totals
+tst_applogin.poe2LeaguesAreThoseOfTheAccountSignedIn -11 no totals
+tst_applogin.poe2ListWithoutALeagueIsKept -11 no totals
+tst_applogin.poe2ListThatFailsIsAskedAgainAfterAWait -11 no totals
+tst_applogin.poe2ListRefusedForTheTokenIsAskedAgain -11 no totals
+tst_applogin.poe2ListTooSoonWaitsAsToldBeforeAskingAgain -11 no totals
+tst_applogin.poe2WaitOutlastsARestart -11 no totals
+tst_applogin.savedPoe2LeagueIsChosenOnlyWhileItIsListed -11 no totals
+tst_applogin.leavingPoe2OnceSignedInGetsTheLeagueList -11 no totals
+tst_applogin.poe2LoginShowsItsCharacters -11 no totals
+tst_appexpansion.tabsOpenedWithExpandAllReturnAfterAFilter 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 151ms
+tst_appexpansion.tabsOpenedOneByOneReturnAfterAFilter 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 148ms
+tst_appexpansion.changesUnderAFilterStayWithTheFilter 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 153ms
+tst_appexpansion.openedTabsReturnAfterByItem 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 150ms
+tst_appsmoke.startsWithCachedItems 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 128ms
+tst_appsmoke.aPathOfExile2SessionHasItsOwnGameData -11 no totals
+tst_appsmoke.refreshCheckedKeepsTheView 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 154ms
+tst_appsmoke.typedPriceIsSavedOnEnter 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 154ms
+tst_appsmoke.pricedFilterFollowsPrices 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 157ms
+tst_appsmoke.manualShopUpdatePostsTheUsersPrices 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 157ms
+tst_appsmoke.aSessionWithoutStashesOffersCharactersOnly -11 no totals
+tst_appsmoke.poe2CaptureAsksForTheCharactersAndNothingElse -11 no totals
+tst_appsmoke.poe2CaptureAsksNothingAfterARefusal -11 no totals
+tst_appsmoke.poe2CaptureAsksForNoCharacterOfAListThatLeavesOneUnnamed -11 no totals
+tst_appsmoke.poe2CaptureIsNotCompleteWithoutEveryReplyOnRecord -11 no totals
+tst_appsmoke.movedItemIsShownOnceWhereItWent 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 151ms
+tst_appsmoke.movedItemIsShownOnceAtTheNextStart 1 Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 157ms

@@ -1,0 +1,1 @@
+{"name": "off", "rc": 0, "wall": 8.028, "cpu": 0.2, "anon_peak_GiB": 0.01, "memory_peak_GiB": 0.14, "oom_kill": "0", "cmd": ["bash", "<qt>/scratch/forkbuild/agent/off.sh", "<qt>/scratch/report/v050base/work/out/app-new.1"]}

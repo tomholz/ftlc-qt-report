@@ -1,0 +1,14 @@
+qnumeric_p: exit code 0, 0 errors, wall 12.0 s, CPU 22.0 user + 4.3 system s, 0.68 million page faults, peak memory 3.79 GiB
+qnumeric_p: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+qloggingcategory: exit code 0, 0 errors, wall 11.9 s, CPU 22.0 user + 3.8 system s, 0.70 million page faults, peak memory 3.78 GiB
+qloggingcategory: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+qobject_impl: exit code 0, 0 errors, wall 11.7 s, CPU 22.0 user + 3.8 system s, 0.70 million page faults, peak memory 3.77 GiB
+qobject_impl: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+qplugin_p: exit code 1, 3 errors, wall 7.9 s, CPU 7.6 user + 1.0 system s, 0.30 million page faults, peak memory 3.10 GiB
+qplugin_p:   qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QtFontFallbacksCacheKey' and 'QtFontFallbacksCacheKey' to binary 'operator=='
+qplugin_p:   qtbase/src/corelib/serialization/qjsoncbor.cpp:52:18: error: no match for 'operator==' (operand types are 'QCborTag' and 'QCborKnownTags')
+qplugin_p:   qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QFontEngine::FaceId' and 'QFontEngine::FaceId' to binary 'operator=='
+qlocking_p: exit code 0, 0 errors, wall 12.1 s, CPU 22.4 user + 4.2 system s, 0.69 million page faults, peak memory 3.80 GiB
+qlocking_p: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+qrawfont_p: exit code 0, 0 errors, wall 11.8 s, CPU 22.1 user + 4.1 system s, 0.70 million page faults, peak memory 3.78 GiB
+qrawfont_p: it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

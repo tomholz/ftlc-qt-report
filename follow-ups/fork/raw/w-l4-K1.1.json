@@ -1,0 +1,82 @@
+{
+"name": "w-l4-K1.1",
+"row": "l4",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "widgets",
+"mode": "S",
+"K": 1,
+"P": 2,
+"J": 12,
+"wall": 15.371364224003628,
+"cpu": 49.973259999999996,
+"fail": 0,
+"procs": 2,
+"peak_sum_GiB": 6.414222717285156,
+"sum_rss_GiB": 6.690895080566406,
+"max_rss_GiB": 6.4241485595703125,
+"longest": 15.371101225027815,
+"load_before": 1.9189453125,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 1,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.3291731089120731,
+"end": 0.3296922389417887,
+"cpu": 0.383009,
+"rss": 0.26674652099609375,
+"ph": {
+"lexed": 0.049191336962394416,
+"parsed": 0.30947703996207565,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.30949342995882034,
+"tokens freed": 0.30949995398987085,
+"lowered": 0.3159375009126961,
+"trees freed": 0.31595960597041994,
+"optimized": 0.3217677619541064
+},
+"err": []
+},
+{
+"i": 0,
+"n": 807,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 15.371101225027815,
+"end": 15.371114292996936,
+"cpu": 49.590250999999995,
+"rss": 6.4241485595703125,
+"ph": {
+"lexed": 1.2691890699788928,
+"parsed": 10.683953811065294,
+"rebuilt: virtual dispatch 41 MB, function pointers": 10.683965048054233,
+"tokens freed": 10.684491454041563,
+"lowered": 11.124094911967404,
+"trees freed": 11.12411764904391,
+"optimized": 14.677177694975398
+},
+"err": []
+}
+],
+"frontend_done": 10.683966879034415,
+"sum_frontend_wall": 10.99343085102737,
+"sum_after_frontend_wall": 4.706843482912518,
+"written_MB": 75.7368
+}

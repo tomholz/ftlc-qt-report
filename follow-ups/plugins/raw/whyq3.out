@@ -1,0 +1,82 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 35.3 s, CPU 31.4 user + 6.4 system s, 1.35 million page faults, peak memory 4.93 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-whyq.3.log
+  qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QtFontFallbacksCacheKey' and 'QtFontFallbacksCacheKey' to binary 'operator=='
+read: 1292 times, 1259 files
+reread: 3355 times, 661 files
+    329 :0
+    93 qtbase/src/corelib/text/qstring.h:0
+    74 qtbase/src/corelib/tools/qlist.h:0
+    62 qtbase/src/3rdparty/harfbuzz-ng/config.h:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-config.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-limits.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-meta.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-mutex.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-atomic.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-null.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-algs.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-iter.hh:0
+    61 qtbase/src/3rdparty/harfbuzz-ng/src/hb-debug.hh:0
+state: 384 times, 20 files
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-meta.hh:89
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-debug.hh:86
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-object.hh:275
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb.hh:89
+    41 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-layout.hh:346
+    28 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Layout/Common/Coverage.hh:42
+    24 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh:346
+    11 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/Common.hh:30
+    11 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/Common.hh:13
+    5 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/GPOS.hh:30
+    3 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh:42
+    1 qtbase/src/widgets/../testlib/3rdparty/valgrind/valgrind_p.h:7287
+    1 qtbase/src/corelib/tools/../../3rdparty/md5/md5.h:41
+    1 qtbase/src/corelib/tools/../../3rdparty/md4/md4.h:25
+plain: 323 times, 323 files
+    1 build/src/widgets/Widgets_autogen/2NRMJ5X7RK/moc_qcolorwell_p.cpp:0
+    1 build/src/widgets/Widgets_autogen/7GB2EGQPHR/moc_qrhiwidget.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qapplication.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qboxlayout.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qgesture.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qgesturemanager_p.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qgridlayout.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qlayout.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qsizepolicy.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qstackedlayout.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qwidget.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qwidget_p.cpp:0
+    1 build/src/widgets/Widgets_autogen/include/qwidgetrepaintmanager.moc:0
+    1 build/src/widgets/Widgets_autogen/include/moc_qwidgetrepaintmanager_p.cpp:0
+internal: 836 times, 51 files
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-atomic.hh:0
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-null.hh:0
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-algs.hh:0
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-iter.hh:0
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-debug.hh:0
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb-object.hh:0
+    63 qtbase/src/3rdparty/harfbuzz-ng/src/hb.hh:0
+    56 qtbase/src/3rdparty/harfbuzz-ng/src/hb-machinery.hh:0
+    41 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-layout.hh:0
+    28 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Layout/Common/Coverage.hh:0
+    28 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh:0
+    17 qtbase/src/3rdparty/harfbuzz-ng/src/hb-paint.hh:0
+    14 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper.hh:0
+    12 qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-os2-unicode-ranges.hh:0
+cycle: 792 times, 22 files
+    682 qtbase/src/3rdparty/harfbuzz-ng/src/hb.hh:0
+    45 qtbase/src/corelib/text/qstringlist.h:0
+    44 build/include/QtCore/qstringlist.h:0
+    2 qtbase/src/corelib/text/qstringbuilder.h:0
+    2 qtbase/src/3rdparty/harfbuzz-ng/src/hb.h:0
+    1 qtbase/src/3rdparty/harfbuzz-ng/include/harfbuzz/../../src/hb-draw.h:0
+    1 qtbase/src/3rdparty/harfbuzz-ng/include/harfbuzz/../../src/hb-style.h:0
+    1 build/include/QtCore/qbytearraylist.h:0
+    1 qtbase/src/corelib/text/qbytearraylist.h:0
+    1 build/include/QtCore/qtyperevision.h:0
+    1 qtbase/src/corelib/tools/qtyperevision.h:0
+    1 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/../../../hb-limits.hh:0
+    1 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/../../../hb-meta.hh:0
+    1 qtbase/src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/../../../hb-mutex.hh:0
+<qt>/scratch/report/plugins/wq/qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: invalid operands 'QtFontFallbacksCacheKey' and 'QtFontFallbacksCacheKey' to binary 'operator=='

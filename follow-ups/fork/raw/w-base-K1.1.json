@@ -1,0 +1,82 @@
+{
+"name": "w-base-K1.1",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "widgets",
+"mode": "S",
+"K": 1,
+"P": 2,
+"J": 12,
+"wall": 57.33768847899046,
+"cpu": 95.02460900000001,
+"fail": 0,
+"procs": 2,
+"peak_sum_GiB": 8.862957000732422,
+"sum_rss_GiB": 9.139678955078125,
+"max_rss_GiB": 8.870769500732422,
+"longest": 57.337042449973524,
+"load_before": 3.14794921875,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 1,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.33238864701706916,
+"end": 0.3337569769937545,
+"cpu": 0.37130199999999997,
+"rss": 0.2689094543457031,
+"ph": {
+"lexed": 0.03908947797026485,
+"parsed": 0.3163578569656238,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.31636941607575864,
+"tokens freed": 0.31637144600972533,
+"lowered": 0.31764020200353116,
+"trees freed": 0.31768420606385916,
+"optimized": 0.32202577707357705
+},
+"err": []
+},
+{
+"i": 0,
+"n": 807,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 57.337042449973524,
+"end": 57.33709550695494,
+"cpu": 94.65330700000001,
+"rss": 8.870769500732422,
+"ph": {
+"lexed": 21.08922021102626,
+"parsed": 52.14456833200529,
+"rebuilt: virtual dispatch 365 MB, function pointers": 52.14457702997606,
+"tokens freed": 52.175846116035245,
+"lowered": 52.56522606802173,
+"trees freed": 52.56524592905771,
+"optimized": 56.13390190701466
+},
+"err": []
+}
+],
+"frontend_done": 52.14462138898671,
+"sum_frontend_wall": 52.460926188970916,
+"sum_after_frontend_wall": 5.208504908019677,
+"written_MB": 76.313976
+}

@@ -1,0 +1,1 @@
+{"name": "speed-fork4.1", "rc": 0, "wall": 7.252, "cpu": 10.2, "anon_peak_GiB": 0.14, "memory_peak_GiB": 0.16, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/run2/tests.py", "<qt>/scratch/forkbuild/agent/app/acq_tests6", "<qt>/scratch/forkbuild/agent/speed-fork4.1"]}

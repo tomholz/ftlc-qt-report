@@ -1,0 +1,18 @@
+<qt>/app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+ 33 │    static_assert(glz::name_v<int64_t> == glz::name_v<long long>);
+    │                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+<qt>/app-libs/glaze/include/glaze/api/type_support.hpp:42:18: error: static assertion failed
+ 42 │    static_assert(glz::name_v<uint64_t> == glz::name_v<unsigned long long>);
+    │                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+2 errors
+<qt>/app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+ 33 │    static_assert(glz::name_v<int64_t> == glz::name_v<long long>);
+    │                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+<qt>/app-libs/glaze/include/glaze/api/type_support.hpp:42:18: error: static assertion failed
+ 42 │    static_assert(glz::name_v<uint64_t> == glz::name_v<unsigned long long>);
+    │                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+2 errors

@@ -1,0 +1,1 @@
+{"name": "gdb1", "rc": 0, "wall": 2.814, "cpu": 3.0, "anon_peak_GiB": 0.28, "memory_peak_GiB": 0.3, "oom_kill": "0", "cmd": ["env", "QT_QPA_PLATFORM=offscreen", "QT_QPA_FONTDIR=/usr/share/fonts/google-noto", "XDG_RUNTIME_DIR=<qt>/scratch/forkbuild/agent/g", "HOME=<qt>/scratch/forkbuild/agent/g", "timeout"]}

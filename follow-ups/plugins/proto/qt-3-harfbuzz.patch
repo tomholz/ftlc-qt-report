@@ -1,0 +1,4215 @@
+--- a/src/3rdparty/harfbuzz-ng/src/graph/graph-result.hh
++++ b/src/3rdparty/harfbuzz-ng/src/graph/graph-result.hh
+@@ -43,7 +43,7 @@
+   UNKNOWN,
+ };
+ 
+-static inline const char* to_string(graph_error_t e) {
++inline const char* to_string(graph_error_t e) {
+   switch (e) {
+     case ALLOCATION_FAILURE: return "Memory Allocation Failed";
+     case LIMIT_EXCEEDED: return "Limit Exceeded";
+--- a/src/3rdparty/harfbuzz-ng/src/hb-aat-layout.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-aat-layout.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_AAT_LAYOUT_HH
+ #define HB_AAT_LAYOUT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shape.hh"
+ #include "hb-aat-ltag-table.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-aat-layout-kerx-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-aat-layout-kerx-table.hh
+@@ -44,7 +44,7 @@
+ using namespace OT;
+ 
+ 
+-static inline int
++inline int
+ kerxTupleKern (int value,
+ 	       unsigned int tupleCount,
+ 	       const void *base,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-aat-map.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-aat-map.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_AAT_MAP_HH
+ #define HB_AAT_MAP_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ struct hb_aat_map_t
+--- a/src/3rdparty/harfbuzz-ng/src/hb-algs.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-algs.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_ALGS_HH
+ #define HB_ALGS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-meta.hh"
+ #include "hb-null.hh"
+ #include "hb-number.hh"
+@@ -96,9 +98,9 @@
+ 
+ 
+ /* Endian swap, used in Windows related backends */
+-static inline constexpr uint16_t hb_uint16_swap (uint16_t v)
++inline constexpr uint16_t hb_uint16_swap (uint16_t v)
+ { return (v >> 8) | (v << 8); }
+-static inline constexpr uint32_t hb_uint32_swap (uint32_t v)
++inline constexpr uint32_t hb_uint32_swap (uint32_t v)
+ { return (hb_uint16_swap (v) << 16) | hb_uint16_swap (v >> 16); }
+ 
+ template <typename Type>
+@@ -341,15 +343,15 @@
+ 
+ 
+ /* We want our rounding towards +infinity. */
+-static inline double
++inline double
+ _hb_roundf (double x) { return floor (x + .5); }
+ 
+-static inline float
++inline float
+ _hb_roundf (float x) { return floor ((double) x + .5); }
+ 
+ #define roundf(x) _hb_roundf(x)
+ 
+-static inline void
++inline void
+ hb_sincos (float rotation, float &s, float &c)
+ {
+ #ifdef HAVE_SINCOSF
+@@ -359,7 +361,7 @@
+   s = sinf (rotation);
+ #endif
+ }
+-static inline void
++inline void
+ hb_sincos (double rotation, double &s, double &c)
+ {
+ #ifdef HAVE_SINCOS
+@@ -451,7 +453,7 @@
+ 			(void) ((h) *= 0x2127599bf4325c37ULL),	\
+ 			(h) ^= (h) >> 47)
+ 
+-static inline uint64_t fasthash64(const void *buf, size_t len, uint64_t seed)
++inline uint64_t fasthash64(const void *buf, size_t len, uint64_t seed)
+ {
+ 	struct __attribute__((packed)) packed_uint64_t { uint64_t v; };
+ 	const uint64_t    m = 0x880355f21e6d1965ULL;
+@@ -503,7 +505,7 @@
+ 	return fasthash_mix(h);
+ }
+ 
+-static inline uint32_t fasthash32(const void *buf, size_t len, uint32_t seed)
++inline uint32_t fasthash32(const void *buf, size_t len, uint32_t seed)
+ {
+ 	// the following trick converts the 64-bit hashcode to Fermat
+ 	// residue, which shall retain information from both the higher
+@@ -845,7 +847,7 @@
+   T1 first;
+   T2 second;
+ };
+-template <typename T1, typename T2> static inline hb_pair_t<T1, T2>
++template <typename T1, typename T2> inline hb_pair_t<T1, T2>
+ hb_pair (T1&& a, T2&& b) { return hb_pair_t<T1, T2> (a, b); }
+ 
+ typedef hb_pair_t<hb_codepoint_t, hb_codepoint_t> hb_codepoint_pair_t;
+@@ -983,7 +985,7 @@
+  */
+ 
+ /* Return the number of 1 bits in a uint8_t; faster than hb_popcount() */
+-static inline unsigned
++inline unsigned
+ hb_popcount8 (uint8_t v)
+ {
+   static const uint8_t popcount4[16] = {
+@@ -995,7 +997,7 @@
+ 
+ /* Return the number of 1 bits in v. */
+ template <typename T>
+-static inline unsigned int
++inline unsigned int
+ hb_popcount (T v)
+ {
+ #if hb_has_builtin(__builtin_popcount)
+@@ -1042,7 +1044,7 @@
+ 
+ /* Returns the number of bits needed to store number */
+ template <typename T>
+-static inline unsigned int
++inline unsigned int
+ hb_bit_storage (T v)
+ {
+   if (unlikely (!v)) return 0;
+@@ -1120,7 +1122,7 @@
+ 
+ /* Returns the number of zero bits in the least significant side of v */
+ template <typename T>
+-static inline unsigned int
++inline unsigned int
+ hb_ctz (T v)
+ {
+   if (unlikely (!v)) return 8 * sizeof (T);
+@@ -1201,24 +1203,24 @@
+  */
+ 
+ /* ASCII tag/character handling */
+-static inline bool ISALPHA (unsigned char c)
++inline bool ISALPHA (unsigned char c)
+ { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+-static inline bool ISALNUM (unsigned char c)
++inline bool ISALNUM (unsigned char c)
+ { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); }
+-static inline bool ISSPACE (unsigned char c)
++inline bool ISSPACE (unsigned char c)
+ { return c == ' ' || c =='\f'|| c =='\n'|| c =='\r'|| c =='\t'|| c =='\v'; }
+-static inline unsigned char TOUPPER (unsigned char c)
++inline unsigned char TOUPPER (unsigned char c)
+ { return (c >= 'a' && c <= 'z') ? c - 'a' + 'A' : c; }
+-static inline unsigned char TOLOWER (unsigned char c)
++inline unsigned char TOLOWER (unsigned char c)
+ { return (c >= 'A' && c <= 'Z') ? c - 'A' + 'a' : c; }
+-static inline bool ISHEX (unsigned char c)
++inline bool ISHEX (unsigned char c)
+ { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'); }
+-static inline unsigned char TOHEX (uint8_t c)
++inline unsigned char TOHEX (uint8_t c)
+ { return (c & 0xF) <= 9 ? (c & 0xF) + '0' : (c & 0xF) + 'a' - 10; }
+-static inline uint8_t FROMHEX (unsigned char c)
++inline uint8_t FROMHEX (unsigned char c)
+ { return (c >= '0' && c <= '9') ? c - '0' : TOLOWER (c) - 'a' + 10; }
+ 
+-static inline unsigned int DIV_CEIL (const unsigned int a, unsigned int b)
++inline unsigned int DIV_CEIL (const unsigned int a, unsigned int b)
+ { return (a + (b - 1)) / b; }
+ 
+ 
+@@ -1231,7 +1233,7 @@
+ #undef  ARRAY_LENGTH
+ #define ARRAY_LENGTH(array) (hb_array_length<hb_remove_reference<decltype (array)>>::value)
+ 
+-static inline void *
++inline void *
+ hb_memcpy (void *__restrict dst, const void *__restrict src, size_t len)
+ {
+   /* It's illegal to pass 0 as size to memcpy. */
+@@ -1239,7 +1241,7 @@
+   return memcpy (dst, src, len);
+ }
+ 
+-static inline int
++inline int
+ hb_memcmp (const void *a, const void *b, unsigned int len)
+ {
+   /* It's illegal to pass NULL to memcmp(), even if len is zero.
+@@ -1249,7 +1251,7 @@
+   return memcmp (a, b, len);
+ }
+ 
+-static inline void *
++inline void *
+ hb_memset (void *s, int c, unsigned int n)
+ {
+   /* It's illegal to pass NULL to memset(), even if n is zero. */
+@@ -1257,13 +1259,13 @@
+   return memset (s, c, n);
+ }
+ 
+-static inline unsigned int
++inline unsigned int
+ hb_ceil_to_4 (unsigned int v)
+ {
+   return ((v - 1) | 3) + 1;
+ }
+ 
+-template <typename T> static inline bool
++template <typename T> inline bool
+ hb_in_range (T u, T lo, T hi)
+ {
+   static_assert (!std::is_signed<T>::value, "");
+@@ -1272,12 +1274,12 @@
+    * the subtract results will become a signed int! */
+   return (T)(u - lo) <= (T)(hi - lo);
+ }
+-template <typename T> static inline bool
++template <typename T> inline bool
+ hb_in_ranges (T u, T lo1, T hi1)
+ {
+   return hb_in_range (u, lo1, hi1);
+ }
+-template <typename T, typename ...Ts> static inline bool
++template <typename T, typename ...Ts> inline bool
+ hb_in_ranges (T u, T lo1, T hi1, Ts... ds)
+ {
+   return hb_in_range<T> (u, lo1, hi1) || hb_in_ranges<T> (u, ds...);
+@@ -1288,7 +1290,7 @@
+  * Overflow checking.
+  */
+ 
+-static inline bool
++inline bool
+ hb_unsigned_mul_overflows (unsigned int count, unsigned int size, unsigned *result = nullptr)
+ {
+ #if hb_has_builtin(__builtin_mul_overflow)
+@@ -1303,7 +1305,7 @@
+   return (size > 0) && (count >= ((unsigned int) -1) / size);
+ }
+ 
+-static inline bool
++inline bool
+ hb_unsigned_add_overflows (unsigned int a, unsigned int b, unsigned *result = nullptr)
+ {
+ #if hb_has_builtin(__builtin_add_overflow)
+@@ -1325,7 +1327,7 @@
+  * unsigned int), they saturate to SIZE_MAX so sanitize/serialize callers
+  * naturally reject the resulting size as out-of-range. */
+ 
+-static inline size_t
++inline size_t
+ hb_unsigned_mul_saturate (size_t a, size_t b)
+ {
+   if (sizeof (size_t) > sizeof (unsigned int))
+@@ -1341,7 +1343,7 @@
+ #endif
+ }
+ 
+-static inline size_t
++inline size_t
+ hb_unsigned_add_saturate (size_t a, size_t b)
+ {
+   if (sizeof (size_t) > sizeof (unsigned int))
+@@ -1359,18 +1361,18 @@
+ 
+ /* Variadic forms: fold left across all arguments. */
+ template <typename ...Ts>
+-static inline size_t
++inline size_t
+ hb_unsigned_mul_saturate (size_t a, size_t b, size_t c, Ts... rest)
+ { return hb_unsigned_mul_saturate (hb_unsigned_mul_saturate (a, b), c, rest...); }
+ 
+ template <typename ...Ts>
+-static inline size_t
++inline size_t
+ hb_unsigned_add_saturate (size_t a, size_t b, size_t c, Ts... rest)
+ { return hb_unsigned_add_saturate (hb_unsigned_add_saturate (a, b), c, rest...); }
+ 
+ /* Saturating mul-add: a * b + c.  Covers the dominant get_size() pattern
+  * `count * static_size + min_size`. */
+-static inline size_t
++inline size_t
+ hb_unsigned_mul_add_saturate (size_t a, size_t b, size_t c)
+ { return hb_unsigned_add_saturate (hb_unsigned_mul_saturate (a, b), c); }
+ 
+@@ -1380,7 +1382,7 @@
+  */
+ 
+ template <typename K, typename V, typename ...Ts>
+-static int
++inline int
+ _hb_cmp_method (const void *pkey, const void *pval, Ts... ds)
+ {
+   const K& key = * (const K*) pkey;
+@@ -1390,7 +1392,7 @@
+ }
+ 
+ template <typename K, typename V>
+-static int
++inline int
+ _hb_cmp_operator (const void *pkey, const void *pval)
+ {
+   const K& key = * (const K*) pkey;
+@@ -1403,7 +1405,7 @@
+ 
+ template <typename V, typename K, typename ...Ts>
+ HB_HOT
+-static inline bool
++inline bool
+ hb_bsearch_impl (unsigned *pos, /* Out */
+ 		 const K& key,
+ 		 V* base, size_t nmemb, size_t stride,
+@@ -1436,7 +1438,7 @@
+ }
+ 
+ template <typename V, typename K>
+-static inline V*
++inline V*
+ hb_bsearch (const K& key, V* base,
+ 	    size_t nmemb, size_t stride = sizeof (V),
+ 	    int (*compar)(const void *_key, const void *_item) = _hb_cmp_method<K, V>)
+@@ -1449,7 +1451,7 @@
+ #pragma GCC diagnostic pop
+ }
+ template <typename V, typename K, typename ...Ts>
+-static inline V*
++inline V*
+ hb_bsearch (const K& key, V* base,
+ 	    size_t nmemb, size_t stride,
+ 	    int (*compar)(const void *_key, const void *_item, Ts... _ds),
+@@ -1467,7 +1469,7 @@
+ /* Heapsort: O(n log n) worst case.  Used by hb_qsort_loop below
+  * as the fallback when quicksort partitioning degenerates. */
+ template <typename T, typename Compar>
+-static inline void
++inline void
+ hb_heapsort_sift_down (T *base, size_t root, size_t end, Compar compar)
+ {
+   for (size_t child; (child = 2 * root + 1) < end; root = child)
+@@ -1480,7 +1482,7 @@
+   }
+ }
+ template <typename T, typename Compar>
+-static inline void
++inline void
+ hb_heapsort_inline (T *base, size_t nel, Compar compar)
+ {
+   if (nel < 2) return;
+@@ -1518,7 +1520,7 @@
+  *
+  * Not stable; equivalent values may be swapped. */
+ template <typename T, typename Compar>
+-static inline void
++inline void
+ hb_qsort_loop (T *base, size_t nel, Compar compar, unsigned depth_limit)
+ {
+   while (nel > 24)
+@@ -1575,7 +1577,7 @@
+ }
+ 
+ template <typename T, typename Compar>
+-static inline void
++inline void
+ hb_qsort_inline (T *base, size_t nel, Compar compar)
+ {
+   hb_qsort_loop (base, nel, compar, 2 * hb_bit_storage (nel));
+@@ -1589,7 +1591,7 @@
+       hb_swap (pj[-1], pj[0]);
+ }
+ 
+-static inline void
++inline void
+ hb_qsort (void *base, size_t nel, size_t width,
+ 	  int (*compar)(const void *_a, const void *_b))
+ {
+@@ -1599,7 +1601,7 @@
+ 
+ 
+ 
+-template <typename T, typename T2, typename T3 = int> static inline void
++template <typename T, typename T2, typename T3 = int> inline void
+ hb_stable_sort (T *array, unsigned int len, int(*compar)(const T2 *, const T2 *), T3 *array2 = nullptr)
+ {
+   static_assert (hb_is_trivially_copy_assignable (T), "");
+@@ -1627,7 +1629,7 @@
+   }
+ }
+ 
+-static inline hb_bool_t
++inline hb_bool_t
+ hb_codepoint_parse (const char *s, unsigned int len, int base, hb_codepoint_t *out)
+ {
+   unsigned int v;
+@@ -1856,7 +1858,7 @@
+ };
+ 
+ template <typename F>
+-static inline hb_scope_guard_t<F> hb_make_scope_guard (F &&f)
++inline hb_scope_guard_t<F> hb_make_scope_guard (F &&f)
+ { return hb_scope_guard_t<F> (std::forward<F> (f)); }
+ 
+ #define HB_SCOPE_GUARD_NAME_(line) hb_scope_guard_##line
+--- a/src/3rdparty/harfbuzz-ng/src/hb-array.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-array.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_ARRAY_HH
+ #define HB_ARRAY_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-algs.hh"
+ #include "hb-iter.hh"
+ #include "hb-null.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-atomic.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-atomic.hh
+@@ -32,7 +32,9 @@
+ #ifndef HB_ATOMIC_HH
+ #define HB_ATOMIC_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-meta.hh"
+ 
+ 
+@@ -48,12 +50,12 @@
+  */
+ #ifndef _hb_compiler_memory_r_barrier
+ #if defined(__ATOMIC_ACQUIRE) // gcc-like
+-static inline void _hb_compiler_memory_r_barrier () { asm volatile("": : :"memory"); }
++inline void _hb_compiler_memory_r_barrier () { asm volatile("": : :"memory"); }
+ #elif !defined(_MSC_VER)
+ #include <atomic>
+ #define _hb_compiler_memory_r_barrier() std::atomic_signal_fence (std::memory_order_acquire)
+ #else
+-static inline void _hb_compiler_memory_r_barrier () {}
++inline void _hb_compiler_memory_r_barrier () {}
+ #endif
+ #endif
+ 
+@@ -185,7 +187,7 @@
+ #endif
+ 
+ 
+-static inline bool hb_barrier ()
++inline bool hb_barrier ()
+ {
+   _hb_compiler_memory_r_barrier ();
+   return true;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-bimap.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-bimap.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_BIMAP_HH
+ #define HB_BIMAP_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-map.hh"
+ 
+ /* Bi-directional map */
+--- a/src/3rdparty/harfbuzz-ng/src/hb-bit-page.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-bit-page.hh
+@@ -28,7 +28,9 @@
+ #ifndef HB_BIT_PAGE_HH
+ #define HB_BIT_PAGE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ /* Compiler-assisted vectorization. */
+--- a/src/3rdparty/harfbuzz-ng/src/hb-bit-set.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-bit-set.hh
+@@ -28,7 +28,9 @@
+ #ifndef HB_BIT_SET_HH
+ #define HB_BIT_SET_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-bit-page.hh"
+ 
+ struct hb_bit_set_t
+--- a/src/3rdparty/harfbuzz-ng/src/hb-bit-set-invertible.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-bit-set-invertible.hh
+@@ -28,7 +28,9 @@
+ #ifndef HB_BIT_SET_INVERTIBLE_HH
+ #define HB_BIT_SET_INVERTIBLE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-bit-set.hh"
+ 
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-bit-vector.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-bit-vector.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_BIT_VECTOR_HH
+ #define HB_BIT_VECTOR_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-atomic.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-blob.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-blob.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_BLOB_HH
+ #define HB_BLOB_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ /*
+--- a/src/3rdparty/harfbuzz-ng/src/hb-buffer-deserialize-json.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-buffer-deserialize-json.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_BUFFER_DESERIALIZE_JSON_HH
+ #define HB_BUFFER_DESERIALIZE_JSON_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ #line 33 "hb-buffer-deserialize-json.hh"
+@@ -580,7 +582,7 @@
+ #line 115 "hb-buffer-deserialize-json.rl"
+ 
+ 
+-static hb_bool_t
++inline hb_bool_t
+ _hb_buffer_deserialize_json (hb_buffer_t *buffer,
+ 				    const char *buf,
+ 				    unsigned int buf_len,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-buffer-deserialize-text-glyphs.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-buffer-deserialize-text-glyphs.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_BUFFER_DESERIALIZE_TEXT_GLYPHS_HH
+ #define HB_BUFFER_DESERIALIZE_TEXT_GLYPHS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ #line 33 "hb-buffer-deserialize-text-glyphs.hh"
+@@ -372,7 +374,7 @@
+ #line 101 "hb-buffer-deserialize-text-glyphs.rl"
+ 
+ 
+-static hb_bool_t
++inline hb_bool_t
+ _hb_buffer_deserialize_text_glyphs (hb_buffer_t *buffer,
+ 				    const char *buf,
+ 				    unsigned int buf_len,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-buffer-deserialize-text-unicode.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-buffer-deserialize-text-unicode.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_BUFFER_DESERIALIZE_TEXT_UNICODE_HH
+ #define HB_BUFFER_DESERIALIZE_TEXT_UNICODE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ #line 33 "hb-buffer-deserialize-text-unicode.hh"
+@@ -136,7 +138,7 @@
+ #line 80 "hb-buffer-deserialize-text-unicode.rl"
+ 
+ 
+-static hb_bool_t
++inline hb_bool_t
+ _hb_buffer_deserialize_text_unicode (hb_buffer_t *buffer,
+ 				     const char *buf,
+ 				     unsigned int buf_len,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-buffer.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-buffer.hh
+@@ -30,7 +30,9 @@
+ #ifndef HB_BUFFER_HH
+ #define HB_BUFFER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-unicode.hh"
+ #include "hb-set-digest.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cache.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cache.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_CACHE_HH
+ #define HB_CACHE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ /* Implements a lockfree and thread-safe cache for int->int functions,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cairo-utils.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cairo-utils.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_CAIRO_UTILS_H
+ #define HB_CAIRO_UTILS_H
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-cairo.h"
+ #include "hb-vector.hh"
+ 
+@@ -147,7 +149,7 @@
+   hb_vector_t<clip_t> clip_stack;
+ };
+ 
+-static inline cairo_operator_t
++inline cairo_operator_t
+ _hb_paint_composite_mode_to_cairo (hb_paint_composite_mode_t mode)
+ {
+   switch (mode)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cff1-interp-cs.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cff1-interp-cs.hh
+@@ -26,7 +26,9 @@
+ #ifndef HB_CFF1_INTERP_CS_HH
+ #define HB_CFF1_INTERP_CS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-cff-interp-cs-common.hh"
+ 
+ namespace CFF {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cff2-interp-cs.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cff2-interp-cs.hh
+@@ -26,7 +26,9 @@
+ #ifndef HB_CFF2_INTERP_CS_HH
+ #define HB_CFF2_INTERP_CS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-cff-interp-cs-common.hh"
+ 
+ namespace CFF {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cff-interp-cs-common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cff-interp-cs-common.hh
+@@ -26,7 +26,9 @@
+ #ifndef HB_CFF_INTERP_CS_COMMON_HH
+ #define HB_CFF_INTERP_CS_COMMON_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-cff-interp-common.hh"
+ 
+ namespace CFF {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cff-specializer.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cff-specializer.hh
+@@ -11,7 +11,9 @@
+ #ifndef HB_CFF_SPECIALIZER_HH
+ #define HB_CFF_SPECIALIZER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-cff-interp-cs-common.hh"
+ 
+ namespace CFF {
+@@ -19,7 +21,7 @@
+ /* CharString command representation - forward declared in hb-subset-cff-common.hh */
+ 
+ /* Specialization must preserve nonzero fractional displacements. */
+-static inline bool
++inline bool
+ is_zero (const number_t &n)
+ {
+   return n.to_real () == 0.;
+@@ -33,7 +35,7 @@
+  *
+  * Based on fontTools.cffLib.specializer.generalizeCommands
+  */
+-static void
++inline void
+ generalize_commands (hb_vector_t<cs_command_t> &commands)
+ {
+   hb_vector_t<cs_command_t> result;
+@@ -149,7 +151,7 @@
+  *
+  * This ensures we never exceed stack depth while optimizing bytecode.
+  */
+-static void
++inline void
+ specialize_commands (hb_vector_t<cs_command_t> &commands,
+                      unsigned maxstack = 48)
+ {
+@@ -242,7 +244,7 @@
+ }
+ 
+ /* Encode commands back to binary CharString */
+-static bool
++inline bool
+ encode_commands (const hb_vector_t<cs_command_t> &commands,
+                  str_buff_t &output)
+ {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-cff-width-optimizer.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-cff-width-optimizer.hh
+@@ -10,12 +10,14 @@
+ #ifndef HB_CFF_WIDTH_OPTIMIZER_HH
+ #define HB_CFF_WIDTH_OPTIMIZER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ namespace CFF {
+ 
+ /* Calculate byte cost for encoding a width delta */
+-static inline unsigned
++inline unsigned
+ width_delta_cost (int delta)
+ {
+   delta = abs (delta);
+@@ -25,7 +27,7 @@
+ }
+ 
+ /* Cumulative sum forward */
+-static void
++inline void
+ cumsum_forward (const hb_hashmap_t<unsigned, unsigned> &freq,
+                 unsigned min_w, unsigned max_w,
+                 hb_vector_t<unsigned> &cumsum)
+@@ -40,7 +42,7 @@
+ }
+ 
+ /* Cumulative max forward */
+-static void
++inline void
+ cummax_forward (const hb_hashmap_t<unsigned, unsigned> &freq,
+                 unsigned min_w, unsigned max_w,
+                 hb_vector_t<unsigned> &cummax)
+@@ -55,7 +57,7 @@
+ }
+ 
+ /* Cumulative sum backward */
+-static void
++inline void
+ cumsum_backward (const hb_hashmap_t<unsigned, unsigned> &freq,
+                  unsigned min_w, unsigned max_w,
+                  hb_vector_t<unsigned> &cumsum)
+@@ -70,7 +72,7 @@
+ }
+ 
+ /* Cumulative max backward */
+-static void
++inline void
+ cummax_backward (const hb_hashmap_t<unsigned, unsigned> &freq,
+                  unsigned min_w, unsigned max_w,
+                  hb_vector_t<unsigned> &cummax)
+@@ -85,7 +87,7 @@
+ }
+ 
+ /* Helper to safely get cumulative value with bounds checking */
+-static inline unsigned
++inline unsigned
+ safe_get (const hb_vector_t<unsigned> &vec, int x, unsigned min_w, unsigned max_w)
+ {
+   if (x < (int) min_w || x > (int) max_w) return 0;
+@@ -94,7 +96,7 @@
+ 
+ /* Optimize defaultWidthX and nominalWidthX from a list of widths
+  * O(UPEM+numGlyphs) algorithm from fontTools.cffLib.width */
+-static void
++inline void
+ optimize_widths (const hb_vector_t<unsigned> &width_list,
+                  unsigned &default_width,
+                  unsigned &nominal_width)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-config.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-config.hh
+@@ -28,8 +28,10 @@
+ #define HB_CONFIG_HH
+ 
+ #if 0 /* Make test happy. */
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
+ #endif
++#endif
+ 
+ #ifdef HAVE_CONFIG_H
+ #include "config.h"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-coretext.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-coretext.hh
+@@ -30,7 +30,9 @@
+ #ifndef HB_CORETEXT_HH
+ #define HB_CORETEXT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-coretext.h"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-debug.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-debug.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_DEBUG_HH
+ #define HB_DEBUG_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-atomic.hh"
+ #include "hb-algs.hh"
+ 
+@@ -41,7 +43,7 @@
+  * Debug output (needs enabling at compile time.)
+  */
+ 
+-static inline bool
++inline bool
+ _hb_debug (unsigned int level,
+ 	   unsigned int max_level)
+ {
+@@ -51,7 +53,7 @@
+ #define DEBUG_LEVEL_ENABLED(WHAT, LEVEL) (_hb_debug ((LEVEL), HB_DEBUG_##WHAT))
+ #define DEBUG_ENABLED(WHAT) (DEBUG_LEVEL_ENABLED (WHAT, 0))
+ 
+-static inline void
++inline void
+ _hb_print_func (const char *func)
+ {
+   if (func)
+@@ -75,7 +77,7 @@
+   }
+ }
+ 
+-template <int max_level> static inline void
++template <int max_level> inline void
+ _hb_debug_msg_va (const char *what,
+ 		  const void *obj,
+ 		  const char *func,
+@@ -84,7 +86,7 @@
+ 		  int level_dir,
+ 		  const char *message,
+ 		  va_list ap) HB_PRINTF_FUNC(7, 0);
+-template <int max_level> static inline void
++template <int max_level> inline void
+ _hb_debug_msg_va (const char *what,
+ 		  const void *obj,
+ 		  const char *func,
+@@ -143,7 +145,7 @@
+ 		     const char *message HB_UNUSED,
+ 		     va_list ap HB_UNUSED) {}
+ 
+-template <int max_level> static inline void
++template <int max_level> inline void
+ _hb_debug_msg (const char *what,
+ 	       const void *obj,
+ 	       const char *func,
+@@ -152,7 +154,7 @@
+ 	       int level_dir,
+ 	       const char *message,
+ 	       ...) HB_PRINTF_FUNC(7, 8);
+-template <int max_level> static inline void HB_PRINTF_FUNC(7, 8)
++template <int max_level> inline void HB_PRINTF_FUNC(7, 8)
+ _hb_debug_msg (const char *what,
+ 	       const void *obj,
+ 	       const char *func,
+@@ -216,7 +218,7 @@
+  */
+ 
+ template <typename T>
+-static inline void _hb_warn_no_return (bool returned)
++inline void _hb_warn_no_return (bool returned)
+ {
+   if (unlikely (!returned)) {
+     fprintf (stderr, "OUCH, returned with no call to return_trace().  This is a bug, please report.\n");
+--- a/src/3rdparty/harfbuzz-ng/src/hb-decycler.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-decycler.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_DECYCLER_HH
+ #define HB_DECYCLER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ /*
+  * hb_decycler_t is an efficient cycle detector for graph traversal.
+--- a/src/3rdparty/harfbuzz-ng/src/hb-depend-data.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-depend-data.hh
+@@ -31,7 +31,9 @@
+  * hb_depend_data_builder_t for hb_depend_context_t, but hb-depend.hh pulls
+  * in table headers that include hb-ot-layout-gsubgpos.hh. */
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-multimap.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-depend.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-depend.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_DEPEND_HH
+ #define HB_DEPEND_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-subset-depend.h"
+ #include "hb-depend-data.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-directwrite.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-directwrite.hh
+@@ -26,7 +26,9 @@
+ #ifndef HB_DIRECTWRITE_HH
+ #define HB_DIRECTWRITE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-directwrite.h"
+ 
+@@ -48,7 +50,7 @@
+ );
+ 
+ template <typename Type, typename ...Ts>
+-static Type *
++inline Type *
+ hb_directwrite_object_create (Ts&&... args)
+ {
+   Type *obj = (Type *) hb_calloc (1, sizeof (Type));
+@@ -59,7 +61,7 @@
+ }
+ 
+ template <typename Type>
+-static void
++inline void
+ hb_directwrite_object_destroy (Type *obj)
+ {
+   if (!obj)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-dispatch.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-dispatch.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_DISPATCH_HH
+ #define HB_DISPATCH_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ /*
+  * Dispatch
+--- a/src/3rdparty/harfbuzz-ng/src/hb-draw.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-draw.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_DRAW_HH
+ #define HB_DRAW_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ /*
+--- a/src/3rdparty/harfbuzz-ng/src/hb-face.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-face.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_FACE_HH
+ #define HB_FACE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-shaper.hh"
+ #include "hb-shape-plan.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-font.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-font.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_FONT_HH
+ #define HB_FONT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-face.hh"
+ #include "hb-atomic.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-free-pool.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-free-pool.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_FREE_POOL_HH
+ #define HB_FREE_POOL_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ /* Memory pool for persistent alloc/free of small objects.
+  *
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ft-colr.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ft-colr.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_FT_COLR_HH
+ #define HB_FT_COLR_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-decycler.hh"
+ #include "hb-paint-bounded.hh"
+@@ -33,7 +35,7 @@
+ #include FT_COLOR_H
+ 
+ 
+-static hb_paint_composite_mode_t
++inline hb_paint_composite_mode_t
+ _hb_ft_paint_composite_mode (FT_Composite_Mode mode)
+ {
+   switch (mode)
+@@ -74,11 +76,11 @@
+ 
+ typedef struct hb_ft_paint_context_t hb_ft_paint_context_t;
+ 
+-static void
++inline void
+ _hb_ft_paint (hb_ft_paint_context_t *c,
+ 	      FT_OpaquePaint opaque_paint);
+ 
+-static void
++inline void
+ _hb_ft_unscale_clip_box (hb_font_t *font,
+ 			 const FT_ClipBox *clip_box,
+ 			 float *xmin, float *ymin,
+@@ -97,7 +99,7 @@
+   *ymax = clip_box->top_right.y * yscale;
+ }
+ 
+-static unsigned
++inline unsigned
+ _hb_ft_color_alpha (unsigned alpha, unsigned alpha_mult)
+ {
+   return (alpha * alpha_mult + (1 << 13)) >> 14;
+@@ -158,7 +160,7 @@
+   int64_t *budget;
+ };
+ 
+-static void
++inline void
+ _hb_ft_get_solid_color (hb_ft_paint_context_t *c,
+ 			const FT_ColorIndex &color_index,
+ 			hb_bool_t *is_foreground,
+@@ -197,7 +199,7 @@
+ 					 color_index.alpha));
+ }
+ 
+-static unsigned
++inline unsigned
+ _hb_ft_color_line_get_color_stops (hb_color_line_t *color_line,
+ 				   void *color_line_data,
+ 				   unsigned int start,
+@@ -264,7 +266,7 @@
+   return cl->color_stop_iterator.num_color_stops;
+ }
+ 
+-static hb_paint_extend_t
++inline hb_paint_extend_t
+ _hb_ft_color_line_get_extend (hb_color_line_t *color_line,
+ 			      void *color_line_data,
+ 			      void *user_data)
+@@ -524,7 +526,7 @@
+ }
+ 
+ 
+-static bool
++inline bool
+ hb_ft_paint_glyph_colr (hb_font_t *font,
+ 			void *font_data,
+ 			hb_codepoint_t gid,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-geometry.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-geometry.hh
+@@ -24,7 +24,9 @@
+ #ifndef HB_GEOMETRY_HH
+ #define HB_GEOMETRY_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-algs.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-gpu-cu2qu.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-gpu-cu2qu.hh
+@@ -53,7 +53,7 @@
+   double x, y;
+ };
+ 
+-static inline hb_gpu_cu2qu_point_t
++inline hb_gpu_cu2qu_point_t
+ hb_gpu_cu2qu_lerp (hb_gpu_cu2qu_point_t a, hb_gpu_cu2qu_point_t b, double t)
+ {
+   return {a.x + (b.x - a.x) * t,
+@@ -64,7 +64,7 @@
+ /*
+  * Check whether a cubic error curve stays within `tolerance` of the origin.
+  */
+-static bool
++inline bool
+ hb_gpu_cubic_farthest_fit_inside (hb_gpu_cu2qu_point_t p0,
+ 				  hb_gpu_cu2qu_point_t p1,
+ 				  hb_gpu_cu2qu_point_t p2,
+@@ -105,7 +105,7 @@
+ /*
+  * Try to approximate a cubic Bézier with a single quadratic.
+  */
+-static bool
++inline bool
+ hb_gpu_cubic_approx_quadratic (hb_gpu_cu2qu_point_t c0,
+ 			       hb_gpu_cu2qu_point_t c1,
+ 			       hb_gpu_cu2qu_point_t c2,
+@@ -139,7 +139,7 @@
+ /*
+  * Split a cubic at t = 0.5 (de Casteljau).
+  */
+-static void
++inline void
+ hb_gpu_split_cubic_half (hb_gpu_cu2qu_point_t c0,
+ 			 hb_gpu_cu2qu_point_t c1,
+ 			 hb_gpu_cu2qu_point_t c2,
+@@ -162,7 +162,7 @@
+ /*
+  * Recursively convert a cubic into quadratic segments.
+  */
+-static void
++inline void
+ hb_gpu_cubic_to_quadratics (hb_gpu_draw_t *g,
+ 			    hb_gpu_cu2qu_point_t c0,
+ 			    hb_gpu_cu2qu_point_t c1,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-gpu-draw.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-gpu-draw.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_GPU_DRAW_HH
+ #define HB_GPU_DRAW_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-gpu.h"
+ #include "hb-object.hh"
+ #include "hb-vector.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-gpu-paint.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-gpu-paint.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_GPU_PAINT_HH
+ #define HB_GPU_PAINT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-gpu.h"
+ #include "hb-geometry.hh"
+ #include "hb-map.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-iter.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-iter.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_ITER_HH
+ #define HB_ITER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-algs.hh"
+ #include "hb-meta.hh"
+ 
+@@ -338,11 +340,11 @@
+ 
+ template <typename Iterable,
+ 	  hb_requires (hb_is_iterable (Iterable))>
+-static inline auto begin (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).begin ())
++inline auto begin (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).begin ())
+ 
+ template <typename Iterable,
+ 	  hb_requires (hb_is_iterable (Iterable))>
+-static inline auto end (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).end ())
++inline auto end (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).end ())
+ 
+ /* begin()/end() are NOT looked up non-ADL.  So each namespace must declare them.
+  * Do it for namespace OT. */
+@@ -350,11 +352,11 @@
+ 
+ template <typename Iterable,
+ 	  hb_requires (hb_is_iterable (Iterable))>
+-static inline auto begin (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).begin ())
++inline auto begin (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).begin ())
+ 
+ template <typename Iterable,
+ 	  hb_requires (hb_is_iterable (Iterable))>
+-static inline auto end (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).end ())
++inline auto end (Iterable&& iterable) HB_AUTO_RETURN (hb_iter (iterable).end ())
+ 
+ }
+ 
+@@ -365,7 +367,7 @@
+ 
+ template <typename Lhs, typename Rhs,
+ 	  hb_requires (hb_is_iterator (Lhs))>
+-static inline auto
++inline auto
+ operator | (Lhs&& lhs, Rhs&& rhs) HB_AUTO_RETURN (std::forward<Rhs> (rhs) (std::forward<Lhs> (lhs)))
+ 
+ /* hb_map(), hb_filter(), hb_reduce() */
+--- a/src/3rdparty/harfbuzz-ng/src/hb-limits.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-limits.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_LIMITS_HH
+ #define HB_LIMITS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ #ifndef HB_BUFFER_MAX_LEN_FACTOR
+--- a/src/3rdparty/harfbuzz-ng/src/hb-machinery.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-machinery.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_MACHINERY_HH
+ #define HB_MACHINERY_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-blob.hh"
+ 
+ #include "hb-dispatch.hh"
+@@ -43,13 +45,13 @@
+ /* StructAtOffset<T>(P,Ofs) returns the struct T& that is placed at memory
+  * location pointed to by P plus Ofs bytes. */
+ template<typename Type>
+-static inline const Type& StructAtOffset(const void *P, unsigned int offset)
++inline const Type& StructAtOffset(const void *P, unsigned int offset)
+ { return * reinterpret_cast<const Type*> ((const char *) P + offset); }
+ template<typename Type>
+-static inline Type& StructAtOffset(void *P, unsigned int offset)
++inline Type& StructAtOffset(void *P, unsigned int offset)
+ { return * reinterpret_cast<Type*> ((char *) P + offset); }
+ template<typename Type>
+-static inline const Type& StructAtOffsetUnaligned(const void *P, unsigned int offset)
++inline const Type& StructAtOffsetUnaligned(const void *P, unsigned int offset)
+ {
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wcast-align"
+@@ -57,7 +59,7 @@
+ #pragma GCC diagnostic pop
+ }
+ template<typename Type>
+-static inline Type& StructAtOffsetUnaligned(void *P, unsigned int offset)
++inline Type& StructAtOffsetUnaligned(void *P, unsigned int offset)
+ {
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wcast-align"
+@@ -70,14 +72,14 @@
+  * Any extra arguments are forwarded to get_size, so for example
+  * it can work with UnsizedArrayOf<> as well. */
+ template <typename Type, typename TObject, typename ...Ts>
+-static inline auto StructAfter(const TObject &X, Ts... args) HB_AUTO_RETURN((
++inline auto StructAfter(const TObject &X, Ts... args) HB_AUTO_RETURN((
+   StructAtOffset<Type>(&X, X.get_size(std::forward<Ts> (args)...))
+ ))
+ /* The is_const shenanigans is to avoid ambiguous overload with gcc-8.
+  * It disables this path when TObject is const.
+  * See: https://github.com/harfbuzz/harfbuzz/issues/5429 */
+ template <typename Type, typename TObject, typename ...Ts>
+-static inline auto StructAfter(TObject &X, Ts... args) HB_AUTO_RETURN((
++inline auto StructAfter(TObject &X, Ts... args) HB_AUTO_RETURN((
+   sizeof(int[std::is_const<TObject>::value ? -1 : +1]) > 0 ?
+   StructAtOffset<Type>(&X, X.get_size(std::forward<Ts> (args)...))
+   : *reinterpret_cast<Type*> (0)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-map.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-map.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_MAP_HH
+ #define HB_MAP_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-set.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-meta.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-meta.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_META_HH
+ #define HB_META_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include <memory>
+ #include <type_traits>
+@@ -86,7 +88,7 @@
+ template <typename T> struct hb_type_identity_t { typedef T type; };
+ template <typename T> using hb_type_identity = typename hb_type_identity_t<T>::type;
+ 
+-template <typename T> static inline T hb_declval ();
++template <typename T> inline T hb_declval ();
+ #define hb_declval(T) (hb_declval<T> ())
+ 
+ template <typename T> struct hb_match_const		: hb_type_identity_t<T>, hb_false_type	{};
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ms-feature-ranges.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ms-feature-ranges.hh
+@@ -28,7 +28,9 @@
+ #ifndef HB_MS_FEATURE_RANGES_HH
+ #define HB_MS_FEATURE_RANGES_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ /* Variations of this code exist in hb-coretext-shape.cc as well
+  * as hb-aat-map.cc... */
+@@ -80,7 +82,7 @@
+   unsigned int index_last;  /* == end - 1 */
+ };
+ 
+-static inline bool
++inline bool
+ hb_ms_setup_features (const hb_feature_t                *features,
+ 		      unsigned int                       num_features,
+ 		      hb_vector_t<hb_ms_feature_t>      &feature_records, /* OUT */
+@@ -186,7 +188,7 @@
+   return !!num_features;
+ }
+ 
+-static inline void
++inline void
+ hb_ms_make_feature_ranges (hb_vector_t<hb_ms_feature_t>      &feature_records,
+ 			   hb_vector_t<hb_ms_range_record_t> &range_records,
+ 			   unsigned int                       chars_offset,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-multimap.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-multimap.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_MULTIMAP_HH
+ #define HB_MULTIMAP_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-map.hh"
+ #include "hb-vector.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-mutex.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-mutex.hh
+@@ -32,7 +32,9 @@
+ #ifndef HB_MUTEX_HH
+ #define HB_MUTEX_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ /* mutex */
+--- a/src/3rdparty/harfbuzz-ng/src/hb-null.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-null.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_NULL_HH
+ #define HB_NULL_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-meta.hh"
+ 
+ 
+@@ -173,7 +175,7 @@
+ 
+ /* CRAP pool: Common Region for Access Protection. */
+ template <typename Type>
+-static inline Type& Crap () {
++inline Type& Crap () {
+   static_assert (hb_null_size (Type) <= HB_NULL_POOL_SIZE, "Increase HB_NULL_POOL_SIZE.");
+   Type *obj = reinterpret_cast<Type *> (_hb_CrapPool);
+   memcpy (reinterpret_cast<void*>(obj), std::addressof (Null (Type)), sizeof (*obj));
+--- a/src/3rdparty/harfbuzz-ng/src/hb-number-parser.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-number-parser.hh
+@@ -26,7 +26,9 @@
+ #ifndef HB_NUMBER_PARSER_HH
+ #define HB_NUMBER_PARSER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ static const double _small_powers_of_10[] =
+ { 1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15 };
+--- a/src/3rdparty/harfbuzz-ng/src/hb-object.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-object.hh
+@@ -32,7 +32,9 @@
+ #ifndef HB_OBJECT_HH
+ #define HB_OBJECT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-atomic.hh"
+ #include "hb-mutex.hh"
+ #include "hb-vector.hh"
+@@ -226,7 +228,7 @@
+  */
+ 
+ template <typename Type>
+-static inline void hb_object_trace (const Type *obj, const char *function)
++inline void hb_object_trace (const Type *obj, const char *function)
+ {
+   DEBUG_MSG (OBJECT, (void *) obj,
+ 	     "%s refcount=%d",
+@@ -235,7 +237,7 @@
+ }
+ 
+ template <typename Type, typename ...Ts>
+-static inline Type *hb_object_create (Ts... ds)
++inline Type *hb_object_create (Ts... ds)
+ {
+   Type *obj = (Type *) hb_calloc (1, sizeof (Type));
+ 
+@@ -250,31 +252,31 @@
+   return obj;
+ }
+ template <typename Type>
+-static inline void hb_object_init (Type *obj)
++inline void hb_object_init (Type *obj)
+ {
+   obj->header.ref_count.init ();
+   obj->header.writable = true;
+   obj->header.user_data.init ();
+ }
+ template <typename Type>
+-static inline bool hb_object_is_valid (const Type *obj)
++inline bool hb_object_is_valid (const Type *obj)
+ {
+   return likely (obj->header.ref_count.is_valid ());
+ }
+ template <typename Type>
+-static inline bool hb_object_is_immutable (const Type *obj)
++inline bool hb_object_is_immutable (const Type *obj)
+ {
+   return !obj->header.writable;
+ }
+ template <typename Type>
+-static inline void hb_object_make_immutable (const Type *obj)
++inline void hb_object_make_immutable (const Type *obj)
+ {
+   obj->header.writable = false;
+ }
+ template <typename Type>
+-static inline void hb_object_fini (Type *obj);
++inline void hb_object_fini (Type *obj);
+ template <typename Type>
+-static inline Type *hb_object_reference (Type *obj)
++inline Type *hb_object_reference (Type *obj)
+ {
+   hb_object_trace (obj, HB_FUNC);
+   if (unlikely (!obj || obj->header.is_inert ()))
+@@ -284,7 +286,7 @@
+   return obj;
+ }
+ template <typename Type>
+-static inline bool hb_object_should_destroy (Type *obj)
++inline bool hb_object_should_destroy (Type *obj)
+ {
+   hb_object_trace (obj, HB_FUNC);
+   if (unlikely (!obj || obj->header.is_inert ()))
+@@ -296,7 +298,7 @@
+ }
+ 
+ template <typename Type>
+-static inline void hb_object_actually_destroy (Type *obj)
++inline void hb_object_actually_destroy (Type *obj)
+ {
+   hb_object_fini (obj);
+ 
+@@ -305,7 +307,7 @@
+ }
+ 
+ template <typename Type>
+-static inline bool hb_object_destroy (Type *obj)
++inline bool hb_object_destroy (Type *obj)
+ {
+   if (!hb_object_should_destroy (obj))
+     return false;
+@@ -314,7 +316,7 @@
+   return true;
+ }
+ template <typename Type>
+-static inline void hb_object_fini (Type *obj)
++inline void hb_object_fini (Type *obj)
+ {
+   obj->header.ref_count.fini (); /* Do this before user_data */
+   hb_user_data_array_t *user_data = obj->header.user_data.get_acquire ();
+@@ -326,7 +328,7 @@
+   }
+ }
+ template <typename Type>
+-static inline bool hb_object_set_user_data (Type               *obj,
++inline bool hb_object_set_user_data (Type               *obj,
+ 					    hb_user_data_key_t *key,
+ 					    void *              data,
+ 					    hb_destroy_func_t   destroy,
+@@ -356,7 +358,7 @@
+ }
+ 
+ template <typename Type>
+-static inline void *hb_object_get_user_data (Type               *obj,
++inline void *hb_object_get_user_data (Type               *obj,
+ 					     hb_user_data_key_t *key)
+ {
+   if (unlikely (!obj || obj->header.is_inert ()))
+--- a/src/3rdparty/harfbuzz-ng/src/hb-open-type.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-open-type.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OPEN_TYPE_HH
+ #define HB_OPEN_TYPE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-blob.hh"
+ #include "hb-face.hh"
+ #include "hb-machinery.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-cff1-std-str.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-cff1-std-str.hh
+@@ -27,8 +27,10 @@
+ #ifndef HB_OT_CFF1_STD_STR_HH
+ #if 0 /* Make checks happy. */
+ #define HB_OT_CFF1_STD_STR_HH
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
+ #endif
++#endif
+ 
+ HB_STR(".notdef")
+ HB_STR("space")
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-cff-common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-cff-common.hh
+@@ -43,7 +43,7 @@
+ 
+ /* CFF offsets can technically be negative */
+ template<typename Type, typename ...Ts>
+-static inline const Type& StructAtOffsetOrNull (const void *P, int offset, hb_sanitize_context_t &sc, Ts&&... ds)
++inline const Type& StructAtOffsetOrNull (const void *P, int offset, hb_sanitize_context_t &sc, Ts&&... ds)
+ {
+   if (!offset) return Null (Type);
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-cmap-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-cmap-table.hh
+@@ -43,7 +43,7 @@
+ 
+ namespace OT {
+ 
+-static inline uint8_t unicode_to_macroman (hb_codepoint_t u)
++inline uint8_t unicode_to_macroman (hb_codepoint_t u)
+ {
+   static const struct unicode_to_macroman_t
+   {
+@@ -1878,7 +1878,7 @@
+ 
+ };
+ 
+-static inline uint16_t
++inline uint16_t
+ _hb_symbol_pua_map (unsigned codepoint)
+ {
+   if (codepoint <= 0x00FFu)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-face.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-face.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_FACE_HH
+ #define HB_OT_FACE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-machinery.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_LAYOUT_COMMON_HH
+ #define HB_OT_LAYOUT_COMMON_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-ot-layout.hh"
+ #include "hb-open-type.hh"
+ #include "hb-set.hh"
+@@ -55,10 +57,10 @@
+ namespace OT {
+ 
+ template<typename Iterator>
+-static inline bool ClassDef_serialize (hb_serialize_context_t *c,
++inline bool ClassDef_serialize (hb_serialize_context_t *c,
+ 				       Iterator it);
+ 
+-static bool ClassDef_remap_and_serialize (
++inline bool ClassDef_remap_and_serialize (
+     hb_serialize_context_t *c,
+     const hb_set_t &klasses,
+     bool use_class_zero,
+@@ -1497,7 +1499,7 @@
+  */
+ 
+ 
+-static bool ClassDef_remap_and_serialize (hb_serialize_context_t *c,
++inline bool ClassDef_remap_and_serialize (hb_serialize_context_t *c,
+ 					  const hb_set_t &klasses,
+                                           bool use_class_zero,
+                                           hb_sorted_vector_t<hb_codepoint_pair_t> &glyph_and_klass, /* IN/OUT */
+@@ -2354,7 +2356,7 @@
+ };
+ 
+ template<typename Iterator>
+-static inline bool ClassDef_serialize (hb_serialize_context_t *c,
++inline bool ClassDef_serialize (hb_serialize_context_t *c,
+ 				       Iterator it)
+ { return (c->start_embed<ClassDef> ()->serialize (c, it)); }
+ 
+@@ -2923,7 +2925,7 @@
+  * if some axis's tent evaluates to zero over the axis's entire reachable
+  * range. Mirrors the runtime evaluation: invalid tents evaluate as
+  * constant 1 and never kill a region. */
+-static inline bool
++inline bool
+ _hb_avar2_region_is_dead (const hb_hashmap_t<hb_tag_t, Triple> &axis_tuples,
+ 			  const hb_hashmap_t<hb_tag_t, Triple> &reachable_ranges)
+ {
+@@ -4324,7 +4326,7 @@
+ struct Condition;
+ 
+ template <typename Instancer>
+-static bool
++inline bool
+ _hb_recurse_condition_evaluate (const struct Condition &condition,
+ 				const int *coords,
+ 				unsigned int coord_len,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-gsubgpos.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-gsubgpos.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_LAYOUT_GSUBGPOS_HH
+ #define HB_OT_LAYOUT_GSUBGPOS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-buffer.hh"
+ #include "hb-map.hh"
+ #include "hb-set.hh"
+@@ -1654,11 +1656,11 @@
+ };
+ 
+ 
+-static inline bool intersects_glyph (const hb_set_t *glyphs, unsigned value, const void *data HB_UNUSED, void *cache HB_UNUSED)
++inline bool intersects_glyph (const hb_set_t *glyphs, unsigned value, const void *data HB_UNUSED, void *cache HB_UNUSED)
+ {
+   return glyphs->has (value);
+ }
+-static inline bool intersects_class (const hb_set_t *glyphs, unsigned value, const void *data, void *cache)
++inline bool intersects_class (const hb_set_t *glyphs, unsigned value, const void *data, void *cache)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+   hb_map_t *map = (hb_map_t *) cache;
+@@ -1672,7 +1674,7 @@
+ 
+   return v;
+ }
+-static inline bool intersects_coverage (const hb_set_t *glyphs, unsigned value, const void *data, void *cache HB_UNUSED)
++inline bool intersects_coverage (const hb_set_t *glyphs, unsigned value, const void *data, void *cache HB_UNUSED)
+ {
+   Offset32To<Coverage> coverage;
+   coverage = value;
+@@ -1680,7 +1682,7 @@
+ }
+ 
+ 
+-static inline void intersected_glyph (const hb_set_t *glyphs HB_UNUSED, const void *data, unsigned value, hb_set_t *intersected_glyphs, HB_UNUSED void *cache)
++inline void intersected_glyph (const hb_set_t *glyphs HB_UNUSED, const void *data, unsigned value, hb_set_t *intersected_glyphs, HB_UNUSED void *cache)
+ {
+   unsigned g = reinterpret_cast<const HBUINT16 *>(data)[value];
+   intersected_glyphs->add (g);
+@@ -1688,7 +1690,7 @@
+ 
+ using intersected_class_cache_t = hb_hashmap_t<unsigned, hb_set_t>;
+ 
+-static inline void intersected_class_glyphs (const hb_set_t *glyphs, const void *data, unsigned value, hb_set_t *intersected_glyphs, void *cache)
++inline void intersected_class_glyphs (const hb_set_t *glyphs, const void *data, unsigned value, hb_set_t *intersected_glyphs, void *cache)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+ 
+@@ -1709,7 +1711,7 @@
+   map->set (value, std::move (v));
+ }
+ 
+-static inline void intersected_coverage_glyphs (const hb_set_t *glyphs, const void *data, unsigned value, hb_set_t *intersected_glyphs, HB_UNUSED void *cache)
++inline void intersected_coverage_glyphs (const hb_set_t *glyphs, const void *data, unsigned value, hb_set_t *intersected_glyphs, HB_UNUSED void *cache)
+ {
+   Offset32To<Coverage> coverage;
+   coverage = value;
+@@ -1717,7 +1719,7 @@
+ }
+ 
+ 
+-static inline bool array_is_subset_of (const hb_set_t *glyphs,
++inline bool array_is_subset_of (const hb_set_t *glyphs,
+ 				       unsigned int count,
+ 				       glyph_data_t values,
+ 				       intersects_func_t intersects_func,
+@@ -1730,16 +1732,16 @@
+ }
+ 
+ 
+-static inline void collect_glyph (hb_set_t *glyphs, unsigned value, const void *data HB_UNUSED)
++inline void collect_glyph (hb_set_t *glyphs, unsigned value, const void *data HB_UNUSED)
+ {
+   glyphs->add (value);
+ }
+-static inline void collect_class (hb_set_t *glyphs, unsigned value, const void *data)
++inline void collect_class (hb_set_t *glyphs, unsigned value, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+   class_def.collect_class (glyphs, value);
+ }
+-static inline void collect_coverage (hb_set_t *glyphs, unsigned value, const void *data)
++inline void collect_coverage (hb_set_t *glyphs, unsigned value, const void *data)
+ {
+   Offset32To<Coverage> coverage;
+   coverage = value;
+@@ -1808,7 +1810,7 @@
+   return index;
+ }
+ 
+-static inline void collect_array (hb_collect_glyphs_context_t *c HB_UNUSED,
++inline void collect_array (hb_collect_glyphs_context_t *c HB_UNUSED,
+ 				  hb_set_t *glyphs,
+ 				  unsigned int count,
+ 				  glyph_data_t values,
+@@ -1820,20 +1822,20 @@
+ }
+ 
+ 
+-static inline bool match_always (hb_glyph_info_t &info HB_UNUSED, unsigned value HB_UNUSED, const void *data HB_UNUSED)
++inline bool match_always (hb_glyph_info_t &info HB_UNUSED, unsigned value HB_UNUSED, const void *data HB_UNUSED)
+ {
+   return true;
+ }
+-static inline bool match_glyph (hb_glyph_info_t &info, unsigned value, const void *data HB_UNUSED)
++inline bool match_glyph (hb_glyph_info_t &info, unsigned value, const void *data HB_UNUSED)
+ {
+   return info.codepoint == value;
+ }
+-static inline bool match_class (hb_glyph_info_t &info, unsigned value, const void *data)
++inline bool match_class (hb_glyph_info_t &info, unsigned value, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+   return class_def.get_class (info.codepoint) == value;
+ }
+-static inline unsigned get_class_value (hb_glyph_info_t &info, const void *data)
++inline unsigned get_class_value (hb_glyph_info_t &info, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *> (data);
+   return class_def.get_class (info.codepoint);
+@@ -1843,17 +1845,17 @@
+   const ClassDef *class_def;
+   hb_ot_layout_mapping_cache_t *cache;
+ };
+-static inline bool match_class_cache (hb_glyph_info_t &info, unsigned value, const void *data)
++inline bool match_class_cache (hb_glyph_info_t &info, unsigned value, const void *data)
+ {
+   const auto &cache_data = *reinterpret_cast<const match_class_cache_data_t *> (data);
+   return cache_data.class_def->get_class (info.codepoint, cache_data.cache) == value;
+ }
+-static inline unsigned get_class_cache_value (hb_glyph_info_t &info, const void *data)
++inline unsigned get_class_cache_value (hb_glyph_info_t &info, const void *data)
+ {
+   const auto &cache_data = *reinterpret_cast<const match_class_cache_data_t *> (data);
+   return cache_data.class_def->get_class (info.codepoint, cache_data.cache);
+ }
+-static inline unsigned get_class_cached (const ClassDef &class_def, hb_glyph_info_t &info)
++inline unsigned get_class_cached (const ClassDef &class_def, hb_glyph_info_t &info)
+ {
+   unsigned klass = info.syllable();
+   if (klass < 255)
+@@ -1863,17 +1865,17 @@
+     info.syllable() = klass;
+   return klass;
+ }
+-static inline bool match_class_cached (hb_glyph_info_t &info, unsigned value, const void *data)
++inline bool match_class_cached (hb_glyph_info_t &info, unsigned value, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+   return get_class_cached (class_def, info) == value;
+ }
+-static inline unsigned get_class_cached_value (hb_glyph_info_t &info, const void *data)
++inline unsigned get_class_cached_value (hb_glyph_info_t &info, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *> (data);
+   return get_class_cached (class_def, info);
+ }
+-static inline unsigned get_class_cached1 (const ClassDef &class_def, hb_glyph_info_t &info)
++inline unsigned get_class_cached1 (const ClassDef &class_def, hb_glyph_info_t &info)
+ {
+   unsigned klass = info.syllable() & 0x0F;
+   if (klass < 15)
+@@ -1883,12 +1885,12 @@
+     info.syllable() = (info.syllable() & 0xF0) | klass;
+   return klass;
+ }
+-static inline bool match_class_cached1 (hb_glyph_info_t &info, unsigned value, const void *data)
++inline bool match_class_cached1 (hb_glyph_info_t &info, unsigned value, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+   return get_class_cached1 (class_def, info) == value;
+ }
+-static inline unsigned get_class_cached2 (const ClassDef &class_def, hb_glyph_info_t &info)
++inline unsigned get_class_cached2 (const ClassDef &class_def, hb_glyph_info_t &info)
+ {
+   unsigned klass = (info.syllable() & 0xF0) >> 4;
+   if (klass < 15)
+@@ -1898,24 +1900,24 @@
+     info.syllable() = (info.syllable() & 0x0F) | (klass << 4);
+   return klass;
+ }
+-static inline bool match_class_cached2 (hb_glyph_info_t &info, unsigned value, const void *data)
++inline bool match_class_cached2 (hb_glyph_info_t &info, unsigned value, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *>(data);
+   return get_class_cached2 (class_def, info) == value;
+ }
+-static inline unsigned get_class_cached2_value (hb_glyph_info_t &info, const void *data)
++inline unsigned get_class_cached2_value (hb_glyph_info_t &info, const void *data)
+ {
+   const ClassDef &class_def = *reinterpret_cast<const ClassDef *> (data);
+   return get_class_cached2 (class_def, info);
+ }
+-static inline bool match_coverage (hb_glyph_info_t &info, unsigned value, const void *data)
++inline bool match_coverage (hb_glyph_info_t &info, unsigned value, const void *data)
+ {
+   Offset32To<Coverage> coverage;
+   coverage = value;
+   return (data+coverage).get_coverage (info.codepoint) != NOT_COVERED;
+ }
+ 
+-static inline bool would_match_input (hb_would_apply_context_t *c,
++inline bool would_match_input (hb_would_apply_context_t *c,
+ 				      unsigned int count, /* Including the first glyph (not matched) */
+ 				      glyph_data_t input, /* Array of input values--start with second glyph */
+ 				      match_func_t match_func,
+@@ -1939,7 +1941,7 @@
+ #else
+ inline
+ #endif
+-static bool match_input (hb_ot_apply_context_t *c,
++inline bool match_input (hb_ot_apply_context_t *c,
+ 			 unsigned int count, /* Including the first glyph (not matched) */
+ 			 glyph_data_t input, /* Array of input values--start with second glyph */
+ 			 match_func_t match_func,
+@@ -2078,7 +2080,7 @@
+ 
+   return_trace (true);
+ }
+-static inline bool ligate_input (hb_ot_apply_context_t *c,
++inline bool ligate_input (hb_ot_apply_context_t *c,
+ 				 unsigned int count, /* Including the first glyph */
+ 				 unsigned int match_end,
+ 				 hb_codepoint_t lig_glyph,
+@@ -2198,7 +2200,7 @@
+ #else
+ inline
+ #endif
+-static bool match_backtrack (hb_ot_apply_context_t *c,
++inline bool match_backtrack (hb_ot_apply_context_t *c,
+ 			     unsigned int count,
+ 			     glyph_data_t backtrack,
+ 			     match_func_t match_func,
+@@ -2237,7 +2239,7 @@
+ #else
+ inline
+ #endif
+-static bool match_lookahead (hb_ot_apply_context_t *c,
++inline bool match_lookahead (hb_ot_apply_context_t *c,
+ 			     unsigned int count,
+ 			     glyph_data_t lookahead,
+ 			     match_func_t match_func,
+@@ -2301,7 +2303,7 @@
+   DEFINE_SIZE_STATIC (4);
+ };
+ 
+-static inline unsigned serialize_lookuprecord_array (hb_serialize_context_t *c,
++inline unsigned serialize_lookuprecord_array (hb_serialize_context_t *c,
+ 						     const hb_array_t<const LookupRecord> lookupRecords,
+ 						     const hb_map_t *lookup_map)
+ {
+@@ -2321,7 +2323,7 @@
+ 
+ enum ContextFormat { SimpleContext = 1, ClassBasedContext = 2, CoverageBasedContext = 3 };
+ 
+-static inline const hb_set_t *
++inline const hb_set_t *
+ depend_position_glyphs (hb_depend_context_t *c,
+ 			ContextFormat context_format,
+ 			const void *data,
+@@ -2360,7 +2362,7 @@
+   return scratch;
+ }
+ 
+-static inline void context_closure_recurse_lookups (hb_closure_context_t *c,
++inline void context_closure_recurse_lookups (hb_closure_context_t *c,
+ 					     unsigned inputCount, glyph_data_t input,
+ 					     unsigned lookupCount,
+ 					     const LookupRecord lookupRecord[] /* Array of LookupRecords--in design order */,
+@@ -2431,7 +2433,7 @@
+   }
+ }
+ 
+-static bool
++inline bool
+ context_depend_sets_are_cached (hb_depend_context_t *c,
+ 				unsigned input_count,
+ 				unsigned lookup_count,
+@@ -2469,7 +2471,7 @@
+   return have_active_idx;
+ }
+ 
+-static inline void context_depend_recurse_lookups (hb_depend_context_t *c,
++inline void context_depend_recurse_lookups (hb_depend_context_t *c,
+ 					     unsigned inputCount, glyph_data_t input,
+ 					     unsigned lookupCount,
+ 					     const LookupRecord lookupRecord[] /* Array of LookupRecords--in design order */,
+@@ -2720,7 +2722,7 @@
+ }
+ 
+ template <typename context_t>
+-static inline void recurse_lookups (context_t *c,
++inline void recurse_lookups (context_t *c,
+                                     unsigned int lookupCount,
+                                     const LookupRecord lookupRecord[] /* Array of LookupRecords--in design order */)
+ {
+@@ -2728,7 +2730,7 @@
+     c->recurse (lookupRecord[i].lookupListIndex);
+ }
+ 
+-static inline void apply_lookup (hb_ot_apply_context_t *c,
++inline void apply_lookup (hb_ot_apply_context_t *c,
+ 				 unsigned int count, /* Including the first glyph */
+ 				 unsigned int lookupCount,
+ 				 const LookupRecord lookupRecord[], /* Array of LookupRecords--in design order */
+@@ -2900,7 +2902,7 @@
+   get_value_func_t get_value;
+ };
+ 
+-static inline bool context_intersects (const hb_set_t *glyphs,
++inline bool context_intersects (const hb_set_t *glyphs,
+ 				       unsigned int inputCount, /* Including the first glyph (not matched) */
+ 				       glyph_data_t input, /* Array of input values--start with second glyph */
+ 				       ContextClosureLookupContext &lookup_context)
+@@ -2912,7 +2914,7 @@
+ 			     lookup_context.intersects_cache);
+ }
+ 
+-static inline void context_closure_lookup (hb_closure_context_t *c,
++inline void context_closure_lookup (hb_closure_context_t *c,
+ 					   unsigned int inputCount, /* Including the first glyph (not matched) */
+ 					   glyph_data_t input, /* Array of input values--start with second glyph */
+ 					   unsigned int lookupCount,
+@@ -2933,7 +2935,7 @@
+ 				     lookup_context.intersected_glyphs_cache);
+ }
+ 
+-static inline void context_depend_lookup (hb_depend_context_t *c,
++inline void context_depend_lookup (hb_depend_context_t *c,
+ 					  unsigned int inputCount, /* Including the first glyph (not matched) */
+ 					  glyph_data_t input, /* Array of input values--start with second glyph */
+ 					  unsigned int lookupCount,
+@@ -3012,7 +3014,7 @@
+ 				  scratch);
+ }
+ 
+-static inline void context_collect_glyphs_lookup (hb_collect_glyphs_context_t *c,
++inline void context_collect_glyphs_lookup (hb_collect_glyphs_context_t *c,
+ 						  unsigned int inputCount, /* Including the first glyph (not matched) */
+ 						  glyph_data_t input, /* Array of input values--start with second glyph */
+ 						  unsigned int lookupCount,
+@@ -3026,7 +3028,7 @@
+ 		   lookupCount, lookupRecord);
+ }
+ 
+-static inline bool context_would_apply_lookup (hb_would_apply_context_t *c,
++inline bool context_would_apply_lookup (hb_would_apply_context_t *c,
+ 					       unsigned int inputCount, /* Including the first glyph (not matched) */
+ 					       glyph_data_t input, /* Array of input values--start with second glyph */
+ 					       unsigned int lookupCount HB_UNUSED,
+@@ -3038,7 +3040,7 @@
+ 			    lookup_context.funcs.match, lookup_context.match_data);
+ }
+ 
+-static inline bool context_apply_lookup (hb_ot_apply_context_t *c,
++inline bool context_apply_lookup (hb_ot_apply_context_t *c,
+ 					 unsigned int inputCount, /* Including the first glyph (not matched) */
+ 					 glyph_data_t input, /* Array of input values--start with second glyph */
+ 					 unsigned int lookupCount,
+@@ -3070,7 +3072,7 @@
+   return ret;
+ }
+ 
+-static inline bool context_cache_func (hb_ot_apply_context_t *c, hb_ot_subtable_cache_op_t op)
++inline bool context_cache_func (hb_ot_apply_context_t *c, hb_ot_subtable_cache_op_t op)
+ {
+   switch (op)
+   {
+@@ -4294,7 +4296,7 @@
+   get_value_func_t get_input_value;
+ };
+ 
+-static inline bool chain_context_intersects (const hb_set_t *glyphs,
++inline bool chain_context_intersects (const hb_set_t *glyphs,
+ 					     unsigned int backtrackCount,
+ 					     glyph_data_t backtrack,
+ 					     unsigned int inputCount, /* Including the first glyph (not matched) */
+@@ -4322,7 +4324,7 @@
+   return bt_ok && in_ok && la_ok;
+ }
+ 
+-static inline void chain_context_closure_lookup (hb_closure_context_t *c,
++inline void chain_context_closure_lookup (hb_closure_context_t *c,
+ 						 unsigned int backtrackCount,
+ 						 glyph_data_t backtrack,
+ 						 unsigned int inputCount, /* Including the first glyph (not matched) */
+@@ -4349,7 +4351,7 @@
+ 		     lookup_context.intersected_glyphs_cache);
+ }
+ 
+-static inline void chain_context_depend_lookup (hb_depend_context_t *c,
++inline void chain_context_depend_lookup (hb_depend_context_t *c,
+ 						unsigned int backtrackCount,
+ 						glyph_data_t backtrack,
+ 						unsigned int inputCount, /* Including the first glyph (not matched) */
+@@ -4521,7 +4523,7 @@
+ 				  scratch);
+ }
+ 
+-static inline void chain_context_collect_glyphs_lookup (hb_collect_glyphs_context_t *c,
++inline void chain_context_collect_glyphs_lookup (hb_collect_glyphs_context_t *c,
+ 							unsigned int backtrackCount,
+ 							glyph_data_t backtrack,
+ 							unsigned int inputCount, /* Including the first glyph (not matched) */
+@@ -4545,7 +4547,7 @@
+ 		   lookupCount, lookupRecord);
+ }
+ 
+-static inline bool chain_context_would_apply_lookup (hb_would_apply_context_t *c,
++inline bool chain_context_would_apply_lookup (hb_would_apply_context_t *c,
+ 						     unsigned int backtrackCount,
+ 						     glyph_data_t backtrack HB_UNUSED,
+ 						     unsigned int inputCount, /* Including the first glyph (not matched) */
+@@ -4562,7 +4564,7 @@
+ 			    lookup_context.funcs.match[1], lookup_context.match_data[1]);
+ }
+ 
+-static inline bool chain_context_apply_lookup (hb_ot_apply_context_t *c,
++inline bool chain_context_apply_lookup (hb_ot_apply_context_t *c,
+ 					       unsigned int backtrackCount,
+ 					       glyph_data_t backtrack,
+ 					       unsigned int inputCount, /* Including the first glyph (not matched) */
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-layout.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-layout.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_LAYOUT_HH
+ #define HB_OT_LAYOUT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-font.hh"
+ #include "hb-buffer.hh"
+@@ -167,7 +169,7 @@
+        start < _count; \
+        start = end, end = _hb_next_syllable (buffer, start))
+ 
+-static inline unsigned int
++inline unsigned int
+ _hb_next_syllable (hb_buffer_t *buffer, unsigned int start)
+ {
+   hb_glyph_info_t *info = buffer->info;
+@@ -220,7 +222,7 @@
+ };
+ HB_MARK_AS_FLAG_T (hb_unicode_props_flags_t);
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_unicode_props (hb_glyph_info_t *info, hb_buffer_t *buffer)
+ {
+   hb_unicode_funcs_t *unicode = buffer->unicode;
+@@ -267,7 +269,7 @@
+   info->unicode_props() = props;
+ }
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_general_category (hb_glyph_info_t *info,
+ 				     hb_unicode_general_category_t gen_cat)
+ {
+@@ -275,18 +277,18 @@
+   info->unicode_props() = (unsigned int) gen_cat | (info->unicode_props() & (0xFF & ~UPROPS_MASK_GEN_CAT));
+ }
+ 
+-static inline hb_unicode_general_category_t
++inline hb_unicode_general_category_t
+ _hb_glyph_info_get_general_category (const hb_glyph_info_t *info)
+ {
+   return (hb_unicode_general_category_t) (info->unicode_props() & UPROPS_MASK_GEN_CAT);
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_unicode_mark (const hb_glyph_info_t *info)
+ {
+   return HB_UNICODE_GENERAL_CATEGORY_IS_MARK (info->unicode_props() & UPROPS_MASK_GEN_CAT);
+ }
+-static inline void
++inline void
+ _hb_glyph_info_set_modified_combining_class (hb_glyph_info_t *info,
+ 					     unsigned int modified_class)
+ {
+@@ -294,41 +296,41 @@
+     return;
+   info->unicode_props() = (modified_class<<8) | (info->unicode_props() & 0xFF);
+ }
+-static inline unsigned int
++inline unsigned int
+ _hb_glyph_info_get_modified_combining_class (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_is_unicode_mark (info) ? info->unicode_props()>>8 : 0;
+ }
+ #define info_cc(info) (_hb_glyph_info_get_modified_combining_class (&(info)))
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_unicode_space (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_get_general_category (info) ==
+ 	 HB_UNICODE_GENERAL_CATEGORY_SPACE_SEPARATOR;
+ }
+-static inline void
++inline void
+ _hb_glyph_info_set_unicode_space_fallback_type (hb_glyph_info_t *info, hb_unicode_funcs_t::space_t s)
+ {
+   if (unlikely (!_hb_glyph_info_is_unicode_space (info)))
+     return;
+   info->unicode_props() = (((unsigned int) s)<<8) | (info->unicode_props() & 0xFF);
+ }
+-static inline hb_unicode_funcs_t::space_t
++inline hb_unicode_funcs_t::space_t
+ _hb_glyph_info_get_unicode_space_fallback_type (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_is_unicode_space (info) ?
+ 	 (hb_unicode_funcs_t::space_t) (info->unicode_props()>>8) :
+ 	 hb_unicode_funcs_t::NOT_SPACE;
+ }
+-static inline bool
++inline bool
+ _hb_glyph_info_is_variation_selector (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_get_general_category (info) ==
+ 	 HB_UNICODE_GENERAL_CATEGORY_FORMAT &&
+ 	 (info->unicode_props() & UPROPS_MASK_Cf_VS);
+ }
+-static inline void
++inline void
+ _hb_glyph_info_set_variation_selector (hb_glyph_info_t *info, bool customize)
+ {
+   if (customize)
+@@ -343,53 +345,53 @@
+   }
+ }
+ 
+-static inline bool _hb_glyph_info_substituted (const hb_glyph_info_t *info);
++inline bool _hb_glyph_info_substituted (const hb_glyph_info_t *info);
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_default_ignorable (const hb_glyph_info_t *info)
+ {
+   return (info->unicode_props() & UPROPS_MASK_IGNORABLE) &&
+ 	 !_hb_glyph_info_substituted (info);
+ }
+-static inline void
++inline void
+ _hb_glyph_info_set_default_ignorable (hb_glyph_info_t *info)
+ {
+   info->unicode_props() |= UPROPS_MASK_IGNORABLE;
+ }
+-static inline void
++inline void
+ _hb_glyph_info_clear_default_ignorable (hb_glyph_info_t *info)
+ {
+   info->unicode_props() &= ~ UPROPS_MASK_IGNORABLE;
+ }
+-static inline bool
++inline bool
+ _hb_glyph_info_is_hidden (const hb_glyph_info_t *info)
+ {
+   return info->unicode_props() & UPROPS_MASK_HIDDEN;
+ }
+-static inline void
++inline void
+ _hb_glyph_info_unhide (hb_glyph_info_t *info)
+ {
+   info->unicode_props() &= ~ UPROPS_MASK_HIDDEN;
+ }
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_continuation (hb_glyph_info_t *info, hb_buffer_t *buffer)
+ {
+   buffer->scratch_flags |= HB_BUFFER_SCRATCH_FLAG_HAS_CONTINUATIONS;
+   info->unicode_props() |= UPROPS_MASK_CONTINUATION;
+ }
+-static inline void
++inline void
+ _hb_glyph_info_clear_continuation (hb_glyph_info_t *info)
+ {
+   info->unicode_props() &= ~ UPROPS_MASK_CONTINUATION;
+ }
+-static inline bool
++inline bool
+ _hb_glyph_info_is_continuation (const hb_glyph_info_t *info)
+ {
+   return info->unicode_props() & UPROPS_MASK_CONTINUATION;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_grapheme_group_func (const hb_glyph_info_t& a HB_UNUSED,
+ 			 const hb_glyph_info_t& b)
+ { return _hb_glyph_info_is_continuation (&b); }
+@@ -397,7 +399,7 @@
+ #define foreach_grapheme(buffer, start, end) \
+ 	foreach_group (buffer, start, end, _hb_grapheme_group_func)
+ 
+-static inline void
++inline void
+ _hb_ot_layout_reverse_graphemes (hb_buffer_t *buffer)
+ {
+   // MONOTONE_GRAPHEMES was already applied and is taken care of by _hb_grapheme_group_func.
+@@ -406,28 +408,28 @@
+ 			  buffer->cluster_level == HB_BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS);
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_unicode_format (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_get_general_category (info) ==
+ 	 HB_UNICODE_GENERAL_CATEGORY_FORMAT;
+ }
+-static inline bool
++inline bool
+ _hb_glyph_info_is_zwnj (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_is_unicode_format (info) && (info->unicode_props() & UPROPS_MASK_Cf_ZWNJ);
+ }
+-static inline bool
++inline bool
+ _hb_glyph_info_is_zwj (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_is_unicode_format (info) && (info->unicode_props() & UPROPS_MASK_Cf_ZWJ);
+ }
+-static inline bool
++inline bool
+ _hb_glyph_info_is_aat_deleted (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_is_unicode_format (info) && (info->unicode_props() & UPROPS_MASK_Cf_AAT_DELETED);
+ }
+-static inline void
++inline void
+ _hb_glyph_info_set_aat_deleted (hb_glyph_info_t *info)
+ {
+   _hb_glyph_info_set_general_category (info, HB_UNICODE_GENERAL_CATEGORY_FORMAT);
+@@ -460,7 +462,7 @@
+  * to marks that belong to the same component of the same ligature.
+  */
+ 
+-static inline void
++inline void
+ _hb_glyph_info_clear_lig_props (hb_glyph_info_t *info)
+ {
+   info->lig_props() = 0;
+@@ -468,7 +470,7 @@
+ 
+ #define IS_LIG_BASE 0x10
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_lig_props_for_ligature (hb_glyph_info_t *info,
+ 					   unsigned int lig_id,
+ 					   unsigned int lig_num_comps)
+@@ -476,7 +478,7 @@
+   info->lig_props() = (lig_id << 5) | IS_LIG_BASE | (lig_num_comps & 0x0F);
+ }
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_lig_props_for_mark (hb_glyph_info_t *info,
+ 				       unsigned int lig_id,
+ 				       unsigned int lig_comp)
+@@ -484,25 +486,25 @@
+   info->lig_props() = (lig_id << 5) | (lig_comp & 0x0F);
+ }
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_lig_props_for_component (hb_glyph_info_t *info, unsigned int comp)
+ {
+   _hb_glyph_info_set_lig_props_for_mark (info, 0, comp);
+ }
+ 
+-static inline unsigned int
++inline unsigned int
+ _hb_glyph_info_get_lig_id (const hb_glyph_info_t *info)
+ {
+   return info->lig_props() >> 5;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_ligated_internal (const hb_glyph_info_t *info)
+ {
+   return info->lig_props() & IS_LIG_BASE;
+ }
+ 
+-static inline unsigned int
++inline unsigned int
+ _hb_glyph_info_get_lig_comp (const hb_glyph_info_t *info)
+ {
+   if (_hb_glyph_info_ligated_internal (info))
+@@ -511,7 +513,7 @@
+     return info->lig_props() & 0x0F;
+ }
+ 
+-static inline unsigned int
++inline unsigned int
+ _hb_glyph_info_get_lig_num_comps (const hb_glyph_info_t *info)
+ {
+   if ((info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_LIGATURE) &&
+@@ -521,7 +523,7 @@
+     return 1;
+ }
+ 
+-static inline uint8_t
++inline uint8_t
+ _hb_allocate_lig_id (hb_buffer_t *buffer)
+ {
+   uint8_t lig_id = buffer->next_serial () & 0x07;
+@@ -532,55 +534,55 @@
+ 
+ /* glyph_props: */
+ 
+-static inline void
++inline void
+ _hb_glyph_info_set_glyph_props (hb_glyph_info_t *info, unsigned int props)
+ {
+   info->glyph_props() = props;
+ }
+ 
+-static inline unsigned int
++inline unsigned int
+ _hb_glyph_info_get_glyph_props (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props();
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_base_glyph (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_BASE_GLYPH;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_ligature (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_LIGATURE;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_is_mark (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_MARK;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_substituted (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_SUBSTITUTED;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_ligated (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_LIGATED;
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_multiplied (const hb_glyph_info_t *info)
+ {
+   return info->glyph_props() & HB_OT_LAYOUT_GLYPH_PROPS_MULTIPLIED;
+ }
+ 
+-static inline unsigned int
++inline unsigned int
+ _hb_glyph_info_get_lig_num_comps_in_ligation (const hb_glyph_info_t *info)
+ {
+   /* When a glyph is decomposed by a MultipleSubst and its pieces later become
+@@ -594,26 +596,26 @@
+   return _hb_glyph_info_get_lig_num_comps (info);
+ }
+ 
+-static inline bool
++inline bool
+ _hb_glyph_info_ligated_and_didnt_multiply (const hb_glyph_info_t *info)
+ {
+   return _hb_glyph_info_ligated (info) && !_hb_glyph_info_multiplied (info);
+ }
+ 
+-static inline void
++inline void
+ _hb_glyph_info_clear_ligated_and_multiplied (hb_glyph_info_t *info)
+ {
+   info->glyph_props() &= ~(HB_OT_LAYOUT_GLYPH_PROPS_LIGATED |
+ 			   HB_OT_LAYOUT_GLYPH_PROPS_MULTIPLIED);
+ }
+ 
+-static inline void
++inline void
+ _hb_glyph_info_clear_substituted (hb_glyph_info_t *info)
+ {
+   info->glyph_props() &= ~(HB_OT_LAYOUT_GLYPH_PROPS_SUBSTITUTED);
+ }
+ 
+-static inline bool
++inline bool
+ _hb_clear_substitution_flags (const hb_ot_shape_plan_t *plan HB_UNUSED,
+ 			      hb_font_t *font HB_UNUSED,
+ 			      hb_buffer_t *buffer)
+@@ -628,39 +630,39 @@
+ 
+ /* Allocation / deallocation. */
+ 
+-static inline void
++inline void
+ _hb_buffer_allocate_unicode_vars (hb_buffer_t *buffer)
+ {
+   HB_BUFFER_ALLOCATE_VAR (buffer, unicode_props);
+ }
+ 
+-static inline void
++inline void
+ _hb_buffer_deallocate_unicode_vars (hb_buffer_t *buffer)
+ {
+   HB_BUFFER_DEALLOCATE_VAR (buffer, unicode_props);
+ }
+ 
+-static inline void
++inline void
+ _hb_buffer_assert_unicode_vars (hb_buffer_t *buffer)
+ {
+   HB_BUFFER_ASSERT_VAR (buffer, unicode_props);
+ }
+ 
+-static inline void
++inline void
+ _hb_buffer_allocate_gsubgpos_vars (hb_buffer_t *buffer)
+ {
+   HB_BUFFER_ALLOCATE_VAR (buffer, glyph_props);
+   HB_BUFFER_ALLOCATE_VAR (buffer, lig_props);
+ }
+ 
+-static inline void
++inline void
+ _hb_buffer_deallocate_gsubgpos_vars (hb_buffer_t *buffer)
+ {
+   HB_BUFFER_DEALLOCATE_VAR (buffer, lig_props);
+   HB_BUFFER_DEALLOCATE_VAR (buffer, glyph_props);
+ }
+ 
+-static inline void
++inline void
+ _hb_buffer_assert_gsubgpos_vars (hb_buffer_t *buffer)
+ {
+   HB_BUFFER_ASSERT_VAR (buffer, glyph_props);
+@@ -672,7 +674,7 @@
+ #undef lig_props
+ #undef glyph_props
+ 
+-static inline void
++inline void
+ _hb_collect_glyph_alternates_add (hb_codepoint_t from,
+ 				  hb_codepoint_t to,
+ 				  hb_map_t *alternate_count,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-metrics.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-metrics.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_OT_METRICS_HH
+ #define HB_OT_METRICS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ HB_INTERNAL bool
+ _hb_ot_metrics_get_position_common (hb_font_t           *font,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-name-language.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-name-language.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_NAME_LANGUAGE_HH
+ #define HB_OT_NAME_LANGUAGE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ HB_INTERNAL hb_language_t
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-name-language-static.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-name-language-static.hh
+@@ -421,7 +421,7 @@
+ };
+ 
+ 
+-static hb_language_t
++inline hb_language_t
+ _hb_ot_name_language_for (unsigned int code,
+ 			  const hb_ot_language_map_t *array,
+ 			  unsigned int len)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-os2-unicode-ranges.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-os2-unicode-ranges.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_OS2_UNICODE_RANGES_HH
+ #define HB_OT_OS2_UNICODE_RANGES_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ namespace OT {
+ 
+@@ -219,7 +221,7 @@
+  * _hb_ot_os2_get_unicode_range_bit:
+  * Returns the bit to be set in os/2 ulUnicodeOS2Range for a given codepoint.
+  **/
+-static unsigned int
++inline unsigned int
+ _hb_ot_os2_get_unicode_range_bit (hb_codepoint_t cp)
+ {
+   auto *range = hb_sorted_array (_hb_os2_unicode_ranges).bsearch (cp);
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-post-macroman.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-post-macroman.hh
+@@ -27,8 +27,10 @@
+ #ifndef HB_OT_POST_MACROMAN_HH
+ #if 0 /* Make checks happy. */
+ #define HB_OT_POST_MACROMAN_HH
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
+ #endif
++#endif
+ 
+ 
+ HB_STR(".notdef")
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shape-fallback.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shape-fallback.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPE_FALLBACK_HH
+ #define HB_OT_SHAPE_FALLBACK_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shape.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shape.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shape.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPE_HH
+ #define HB_OT_SHAPE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-map.hh"
+ #include "hb-aat-map.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shape-normalize.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shape-normalize.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPE_NORMALIZE_HH
+ #define HB_OT_SHAPE_NORMALIZE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-unicode.hh"
+ 
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-fallback.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-fallback.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPER_ARABIC_FALLBACK_HH
+ #define HB_OT_SHAPER_ARABIC_FALLBACK_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shape.hh"
+ #include "hb-ot-layout-gsub-table.hh"
+@@ -247,7 +249,7 @@
+ };
+ typedef OT::Array16Of<ManifestLookup> Manifest;
+ 
+-static bool
++inline bool
+ arabic_fallback_plan_init_win1256 (arabic_fallback_plan_t *fallback_plan HB_UNUSED,
+ 				   const hb_ot_shape_plan_t *plan HB_UNUSED,
+ 				   hb_font_t *font HB_UNUSED)
+@@ -291,7 +293,7 @@
+ #endif
+ }
+ 
+-static bool
++inline bool
+ arabic_fallback_plan_init_unicode (arabic_fallback_plan_t *fallback_plan,
+ 				   const hb_ot_shape_plan_t *plan,
+ 				   hb_font_t *font)
+@@ -344,7 +346,7 @@
+   return const_cast<arabic_fallback_plan_t *> (&Null (arabic_fallback_plan_t));
+ }
+ 
+-static void
++inline void
+ arabic_fallback_plan_destroy (arabic_fallback_plan_t *fallback_plan)
+ {
+   if (!fallback_plan || fallback_plan->num_lookups == 0)
+@@ -363,7 +365,7 @@
+   hb_free (fallback_plan);
+ }
+ 
+-static void
++inline void
+ arabic_fallback_plan_shape (arabic_fallback_plan_t *fallback_plan,
+ 			    hb_font_t *font,
+ 			    hb_buffer_t *buffer)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_SHAPER_ARABIC_HH
+ #define HB_OT_SHAPER_ARABIC_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shaper.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-joining-list.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-joining-list.hh
+@@ -15,7 +15,7 @@
+ #ifndef HB_OT_SHAPER_ARABIC_JOINING_LIST_HH
+ #define HB_OT_SHAPER_ARABIC_JOINING_LIST_HH
+ 
+-static bool
++inline bool
+ has_arabic_joining (hb_script_t script)
+ {
+   /* List of scripts that have data in arabic-table. */
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-pua.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-pua.hh
+@@ -9,7 +9,9 @@
+ #ifndef HB_OT_SHAPER_ARABIC_PUA_HH
+ #define HB_OT_SHAPER_ARABIC_PUA_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include <stdint.h>
+ 
+@@ -93,16 +95,16 @@
+   62174,62175,62178,62179,62172,62173,    0,    0,    0,
+ };
+ 
+-static inline uint8_t _hb_arabic_pua_b4 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_arabic_pua_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline uint16_t _hb_arabic_pua_simp_map (unsigned u)
++inline uint16_t _hb_arabic_pua_simp_map (unsigned u)
+ {
+   /* packtab: [2^2,2^4,2^4,2^3] */
+   return u<65277u ? (uint16_t)(_hb_arabic_pua_u16[((_hb_arabic_pua_u8[31u+((_hb_arabic_pua_b4(_hb_arabic_pua_u8,((((13835058055282164225ULL>>((((((((u)>>3))>>4))>>4))<<1))&3))<<4)+((((((u)>>3))>>4))&15)))<<4)+((((u)>>3))&15)])<<3)+((u)&7)]) : 0;
+ }
+-static inline uint16_t _hb_arabic_pua_trad_map (unsigned u)
++inline uint16_t _hb_arabic_pua_trad_map (unsigned u)
+ {
+   /* packtab: [2^4,2^4,2^4,2^2] */
+   return u<65277u ? (uint16_t)(_hb_arabic_pua_u16[309u+((_hb_arabic_pua_u8[197u+((_hb_arabic_pua_b4(_hb_arabic_pua_u8+159u,((_hb_arabic_pua_b4(_hb_arabic_pua_u8+127u,((((((u)>>2))>>4))>>4)))<<4)+((((((u)>>2))>>4))&15)))<<4)+((((u)>>2))&15)])<<2)+((u)&3)]) : 0;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-arabic-table.hh
+@@ -16,7 +16,9 @@
+ #ifndef HB_OT_SHAPER_ARABIC_TABLE_HH
+ #define HB_OT_SHAPER_ARABIC_TABLE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include <stdint.h>
+ 
+@@ -71,17 +73,17 @@
+     0, 32, 19,119,119, 51, 51,119,119,119,103,119,119,
+ };
+ 
+-static inline uint8_t _hb_arabic_joining_b4 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_arabic_joining_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline uint8_t _hb_arabic_joining_joining_type (unsigned u)
++inline uint8_t _hb_arabic_joining_joining_type (unsigned u)
+ {
+   /* packtab: [2^4,2^3,2^3,2^3] */
+   return u<125260u ? (uint8_t)(_hb_arabic_joining_b4(_hb_arabic_joining_u8+441u,((_hb_arabic_joining_u8[209u+_hb_arabic_joining_u8[123u+((_hb_arabic_joining_b4(_hb_arabic_joining_u8,((((((u)>>3))>>3))>>3)))<<3)+((((((u)>>3))>>3))&7)]+((((u)>>3))&7)])<<3)+((u)&7))) : 7;
+ }
+ 
+-static unsigned int
++inline unsigned int
+ joining_type (hb_codepoint_t u)
+ {
+   return _hb_arabic_joining_joining_type (u);
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPER_HH
+ #define HB_OT_SHAPER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-layout.hh"
+ #include "hb-ot-shape.hh"
+@@ -173,7 +175,7 @@
+ #undef HB_OT_SHAPER_IMPLEMENT
+ 
+ 
+-static inline const hb_ot_shaper_t *
++inline const hb_ot_shaper_t *
+ hb_ot_shaper_categorize (hb_script_t script,
+ 			 hb_direction_t direction,
+ 			 hb_tag_t gsub_script)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-indic.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-indic.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPER_INDIC_HH
+ #define HB_OT_SHAPER_INDIC_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shaper-syllabic.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-indic-machine.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-indic-machine.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_SHAPER_INDIC_MACHINE_HH
+ #define HB_OT_SHAPER_INDIC_MACHINE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-layout.hh"
+ #include "hb-ot-shaper-indic.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-khmer-machine.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-khmer-machine.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_SHAPER_KHMER_MACHINE_HH
+ #define HB_OT_SHAPER_KHMER_MACHINE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-layout.hh"
+ #include "hb-ot-shaper-indic.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-myanmar-machine.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-myanmar-machine.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_OT_SHAPER_MYANMAR_MACHINE_HH
+ #define HB_OT_SHAPER_MYANMAR_MACHINE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-layout.hh"
+ #include "hb-ot-shaper-indic.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-syllabic.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-syllabic.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_OT_SHAPER_SYLLABIC_HH
+ #define HB_OT_SHAPER_SYLLABIC_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shaper.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh
+@@ -31,7 +31,9 @@
+ #ifndef HB_OT_SHAPER_USE_MACHINE_HH
+ #define HB_OT_SHAPER_USE_MACHINE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shaper-syllabic.hh"
+ 
+@@ -898,11 +900,11 @@
+ 
+ 
+ 
+-static bool
++inline bool
+ not_ccs_default_ignorable (const hb_glyph_info_t &i)
+ { return i.use_category() != USE(CGJ); }
+ 
+-static inline void
++inline void
+ find_syllables_use (hb_buffer_t *buffer)
+ {
+   hb_glyph_info_t *info = buffer->info;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-table.hh
+@@ -50,7 +50,9 @@
+ #ifndef HB_OT_SHAPER_USE_TABLE_HH
+ #define HB_OT_SHAPER_USE_TABLE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shaper-use-machine.hh"
+ 
+@@ -378,11 +380,11 @@
+     40,  40,  40,  40,  40,  40,  40,  40,  40,  40,  40,  40,  40,  40,  40,  16,
+ };
+ 
+-static inline uint8_t hb_use_b4 (const uint8_t* a, unsigned i)
++inline uint8_t hb_use_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline uint8_t hb_use_get_category (unsigned u)
++inline uint8_t hb_use_get_category (unsigned u)
+ {
+   /* packtab: [2^4,2^5,2^3,2^3,2^1] */
+   return u<921600u ? (uint8_t)(hb_use_u8[2969u+((hb_use_u8[625u+hb_use_u16[((hb_use_u8[113u+((hb_use_b4(hb_use_u8,((((((((u)>>1))>>3))>>3))>>5)))<<5)+((((((((u)>>1))>>3))>>3))&31)])<<3)+((((((u)>>1))>>3))&7)]+((((u)>>1))&7)])<<1)+((u)&1)]) : O;
+@@ -661,11 +663,11 @@
+   2304,   0,2312,  32,2320,  32,2328, 104,2336,  32,  40,  16,
+ };
+ 
+-static inline uint8_t hb_use_b4 (const uint8_t* a, unsigned i)
++inline uint8_t hb_use_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline uint8_t hb_use_get_category (unsigned u)
++inline uint8_t hb_use_get_category (unsigned u)
+ {
+   /* packtab: [2^4,2^4,2^3,2^1,2^3,2^1] */
+   return u<921600u ? (uint8_t)(hb_use_u8[3289u+((hb_use_u8[945u+hb_use_u16[((hb_use_u8[369u+((hb_use_u8[113u+((hb_use_b4(hb_use_u8,((((((((((u)>>1))>>3))>>1))>>3))>>4)))<<4)+((((((((((u)>>1))>>3))>>1))>>3))&15)])<<3)+((((((((u)>>1))>>3))>>1))&7)])<<1)+((((((u)>>1))>>3))&1)]+((((u)>>1))&7)])<<1)+((u)&1)]) : O;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-vowel-constraints.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-vowel-constraints.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_OT_SHAPER_VOWEL_CONSTRAINTS_HH
+ #define HB_OT_SHAPER_VOWEL_CONSTRAINTS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-ot-shaper.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-stat-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-stat-table.hh
+@@ -57,7 +57,7 @@
+   // Reserved = 0xFFFC				/* Reserved for future use — set to zero. */
+ };
+ 
+-static bool axis_value_is_outside_axis_range (hb_tag_t axis_tag, float axis_value,
++inline bool axis_value_is_outside_axis_range (hb_tag_t axis_tag, float axis_value,
+                                               const hb_hashmap_t<hb_tag_t, Triple> *user_axes_location)
+ {
+   if (!user_axes_location->has (axis_tag))
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-tag-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-tag-table.hh
+@@ -1614,7 +1614,7 @@
+  *
+  * Return value: Whether any language systems were retrieved.
+  **/
+-static inline bool
++inline bool
+ hb_ot_tags_from_complex_language (const char   *lang_str,
+ 				  const char   *limit,
+ 				  unsigned int *count /* IN/OUT */,
+@@ -2998,7 +2998,7 @@
+  * Return value: The #hb_language_t corresponding to the BCP 47 language tag,
+  * or #HB_LANGUAGE_INVALID if @tag is not ambiguous.
+  **/
+-static inline hb_language_t
++inline hb_language_t
+ hb_ot_ambiguous_tag_to_language (hb_tag_t tag)
+ {
+   switch (tag)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-var-avar-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-var-avar-table.hh
+@@ -347,7 +347,7 @@
+ 
+ /* Insert a knot keeping the vector sorted by z; first insertion wins on
+  * duplicate z. */
+-static inline void
++inline void
+ _avar2_add_knot (hb_vector_t<avar2_offset_knot_t> &knots, double z, double offset)
+ {
+   unsigned i = 0;
+@@ -362,7 +362,7 @@
+ 
+ /* Piecewise-linear evaluation over the sorted knots. Inputs are always
+  * within [-1, +1] and anchor knots at -1/0/+1 always exist. */
+-static inline double
++inline double
+ _avar2_eval_offset (const hb_vector_t<avar2_offset_knot_t> &knots, double z)
+ {
+   unsigned len = knots.length;
+@@ -384,7 +384,7 @@
+ /* Piecewise-linear evaluation over instantiated avar v1 mappings, as
+  * produced by SegmentMaps::subset (sorted, with -1/0/+1 anchors).
+  * Matches SegmentMaps::map_float for such well-formed mappings. */
+-static inline double
++inline double
+ _avar2_map_new_mapping (const hb_vector_t<AxisValueMap> &mappings, double v,
+ 			unsigned from_offset = 0, unsigned to_offset = 1)
+ {
+@@ -415,7 +415,7 @@
+  * preimage input coordinate. For a non-strictly-monotone mapping this picks
+  * one preimage, which is fine for its only use (augmenting the error
+  * estimator's sample set). */
+-static inline double
++inline double
+ _avar2_unmap_new_mapping (const hb_vector_t<AxisValueMap> &mappings, double v)
+ {
+   return _avar2_map_new_mapping (mappings, v, 1, 0);
+@@ -423,7 +423,7 @@
+ 
+ /* Plain (non-avar) fvar-style normalization of a user value against a
+  * user-space (min, default, max) triple. */
+-static inline double
++inline double
+ _avar2_normalize_value (double v, double min, double def, double max)
+ {
+   v = hb_clamp (v, min, max);
+@@ -433,7 +433,7 @@
+ }
+ 
+ /* Inverse of the above: map a normalized value back to user space. */
+-static inline double
++inline double
+ _avar2_denormalize_value (double v, double min, double def, double max)
+ {
+   if (v == 0.0) return def;
+@@ -453,7 +453,7 @@
+  * knots), so the worst kink cannot fall between uniform samples. The
+  * pointwise F2Dot14 rounding makes this an estimate rather than an exact
+  * bound, but every piecewise-linear extremum is visited. */
+-static inline unsigned
++inline unsigned
+ _avar2_estimate_offset_error (const SegmentMaps &old_seg,
+                               const hb_vector_t<AxisValueMap> &new_mapping,
+                               double old_min, double old_def, double old_max,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-var-fvar-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-var-fvar-table.hh
+@@ -39,7 +39,7 @@
+ 
+ namespace OT {
+ 
+-static bool axis_coord_pinned_or_within_axis_range (const hb_array_t<const F16DOT16> coords,
++inline bool axis_coord_pinned_or_within_axis_range (const hb_array_t<const F16DOT16> coords,
+                                                     unsigned axis_index,
+                                                     Triple axis_limit)
+ {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-outline.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-outline.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_OUTLINE_HH
+ #define HB_OUTLINE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-draw.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-paint-bounded.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-paint-bounded.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_PAINT_BOUNDED_HH
+ #define HB_PAINT_BOUNDED_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-paint.h"
+ 
+ #include "hb-geometry.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-paint-extents.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-paint-extents.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_PAINT_EXTENTS_HH
+ #define HB_PAINT_EXTENTS_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-paint.h"
+ 
+ #include "hb-geometry.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-paint.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-paint.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_PAINT_HH
+ #define HB_PAINT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-face.hh"
+ #include "hb-font.hh"
+ #include "hb-geometry.hh"
+@@ -288,7 +290,7 @@
+ 
+ /* Linearly interpolate between two hb_color_t values, component-wise,
+  * in byte-channel space with rounding. */
+-static inline hb_color_t
++inline hb_color_t
+ hb_color_lerp (hb_color_t c0, hb_color_t c1, float t)
+ {
+   auto lerp = [&] (unsigned shift) -> unsigned {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-priority-queue.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-priority-queue.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_PRIORITY_QUEUE_HH
+ #define HB_PRIORITY_QUEUE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-vector.hh"
+ 
+ /*
+--- a/src/3rdparty/harfbuzz-ng/src/hb-raster.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-raster.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_RASTER_HH
+ #define HB_RASTER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-raster.h"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-raster-image.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-raster-image.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_RASTER_IMAGE_HH
+ #define HB_RASTER_IMAGE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-raster.hh"
+ #include "hb-raster.h"
+ #include "hb-object.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-raster-paint.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-raster-paint.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_RASTER_PAINT_HH
+ #define HB_RASTER_PAINT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-raster-image.hh"
+ #include "hb-geometry.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-repacker.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-repacker.hh
+@@ -69,7 +69,7 @@
+   }
+ };
+ 
+-static inline
++inline
+ graph_result_t<void> _presplit_subtables_if_needed (graph::gsubgpos_graph_context_t& ext_context)
+ {
+   // For each lookup this will check the size of subtables and split them as needed
+@@ -98,7 +98,7 @@
+  * Analyze the lookups in a GSUB/GPOS table and decide if any should be promoted
+  * to extension lookups.
+  */
+-static inline
++inline
+ graph_result_t<void> _promote_extensions_if_needed (graph::gsubgpos_graph_context_t& ext_context)
+ {
+   // Simple Algorithm (v1, current):
+@@ -187,7 +187,7 @@
+   return Ok();
+ }
+ 
+-static inline
++inline
+ graph_result_t<bool> _try_isolating_subgraphs (const hb_vector_t<graph::overflow_record_t>& overflows,
+                                                graph_t& sorted_graph)
+ {
+@@ -242,7 +242,7 @@
+   return Ok(true);
+ }
+ 
+-static inline
++inline
+ graph_result_t<bool> _resolve_shared_overflow(const hb_vector_t<graph::overflow_record_t>& overflows,
+                                               int overflow_index,
+                                               graph_t& sorted_graph)
+@@ -297,7 +297,7 @@
+   return Ok(true);
+ }
+ 
+-static inline
++inline
+ graph_result_t<bool> _process_overflows (const hb_vector_t<graph::overflow_record_t>& overflows,
+                                          hb_set_t& priority_bumped_parents,
+                                          graph_t& sorted_graph)
+--- a/src/3rdparty/harfbuzz-ng/src/hb-result.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-result.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_RESULT_HH
+ #define HB_RESULT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ // Helper structs for Ok(...) and Err(...), not used directly
+ // by users of hb_result_t.
+@@ -56,18 +58,18 @@
+ template <typename X> struct _hb_is_result_tag<hb_result_err_t<X>> : hb_true_type {};
+ 
+ template <typename T>
+-static inline constexpr hb_result_ok_t<T&&> Ok (T&& v)
++inline constexpr hb_result_ok_t<T&&> Ok (T&& v)
+ {
+   return hb_result_ok_t<T&&>{std::forward<T> (v)};
+ }
+ 
+-static inline constexpr hb_result_ok_t<void> Ok ()
++inline constexpr hb_result_ok_t<void> Ok ()
+ {
+   return hb_result_ok_t<void>{};
+ }
+ 
+ template <typename E>
+-static inline constexpr hb_result_err_t<E&&> Err (E&& e)
++inline constexpr hb_result_err_t<E&&> Err (E&& e)
+ {
+   return hb_result_err_t<E&&>{std::forward<E> (e)};
+ }
+@@ -471,22 +473,22 @@
+ };
+ 
+ template <typename U, typename T, typename E>
+-static inline bool operator == (const hb_result_ok_t<U>& o, const hb_result_t<T, E>& r)
++inline bool operator == (const hb_result_ok_t<U>& o, const hb_result_t<T, E>& r)
+ {
+   return r == o;
+ }
+ template <typename U, typename T, typename E>
+-static inline bool operator != (const hb_result_ok_t<U>& o, const hb_result_t<T, E>& r)
++inline bool operator != (const hb_result_ok_t<U>& o, const hb_result_t<T, E>& r)
+ {
+   return r != o;
+ }
+ template <typename F, typename T, typename E>
+-static inline bool operator == (const hb_result_err_t<F>& e, const hb_result_t<T, E>& r)
++inline bool operator == (const hb_result_err_t<F>& e, const hb_result_t<T, E>& r)
+ {
+   return r == e;
+ }
+ template <typename F, typename T, typename E>
+-static inline bool operator != (const hb_result_err_t<F>& e, const hb_result_t<T, E>& r)
++inline bool operator != (const hb_result_err_t<F>& e, const hb_result_t<T, E>& r)
+ {
+   return r != e;
+ }
+--- a/src/3rdparty/harfbuzz-ng/src/hb-sanitize.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-sanitize.hh
+@@ -29,7 +29,9 @@
+ #ifndef HB_SANITIZE_HH
+ #define HB_SANITIZE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-blob.hh"
+ #include "hb-dispatch.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-serialize.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-serialize.hh
+@@ -31,7 +31,9 @@
+ #ifndef HB_SERIALIZE_HH
+ #define HB_SERIALIZE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-blob.hh"
+ #include "hb-map.hh"
+ #include "hb-free-pool.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-set-digest.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-set-digest.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_SET_DIGEST_HH
+ #define HB_SET_DIGEST_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-machinery.hh"
+ 
+ /*
+--- a/src/3rdparty/harfbuzz-ng/src/hb-set.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-set.hh
+@@ -28,7 +28,9 @@
+ #ifndef HB_SET_HH
+ #define HB_SET_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-bit-set-invertible.hh"
+ #include "hb-bit-vector.hh" // Just to include
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-shape-plan.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-shape-plan.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_SHAPE_PLAN_HH
+ #define HB_SHAPE_PLAN_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-shaper.hh"
+ #include "hb-ot-shape.hh"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-shaper.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-shaper.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_SHAPER_HH
+ #define HB_SHAPER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-machinery.hh"
+ 
+ typedef hb_bool_t hb_shape_func_t (hb_shape_plan_t    *shape_plan,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-shaper-impl.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-shaper-impl.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_SHAPER_IMPL_HH
+ #define HB_SHAPER_IMPL_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-shaper.hh"
+ #include "hb-face.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-string-array.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-string-array.hh
+@@ -29,7 +29,9 @@
+ #define HB_STRING_ARRAY_HH
+ #endif
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ /* Based on Bruno Haible's code in Appendix B of Ulrich Drepper's dsohowto.pdf:
+  * https://software.intel.com/sites/default/files/m/a/1/e/dsohowto.pdf */
+@@ -69,7 +71,7 @@
+ 
+ static const unsigned int HB_STRING_ARRAY_LENG_NAME = ARRAY_LENGTH (HB_STRING_ARRAY_OFFS_NAME) - 1;
+ 
+-static inline hb_bytes_t
++inline hb_bytes_t
+ HB_STRING_ARRAY_NAME (unsigned int i)
+ {
+   assert (i < ARRAY_LENGTH (HB_STRING_ARRAY_OFFS_NAME) - 1);
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-accelerator.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-accelerator.hh
+@@ -28,7 +28,9 @@
+ #define HB_SUBSET_ACCELERATOR_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-map.hh"
+ #include "hb-multimap.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-cff2-to-cff1.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-cff2-to-cff1.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_SUBSET_CFF2_TO_CFF1_HH
+ #define HB_SUBSET_CFF2_TO_CFF1_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #ifndef HB_NO_SUBSET_CFF
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-cff-common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-cff-common.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_SUBSET_CFF_COMMON_HH
+ #define HB_SUBSET_CFF_COMMON_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-subset-plan.hh"
+ #include "hb-cff-interp-cs-common.hh"
+@@ -38,7 +40,7 @@
+  * case FDSelect only covers the CharStrings glyphs.  Use FD 0 for glyphs
+  * beyond that. */
+ template <typename ACC>
+-static inline unsigned
++inline unsigned
+ subset_get_fd (const ACC &acc, hb_codepoint_t glyph)
+ {
+   return likely (glyph < acc.num_glyphs) ? acc.fdSelect->get_fd (glyph) : 0;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset.hh
+@@ -28,7 +28,9 @@
+ #define HB_SUBSET_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-subset.h"
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-input.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-input.hh
+@@ -28,7 +28,9 @@
+ #define HB_SUBSET_INPUT_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-subset.h"
+ #include "hb-map.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-instancer-solver.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-instancer-solver.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_SUBSET_INSTANCER_SOLVER_HH
+ #define HB_SUBSET_INSTANCER_SOLVER_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ /* pre-normalized distances */
+ struct TripleDistances
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-plan.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-plan.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_SUBSET_PLAN_HH
+ #define HB_SUBSET_PLAN_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-subset.h"
+ #include "hb-subset-input.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-subset-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-subset-table.hh
+@@ -28,14 +28,16 @@
+ #define HB_SUBSET_TABLE_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-subset.hh"
+ #include "hb-repacker.hh"
+ 
+ 
+ template<typename TableType>
+-static bool
++inline bool
+ _hb_subset_table_try (const TableType *table,
+ 		      hb_vector_t<char>* buf,
+ 		      hb_subset_context_t* c /* OUT */)
+@@ -135,7 +137,7 @@
+ static HB_UNUSED void _hb_do_destroy (T &t, hb_priority<0>) {}
+ 
+ template<typename TableType>
+-static bool
++inline bool
+ _hb_subset_table (hb_subset_plan_t *plan, hb_vector_t<char> &buf)
+ {
+   auto &&source_blob = plan->source_table<TableType> ();
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ucd-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ucd-table.hh
+@@ -10,7 +10,9 @@
+ #ifndef HB_UCD_TABLE_HH
+ #define HB_UCD_TABLE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include <stdint.h>
+ 
+@@ -2733,31 +2735,31 @@
+       2016,    2104,    2106,    2108,    2250,    2527,  112883,
+ };
+ 
+-static inline uint8_t _hb_ucd_gc (unsigned u)
++inline uint8_t _hb_ucd_gc (unsigned u)
+ {
+   /* packtab: [2^8,2^5,2^3,2^1] */
+   return u<1114110u ? (uint8_t)(_hb_ucd_u8[7944u+((_hb_ucd_u8[2176u+_hb_ucd_u16[((_hb_ucd_u8[((((((u)>>1))>>3))>>5)])<<5)+((((((u)>>1))>>3))&31)]+((((u)>>1))&7)])<<1)+((u)&1)]) : 2;
+ }
+-static inline uint8_t _hb_ucd_ccc (unsigned u)
++inline uint8_t _hb_ucd_ccc (unsigned u)
+ {
+   /* packtab: [2^8,2^4,2^3,2^2] */
+   return u<125259u ? (uint8_t)(_hb_ucd_u8[10432u+((_hb_ucd_u8[9308u+((_hb_ucd_u8[8577u+((_hb_ucd_u8[8332u+((((((u)>>2))>>3))>>4)])<<4)+((((((u)>>2))>>3))&15)])<<3)+((((u)>>2))&7)])<<2)+((u)&3)]) : 0;
+ }
+-static inline uint8_t _hb_ucd_b4 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_ucd_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline int32_t _hb_ucd_bmg (unsigned u)
++inline int32_t _hb_ucd_bmg (unsigned u)
+ {
+   /* packtab: [2^4,2^4,2^3,2^2] palette[39] */
+   return u<121617u ? (int32_t)(_hb_ucd_palette[_hb_ucd_u8[11624u+_hb_ucd_u8[11272u+((_hb_ucd_u8[11071u+((_hb_ucd_b4(_hb_ucd_u8+10952u,((((((u)>>2))>>3))>>4)))<<4)+((((((u)>>2))>>3))&15)])<<3)+((((u)>>2))&7)]+((u)&3)]]) : 0;
+ }
+-static inline uint8_t _hb_ucd_sc (unsigned u)
++inline uint8_t _hb_ucd_sc (unsigned u)
+ {
+   /* packtab: [2^8,2^4,2^3,2^3] */
+   return u<918000u ? (uint8_t)(_hb_ucd_u8[12721u+_hb_ucd_u16[4520u+_hb_ucd_u16[3392u+((_hb_ucd_u8[11824u+((((((u)>>3))>>3))>>4)])<<4)+((((((u)>>3))>>3))&15)]+((((u)>>3))&7)]+((u)&7)]) : 2;
+ }
+-static inline uint16_t _hb_ucd_dm (unsigned u)
++inline uint16_t _hb_ucd_dm (unsigned u)
+ {
+   /* packtab: [2^8,2^5,2^4] */
+   return u<195102u ? (uint16_t)(_hb_ucd_u16[7816u+((_hb_ucd_u8[19095u+((_hb_ucd_u8[18713u+((((u)>>4))>>5)])<<5)+((((u)>>4))&31)])<<4)+((u)&15)]) : 0;
+@@ -4522,31 +4524,31 @@
+       2016,    2104,    2106,    2108,    2250,    2527,  112883,
+ };
+ 
+-static inline uint8_t _hb_ucd_gc (unsigned u)
++inline uint8_t _hb_ucd_gc (unsigned u)
+ {
+   /* packtab: [2^8,2^4,2^4,2^3,2^1] */
+   return u<1114110u ? (uint8_t)(_hb_ucd_u8[6600u+((_hb_ucd_u8[832u+_hb_ucd_u16[((_hb_ucd_u8[272u+((_hb_ucd_u8[((((((((u)>>1))>>3))>>4))>>4)])<<4)+((((((((u)>>1))>>3))>>4))&15)])<<4)+((((((u)>>1))>>3))&15)]+((((u)>>1))&7)])<<1)+((u)&1)]) : 2;
+ }
+-static inline uint8_t _hb_ucd_ccc (unsigned u)
++inline uint8_t _hb_ucd_ccc (unsigned u)
+ {
+   /* packtab: [2^8,2^3,2^2,2^2,2^2] */
+   return u<125259u ? (uint8_t)(_hb_ucd_u8[8683u+((_hb_ucd_u8[8084u+((_hb_ucd_u8[7599u+((_hb_ucd_u8[7233u+((_hb_ucd_u8[6988u+((((((((u)>>2))>>2))>>2))>>3)])<<3)+((((((((u)>>2))>>2))>>2))&7)])<<2)+((((((u)>>2))>>2))&3)])<<2)+((((u)>>2))&3)])<<2)+((u)&3)]) : 0;
+ }
+-static inline uint8_t _hb_ucd_b4 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_ucd_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline int32_t _hb_ucd_bmg (unsigned u)
++inline int32_t _hb_ucd_bmg (unsigned u)
+ {
+   /* packtab: [2^4,2^3,2^3,2^2,2^2] palette[39] */
+   return u<121617u ? (int32_t)(_hb_ucd_palette[_hb_ucd_u8[9754u+_hb_ucd_u8[9514u+_hb_ucd_u8[9350u+_hb_ucd_u8[9263u+((_hb_ucd_b4(_hb_ucd_u8+9203u,((((((((u)>>2))>>2))>>3))>>3)))<<3)+((((((((u)>>2))>>2))>>3))&7)]+((((((u)>>2))>>2))&7)]+((((u)>>2))&3)]+((u)&3)]]) : 0;
+ }
+-static inline uint8_t _hb_ucd_sc (unsigned u)
++inline uint8_t _hb_ucd_sc (unsigned u)
+ {
+   /* packtab: [2^8,2^4,2^3,2^2,2^3] */
+   return u<918000u ? (uint8_t)(_hb_ucd_u8[10755u+_hb_ucd_u16[4016u+_hb_ucd_u16[2656u+((_hb_ucd_u8[10179u+((_hb_ucd_u8[9954u+((((((((u)>>3))>>2))>>3))>>4)])<<4)+((((((((u)>>3))>>2))>>3))&15)])<<3)+((((((u)>>3))>>2))&7)]+((((u)>>3))&3)]+((u)&7)]) : 2;
+ }
+-static inline uint16_t _hb_ucd_dm (unsigned u)
++inline uint16_t _hb_ucd_dm (unsigned u)
+ {
+   /* packtab: [2^8,2^5,2^4] */
+   return u<195102u ? (uint16_t)(_hb_ucd_u16[6353u+((_hb_ucd_u8[17129u+((_hb_ucd_u8[16747u+((((u)>>4))>>5)])<<5)+((((u)>>4))&31)])<<4)+((u)&15)]) : 0;
+@@ -5846,31 +5848,31 @@
+       2016,    2104,    2106,    2108,    2250,    2527,  112883,
+ };
+ 
+-static inline uint8_t _hb_ucd_gc (unsigned u)
++inline uint8_t _hb_ucd_gc (unsigned u)
+ {
+   /* packtab: [2^8,2^4,2^3,2^3,2^1] */
+   return u<1114112u ? (uint8_t)(_hb_ucd_u8[5368u+((_hb_ucd_u8[1160u+_hb_ucd_u16[((_hb_ucd_u8[544u+((_hb_ucd_u8[((((((((u)>>1))>>3))>>3))>>4)])<<4)+((((((((u)>>1))>>3))>>3))&15)])<<3)+((((((u)>>1))>>3))&7)]+((((u)>>1))&7)])<<1)+((u)&1)]) : 2;
+ }
+-static inline uint8_t _hb_ucd_ccc (unsigned u)
++inline uint8_t _hb_ucd_ccc (unsigned u)
+ {
+   /* packtab: [2^8,2^3,2^2,2^2,2^2] */
+   return u<125259u ? (uint8_t)(_hb_ucd_u8[7417u+((_hb_ucd_u8[6818u+((_hb_ucd_u8[6333u+((_hb_ucd_u8[5967u+((_hb_ucd_u8[5722u+((((((((u)>>2))>>2))>>2))>>3)])<<3)+((((((((u)>>2))>>2))>>2))&7)])<<2)+((((((u)>>2))>>2))&3)])<<2)+((((u)>>2))&3)])<<2)+((u)&3)]) : 0;
+ }
+-static inline uint8_t _hb_ucd_b4 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_ucd_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline int32_t _hb_ucd_bmg (unsigned u)
++inline int32_t _hb_ucd_bmg (unsigned u)
+ {
+   /* packtab: [2^4,2^3,2^3,2^2,2^2] palette[39] */
+   return u<121617u ? (int32_t)(_hb_ucd_palette[_hb_ucd_u8[8488u+_hb_ucd_u8[8248u+_hb_ucd_u8[8084u+_hb_ucd_u8[7997u+((_hb_ucd_b4(_hb_ucd_u8+7937u,((((((((u)>>2))>>2))>>3))>>3)))<<3)+((((((((u)>>2))>>2))>>3))&7)]+((((((u)>>2))>>2))&7)]+((((u)>>2))&3)]+((u)&3)]]) : 0;
+ }
+-static inline uint8_t _hb_ucd_sc (unsigned u)
++inline uint8_t _hb_ucd_sc (unsigned u)
+ {
+   /* packtab: [2^8,2^4,2^2,2^3,2^2] */
+   return u<918016u ? (uint8_t)(_hb_ucd_u8[12153u+((_hb_ucd_u8[9817u+_hb_ucd_u16[1712u+((_hb_ucd_u8[9137u+((_hb_ucd_u8[8688u+((((((((u)>>2))>>3))>>2))>>4)])<<4)+((((((((u)>>2))>>3))>>2))&15)])<<2)+((((((u)>>2))>>3))&3)]+((((u)>>2))&7)])<<2)+((u)&3)]) : 2;
+ }
+-static inline uint16_t _hb_ucd_dm (unsigned u)
++inline uint16_t _hb_ucd_dm (unsigned u)
+ {
+   /* packtab: [2^8,2^5,2^4] */
+   return u<195102u ? (uint16_t)(_hb_ucd_u16[2484u+((_hb_ucd_u8[13559u+((_hb_ucd_u8[13177u+((((u)>>4))>>5)])<<5)+((((u)>>4))&31)])<<4)+((u)&15)]) : 0;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-unicode-emoji-table.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-unicode-emoji-table.hh
+@@ -68,15 +68,15 @@
+   191,255,255,255,255,255,255,255,  0,  0,  0,255,  0,192,255,255,
+ };
+ 
+-static inline uint8_t _hb_emoji_b4 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_emoji_b4 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>1]>>((i&1)<<2))&15;
+ }
+-static inline uint8_t _hb_emoji_b1 (const uint8_t* a, unsigned i)
++inline uint8_t _hb_emoji_b1 (const uint8_t* a, unsigned i)
+ {
+   return (a[i>>3]>>((i&7)<<0))&1;
+ }
+-static inline uint8_t _hb_emoji_is_Extended_Pictographic (unsigned u)
++inline uint8_t _hb_emoji_is_Extended_Pictographic (unsigned u)
+ {
+   /* packtab: [2^4,2^4,2^6] */
+   return u<131070u ? (uint8_t)(_hb_emoji_b1(_hb_emoji_u8+224u,((_hb_emoji_u8[64u+((_hb_emoji_b4(_hb_emoji_u8,((((u)>>6))>>4)))<<4)+((((u)>>6))&15)])<<6)+((u)&63))) : 0;
+--- a/src/3rdparty/harfbuzz-ng/src/hb-unicode.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-unicode.hh
+@@ -31,7 +31,9 @@
+ #ifndef HB_UNICODE_HH
+ #define HB_UNICODE_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ 
+ extern HB_INTERNAL const uint8_t _hb_modified_combining_class[256];
+--- a/src/3rdparty/harfbuzz-ng/src/hb-utf.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-utf.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_UTF_HH
+ #define HB_UTF_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-open-type.hh"
+ 
+@@ -456,7 +458,7 @@
+ };
+ 
+ template <typename utf_t>
+-static inline const typename utf_t::codepoint_t *
++inline const typename utf_t::codepoint_t *
+ hb_utf_offset_to_pointer (const typename utf_t::codepoint_t *start,
+ 			  const typename utf_t::codepoint_t *text,
+ 			  unsigned text_len,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-vector-buf.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-vector-buf.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_VECTOR_BUF_HH
+ #define HB_VECTOR_BUF_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-limits.hh"
+ #include "hb-vector.hh"
+ #include <math.h>
+--- a/src/3rdparty/harfbuzz-ng/src/hb-vector-draw.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-vector-draw.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_VECTOR_DRAW_HH
+ #define HB_VECTOR_DRAW_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-vector.h"
+ #include "hb-geometry.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-vector.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-vector.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_VECTOR_HH
+ #define HB_VECTOR_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-array.hh"
+ #include "hb-meta.hh"
+ #include "hb-null.hh"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-vector-internal.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-vector-internal.hh
+@@ -40,7 +40,7 @@
+ /* Blobs recycled between renderers must use the same user-data key. */
+ extern HB_INTERNAL hb_user_data_key_t hb_vector_blob_meta_user_data_key;
+ 
+-static inline void
++inline void
+ hb_vector_blob_meta_set_buffer (hb_vector_blob_meta_t *meta,
+ 				char *data,
+ 				int allocated)
+@@ -50,7 +50,7 @@
+   meta->transferred = false;
+ }
+ 
+-static inline void
++inline void
+ hb_vector_blob_meta_release_buffer (hb_vector_blob_meta_t *meta)
+ {
+   if (!meta)
+@@ -62,7 +62,7 @@
+   meta->transferred = true;
+ }
+ 
+-static inline void
++inline void
+ hb_vector_blob_meta_destroy (void *data)
+ {
+   auto *meta = (hb_vector_blob_meta_t *) data;
+@@ -75,7 +75,7 @@
+   hb_free (meta);
+ }
+ 
+-static inline hb_blob_t *
++inline hb_blob_t *
+ hb_buf_blob_from (hb_blob_t **recycled_blob,
+ 		  hb_vector_buf_t *buf)
+ {
+@@ -150,7 +150,7 @@
+   return blob;
+ }
+ 
+-static inline void
++inline void
+ hb_buf_recover_recycled (hb_blob_t *blob,
+ 			 hb_vector_buf_t *buf)
+ {
+@@ -167,7 +167,7 @@
+   meta->transferred = true;
+ }
+ 
+-static inline void
++inline void
+ hb_vector_transform_point (const hb_transform_t<> &t,
+ 			   float x_scale_factor,
+ 			   float y_scale_factor,
+@@ -181,7 +181,7 @@
+   *ty = yy / y_scale_factor;
+ }
+ 
+-static inline hb_bool_t
++inline hb_bool_t
+ hb_vector_set_glyph_extents_common (const hb_transform_t<> &transform,
+ 				    float x_scale_factor,
+ 				    float y_scale_factor,
+@@ -230,7 +230,7 @@
+   return true;
+ }
+ 
+-static inline void
++inline void
+ hb_vector_svg_append_instance_transform (hb_vector_buf_t *out,
+ 					 unsigned precision,
+ 					 float x_scale_factor,
+--- a/src/3rdparty/harfbuzz-ng/src/hb-vector-paint.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-vector-paint.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_VECTOR_PAINT_HH
+ #define HB_VECTOR_PAINT_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include "hb-vector.h"
+ #include "hb-geometry.hh"
+@@ -129,7 +131,7 @@
+   }
+ };
+ 
+-static inline hb_bool_t
++inline hb_bool_t
+ hb_vector_paint_set_budget_callback (hb_paint_funcs_t *, void *paint_data,
+ 				     int64_t budget, void *)
+ {
+@@ -139,13 +141,13 @@
+   return true;
+ }
+ 
+-static inline int64_t
++inline int64_t
+ hb_vector_paint_get_budget_callback (hb_paint_funcs_t *, void *paint_data, void *)
+ {
+   return ((hb_vector_paint_t *) paint_data)->budget;
+ }
+ 
+-static inline int64_t *
++inline int64_t *
+ hb_vector_paint_get_budget_remaining_callback (hb_paint_funcs_t *,
+ 					       void *paint_data, void *)
+ {
+--- a/src/3rdparty/harfbuzz-ng/src/hb-vector-path.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-vector-path.hh
+@@ -27,7 +27,9 @@
+ #ifndef HB_VECTOR_PATH_HH
+ #define HB_VECTOR_PATH_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ #include "hb-vector.hh"
+ #include "hb-vector.h"
+ #include "hb-draw.h"
+--- a/src/3rdparty/harfbuzz-ng/src/hb-wasm-api.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-wasm-api.hh
+@@ -25,7 +25,9 @@
+ #ifndef HB_WASM_API_HH
+ #define HB_WASM_API_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "hb.hh"
++#endif
+ 
+ #include <wasm_export.h>
+ 
+--- a/src/3rdparty/harfbuzz-ng/src/hb-wasm-api-list.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-wasm-api-list.hh
+@@ -31,15 +31,15 @@
+ #ifdef HB_DEBUG_WASM
+ namespace hb { namespace wasm {
+ 
+-static void debugprint (HB_WASM_EXEC_ENV char *str)
++inline void debugprint (HB_WASM_EXEC_ENV char *str)
+ { DEBUG_MSG (WASM, exec_env, "%s", str); }
+-static void debugprint1 (HB_WASM_EXEC_ENV char *str, int32_t i1)
++inline void debugprint1 (HB_WASM_EXEC_ENV char *str, int32_t i1)
+ { DEBUG_MSG (WASM, exec_env, "%s: %d", str, i1); }
+-static void debugprint2 (HB_WASM_EXEC_ENV char *str, int32_t i1, int32_t i2)
++inline void debugprint2 (HB_WASM_EXEC_ENV char *str, int32_t i1, int32_t i2)
+ { DEBUG_MSG (WASM, exec_env, "%s: %d, %d", str, i1, i2); }
+-static void debugprint3 (HB_WASM_EXEC_ENV char *str, int32_t i1, int32_t i2, int32_t i3)
++inline void debugprint3 (HB_WASM_EXEC_ENV char *str, int32_t i1, int32_t i2, int32_t i3)
+ { DEBUG_MSG (WASM, exec_env, "%s: %d, %d, %d", str, i1, i2, i3); }
+-static void debugprint4 (HB_WASM_EXEC_ENV char *str, int32_t i1, int32_t i2, int32_t i3, int32_t i4)
++inline void debugprint4 (HB_WASM_EXEC_ENV char *str, int32_t i1, int32_t i2, int32_t i3, int32_t i4)
+ { DEBUG_MSG (WASM, exec_env, "%s: %d, %d, %d, %d", str, i1, i2, i3, i4); }
+ 
+ }}
+--- a/src/3rdparty/harfbuzz-ng/src/hb-zlib.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-zlib.hh
+@@ -3,7 +3,7 @@
+ 
+ #include "hb-blob.hh"
+ 
+-static inline bool
++inline bool
+ hb_blob_is_gzip (const char *data,
+                  unsigned    data_len)
+ {
+@@ -13,7 +13,7 @@
+          (unsigned char) data[2] == 0x08u;
+ }
+ 
+-static inline bool
++inline bool
+ hb_gzip_get_uncompressed_size (const char *data,
+                                unsigned    data_len,
+                                uint32_t   *size)
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Color/CBDT/CBDT.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Color/CBDT/CBDT.hh
+@@ -130,7 +130,7 @@
+   cbdt_dedup_context_t *dedup;	/* Shared across strikes; may be null. */
+ };
+ 
+-static inline bool
++inline bool
+ _copy_data_to_cbdt (hb_vector_t<char> *cbdt_prime,
+ 		    const void        *data,
+ 		    unsigned           length)
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Color/COLR/COLR.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Color/COLR/COLR.hh
+@@ -28,7 +28,9 @@
+ #ifndef OT_COLOR_COLR_COLR_HH
+ #define OT_COLOR_COLR_COLR_HH
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "../../../hb.hh"
++#endif
+ #include "../../../hb-decycler.hh"
+ #include "../../../hb-open-type.hh"
+ #include "../../../hb-ot-var-common.hh"
+@@ -517,7 +519,7 @@
+ // Color structures
+ 
+ template <typename Type, unsigned fraction_bits>
+-static void
++inline void
+ set_fixed_clamped (HBFixed<Type, fraction_bits> &out, float value)
+ {
+   // Variation deltas are unbounded; clamp before the implicit integer cast.
+@@ -1383,7 +1385,7 @@
+ };
+ 
+ template <typename Source>
+-static bool serialize_scale_transform (hb_subset_context_t *c,
++inline bool serialize_scale_transform (hb_subset_context_t *c,
+                                        float sx, float sy, float dx, float dy,
+                                        const Source &source)
+ {
+@@ -1416,7 +1418,7 @@
+ }
+ 
+ template <typename Base>
+-static bool subset_scale_as_transform (hb_subset_context_t *c,
++inline bool subset_scale_as_transform (hb_subset_context_t *c,
+                                       const Base *base,
+                                       const Offset24To<Paint> &src,
+                                       const ItemVarStoreInstancer &instancer,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Color/svg/svg.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Color/svg/svg.hh
+@@ -44,7 +44,7 @@
+ 
+ namespace OT {
+ 
+-static inline hb_blob_t *
++inline hb_blob_t *
+ hb_ot_svg_reference_normalized_blob (hb_blob_t *image,
+                                      const char **svg,
+                                      unsigned *len)
+@@ -347,7 +347,7 @@
+ 
+ static const unsigned MAX_DEPTH = 128;
+ 
+-static inline int
++inline int
+ find_substr (const char *s,
+              unsigned n,
+              unsigned from,
+@@ -362,7 +362,7 @@
+   return -1;
+ }
+ 
+-static inline bool
++inline bool
+ parse_id_in_start_tag (const char *svg,
+                        unsigned tag_start,
+                        unsigned tag_end,
+@@ -398,7 +398,7 @@
+   return false;
+ }
+ 
+-static inline bool
++inline bool
+ parse_glyph_id_span (const SVG::svg_id_span_t &id,
+                      hb_codepoint_t *glyph)
+ {
+@@ -423,7 +423,7 @@
+   return true;
+ }
+ 
+-static inline bool
++inline bool
+ parse_cache_entries_linear (const char *svg,
+                             unsigned len,
+                             hb_vector_t<SVG::svg_defs_entry_t> *defs_entries,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/glyf/composite-iter.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/glyf/composite-iter.hh
+@@ -2,7 +2,9 @@
+ #define OT_GLYF_COMPOSITE_ITER_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "../../hb.hh"
++#endif
+ 
+ 
+ namespace OT {
+--- a/src/3rdparty/harfbuzz-ng/src/OT/glyf/glyf-helpers.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/glyf/glyf-helpers.hh
+@@ -14,7 +14,7 @@
+ 
+ template<typename IteratorIn, typename TypeOut,
+ 	 hb_requires (hb_is_source_of (IteratorIn, unsigned int))>
+-static void
++inline void
+ _write_loca (IteratorIn&& it,
+ 	     const hb_sorted_vector_t<hb_codepoint_pair_t> new_to_old_gid_list,
+ 	     bool short_offsets,
+@@ -52,7 +52,7 @@
+   }
+ }
+ 
+-static bool
++inline bool
+ _add_head_and_set_loca_version (hb_subset_plan_t *plan, bool use_short_loca)
+ {
+   hb_blob_t *head_blob = hb_sanitize_context_t ().reference_table<head> (plan->source);
+@@ -86,7 +86,7 @@
+ 
+ template<typename Iterator,
+ 	 hb_requires (hb_is_source_of (Iterator, unsigned int))>
+-static bool
++inline bool
+ _add_loca_and_head (hb_subset_context_t *c,
+ 		    Iterator padded_offsets,
+ 		    bool use_short_loca,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/glyf/path-builder.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/glyf/path-builder.hh
+@@ -2,7 +2,9 @@
+ #define OT_GLYF_PATH_BUILDER_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "../../hb.hh"
++#endif
+ 
+ 
+ namespace OT {
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/Common/Coverage.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/Common/Coverage.hh
+@@ -38,7 +38,7 @@
+ namespace Common {
+ 
+ template<typename Iterator>
+-static inline void Coverage_serialize (hb_serialize_context_t *c,
++inline void Coverage_serialize (hb_serialize_context_t *c,
+                                        Iterator it);
+ 
+ struct Coverage
+@@ -385,7 +385,7 @@
+ };
+ 
+ template<typename Iterator>
+-static inline void
++inline void
+ Coverage_serialize (hb_serialize_context_t *c,
+                     Iterator it)
+ { c->start_embed<Coverage> ()->serialize (c, it); }
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/Common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/Common.hh
+@@ -22,7 +22,7 @@
+ struct ValueFormat;
+ 
+ template<typename Iterator>
+-static void SinglePos_serialize (hb_serialize_context_t *c,
++inline void SinglePos_serialize (hb_serialize_context_t *c,
+                                  const ValueBase *src,
+                                  ValueFormat src_format,
+                                  Iterator it,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh
+@@ -55,7 +55,7 @@
+   DEFINE_SIZE_STATIC (2 * Types::size);
+ };
+ 
+-static inline void
++inline void
+ reverse_cursive_minor_offset (hb_glyph_position_t *pos,
+                               unsigned int len,
+                               unsigned int i,
+@@ -100,7 +100,7 @@
+ }
+ 
+ 
+-static inline bool
++inline bool
+ apply_cursive_attachment (hb_ot_apply_context_t *c,
+                           const Anchor &exit_anchor,
+                           const Anchor &entry_anchor,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/GPOS.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/GPOS.hh
+@@ -12,7 +12,7 @@
+ 
+ namespace Layout {
+ 
+-static void
++inline void
+ propagate_attachment_offsets (hb_glyph_position_t *pos,
+                               unsigned int len,
+                               unsigned int i,
+@@ -71,7 +71,7 @@
+ };
+ 
+ 
+-static void
++inline void
+ propagate_attachment_offsets (hb_glyph_position_t *pos,
+                               unsigned int len,
+                               unsigned int i,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/MarkArray.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/MarkArray.hh
+@@ -8,7 +8,7 @@
+ namespace Layout {
+ namespace GPOS_impl {
+ 
+-static inline hb_position_t
++inline hb_position_t
+ resolve_cross_offset (const hb_glyph_position_t *pos,
+ 		      unsigned int len,
+ 		      unsigned int glyph_pos,
+@@ -37,7 +37,7 @@
+   return offset;
+ }
+ 
+-static inline bool
++inline bool
+ apply_mark_attachment (hb_ot_apply_context_t *c,
+                        const Anchor &mark_anchor,
+                        const Anchor &glyph_anchor,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/SinglePos.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/SinglePos.hh
+@@ -111,7 +111,7 @@
+ 
+ 
+ template<typename Iterator>
+-static void
++inline void
+ SinglePos_serialize (hb_serialize_context_t *c,
+                      const ValueBase *src,
+                      ValueFormat src_format,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/Common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/Common.hh
+@@ -9,7 +9,7 @@
+ namespace GSUB_impl {
+ 
+ template<typename Iterator>
+-static void SingleSubst_serialize (hb_serialize_context_t *c,
++inline void SingleSubst_serialize (hb_serialize_context_t *c,
+                                    Iterator it);
+ 
+ }
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/SingleSubstFormat1.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/SingleSubstFormat1.hh
+@@ -7,7 +7,7 @@
+ namespace Layout {
+ namespace GSUB_impl {
+ 
+-static inline bool
++inline bool
+ subset_single_subst (hb_subset_context_t *c,
+                      const Coverage &coverage,
+                      hb_codepoint_t d,
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/SingleSubst.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/SingleSubst.hh
+@@ -91,7 +91,7 @@
+ };
+ 
+ template<typename Iterator>
+-static void
++inline void
+ SingleSubst_serialize (hb_serialize_context_t *c,
+                        Iterator it)
+ { c->start_embed<SingleSubst> ()->serialize (c, it); }
+--- a/src/3rdparty/harfbuzz-ng/src/OT/name/name.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/name/name.hh
+@@ -258,7 +258,7 @@
+   DEFINE_SIZE_STATIC (12);
+ };
+ 
+-static int
++inline int
+ _hb_ot_name_entry_cmp_key (const void *pa, const void *pb, bool exact)
+ {
+   const hb_ot_name_entry_t *a = (const hb_ot_name_entry_t *) pa;
+@@ -287,7 +287,7 @@
+   return c;
+ }
+ 
+-static int
++inline int
+ _hb_ot_name_entry_cmp (const void *pa, const void *pb)
+ {
+   /* Compare by name_id, then language, then score, then index. */
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/coord-setter.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/coord-setter.hh
+@@ -2,7 +2,9 @@
+ #define OT_VAR_VARC_COORD_SETTER_HH
+ 
+ 
++#ifndef HB_HH // include circle: not entered again
+ #include "../../../hb.hh"
++#endif
+ 
+ 
+ namespace OT {

@@ -1,0 +1,118 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+********* Start testing of ItemTest *********
+Config: Using QtTest library 6.12.1, Qt 6.12.1 (x86_64-little_endian-lp64 static release build; by GCC ftlc), fedora 45
+PASS   : ItemTest::initTestCase()
+PASS   : ItemTest::sameModInTwoSectionsIsSummed()
+PASS   : ItemTest::aPseudoModCountsAModByItsWeight()
+PASS   : ItemTest::allResistancesCountsForEachResistance()
+PASS   : ItemTest::theSitesOtherTotalsSumTheirMods()
+PASS   : ItemTest::aTotalNamedLikeAModIsApartFromIt()
+PASS   : ItemTest::theTotalOfItemRarityCountsBothOfItsTexts()
+PASS   : ItemTest::numericPropertiesKeepDisplayStrings()
+PASS   : ItemTest::stackSizeCount()
+PASS   : ItemTest::matchModGivesNothingOnMismatch()
+PASS   : ItemTest::md5OfATextNeverChanges(null)
+PASS   : ItemTest::md5OfATextNeverChanges(empty)
+PASS   : ItemTest::md5OfATextNeverChanges(ascii)
+PASS   : ItemTest::md5OfATextNeverChanges(two bytes)
+PASS   : ItemTest::md5OfATextNeverChanges(up to four bytes)
+PASS   : ItemTest::md5OfATextNeverChanges(embedded NUL)
+PASS   : ItemTest::requirementNamesAreCanonical()
+PASS   : ItemTest::catalystQualityCountsAsQuality()
+PASS   : ItemTest::resonatorAndAbyssSocketsHaveNoColour()
+PASS   : ItemTest::valuelessModStoresZero()
+SKIP   : ItemTest::decimalModValueIgnoresProcessLocale() No comma-decimal locale (de_DE or fr_FR) is installed on this machine
+   Loc: [<qt>/app/src/tests/tst_item.cpp(689)]
+PASS   : ItemTest::ignoredFirstFormatStillSubstitutesTheRest()
+PASS   : ItemTest::resonatorSocketsExportAsResonators()
+PASS   : ItemTest::colourOnlySocketsUseTheColourAlphabet()
+[2026-12-28 15:16:47.466] [warning] Modifier on Test Item is implicit desecrated: +12 to maximum Life (further occurrences at debug)
+[2026-12-28 15:16:47.466] [warning] Modifier on Test Item is explicit vestigial: +5 to maximum Life (further occurrences at debug)
+PASS   : ItemTest::vestigialAndDesecratedModsAreKept()
+PASS   : ItemTest::realRingModTable()
+PASS   : ItemTest::totalEnergyShieldSumsEverySection()
+PASS   : ItemTest::templateWithLiteralNumber()
+PASS   : ItemTest::negativeRollReducesResistanceTotals()
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000001ae6042 in __ftl_afetch<1,int,int> ()
+#0  0x0000000001ae6042 in __ftl_afetch<1,int,int> ()
+#1  0x000000000114b8db in atomic<int>::fetch_sub ()
+#2  0x000000000054ec8c in QAtomicOps<int>::deref<int>(atomic<int>&)(void) () at <qt>/qtbase/src/corelib/thread/qatomic_cxx11.h:267
+#3  0x00000000004abce2 in QBasicAtomicInteger<int>::deref()(void) () at <qt>/qtbase/src/corelib/thread/qbasicatomic.h:61
+#4  0x000000000045e9a2 in QArrayData::deref()(void) () at <qt>/qtbase/src/corelib/tools/qarraydata.h:83
+#5  0x0000000000438d33 in QArrayDataPointer<char16_t>::deref()(void) () at <qt>/qtbase/src/corelib/tools/qarraydatapointer.h:354
+#6  0x0000000000421662 in QArrayDataPointer<char16_t>::~QArrayDataPointer<char16_t>()(void) () at <qt>/qtbase/src/corelib/tools/qarraydatapointer.h:102
+#7  0x0000000000424d92 in QString::~QString()(void) () at <qt>/qtbase/src/corelib/text/qstring.h:1473
+#8  0x00000000038667ac in glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void) () at <qt>/app/src/src/util/glaze_qt.h:52
+#9  0x0000000003e3c533 in glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:294
+#10 0x0000000003cfac9c in glz::decode_index<glz::opts{0a000000010000010000000000000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:341
+#11 0x0000000003b7e63d in glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)::operator()<unsigned long:3>()(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:490
+#12 0x00000000039abea6 in glz::__lambda3@glz::__lambda0@glz::visit<unsigned long:22,glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)>(glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)&&,unsigned long)::operator()<pack(#0:unsigned long,#1:unsigned long,#2:unsigned long,#3:unsigned long,#4:unsigned long,#5:unsigned long,#6:unsigned long,#7:unsigned long,#8:unsigned long,#9:unsigned long,#10:unsigned long,#11:unsigned long,#12:unsigned long,#13:unsigned long,#14:unsigned long,#15:unsigned long,#16:unsigned long,#17:unsigned long,#18:unsigned long,#19:unsigned long,#20:unsigned long,#21:unsigned long,)>(integer_sequence<unsigned long,pack(#0:unsigned long,#1:unsigned long,#2:unsigned long,#3:unsigned long,#4:unsigned long,#5:unsigned long,#6:unsigned long,#7:unsigned long,#8:unsigned long,#9:unsigned long,#10:unsigned long,#11:unsigned long,#12:unsigned long,#13:unsigned long,#14:unsigned long,#15:unsigned long,#16:unsigned long,#17:unsigned long,#18:unsigned long,#19:unsigned long,#20:unsigned long,#21:unsigned long,)>)::operator()(glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)&)(void) () at <qt>/app-libs/glaze/include/glaze/util/for_each.hpp:318
+#13 0x00000000037af176 in __thunk<glz::__lambda3@glz::__lambda0@glz::visit<unsigned long:22,glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)>(glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)&&,unsigned long)::operator()<pack(#0:unsigned long,#1:unsigned long,#2:unsigned long,#3:unsigned long,#4:unsigned long,#5:unsigned long,#6:unsigned long,#7:unsigned long,#8:unsigned long,#9:unsigned long,#10:unsigned long,#11:unsigned long,#12:unsigned long,#13:unsigned long,#14:unsigned long,#15:unsigned long,#16:unsigned long,#17:unsigned long,#18:unsigned long,#19:unsigned long,#20:unsigned long,#21:unsigned long,)>(integer_sequence<unsigned long,pack(#0:unsigned long,#1:unsigned long,#2:unsigned long,#3:unsigned long,#4:unsigned long,#5:unsigned long,#6:unsigned long,#7:unsigned long,#8:unsigned long,#9:unsigned long,#10:unsigned long,#11:unsigned long,#12:unsigned long,#13:unsigned long,#14:unsigned long,#15:unsigned long,#16:unsigned long,#17:unsigned long,#18:unsigned long,#19:unsigned long,#20:unsigned long,#21:unsigned long,)>)|void(glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)&)>(void) () at <qt>/app-libs/glaze/include/glaze/util/for_each.hpp:318
+#14 0x0000000003269339 in glz::visit<unsigned long:22,glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)>(glz::__lambda0@glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)&&,unsigned long)(void) () at <qt>/app-libs/glaze/include/glaze/util/for_each.hpp:325
+#15 0x0000000002fbb87b in glz::parse_and_invoke<glz::opts{0a000000010000010000000000000000},poe::Character,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:490
+#16 0x0000000002cbb965 in glz::from<unsigned int:10,poe::Character>::op<glz::opts{0a000000010000010000000000000000},glz::string_literal<unsigned long:1>{00},poe::Character&,glz::context&,char~k*&,char~k*>(poe::Character&,glz::context&,char~k*&,char~k*)(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:3181
+#17 0x00000000029aaaaa in glz::parse<unsigned int:10>::op<glz::opts{0a000000010000010000000000000000},poe::Character&,glz::context&,char~k*&,char~k*>(poe::Character&,glz::context&,char~k*&,char~k*)(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:61
+#18 0x000000000263e20d in glz::read<glz::opts{0a000000010000010000000000000000},poe::Character,string_view~k&,glz::context&>(poe::Character&,string_view~k&,glz::context&)(void) () at <qt>/app-libs/glaze/include/glaze/core/read.hpp:200
+#19 0x0000000002299cf3 in glz::read<glz::opts{0a000000010000010000000000000000},poe::Character,string_view~k&>(poe::Character&,string_view~k&)(void) () at <qt>/app-libs/glaze/include/glaze/core/read.hpp:234
+#20 0x0000000001efb659 in (anonymous81@fbe0a1305cd2612340a8878658eb56b2)::read_json_impl<poe::Character>(void) () at <qt>/app/src/src/util/json_readers.cpp:48
+#21 0x0000000001b8c398 in (anonymous81@fbe0a1305cd2612340a8878658eb56b2)::read_json<poe::Character>(void) () at <qt>/app/src/src/util/json_readers.cpp:70
+#22 0x0000000001545ddd in json::readCharacter(QByteArray~k&)(void) () at <qt>/app/src/src/util/json_readers.cpp:121
+#23 0x0000000001892d44 in readSceneItem(QString~k&,QString~k&,GameData~k&)(void) () at <qt>/app/src/tests/testfixtures.cpp:529
+#24 0x0000000000976af8 in ItemTest::aNegatedLineIsAlsoTheSitesStatBelowZero()(void) () at <qt>/app/src/tests/tst_item.cpp:949
+#25 0x00000000004c1e49 in ItemTest::qt_static_metacall(QObject*, QMetaObject::Call, int, void**)(void) () at <qt>/app/ftlc3/tests/acq_tests_guiless_autogen/include/tst_item.moc:395
+#26 0x00000000021b1a47 in QMetaMethodInvoker::invokeImpl(QMetaMethod,void*,Qt::ConnectionType,long long,void~k*~k*,char~k*~k*,QtPrivate::QMetaTypeInterface~k*~k*)(void) () at <qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:2901
+#27 0x00000000025582b3 in QMetaMethod::invokeImpl(QMetaMethod,void*,Qt::ConnectionType,long long,void~k*~k*,char~k*~k*,QtPrivate::QMetaTypeInterface~k*~k*)(void) () at <qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:2739
+#28 0x00000000021b3af7 in QMetaMethod::invoke<void,pack()>(QObject*,Qt::ConnectionType,QTemplatedMetaMethodReturnArgument<void>)K(void) () at <qt>/qtbase/src/corelib/kernel/qmetaobject.h:158
+#29 0x0000000001e39528 in QMetaMethod::invoke<pack()>(QObject*,Qt::ConnectionType)K(void) () at <qt>/qtbase/src/corelib/kernel/qmetaobject.h:170
+#30 0x0000000001adfb6d in QTest::invokeTestMethodIfValid () at <qt>/qtbase/src/testlib/qtestcase.cpp:470
+#31 0x0000000001e3a904 in QTest::TestMethods::invokeTestOnData(int)K(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1083
+#32 0x0000000001ae17ec in QTest::__lambda4@QTest::TestMethods::invokeTest(int,QLatin1String,optional<QTest::WatchDog>&)K::operator()()(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1400
+#33 0x0000000001147300 in QTest::runWithWatchdog<QTest::__lambda4@QTest::TestMethods::invokeTest(int,QLatin1String,optional<QTest::WatchDog>&)K>(optional<QTest::WatchDog>&,QTest::__lambda4@QTest::TestMethods::invokeTest(int,QLatin1String,optional<QTest::WatchDog>&)K&&)(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1286
+#34 0x000000000054c163 in QTest::TestMethods::invokeTest(int,QLatin1String,optional<QTest::WatchDog>&)K(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1399
+#35 0x00000000004a9eb8 in QTest::TestMethods::invokeTests(QObject*)K(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1740
+#36 0x000000000045c2de in QTest::qRun()(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1996
+#37 0x0000000000438634 in QTest::qExec(QObject*, int, char**)(void) () at <qt>/qtbase/src/testlib/qtestcase.cpp:1851
+#38 0x00000000004269be in (anonymous74b3a223370d224b5041ce5c44f33a731)::acqTestSuiteMain(void) () at <qt>/app/src/tests/tst_item.cpp:3675
+#39 0x0000000000420d01 in main () at <qt>/app/src/tests/testrunner.cpp:97
+=> 0x1ae6042 <__ftl_afetch<1,int,int>+50>:	lock xadd %eax,(%rsi)
+   0x1ae6046 <__ftl_afetch<1,int,int>+54>:	mov    -0x8(%rbp),%r11
+   0x1ae604a <__ftl_afetch<1,int,int>+58>:	xor    %fs:0x28,%r11
+   0x1ae6053 <__ftl_afetch<1,int,int>+67>:	jne    0x421ac0 <__stack_chk_fail>
+   0x1ae6059 <__ftl_afetch<1,int,int>+73>:	mov    %rbp,%rsp
+   0x1ae605c <__ftl_afetch<1,int,int>+76>:	pop    %rbp
+rax            0xffffffffffffffff  -1
+rbx            0xa                 10
+rcx            0x746e6168706f7265  8389750257028657765
+rdx            0x4                 4
+rsi            0x7ffff787b42000    36028760640987136
+rdi            0xffffffffffffffff  -1
+rbp            0x7fffffff8fc0      0x7fffffff8fc0
+rsp            0x7fffffff8fa0      0x7fffffff8fa0
+r8             0x7fffffff9118      140737488326936
+r9             0x0                 0
+r10            0x37af150           58388816
+r11            0xb233460e66d21100  -5606060083477606144
+r12            0x7fffffffa420      140737488331808
+r13            0x1                 1
+r14            0x0                 0
+r15            0x0                 0
+rip            0x1ae6042           0x1ae6042 <__ftl_afetch<1,int,int>+50>
+eflags         0x10297             [ CF PF AF SF IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+pl3_ssp        <unavailable>
+fs_base        0x4c1a4c0           79799488
+gs_base        0x0                 0

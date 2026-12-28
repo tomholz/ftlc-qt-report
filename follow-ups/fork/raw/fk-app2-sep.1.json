@@ -1,0 +1,1 @@
+{"name": "app2-sep.1", "rc": 0, "wall": 20.554, "cpu": 410.9, "anon_peak_GiB": 3.77, "memory_peak_GiB": 4.5, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk2/build/ftlc"]}

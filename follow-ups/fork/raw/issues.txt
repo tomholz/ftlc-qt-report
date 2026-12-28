@@ -1,0 +1,254 @@
+######## 384
+author:	barnii77
+association:	none
+edited:	false
+status:	none
+--
+oops, was logged into the wrong github account
+--
+author:	pxiaohui2022-crypto
+association:	none
+edited:	false
+status:	none
+--
+I tested a narrower C++ interoperability path on x86-64 Linux against FTLC 0.4.26 (1f1750f). [Independent prototype](https://github.com/pxiaohui2022-crypto/ftlc/commit/20be7c85273c07e4de3aa2d828025a5620498f02) · [Patch](https://github.com/pxiaohui2022-crypto/ftlc/commit/20be7c85273c07e4de3aa2d828025a5620498f02.patch) · [Reproducer](https://github.com/pxiaohui2022-crypto/ftlc/tree/20be7c85273c07e4de3aa2d828025a5620498f02/tests/native_mpi)
+
+The new `--native-object` option emits an ELF relocatable object for C or C++ kernels with C linkage. The host compiler handles `main` and OpenMP directives, and the host linker builds the shared library. The kernel object itself has PLT32 relocations for `MPI_Comm_rank`, `MPI_Allreduce`, `omp_get_thread_num`, `omp_get_num_threads`, `cblas_ddot` and `LAPACKE_dgesvd_work`. The last call exercises a 14-argument interface including stack arguments.
+
+I ran a two-rank, two-thread-per-rank test on one node using Intel MPI 2021.19, libiomp5 and oneMKL LP64. At both `-O0` and `-O3`, the four dot products (99, 103, 101, 105), global sum (408) and singular values (4, 3, 2) matched the all-icpx reference. The [standalone test](https://github.com/pxiaohui2022-crypto/ftlc/blob/20be7c85273c07e4de3aa2d828025a5620498f02/tests/native_object.sh) also checks shared and archive linking without MPI or MKL.
+
+This experiment keeps ordinary `-c` unchanged. The boundary is fixed-arity scalar and data-pointer calls. It does not implement OpenMP lowering, general C++ ABI interoperability, host callbacks or a dynamic linker inside FTLC. I haven't measured compile-time overhead.
+
+--
+author:	pxiaohui2022-crypto
+association:	none
+edited:	true
+status:	none
+--
+Follow-up to the native object experiment above. The [native link driver patch](https://github.com/pxiaohui2022-crypto/ftlc/commit/16bc8159340f3dd29f989371aa88b0ec31f05b22.patch) adds `--native-link` on top of 20be7c8. I also tested it together with the experimental OpenMP support in #411.
+
+[Complete nine-patch native series against 0.4.26](https://github.com/pxiaohui2022-crypto/ftlc/compare/1f1750fd631ca694f7b655a78a16da50b08518c6...f552b83bc0418e1e36cb5206c0f19b6cd3d8fb51.patch) · [Link tests](https://github.com/pxiaohui2022-crypto/ftlc/blob/f552b83bc0418e1e36cb5206c0f19b6cd3d8fb51/tests/native_link.sh) · [MPI and MKL example](https://github.com/pxiaohui2022-crypto/ftlc/tree/f552b83bc0418e1e36cb5206c0f19b6cd3d8fb51/tests/native_mpi)
+
+For this run FTLC compiled **both** the main program (including the OpenMP worker) and shared-library sources. The host C driver only linked the objects. I used `--native-link -fopenmp`, `-liomp5 -lmpi -lmkl_rt` and `-shared -Wl,-z,defs,-z,text` for the library. With two MPI ranks and two OpenMP threads per rank, the four dot products (99, 103, 101, 105), MPI_Allreduce sum (408) and singular values (4, 3, 2) matched the Intel C++ reference at both -O0 and -O3. The loader resolved Intel MPI, libiomp5 and oneMKL, with no libgomp in the process.
+
+This still requires a compatible host linker and a limited C ABI across objects. Default FTLC object handling is unchanged. I did not measure build speed in this experiment.
+
+**C++ interface update.** [Extended series against 0.4.26](https://github.com/pxiaohui2022-crypto/ftlc/compare/1f1750fd631ca694f7b655a78a16da50b08518c6...1d5b6aa92b72bbcf26c94a6d1848edbc2c76b6b2.patch) · [Bidirectional GCC interoperability test](https://github.com/pxiaohui2022-crypto/ftlc/blob/1d5b6aa92b72bbcf26c94a6d1848edbc2c76b6b2/tests/native_cxx.sh)
+
+`--native-link -fnative-cxx -c` now accepts a restricted set of non-inline C++ free functions on Linux x86-64, including namespaces, overloads and scalar references. I compared 62 symbol names with GCC 16.2 and tested callers and shared libraries compiled by either compiler at -O0 and -O3. This exposed a narrow-return ABI issue. A caller must sign-extend or zero-extend the low byte(s) from an external function before using a promoted value. The regression also checks that closures used inside exported functions remain private. Class layout, arbitrary callbacks, TLS and C++ exceptions remain outside this subset.
+
+**Additional native ABI tests at 59cfddd** · [Incremental patch](https://github.com/pxiaohui2022-crypto/ftlc/compare/1d5b6aa92b72bbcf26c94a6d1848edbc2c76b6b2...59cfddd4bd022709587eee45e77093db3d8ee187.patch) · [All native changes from 0.4.26](https://github.com/pxiaohui2022-crypto/ftlc/compare/1f1750fd631ca694f7b655a78a16da50b08518c6...59cfddd4bd022709587eee45e77093db3d8ee187.patch) · [Usage and current limits](https://github.com/pxiaohui2022-crypto/ftlc/blob/59cfddd4bd022709587eee45e77093db3d8ee187/docs/command-line.md)
+
+The later revision supports ordinary global data with constant initialization, GOT-based access across shared objects, scalar function pointers and callback tables, and selected static and non-static methods on simple classes. It also imports a subset of scalar math functions with `-lm` and handles default C++26 contract checks for nonthrowing predicates. TLS, exception propagation, global constructors, by-value aggregate ABI and general C++ standard library interoperability remain open.
+
+The regressions are in [tests](https://github.com/pxiaohui2022-crypto/ftlc/tree/59cfddd4bd022709587eee45e77093db3d8ee187/tests), in particular `native_data.sh`, `native_callback.sh`, `native_members.sh`, `native_contracts.sh` and `native_math.sh`. The independent MPI example linked directly to the host MPI, OpenMP and BLAS/LAPACK libraries, with both the main program and shared library compiled by FTLC. Two ranks and two workers per rank produced the expected sum of 408 and singular values 4, 3, 2 at -O0 and -O3.
+
+**Further x86-64 Linux results.** [Incremental series](https://github.com/pxiaohui2022-crypto/ftlc/compare/59cfddd4bd022709587eee45e77093db3d8ee187...4a42125ac0cbccc54c1cecf7698532a4026dc249.patch) and [tests](https://github.com/pxiaohui2022-crypto/ftlc/tree/4a42125ac0cbccc54c1cecf7698532a4026dc249/tests). The supported SysV subset now includes trivial aggregates passed and returned in registers or memory, selected nonempty arithmetic `std::array` and dynamic-extent `std::span` layouts, C1/C2 and D1/D2 for simple classes, and constant-initialized general-dynamic TLS. For C++ TLS imports use `extern constinit thread_local`. Tests include mixed providers and callers at -O0/-O3, shared objects opened after worker threads start, and rejection of nontrivial by-value classes. This does not establish general standard library compatibility. Ownership across runtimes, exception unwinding and dynamic TLS initialization are still unsupported.
+
+**Update at 1826c3f**
+
+The follow-up adds a limited Linux x86-64 libstdc++ interop mode. The opt-in flags are `-fnative-cxx -fgnu-vector-abi -fgnu-string-abi` with `--native-link`. Independent tests cover [container ownership across member calls](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/tests/native_owned_methods.sh), [callback signatures](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/tests/native_callback.sh), [static initialization, retry and DSO unload](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/tests/native_static_guard.sh), [standard exception references](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/tests/native_std_catch.sh), [standard exception messages](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/tests/native_std_message.sh) and [failure during construction](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/tests/native_partial_construction.sh). This targets the C++11 string ABI and default-allocator arithmetic vectors. Nested containers, general class hierarchies and multiple exception handlers are still outside this subset.
+
+[Cumulative patch against 0.4.26](https://github.com/pxiaohui2022-crypto/ftlc/compare/1f1750fd631ca694f7b655a78a16da50b08518c6...1826c3fb2f95a8afe76f7076487b12181f22fc1a.patch) · [Usage and limitations](https://github.com/pxiaohui2022-crypto/ftlc/blob/1826c3fb2f95a8afe76f7076487b12181f22fc1a/docs/command-line.md)
+
+--
+author:	pakompom
+association:	none
+edited:	false
+status:	none
+--
+See also https://github.com/rysana-os/ftlc/issues/541 for macOS
+--
+author:	aardappel
+association:	none
+edited:	false
+status:	none
+--
+A data point on why native objects and dynamic linking matter even to someone willing to compile everything from source: programs with a window.
+
+I built SDL 3.4.16 for x64-linux with ftlc 0.4.28 in one command, together with a small test program (246 C files; I left out Wayland, HID, D-Bus and most audio backends to get it to compile, Wayland because of #693). It compiles in about 4 s and runs, but it cannot reach the screen or the GPU:
+
+| Same test program | Video driver | GPU device |
+|---|---|---|
+| GCC | `x11` | `vulkan` |
+| ftlc | only `offscreen`; X11 is "not available" | "No supported SDL_GPU backend found!" |
+
+SDL loads X11, Wayland and Vulkan with `dlopen`, and GPU drivers exist only as shared libraries, so no amount of source on the command line replaces them. Either `dlopen` in FTLC's own output, or native objects that the system linker can link against the system's libc, would solve this.
+
+For my use (FTLC as the C back end of another compiler) native objects would be the bigger win. Libraries such as SDL could be built once, by any compiler, and FTLC would only compile the part that changes.
+
+--
+######## 541
+author:	pakompom
+association:	none
+edited:	false
+status:	none
+--
+Published my fork with some macOS and general C++ improvements, including support for dynamic linking: https://github.com/pakompom/ftlc
+--
+######## 675
+######## 90
+author:	morsznetik
+association:	none
+edited:	false
+status:	none
+--
+I found a link-time case with separately compiled objects.
+
+FTLC 0.4.24 (x64-linux), reduced from Godot 4.8-stable (`6b1d9928`). GCC 16.2.1 and Clang 23.1.5 accept both links.
+
+File `guard.cpp`
+
+```cpp
+#ifdef __cpuid
+#error unexpected cpuid macro
+#endif
+int main() { return 0; }
+```
+
+File `include.cpp`
+
+```cpp
+#include <cpuid.h>
+int other() { return 0; }
+```
+
+```sh
+ftlc -std=gnu++17 -c guard.cpp -o guard.o
+ftlc -std=gnu++17 -c include.cpp -o include.o
+ftlc guard.o -o alone
+ftlc guard.o include.o -o together
+```
+
+Both files compile separately and guard.o links alone. Linking the two objects triggers `#error unexpected cpuid macro` in guard.cpp. The only inclusion of `<cpuid.h>` is in the other file. This also happens with the object order reversed. Godot's `platform/linuxbsd/godot_linuxbsd.cpp:47` defines a two-argument helper and gets a five-argument macro diagnostic only at link time. Renaming that helper gets past this diagnostic.
+--
+author:	korantu
+association:	none
+edited:	false
+status:	none
+--
+**Additional reproducer: identical header tokens, different preceding typedefs**
+
+Version: `ftlc 0.4.28 (x64-linux)`
+
+No configuration macros are involved. Both translation units include exactly the same header, but the type visible before inclusion differs.
+
+Would be relevant for globally selected types, not a good way to choose but happens.
+
+
+```cpp
+// shared.h
+#pragma once
+static inline int probe() { return sizeof(T); }
+```
+
+```cpp
+// a.cpp
+typedef char T;
+#include "shared.h"
+int a() { return probe(); }
+```
+
+```cpp
+// b.cpp
+typedef long long T;
+#include "shared.h"
+int b() { return probe(); }
+```
+
+```cpp
+// main.cpp
+#include <stdio.h>
+int a();
+int b();
+int main() {
+    printf("%d %d\n", a(), b());
+}
+```
+
+**Actual results:**
+
+```sh
+ftlc -O3 a.cpp b.cpp main.cpp -o out && ./out
+# 1 1
+
+ftlc -O3 b.cpp a.cpp main.cpp -o out && ./out
+# 8 8
+```
+
+**Expected:** `1 8` in both orders, as confirmed with GCC 14.2.0.
+
+Since `probe()` has internal linkage, each translation unit should independently resolve `T`. 
+
+Additional observations:
+- Reproduces at both `-O0` and `-O3`.
+- Reproduces with separately compiled `.o` files.
+- Reproduces with conventional include guards.
+
+--
+author:	janrysavy
+association:	none
+edited:	false
+status:	none
+--
+I reproduced two multi-file warnings with the official `ftlc 0.5.1 (x64-windows, experimental)` build.
+
+**C only — a pointer to an incomplete type**
+
+```c
+// a.c
+struct S { struct T *p; };
+int main(void) { return 0; }
+```
+
+```c
+// b.c
+struct S { struct T *p; };
+void f(struct S *s, struct T *p) { s->p = p; }
+```
+
+```text
+ftlc a.c b.c
+b.c:2:43: warning: incompatible pointer types: 'struct T*' to 'struct T*' [-Wincompatible-pointer-types]
+```
+
+Both pointers in `b.c` refer to the same incomplete type. I expected no warning. Both `ftlc b.c a.c` and `ftlc -c b.c` are clean.
+
+**Mixed C++ and C — confirmation of #82**
+
+The original #82 example still warns. Here is a smaller case, in a separate directory.
+
+```cpp
+// a.cpp
+struct S { const char *p; };
+int main(){}
+```
+
+```c
+// b.c
+struct S { const char *p; };
+void f(struct S *s, const char *p) { s->p = p; }
+```
+
+```text
+ftlc a.cpp b.c
+b.c:2:45: warning: conversion to 'const char*' discards the 'const' qualifier of the pointed-to type [-Wdiscarded-qualifiers]
+```
+
+Both sides have type `const char *`. This warning persists with the files reversed. Compiling `b.c` alone with `ftlc -c b.c` is clean.
+--
+######## 870
+author:	pakompom
+association:	none
+edited:	false
+status:	none
+--
+I'm curious if you can try the approach and commits from https://github.com/pakompom/ftlc, it hasn't been ported to Linux but your agent can likely do it, in my experience having split processes for huge projects with --separate made compilation a bit faster, for example with Godot. And it also allows for incredibly fast warm edits, although there are some --separate specific bugs that the agents had to fix (I hope FTLC eventually gets the same feature upstream)
+--
+author:	tomholz
+association:	none
+edited:	false
+status:	none
+--
+Thank you for the link. I'm updating my analysis for 0.5.0 now; when that's done I'll look at your approach.
+--

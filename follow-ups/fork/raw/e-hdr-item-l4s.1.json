@@ -1,0 +1,1437 @@
+{
+"name": "e-hdr-item-l4s.1",
+"row": "l4s",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 24,
+"J": 1,
+"wall": 3.6085534170269966,
+"cpu": 43.795358,
+"fail": 0,
+"procs": 65,
+"peak_sum_GiB": 3.7564964294433594,
+"sum_rss_GiB": 9.968730926513672,
+"max_rss_GiB": 0.4576225280761719,
+"longest": 3.60794968996197,
+"load_before": 3.81689453125,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 23,
+"n": 1,
+"first": "<qt>/app/src/src/ui/mainwindowhelpers.cpp",
+"rc": 0,
+"wall": 0.7972743989666924,
+"end": 0.8136114099761471,
+"cpu": 0.771979,
+"rss": 0.13106536865234375,
+"ph": {
+"lexed": 0.1154816709458828,
+"parsed": 0.41959899303037673,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.4196112919598818,
+"tokens freed": 0.4196433509932831,
+"lowered": 0.4601755900075659,
+"trees freed": 0.4608010119991377,
+"optimized": 0.7846288520377129
+},
+"err": []
+},
+{
+"i": 21,
+"n": 1,
+"first": "<qt>/app/src/src/applybuyout.cpp",
+"rc": 0,
+"wall": 0.8173275790177286,
+"end": 0.8321622799849138,
+"cpu": 0.790326,
+"rss": 0.15414047241210938,
+"ph": {
+"lexed": 0.08483162801712751,
+"parsed": 0.47999628400430083,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.4800073680235073,
+"tokens freed": 0.4802111490862444,
+"lowered": 0.5308979670517147,
+"trees freed": 0.5331291980110109,
+"optimized": 0.79880928597413
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 11,
+"n": 1,
+"first": "<qt>/app/src/src/ui/logpanel.cpp",
+"rc": 0,
+"wall": 0.8587495760293677,
+"end": 0.8627064899774268,
+"cpu": 0.835445,
+"rss": 0.19492340087890625,
+"ph": {
+"lexed": 0.06068737502209842,
+"parsed": 0.5708057370502502,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5708325660089031,
+"tokens freed": 0.5711948620155454,
+"lowered": 0.607243069098331,
+"trees freed": 0.610314496094361,
+"optimized": 0.8435425750212744
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::check_char_specs(const format_specs&)"
+]
+},
+{
+"i": 22,
+"n": 1,
+"first": "<qt>/app/src/src/ui/itemdetailspanel.cpp",
+"rc": 0,
+"wall": 0.8890709260012954,
+"end": 0.904678164049983,
+"cpu": 0.872202,
+"rss": 0.15665435791015625,
+"ph": {
+"lexed": 0.10106078290846199,
+"parsed": 0.5694969559554011,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5695135389687493,
+"tokens freed": 0.5698879369301721,
+"lowered": 0.5992402939591557,
+"trees freed": 0.6004869289463386,
+"optimized": 0.8734284439124167
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QNetworkReply::error() in ItemDetailsPanel::onUploadFinished(QNetworkReply*)",
+"UNDEF QIODevice::errorString() in ItemDetailsPanel::onUploadFinished(QNetworkReply*)"
+]
+},
+{
+"i": 19,
+"n": 1,
+"first": "<qt>/app/src/src/ui/treeviewcontroller.cpp",
+"rc": 0,
+"wall": 0.9018103609560058,
+"end": 0.9144062489503995,
+"cpu": 0.8694339999999999,
+"rss": 0.168212890625,
+"ph": {
+"lexed": 0.09223180101253092,
+"parsed": 0.5707819010131061,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5711839779978618,
+"tokens freed": 0.5725772910518572,
+"lowered": 0.5993781429715455,
+"trees freed": 0.6004975440446287,
+"optimized": 0.8814689570572227
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::check_char_specs(const format_specs&)"
+]
+},
+{
+"i": 18,
+"n": 1,
+"first": "<qt>/app/src/src/util/updatechecker.cpp",
+"rc": 0,
+"wall": 0.9052206400083378,
+"end": 0.9170799610437825,
+"cpu": 0.873892,
+"rss": 0.17405319213867188,
+"ph": {
+"lexed": 0.09194744401611388,
+"parsed": 0.42120947293005884,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.42122829996515065,
+"tokens freed": 0.4218519759597257,
+"lowered": 0.4870540020056069,
+"trees freed": 0.48773369297850877,
+"optimized": 0.8905092539498582
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QNetworkReply::error() in UpdateChecker::OnUpdateReplyReceived(QNetworkReply*)",
+"UNDEF QIODevice::errorString() in UpdateChecker::OnUpdateReplyReceived(QNetworkReply*)"
+]
+},
+{
+"i": 12,
+"n": 1,
+"first": "<qt>/app/src/src/itemsmanagerworker.cpp",
+"rc": 0,
+"wall": 0.9574134390568361,
+"end": 0.9617543310159817,
+"cpu": 0.927867,
+"rss": 0.18920135498046875,
+"ph": {
+"lexed": 0.05361074209213257,
+"parsed": 0.4679850300308317,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.4680017700884491,
+"tokens freed": 0.46803434006869793,
+"lowered": 0.5454708490287885,
+"trees freed": 0.5463464150670916,
+"optimized": 0.9392814279999584
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<char[72]>(const char[72]&)"
+]
+},
+{
+"i": 16,
+"n": 1,
+"first": "<qt>/app/src/src/buyoutmanager.cpp",
+"rc": 0,
+"wall": 0.9643458500504494,
+"end": 0.9739126249914989,
+"cpu": 0.923913,
+"rss": 0.17933273315429688,
+"ph": {
+"lexed": 0.09325109410565346,
+"parsed": 0.48888590408023447,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.4889023080468178,
+"tokens freed": 0.4892266970127821,
+"lowered": 0.5411318381084129,
+"trees freed": 0.5442055530147627,
+"optimized": 0.9407139770919457
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(string~k&,)>(fstring<pack(string~k&,)>&, const std::string&)"
+]
+},
+{
+"i": 20,
+"n": 1,
+"first": "<qt>/app/src/src/legacy/legacybuyoutimporter.cpp",
+"rc": 0,
+"wall": 0.9639420669991523,
+"end": 0.977808739989996,
+"cpu": 0.9391029999999999,
+"rss": 0.16923141479492188,
+"ph": {
+"lexed": 0.08480118401348591,
+"parsed": 0.5529247169615701,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5529406800633296,
+"tokens freed": 0.5533497909782454,
+"lowered": 0.5963774200063199,
+"trees freed": 0.5977308499859646,
+"optimized": 0.9465299670118839
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(QString~k&,)>(fstring<pack(QString~k&,)>&, const QString&)",
+"UNDEF QIODevice::errorString() in LegacyBuyoutImporter::applyPlan(const QString&)"
+]
+},
+{
+"i": 17,
+"n": 1,
+"first": "<qt>/app/src/src/ui/mainwindow_bridge.cpp",
+"rc": 0,
+"wall": 0.9815352159785107,
+"end": 0.9924722979776561,
+"cpu": 0.9563989999999999,
+"rss": 0.1965179443359375,
+"ph": {
+"lexed": 0.10474274400621653,
+"parsed": 0.6880858190124854,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.6881020050495863,
+"tokens freed": 0.6884572790004313,
+"lowered": 0.7373782530194148,
+"trees freed": 0.7391615939559415,
+"optimized": 0.9628681429894641
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::check_char_specs(const format_specs&)"
+]
+},
+{
+"i": 6,
+"n": 1,
+"first": "<qt>/app/src/src/ui/logindialog.cpp",
+"rc": 0,
+"wall": 1.0464443810051307,
+"end": 1.0486396650085226,
+"cpu": 1.017874,
+"rss": 0.20920181274414062,
+"ph": {
+"lexed": 0.06461280398070812,
+"parsed": 0.6168980300426483,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.6169143009465188,
+"tokens freed": 0.6185615409631282,
+"lowered": 0.6911837769439444,
+"trees freed": 0.6944502430269495,
+"optimized": 1.0246120489900932
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QSslError::errorString() in __lambda179::operator()(const QList<QSslError>&)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(QString,)>(fstring<pack(QString,)>&, QString&&)"
+]
+},
+{
+"i": 5,
+"n": 1,
+"first": "<qt>/app/src/src/application.cpp",
+"rc": 0,
+"wall": 1.0569696699967608,
+"end": 1.0586459840415046,
+"cpu": 1.021417,
+"rss": 0.2047576904296875,
+"ph": {
+"lexed": 0.06579925096593797,
+"parsed": 0.5573892679531127,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5574066689005122,
+"tokens freed": 0.5595090040005744,
+"lowered": 0.6194854199420661,
+"trees freed": 0.6214108619606122,
+"optimized": 1.0269366289721802
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QIODevice::errorString() in Application::SetTheme(const QString&)"
+]
+},
+{
+"i": 14,
+"n": 1,
+"first": "<qt>/app/src/src/shop.cpp",
+"rc": 0,
+"wall": 1.0535701609915122,
+"end": 1.059298245003447,
+"cpu": 1.0045739999999999,
+"rss": 0.17841339111328125,
+"ph": {
+"lexed": 0.0751153000164777,
+"parsed": 0.6034134349320084,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.6034185040043667,
+"tokens freed": 0.6034383559599519,
+"lowered": 0.6834737219614908,
+"trees freed": 0.6847021370194852,
+"optimized": 1.0249178969534114
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QNetworkReply::error() in (anonymous71)::ReadReply(QNetworkReply&)",
+"UNDEF QIODevice::errorString() in (anonymous71)::ReadReply(QNetworkReply&)"
+]
+},
+{
+"i": 15,
+"n": 1,
+"first": "<qt>/app/src/src/currencymanager.cpp",
+"rc": 0,
+"wall": 1.05556385894306,
+"end": 1.0633050459437072,
+"cpu": 0.9949709999999999,
+"rss": 0.18625640869140625,
+"ph": {
+"lexed": 0.11007349798455834,
+"parsed": 0.5482090259902179,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.5482222799910232,
+"tokens freed": 0.5506881249602884,
+"lowered": 0.598582993960008,
+"trees freed": 0.6003692420199513,
+"optimized": 1.0368285429431126
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QIODevice::errorString() in __lambda188::operator()()"
+]
+},
+{
+"i": 13,
+"n": 1,
+"first": "<qt>/app/src/src/util/oauthmanager.cpp",
+"rc": 0,
+"wall": 1.0660929819568992,
+"end": 1.0706904369872063,
+"cpu": 1.018743,
+"rss": 0.17431259155273438,
+"ph": {
+"lexed": 0.14102298498619348,
+"parsed": 0.6112641639774665,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.6112743869889528,
+"tokens freed": 0.6133260029600933,
+"lowered": 0.6857083860086277,
+"trees freed": 0.6866622340166941,
+"optimized": 1.0511583730112761
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QNetworkReply::error() in OAuthManager::receiveAnswer(QNetworkReply*)"
+]
+},
+{
+"i": 8,
+"n": 1,
+"first": "<qt>/app/ftlc3/acquisition_core_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 1.1276544119464234,
+"end": 1.1305712199537084,
+"cpu": 1.1018249999999998,
+"rss": 0.20914459228515625,
+"ph": {
+"lexed": 0.0749452100135386,
+"parsed": 0.8268846540013328,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.8268962140427902,
+"tokens freed": 0.8268984629539773,
+"lowered": 0.8528656710404903,
+"trees freed": 0.8537850410211831,
+"optimized": 1.109478167956695
+},
+"err": []
+},
+{
+"i": 10,
+"n": 1,
+"first": "<qt>/app/ftlc3/acquisition_gui_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 1.1627659309888259,
+"end": 1.1664534900337458,
+"cpu": 1.124433,
+"rss": 0.21107101440429688,
+"ph": {
+"lexed": 0.10110875498503447,
+"parsed": 0.8888892339309677,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.8889122999971732,
+"tokens freed": 0.889657906955108,
+"lowered": 0.9161356609547511,
+"trees freed": 0.9181126588955522,
+"optimized": 1.1445333759766072
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::check_char_specs(const format_specs&)"
+]
+},
+{
+"i": 4,
+"n": 1,
+"first": "<qt>/app/src/src/ui/mainwindow.cpp",
+"rc": 0,
+"wall": 1.195971620036289,
+"end": 1.1974253100343049,
+"cpu": 1.173815,
+"rss": 0.24615097045898438,
+"ph": {
+"lexed": 0.08740996394772083,
+"parsed": 0.7287496379576623,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.7287688120268285,
+"tokens freed": 0.7291746389819309,
+"lowered": 0.7936875800369307,
+"trees freed": 0.7947655889438465,
+"optimized": 1.1714114809874445
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 7,
+"n": 1,
+"first": "<qt>/app/src/src/gamedata.cpp",
+"rc": 0,
+"wall": 1.244789040996693,
+"end": 1.2474354619625956,
+"cpu": 1.197825,
+"rss": 0.19276046752929688,
+"ph": {
+"lexed": 0.14119793102145195,
+"parsed": 0.6981442020041868,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.6981523740105331,
+"tokens freed": 0.6981541570276022,
+"lowered": 0.7395647800294682,
+"trees freed": 0.7401743429945782,
+"optimized": 1.2235351350391284
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 25,
+"n": 1,
+"first": "<qt>/app/src/src/cacheload.cpp",
+"rc": 0,
+"wall": 0.4957751879701391,
+"end": 1.3281712849857286,
+"cpu": 0.461918,
+"rss": 0.1519775390625,
+"ph": {
+"lexed": 0.05627780896611512,
+"parsed": 0.26081586303189397,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2608383350307122,
+"tokens freed": 0.26111572596710175,
+"lowered": 0.2895254499744624,
+"trees freed": 0.2904855660162866,
+"optimized": 0.483951929025352
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 3,
+"n": 1,
+"first": "<qt>/app/src/src/searchjson.cpp",
+"rc": 0,
+"wall": 1.3521952140145004,
+"end": 1.3532688049599528,
+"cpu": 1.2976269999999999,
+"rss": 0.215911865234375,
+"ph": {
+"lexed": 0.15074980806093663,
+"parsed": 0.8367330119945109,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.836749289999716,
+"tokens freed": 0.837082228041254,
+"lowered": 0.8677079600747675,
+"trees freed": 0.8684018920175731,
+"optimized": 1.3319415360456333
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(string,)>(fstring<pack(string,)>&, std::string&&)"
+]
+},
+{
+"i": 24,
+"n": 1,
+"first": "<qt>/app/src/src/legacy/legacyimportflow.cpp",
+"rc": 0,
+"wall": 0.615056573995389,
+"end": 1.4289858009433374,
+"cpu": 0.596994,
+"rss": 0.15857315063476562,
+"ph": {
+"lexed": 0.04874126403592527,
+"parsed": 0.36968897306360304,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3697098350385204,
+"tokens freed": 0.3698699939996004,
+"lowered": 0.3898947580019012,
+"trees freed": 0.39182775001972914,
+"optimized": 0.6024936730973423
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF QIODevice::errorString() in (anonymous63)::copyPlanFile(const QString&, const QString&, QString&)",
+"UNDEF QFileDevice::error() in (anonymous63)::copyPlanFile(const QString&, const QString&, QString&)"
+]
+},
+{
+"i": 9,
+"n": 1,
+"first": "<qt>/app/src/src/tradelink.cpp",
+"rc": 0,
+"wall": 1.434759502997622,
+"end": 1.4380187599454075,
+"cpu": 1.369078,
+"rss": 0.1938934326171875,
+"ph": {
+"lexed": 0.12657296005636454,
+"parsed": 0.7141105410410091,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.7141324470285326,
+"tokens freed": 0.7143201950239018,
+"lowered": 0.7887251270003617,
+"trees freed": 0.7896205330034718,
+"optimized": 1.4173526100348681
+},
+"err": []
+},
+{
+"i": 26,
+"n": 1,
+"first": "<qt>/app/src/src/itemsmanager.cpp",
+"rc": 0,
+"wall": 0.5972043350338936,
+"end": 1.4604057800024748,
+"cpu": 0.5749019999999999,
+"rss": 0.1550140380859375,
+"ph": {
+"lexed": 0.06343331502284855,
+"parsed": 0.35440479998942465,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.35442763403989375,
+"tokens freed": 0.35590289800893515,
+"lowered": 0.38024668302387,
+"trees freed": 0.38106591207906604,
+"optimized": 0.5887024420080706
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 28,
+"n": 1,
+"first": "<qt>/app/src/src/items_model.cpp",
+"rc": 0,
+"wall": 0.547132894047536,
+"end": 1.462226054049097,
+"cpu": 0.532241,
+"rss": 0.15200042724609375,
+"ph": {
+"lexed": 0.06067031400743872,
+"parsed": 0.3219482669373974,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.32196633401326835,
+"tokens freed": 0.32359049399383366,
+"lowered": 0.35149576095864177,
+"trees freed": 0.35265793604776263,
+"optimized": 0.5369807239621878
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::check_char_specs(const format_specs&)"
+]
+},
+{
+"i": 27,
+"n": 1,
+"first": "<qt>/app/src/src/ui/searchform.cpp",
+"rc": 0,
+"wall": 0.5624677430605516,
+"end": 1.4675202870275825,
+"cpu": 0.553524,
+"rss": 0.161651611328125,
+"ph": {
+"lexed": 0.03356504801195115,
+"parsed": 0.3378023310797289,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3378352139843628,
+"tokens freed": 0.33816071099136025,
+"lowered": 0.36205514904577285,
+"trees freed": 0.36303501308429986,
+"optimized": 0.5522333990084007
+},
+"err": []
+},
+{
+"i": 36,
+"n": 1,
+"first": "<qt>/app/src/src/bucket.cpp",
+"rc": 0,
+"wall": 0.427284216042608,
+"end": 1.486749524017796,
+"cpu": 0.419207,
+"rss": 0.11668014526367188,
+"ph": {
+"lexed": 0.035804415005259216,
+"parsed": 0.21928549197036773,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2193085120525211,
+"tokens freed": 0.22094171005301178,
+"lowered": 0.25199505605269223,
+"trees freed": 0.25270394200924784,
+"optimized": 0.41667050297837704
+},
+"err": []
+},
+{
+"i": 33,
+"n": 1,
+"first": "<qt>/app/src/src/datastore/stashrepo.cpp",
+"rc": 0,
+"wall": 0.4953587499912828,
+"end": 1.48814329598099,
+"cpu": 0.479024,
+"rss": 0.13922119140625,
+"ph": {
+"lexed": 0.06182036304380745,
+"parsed": 0.26633529795799404,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.26634602795820683,
+"tokens freed": 0.2663675199728459,
+"lowered": 0.31157774198800325,
+"trees freed": 0.31222779606468976,
+"optimized": 0.48130468104500324
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 29,
+"n": 1,
+"first": "<qt>/app/src/src/legacyreference.cpp",
+"rc": 0,
+"wall": 0.5806466559879482,
+"end": 1.4979425569763407,
+"cpu": 0.564186,
+"rss": 0.1514892578125,
+"ph": {
+"lexed": 0.053283986053429544,
+"parsed": 0.24651558499317616,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.24653992499224842,
+"tokens freed": 0.24654343095608056,
+"lowered": 0.27843387401662767,
+"trees freed": 0.2807437749579549,
+"optimized": 0.5688283640192822
+},
+"err": []
+},
+{
+"i": 32,
+"n": 1,
+"first": "<qt>/app/src/src/ui/buyoutpanel.cpp",
+"rc": 0,
+"wall": 0.5356635130010545,
+"end": 1.5136388780083507,
+"cpu": 0.528206,
+"rss": 0.14101409912109375,
+"ph": {
+"lexed": 0.043845186941325665,
+"parsed": 0.33908063103444874,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3390994709916413,
+"tokens freed": 0.343805746990256,
+"lowered": 0.3699594249483198,
+"trees freed": 0.3712675189599395,
+"optimized": 0.52397211198695
+},
+"err": []
+},
+{
+"i": 2,
+"n": 1,
+"first": "<qt>/app/src/src/legacy/legacydatastore.cpp",
+"rc": 0,
+"wall": 1.5359888130333275,
+"end": 1.5366853500017896,
+"cpu": 1.481728,
+"rss": 0.21720504760742188,
+"ph": {
+"lexed": 0.14410018199123442,
+"parsed": 0.7683391980826855,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.7696151849813759,
+"tokens freed": 0.7696226930711418,
+"lowered": 0.8182160150026903,
+"trees freed": 0.8186419010162354,
+"optimized": 1.5049287410220131
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 37,
+"n": 1,
+"first": "<qt>/app/src/src/datastore/buyoutrepo.cpp",
+"rc": 0,
+"wall": 0.494777582003735,
+"end": 1.5582936239661649,
+"cpu": 0.48403699999999994,
+"rss": 0.13908004760742188,
+"ph": {
+"lexed": 0.05011158203706145,
+"parsed": 0.3105551600456238,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3105685909977183,
+"tokens freed": 0.3108641760190949,
+"lowered": 0.3313073799945414,
+"trees freed": 0.33200688706710935,
+"optimized": 0.47809362108819187
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(char~k*&,QString~k&,)>(fstring<pack(char~k*&,QString~k&,)>&, const char*&, const QString&)"
+]
+},
+{
+"i": 31,
+"n": 1,
+"first": "<qt>/app/src/src/ui/itemtooltip.cpp",
+"rc": 0,
+"wall": 0.6106236969353631,
+"end": 1.5847506149439141,
+"cpu": 0.598525,
+"rss": 0.15778350830078125,
+"ph": {
+"lexed": 0.05366487195715308,
+"parsed": 0.39731724094599485,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3973446530289948,
+"tokens freed": 0.3983735400252044,
+"lowered": 0.4195228279568255,
+"trees freed": 0.42304555198643357,
+"optimized": 0.5999241280369461
+},
+"err": [
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(int&,)>(fstring<pack(int&,)>&, int&)",
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::check_char_specs(const format_specs&)"
+]
+},
+{
+"i": 34,
+"n": 1,
+"first": "<qt>/app/src/src/itemsfromwire.cpp",
+"rc": 0,
+"wall": 0.5367499289568514,
+"end": 1.5857150179799646,
+"cpu": 0.512946,
+"rss": 0.14159011840820312,
+"ph": {
+"lexed": 0.05486379796639085,
+"parsed": 0.3063150109956041,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3063354280311614,
+"tokens freed": 0.3064364119200036,
+"lowered": 0.32548453798517585,
+"trees freed": 0.3268515570089221,
+"optimized": 0.5230326619930565
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(QString,QString,)>(fstring<pack(QString,QString,)>&, QString&&, QString&&)"
+]
+},
+{
+"i": 30,
+"n": 1,
+"first": "<qt>/app/src/src/item.cpp",
+"rc": 0,
+"wall": 0.6313528489554301,
+"end": 1.5934043099405244,
+"cpu": 0.604251,
+"rss": 0.15279769897460938,
+"ph": {
+"lexed": 0.05254682502709329,
+"parsed": 0.31385840999428183,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3138846110086888,
+"tokens freed": 0.31518523301929235,
+"lowered": 0.3608349220594391,
+"trees freed": 0.36191045597661287,
+"optimized": 0.618605243973434
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 35,
+"n": 1,
+"first": "<qt>/app/src/src/util/util.cpp",
+"rc": 0,
+"wall": 0.5382365749683231,
+"end": 1.597141660982743,
+"cpu": 0.528232,
+"rss": 0.15187835693359375,
+"ph": {
+"lexed": 0.051907698973082006,
+"parsed": 0.32081357401330024,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3208386990008876,
+"tokens freed": 0.320946539985016,
+"lowered": 0.34474143700208515,
+"trees freed": 0.3471270549343899,
+"optimized": 0.5275871090125293
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 39,
+"n": 1,
+"first": "<qt>/app/src/src/datastore/characterrepo.cpp",
+"rc": 0,
+"wall": 0.46751667803619057,
+"end": 1.5983266839757562,
+"cpu": 0.45666999999999996,
+"rss": 0.14028549194335938,
+"ph": {
+"lexed": 0.04478647210635245,
+"parsed": 0.2505175940459594,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2505322240758687,
+"tokens freed": 0.25164353800937533,
+"lowered": 0.2756677750730887,
+"trees freed": 0.2762737500015646,
+"optimized": 0.4574247560231015
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 38,
+"n": 1,
+"first": "<qt>/app/src/src/search.cpp",
+"rc": 0,
+"wall": 0.5634279309306294,
+"end": 1.6343881209613755,
+"cpu": 0.554418,
+"rss": 0.16164398193359375,
+"ph": {
+"lexed": 0.052828899933956563,
+"parsed": 0.3308982509188354,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.33092133491300046,
+"tokens freed": 0.3310591889312491,
+"lowered": 0.355861505959183,
+"trees freed": 0.3565652519464493,
+"optimized": 0.5512883400078863
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)"
+]
+},
+{
+"i": 43,
+"n": 1,
+"first": "<qt>/app/src/src/column.cpp",
+"rc": 0,
+"wall": 0.3433320940239355,
+"end": 1.6717852039728314,
+"cpu": 0.336137,
+"rss": 0.1259613037109375,
+"ph": {
+"lexed": 0.043086227029561996,
+"parsed": 0.20717182802036405,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.20718611008487642,
+"tokens freed": 0.20734921807888895,
+"lowered": 0.2280201120302081,
+"trees freed": 0.23050625808537006,
+"optimized": 0.33734170510433614
+},
+"err": []
+},
+{
+"i": 42,
+"n": 1,
+"first": "<qt>/app/src/src/itemlocation.cpp",
+"rc": 0,
+"wall": 0.43158009194303304,
+"end": 1.6793181319953874,
+"cpu": 0.421444,
+"rss": 0.1345062255859375,
+"ph": {
+"lexed": 0.08487483288627118,
+"parsed": 0.26559065689798445,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2656080739106983,
+"tokens freed": 0.2672904129140079,
+"lowered": 0.2877782438881695,
+"trees freed": 0.28850265592336655,
+"optimized": 0.42422971490304917
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(ItemLocation::ItemLocationType~k&,)>(fstring<pack(ItemLocation::ItemLocationType~k&,)>&, const int&)"
+]
+},
+{
+"i": 44,
+"n": 1,
+"first": "<qt>/app/src/src/ui/itemtooltiptext.cpp",
+"rc": 0,
+"wall": 0.34903024905361235,
+"end": 1.7025438010459766,
+"cpu": 0.34165199999999996,
+"rss": 0.110626220703125,
+"ph": {
+"lexed": 0.03055208397563547,
+"parsed": 0.1818738899892196,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.18188353697769344,
+"tokens freed": 0.1818920059595257,
+"lowered": 0.19927982799708843,
+"trees freed": 0.20119241904467344,
+"optimized": 0.3386290710186586
+},
+"err": []
+},
+{
+"i": 41,
+"n": 1,
+"first": "<qt>/app/src/src/search_tree.cpp",
+"rc": 0,
+"wall": 0.515511407982558,
+"end": 1.7133383760228753,
+"cpu": 0.5094179999999999,
+"rss": 0.12836074829101562,
+"ph": {
+"lexed": 0.05684922100044787,
+"parsed": 0.2933979989029467,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2951148519059643,
+"tokens freed": 0.29512330901343375,
+"lowered": 0.31299876095727086,
+"trees freed": 0.3139065880095586,
+"optimized": 0.5052133739227429
+},
+"err": []
+},
+{
+"i": 59,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/catalyst.cpp",
+"rc": 0,
+"wall": 0.1268595780711621,
+"end": 1.7242810520110652,
+"cpu": 0.10606399999999999,
+"rss": 0.0672607421875,
+"ph": {
+"lexed": 0.03453508601523936,
+"parsed": 0.0709333250997588,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.07094767200760543,
+"tokens freed": 0.07099521311465651,
+"lowered": 0.07856278400868177,
+"trees freed": 0.07885900407563895,
+"optimized": 0.12103066709823906
+},
+"err": []
+},
+{
+"i": 40,
+"n": 1,
+"first": "<qt>/app/src/src/datastore/userstore.cpp",
+"rc": 0,
+"wall": 0.5583761919988319,
+"end": 1.725438660942018,
+"cpu": 0.53941,
+"rss": 0.1479644775390625,
+"ph": {
+"lexed": 0.0527674260083586,
+"parsed": 0.35599243408069015,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.3560151410056278,
+"tokens freed": 0.3573307760525495,
+"lowered": 0.3840120570966974,
+"trees freed": 0.3848661300726235,
+"optimized": 0.5496672550216317
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(QString~k&,QString,)>(fstring<pack(QString~k&,QString,)>&, const QString&, QString&&)"
+]
+},
+{
+"i": 60,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/crucible.cpp",
+"rc": 0,
+"wall": 0.16585022199433297,
+"end": 1.764350365032442,
+"cpu": 0.143863,
+"rss": 0.06726455688476562,
+"ph": {
+"lexed": 0.038301319000311196,
+"parsed": 0.0970169740030542,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.09702659992035478,
+"tokens freed": 0.09704184101428837,
+"lowered": 0.10523059801198542,
+"trees freed": 0.10561714798677713,
+"optimized": 0.1611667179968208
+},
+"err": []
+},
+{
+"i": 62,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/scourged.cpp",
+"rc": 0,
+"wall": 0.10432181798387319,
+"end": 1.7763053049566224,
+"cpu": 0.103055,
+"rss": 0.06756973266601562,
+"ph": {
+"lexed": 0.014827625011093915,
+"parsed": 0.055653659044764936,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.05566955707035959,
+"tokens freed": 0.05571510107256472,
+"lowered": 0.06313908798620105,
+"trees freed": 0.0634596620220691,
+"optimized": 0.10087022196967155
+},
+"err": []
+},
+{
+"i": 63,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/incubated.cpp",
+"rc": 0,
+"wall": 0.10234770702663809,
+"end": 1.7818620790494606,
+"cpu": 0.101046,
+"rss": 0.06755447387695312,
+"ph": {
+"lexed": 0.01594839000608772,
+"parsed": 0.055494062951765954,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.055518860928714275,
+"tokens freed": 0.055588647024706006,
+"lowered": 0.06111776700709015,
+"trees freed": 0.06137711100745946,
+"optimized": 0.09904867201112211
+},
+"err": []
+},
+{
+"i": 61,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/synthesised.cpp",
+"rc": 0,
+"wall": 0.14766535290982574,
+"end": 1.782419080962427,
+"cpu": 0.145465,
+"rss": 0.06755828857421875,
+"ph": {
+"lexed": 0.02330616896506399,
+"parsed": 0.08417393499985337,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.08418904291465878,
+"tokens freed": 0.08425485098268837,
+"lowered": 0.09297173796221614,
+"trees freed": 0.09298855299130082,
+"optimized": 0.1440479839220643
+},
+"err": []
+},
+{
+"i": 47,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/oldvalue.cpp",
+"rc": 0,
+"wall": 0.3305149549851194,
+"end": 1.7911600610241294,
+"cpu": 0.322598,
+"rss": 0.11061477661132812,
+"ph": {
+"lexed": 0.040145082981325686,
+"parsed": 0.19998636399395764,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.20000086294021457,
+"tokens freed": 0.20000411197543144,
+"lowered": 0.21366008394397795,
+"trees freed": 0.21439399593509734,
+"optimized": 0.3264532269677147
+},
+"err": []
+},
+{
+"i": 55,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/harvestflask.cpp",
+"rc": 0,
+"wall": 0.24287857406307012,
+"end": 1.8014392870245501,
+"cpu": 0.233262,
+"rss": 0.10688400268554688,
+"ph": {
+"lexed": 0.03453302406705916,
+"parsed": 0.13170367397833616,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.13172971399035305,
+"tokens freed": 0.13184935308527201,
+"lowered": 0.1475301660830155,
+"trees freed": 0.14804900798480958,
+"optimized": 0.2388107570586726
+},
+"err": []
+},
+{
+"i": 45,
+"n": 1,
+"first": "<qt>/app/src/src/poe/poeapiclient.cpp",
+"rc": 0,
+"wall": 0.3725204879883677,
+"end": 1.8017316160257906,
+"cpu": 0.347469,
+"rss": 0.14398574829101562,
+"ph": {
+"lexed": 0.0455763729987666,
+"parsed": 0.2201681740116328,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2201892469311133,
+"tokens freed": 0.2203179179923609,
+"lowered": 0.23857401893474162,
+"trees freed": 0.2392902459250763,
+"optimized": 0.3673675259342417
+},
+"err": []
+},
+{
+"i": 49,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/discontinued.cpp",
+"rc": 0,
+"wall": 0.3355858060531318,
+"end": 1.8033711250172928,
+"cpu": 0.328951,
+"rss": 0.11084747314453125,
+"ph": {
+"lexed": 0.04324548307340592,
+"parsed": 0.19683607306797057,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.19684787408914417,
+"tokens freed": 0.19688068598043174,
+"lowered": 0.2113863560371101,
+"trees freed": 0.2119251419790089,
+"optimized": 0.3312027120264247
+},
+"err": []
+},
+{
+"i": 46,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/uniquevariant.cpp",
+"rc": 0,
+"wall": 0.3685279249912128,
+"end": 1.806785912020132,
+"cpu": 0.352317,
+"rss": 0.11456680297851562,
+"ph": {
+"lexed": 0.04379954293835908,
+"parsed": 0.20741874095983803,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.20744515000842512,
+"tokens freed": 0.20757041696924716,
+"lowered": 0.22263411595486104,
+"trees freed": 0.2233765609562397,
+"optimized": 0.36449960491154343
+},
+"err": []
+},
+{
+"i": 50,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/baseimplicit.cpp",
+"rc": 0,
+"wall": 0.3423202179837972,
+"end": 1.8296310959849507,
+"cpu": 0.333318,
+"rss": 0.11281585693359375,
+"ph": {
+"lexed": 0.046497234958224,
+"parsed": 0.20323417393956333,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2032523580128327,
+"tokens freed": 0.20338053395971656,
+"lowered": 0.2209977350430563,
+"trees freed": 0.22178688494022936,
+"optimized": 0.33789641596376896
+},
+"err": []
+},
+{
+"i": 52,
+"n": 1,
+"first": "<qt>/app/src/src/visibleindex.cpp",
+"rc": 0,
+"wall": 0.33159351209178567,
+"end": 1.8298021990340203,
+"cpu": 0.323504,
+"rss": 0.1068115234375,
+"ph": {
+"lexed": 0.04859724605921656,
+"parsed": 0.1950553460046649,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.195069145062007,
+"tokens freed": 0.1952365980250761,
+"lowered": 0.21252234105486423,
+"trees freed": 0.2146340060280636,
+"optimized": 0.32765113504137844
+},
+"err": []
+},
+{
+"i": 64,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/fracturedunique.cpp",
+"rc": 0,
+"wall": 0.12850595801137388,
+"end": 1.8313289489597082,
+"cpu": 0.12637199999999998,
+"rss": 0.06737136840820312,
+"ph": {
+"lexed": 0.025410575093701482,
+"parsed": 0.07755182904656976,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.07755673804786056,
+"tokens freed": 0.07755862502381206,
+"lowered": 0.0818142230855301,
+"trees freed": 0.08183124009519815,
+"optimized": 0.12579289602581412
+},
+"err": []
+},
+{
+"i": 54,
+"n": 1,
+"first": "<qt>/app/src/src/filters/filtermatchers.cpp",
+"rc": 0,
+"wall": 0.2977794168982655,
+"end": 1.834726991946809,
+"cpu": 0.28785299999999997,
+"rss": 0.110107421875,
+"ph": {
+"lexed": 0.03829904296435416,
+"parsed": 0.19191804295405746,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.192948653944768,
+"tokens freed": 0.1929545379243791,
+"lowered": 0.20686152193229645,
+"trees freed": 0.20689178898464888,
+"optimized": 0.29439081996679306
+},
+"err": []
+},
+{
+"i": 53,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/retiredmod.cpp",
+"rc": 0,
+"wall": 0.3245826580096036,
+"end": 1.8385433240327984,
+"cpu": 0.317847,
+"rss": 0.11085891723632812,
+"ph": {
+"lexed": 0.04713516100309789,
+"parsed": 0.20060508092865348,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.20061031298246235,
+"tokens freed": 0.2007232039468363,
+"lowered": 0.21784947894047946,
+"trees freed": 0.21788189397193491,
+"optimized": 0.3211495189461857
+},
+"err": []
+},
+{
+"i": 48,
+"n": 1,
+"first": "<qt>/app/src/src/modnamelist.cpp",
+"rc": 0,
+"wall": 0.37948391190730035,
+"end": 1.841946198954247,
+"cpu": 0.374346,
+"rss": 0.11867141723632812,
+"ph": {
+"lexed": 0.04133216093759984,
+"parsed": 0.21346030395943671,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2134779809275642,
+"tokens freed": 0.21356422698590904,
+"lowered": 0.2299727878998965,
+"trees freed": 0.23075506393797696,
+"optimized": 0.37602841400075704
+},
+"err": []
+},
+{
+"i": 51,
+"n": 1,
+"first": "<qt>/app/src/src/influence.cpp",
+"rc": 0,
+"wall": 0.35754808399360627,
+"end": 1.845909827039577,
+"cpu": 0.352481,
+"rss": 0.11822509765625,
+"ph": {
+"lexed": 0.04415982391219586,
+"parsed": 0.23654129495844245,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.2365627170074731,
+"tokens freed": 0.23665548593271524,
+"lowered": 0.2503800659906119,
+"trees freed": 0.2514674669364467,
+"optimized": 0.3540901829255745
+},
+"err": []
+},
+{
+"i": 56,
+"n": 1,
+"first": "<qt>/app/src/src/itemlegacy/labyrinth.cpp",
+"rc": 0,
+"wall": 0.2842535140225664,
+"end": 1.869384238962084,
+"cpu": 0.279248,
+"rss": 0.10879898071289062,
+"ph": {
+"lexed": 0.03967810107860714,
+"parsed": 0.18381995405070484,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.18383042502682656,
+"tokens freed": 0.18384633411187679,
+"lowered": 0.1920922960853204,
+"trees freed": 0.19211731711402535,
+"optimized": 0.2801766850752756
+},
+"err": []
+},
+{
+"i": 57,
+"n": 1,
+"first": "<qt>/app/src/src/sourceexclusiveitems.cpp",
+"rc": 0,
+"wall": 0.298785479972139,
+"end": 1.8847615480190143,
+"cpu": 0.29614399999999996,
+"rss": 0.11478805541992188,
+"ph": {
+"lexed": 0.03572757192887366,
+"parsed": 0.1878280509263277,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.18783940200228244,
+"tokens freed": 0.18789525190368295,
+"lowered": 0.1956412229919806,
+"trees freed": 0.1956677659181878,
+"optimized": 0.2931945549789816
+},
+"err": []
+},
+{
+"i": 58,
+"n": 1,
+"first": "<qt>/app/src/src/filters/filterspec.cpp",
+"rc": 0,
+"wall": 0.3126904059899971,
+"end": 1.9063431710237637,
+"cpu": 0.299739,
+"rss": 0.11482620239257812,
+"ph": {
+"lexed": 0.04814656695816666,
+"parsed": 0.1975278479512781,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.1975365469697863,
+"tokens freed": 0.19756273098755628,
+"lowered": 0.20625934191048145,
+"trees freed": 0.2065997290192172,
+"optimized": 0.30861223791725934
+},
+"err": []
+},
+{
+"i": 1,
+"n": 1,
+"first": "<qt>/app/src/src/util/json_writers.cpp",
+"rc": 0,
+"wall": 1.9916524980217218,
+"end": 1.9920728199649602,
+"cpu": 1.934445,
+"rss": 0.33121490478515625,
+"ph": {
+"lexed": 0.14421925705391914,
+"parsed": 1.3126652940409258,
+"rebuilt: virtual dispatch 0 MB, function pointers": 1.312678568996489,
+"tokens freed": 1.3135134720942006,
+"lowered": 1.3864715300733224,
+"trees freed": 1.3870432970579714,
+"optimized": 1.9719322560122237
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(char~k*~k&,string~k&,)>(fstring<pack(char~k*~k&,string~k&,)>&, const char* const&, const std::string&)"
+]
+},
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/util/json_readers.cpp",
+"rc": 0,
+"wall": 3.60794968996197,
+"end": 3.607963145012036,
+"cpu": 3.5241589999999996,
+"rss": 0.4576225280761719,
+"ph": {
+"lexed": 0.15380569896660745,
+"parsed": 1.4658220979617909,
+"rebuilt: virtual dispatch 0 MB, function pointers": 1.465842409990728,
+"tokens freed": 1.466192923951894,
+"lowered": 1.561916131991893,
+"trees freed": 1.562773936893791,
+"optimized": 3.5841394759481773
+},
+"err": [
+"UNDEF fmt::v12::report_error(const char*) in fmt::v12::detail::parse_format_specs<char>(const char*, const char*, dynamic_format_specs<char>&, parse_context<char>&, int)",
+"UNDEF spdlog::default_logger_raw() in spdlog::error<pack(char~k*~k&,string~k&,)>(fstring<pack(char~k*~k&,string~k&,)>&, const char* const&, const std::string&)"
+]
+}
+],
+"frontend_done": 1.7911806129850447,
+"sum_frontend_wall": 25.86438880371861,
+"sum_after_frontend_wall": 19.356389754102565,
+"written_MB": 47.72576
+}

@@ -1,0 +1,4 @@
+<RCC><qresource prefix="/demo">
+<file>res/one.txt</file>
+<file alias="r.bin">res/sub/rand.bin</file>
+</qresource></RCC>

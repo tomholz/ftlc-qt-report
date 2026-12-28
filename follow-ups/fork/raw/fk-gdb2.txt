@@ -1,0 +1,112 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+********* Start testing of ItemTest *********
+Config: Using QtTest library 6.12.1, Qt 6.12.1 (x86_64-little_endian-lp64 static release build; by GCC ftlc), fedora 45
+PASS   : ItemTest::initTestCase()
+PASS   : ItemTest::sameModInTwoSectionsIsSummed()
+PASS   : ItemTest::aPseudoModCountsAModByItsWeight()
+PASS   : ItemTest::allResistancesCountsForEachResistance()
+PASS   : ItemTest::theSitesOtherTotalsSumTheirMods()
+PASS   : ItemTest::aTotalNamedLikeAModIsApartFromIt()
+PASS   : ItemTest::theTotalOfItemRarityCountsBothOfItsTexts()
+PASS   : ItemTest::numericPropertiesKeepDisplayStrings()
+PASS   : ItemTest::stackSizeCount()
+PASS   : ItemTest::matchModGivesNothingOnMismatch()
+PASS   : ItemTest::md5OfATextNeverChanges(null)
+PASS   : ItemTest::md5OfATextNeverChanges(empty)
+PASS   : ItemTest::md5OfATextNeverChanges(ascii)
+PASS   : ItemTest::md5OfATextNeverChanges(two bytes)
+PASS   : ItemTest::md5OfATextNeverChanges(up to four bytes)
+PASS   : ItemTest::md5OfATextNeverChanges(embedded NUL)
+PASS   : ItemTest::requirementNamesAreCanonical()
+PASS   : ItemTest::catalystQualityCountsAsQuality()
+PASS   : ItemTest::resonatorAndAbyssSocketsHaveNoColour()
+PASS   : ItemTest::valuelessModStoresZero()
+SKIP   : ItemTest::decimalModValueIgnoresProcessLocale() No comma-decimal locale (de_DE or fr_FR) is installed on this machine
+   Loc: [<qt>/app/src/tests/tst_item.cpp(689)]
+PASS   : ItemTest::ignoredFirstFormatStillSubstitutesTheRest()
+PASS   : ItemTest::resonatorSocketsExportAsResonators()
+PASS   : ItemTest::colourOnlySocketsUseTheColourAlphabet()
+[2026-12-28 15:18:20.169] [warning] Modifier on Test Item is implicit desecrated: +12 to maximum Life (further occurrences at debug)
+[2026-12-28 15:18:20.169] [warning] Modifier on Test Item is explicit vestigial: +5 to maximum Life (further occurrences at debug)
+PASS   : ItemTest::vestigialAndDesecratedModsAreKept()
+PASS   : ItemTest::realRingModTable()
+PASS   : ItemTest::totalEnergyShieldSumsEverySection()
+PASS   : ItemTest::templateWithLiteralNumber()
+PASS   : ItemTest::negativeRollReducesResistanceTotals()
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000001ae6042 in __ftl_afetch<1,int,int> ()
+#8  0x00000000038667ac in glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void) () at <qt>/app/src/src/util/glaze_qt.h:52
+52	            value = QString::fromUtf8(str.data(), qsizetype(str.size()));
+   0x3866734 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+84>:	(bad)
+   0x3866735 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+85>:	add    %ah,0x3c(%rbx,%rax,4)
+   0x3866739 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+89>:	and    $0xfffefcc0,%eax
+   0x386673e <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+94>:	add    %cl,(%rdi)
+   0x3866740 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+96>:	test   %esi,0x48000000(%rcx)
+   0x3866746 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+102>:	mov    -0x20(%rbp),%edx
+   0x3866749 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+105>:	movsbq -0x11(%rbp),%rsi
+   0x386674e <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+110>:	sar    $0x3f,%rsi
+   0x3866752 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+114>:	and    %rsi,%rdx
+   0x3866755 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+117>:	movsbq -0x11(%rbp),%rsi
+   0x386675a <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+122>:	movsbq -0x11(%rbp),%rdi
+   0x386675f <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+127>:	sar    $0x3f,%rdi
+   0x3866763 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+131>:	not    %rdi
+   0x3866766 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+134>:	and    %rdi,%rsi
+   0x3866769 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+137>:	mov    %rdx,%rbx
+   0x386676c <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+140>:	or     %rsi,%rbx
+   0x386676f <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+143>:	lea    -0x28(%rbp),%rdi
+   0x3866773 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+147>:	call   0x436bc0 <__ftl_str_cstr>
+   0x3866778 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+152>:	mov    %rax,%rsi
+   0x386677b <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+155>:	mov    %rbx,%rdx
+   0x386677e <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+158>:	lea    -0x40(%rbp),%rdi
+   0x3866782 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+162>:	call   0x838230 <QString::fromUtf8(char~k*,long long)(void)>
+   0x3866787 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+167>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x3866790 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+176>:	jne    0x38667f6 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+278>
+   0x3866796 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+182>:	mov    -0x48(%rbp),%rdi
+   0x386679a <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+186>:	lea    -0x40(%rbp),%rsi
+   0x386679e <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+190>:	call   0x453790 <QString::operator=(QString&&)(void)>
+   0x38667a3 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+195>:	lea    -0x40(%rbp),%rdi
+   0x38667a7 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+199>:	call   0x424d70 <QString::~QString()(void)>
+=> 0x38667ac <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+204>:	cmpb   $0x0,-0x11(%rbp)
+   0x38667b0 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+208>:	jl     0x38667d3 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+243>
+   0x38667b6 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+214>:	movq   $0x0,-0x28(%rbp)
+   0x38667be <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+222>:	movq   $0x0,-0x20(%rbp)
+   0x38667c6 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+230>:	movq   $0x0,-0x18(%rbp)
+   0x38667ce <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+238>:	jmp    0x38667dc <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+252>
+   0x38667d3 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+243>:	lea    -0x28(%rbp),%rdi
+   0x38667d7 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+247>:	call   0x4395d0 <__ftl_str_free>
+   0x38667dc <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+252>:	mov    -0x10(%rbp),%r11
+   0x38667e0 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+256>:	xor    %fs:0x28,%r11
+   0x38667e9 <glz::from<unsigned int:10,QString>::op<glz::opts{0a000000010000010000000004000000},pack(glz::context&,char~k*&,char~k*&,)>(QString&,glz::context&,char~k*&,char~k*&)(void)+265>:	jne    0x421ac0 <__stack_chk_fail>
+#9  0x0000000003e3c533 in glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void) () at <qt>/app-libs/glaze/include/glaze/json/read.hpp:294
+294	            from<JSON, std::remove_cvref_t<V>>::template op<FieldOpts>(get_member(value, get<I>(reflect<T>::values)),
+   0x3e3c501 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+33>:	fmuls  -0x77(%rax)
+   0x3e3c504 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+36>:	rex.WRB rorb $1,-0x75(%r8)
+   0x3e3c508 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+40>:	pop    %rbp
+   0x3e3c509 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+41>:	call   0xffffffffcc7f65cd
+   0x3e3c50e <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+46>:	add    $0xe8,%al
+   0x3e3c510 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+48>:	cld
+   0x3e3c511 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+49>:	add    %ebx,-0x1(%rcx)
+   0x3e3c514 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+52>:	mov    %rbx,%rdi
+   0x3e3c517 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+55>:	mov    %rax,%rsi
+   0x3e3c51a <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+58>:	call   0x3d55e50 <glz::get_member<poe::Character&,poe::Character::*QString~k&>(poe::Character&,poe::Character::*QString~k&)(void)>
+   0x3e3c51f <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+63>:	mov    -0x20(%rbp),%rsi
+   0x3e3c523 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+67>:	mov    -0x28(%rbp),%rdx
+   0x3e3c527 <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+71>:	mov    -0x30(%rbp),%rcx
+   0x3e3c52b <glz::decode_field_value<glz::opts{0a000000010000010000000000000000},glz::opts{0a000000010000010000000004000000},poe::Character,unsigned long:3,poe::Character&,pack(),glz::context&,char~k*&,char~k*&>(poe::Character&,glz::context&,char~k*&,char~k*&)(void)+75>:	mov    %rax,%rdi
+#23 0x0000000001892d44 in readSceneItem(QString~k&,QString~k&,GameData~k&)(void) () at <qt>/app/src/tests/testfixtures.cpp:529
+529	    const auto character = json::readCharacter(readScene(file));
+$1 = (void *) 0x7fffffffbbc0
+   0x1892d30 <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+1312>:	add    %cl,-0x73(%rax)
+   0x1892d33 <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+1315>:	mov    $0xfffffc28,%ebp
+   0x1892d38 <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+1320>:	lea    -0x408(%rbp),%rsi
+   0x1892d3f <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+1327>:	call   0x1545db0 <json::readCharacter(QByteArray~k&)(void)>
+=> 0x1892d44 <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+1332>:	cmpl   $0x0,%fs:0xfffffffffffefcc0
+   0x1892d4d <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+1341>:	jne    0x189352f <readSceneItem(QString~k&,QString~k&,GameData~k&)(void)+3359>

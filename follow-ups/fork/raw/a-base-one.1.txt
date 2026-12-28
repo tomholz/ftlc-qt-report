@@ -1,0 +1,22 @@
+row base: <qt>/scratch/report/v050all/../v050base/work/base/build/ftlc X=1
+rc 0
+MEM lexed 4870 MB
+MEM parsed 15091 MB
+MEM rebuilt: virtual dispatch 601 MB, function pointers 904 MB
+MEM tokens freed 11695 MB
+MEM lowered 15871 MB
+MEM trees freed 8214 MB
+MEM optimized 13929 MB
+ftlc --time  <qt>/app/src/src/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   40863231.1 us   28.6%  ███████
+    19 parallel loops, 19 threaded: work 1113728.4 us, took 98666.9 us
+  parse + sema       89323142.2 us   62.6%  ███████████████
+  lower to IR        1330944.5 us    0.9%  
+    2 parallel loops, 1 threaded: work 45306.2 us, took 1018172.3 us
+  optimize + codegen 9954873.3 us    7.0%  ██
+    164 parallel loops, 133 threaded: work 32693449.0 us, took 6777714.2 us
+  write object       1296467.6 us    0.9%  
+    1 parallel loops, 1 threaded: work 70590.9 us, took 20959.0 us
+  total              142768658.7 us
+WALL 143.45 s CPU 165.26 sys 50.08 PEAK 16280176 KB minflt 9425406 majflt 41
+

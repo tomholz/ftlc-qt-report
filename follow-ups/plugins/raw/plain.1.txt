@@ -1,0 +1,18 @@
+ftlc --time  <qt>/scratch/report/stage/kit/hello.cpp, -O3, library from image (embedded)
+  lex + preprocess   20350773.3 us   36.0%  █████████
+    17 parallel loops, 17 threaded: work 701400.7 us, took 70929.4 us
+  parse + sema       32094710.3 us   56.8%  ██████████████
+  lower to IR         421409.4 us    0.7%  
+    2 parallel loops, 1 threaded: work 33500.8 us, took 309122.7 us
+  optimize + codegen 3450061.7 us    6.1%  █
+    142 parallel loops, 103 threaded: work 8382820.0 us, took 3117496.9 us
+  write object        159775.5 us    0.3%  
+    1 parallel loops, 1 threaded: work 16516.1 us, took 26059.6 us
+  total              56476730.3 us
+peak 6765428 KB user 58.50 sys 17.10
+exit 0 wall 56.870816455 s
+program exit 0
+label 1
+color #223344
+QFontDatabase: Cannot find font directory /usr/local/Qt-6.12.1/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.

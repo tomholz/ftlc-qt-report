@@ -1,0 +1,1 @@
+{"name": "app-sep-fk1a", "rc": 0, "wall": 23.764, "cpu": 482.9, "anon_peak_GiB": 7.92, "memory_peak_GiB": 7.99, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/agent/fk1/build/ftlc", "<qt>/scratch/forkbuild/agent/app/acq1a", "<qt>/scratch/forkbuild/agent/app/objs1", "24"]}

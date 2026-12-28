@@ -1,0 +1,2 @@
+31 files 12 fail
+12 (1, 'type_support.hpp', 'static assertion failed') ['mainwindowhelpers.cpp', 'legacydatastore.cpp', 'buyoutmanager.cpp', 'currencymanager.cpp', 'gamedata.cpp', 'legacyreference.cpp', 'searchjson.cpp', 'tradelink.cpp', 'json_readers.cpp', 'json_writers.cpp', 'oauthmanager.cpp', 'updatechecker.cpp']

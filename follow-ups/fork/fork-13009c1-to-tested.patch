@@ -1,0 +1,354 @@
+diff -ruN tip0/src/backend/native.cpp fk4/src/backend/native.cpp
+--- x/src/backend/native.cpp
++++ x/src/backend/native.cpp
+@@ -577,6 +577,14 @@
+             if (!d->live) {
+                 if (!(d->sym.flags & Undefined)) place(d);
+                 else if (!resolve(d)) {
++                    // A weak declaration may stay undefined: its address is null. The parser reads the address of
++                    // a weak function from a data slot, which is zero already. A call can only be a guarded one.
++                    if ((d->sym.flags & (Weak | Code)) == (Weak | Code) && !try_link) {
++#if defined(FTL_ARCH_X64)
++                        if ((n->sym.flags & Code) && r.kind() == RelocKind::CallRel32) text[at - 1] = char(0x0f), text[at] = char(0x0b); // UD2
++#endif
++                        continue;
++                    }
+                     if (try_link) return false; // A new edge may require expanding a cached unit's roots.
+                     fatal("undefined symbol '{}' used by '{}'", d->name(), n->name());
+                 }
+diff -ruN tip0/src/front/parse_decls.cpp fk4/src/front/parse_decls.cpp
+--- x/src/front/parse_decls.cpp
++++ x/src/front/parse_decls.cpp
+@@ -225,6 +225,7 @@
+                 type_lookup_ = false;
+                 if (te && (te->kind == EntryKind::Type || te->kind == EntryKind::Template)) e = te;
+             }
++            if (cxx() && !qual && concept_hides_outer(t.sym)) return false;
+             if (e && e->kind == EntryKind::Type && static_cast<Type*>(e->p)->ntv) return false;
+             if (member_hides_outer_name(e, t.sym)) return false;
+             if (member_hides_base_type(e, t.sym)) return false;
+diff -ruN tip0/src/front/parser_impl.h fk4/src/front/parser_impl.h
+--- x/src/front/parser_impl.h
++++ x/src/front/parser_impl.h
+@@ -613,6 +613,8 @@
+             sym_co_ret_val_ = interner().intern("__ftl_co_ret_val");
+         }
+         token_room_ = 65536 + lx.lazy_bytes / 2 + lx.lib_demand_room + coro_room;
++        // Template instances of the program's own code append too (glaze needs millions of tokens): scale with it.
++        token_room_ += max<usize>(usize{1} << 22, 4 * (toks_.size() - user_start));
+         usize room = toks_.size() + token_room_ + min<usize>(lx.plugin_attrs.size() * 16384, usize{1} << 22);
+         if (room > UINT32_MAX) fatal("too many tokens: a compile holds at most 4G (token positions are 32-bit)");
+         toks_.reserve(room);
+@@ -1006,6 +1008,7 @@
+     String func_name() const;
+     String pretty_name(const Func* f) const;
+     String member_ptr_text(const TArg& a) const;
++    String subobject_text(Type* t, i64 off, const Type* want) const;
+     String targ_value_text(const TArg& a, Type* vt, usize tp, String* type) const;
+     u8 written_auto(const Func* f) const {
+         const Type* b = f->ty->base;
+@@ -1558,6 +1561,8 @@
+     TemplateDef* alias_ctad_target(TemplateDef* td, Type** pattern);
+     Type* instantiate_partial(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* t = nullptr);
+     bool lib_instance_waits(const TemplateDef* td, const Vec<TArg>& args) const;
++    UnorderedSet<StructDef*> early_pairs_;  // std::pair instances with a class of the program, see settle_pair
++    void settle_pair(Type* t);
+     usize defining_base(const TemplateDef* td) const;
+     void instance_now(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* st);
+     void partial_body(TemplateDef* td, TemplateDef* ps, const Vec<TArg>& out, const Vec<TArg>& args, Type* t);
+@@ -1972,6 +1977,8 @@
+     int closure_accepts(Type* callee, ListRef<Type*> args, bool pred);
+     int shape_concept(const ConceptDef* cd, const Vec<TArg>& args);
+     bool eval_concept(ConceptDef* cd, Vec<TArg> args);
++    bool concept_hides_outer(u32 sym) const;
++    bool lib_concept(u32 sym) const;
+     bool concept_id_at(usize k);
+     bool type_constraint(TArg first);
+     Expr* requires_expr(SrcLoc loc);
+diff -ruN tip0/src/front/sema_classes.cpp fk4/src/front/sema_classes.cpp
+--- x/src/front/sema_classes.cpp
++++ x/src/front/sema_classes.cpp
+@@ -5482,6 +5482,7 @@
+ 
+ Expr* Parser::list_init(Type* cls, Expr* obj, Expr* list, SrcLoc loc, InitKind k) {
+     complete_lazy(cls);
++    settle_pair(cls);
+     bool copy = k == InitKind::CopyList;
+     auto nc_lref = [](const Type* p) {
+         return p->kind == TypeKind::Ref && !p->rref && !p->copy_in && !((p->pcv | p->base->cv) & Type::cv_const);
+diff -ruN tip0/src/front/sema_consteval.cpp fk4/src/front/sema_consteval.cpp
+--- x/src/front/sema_consteval.cpp
++++ x/src/front/sema_consteval.cpp
+@@ -1231,12 +1231,18 @@
+             else if (a->kind == ExprKind::Str && et->kind == TypeKind::Array) {
+                 const String& s = (*p->prog_.strings)[a->ival];
+                 put_text(base + off, s, et->size);
+-            } else if (et->is_aggregate() && overlapped_empty(ty, off, et)) {
++            } else if (et->is_aggregate() && (overlapped_empty(ty, off, et) || empty_over_data(et, base + off))) {
+                 eval(a);
+             } else if (et->is_aggregate()) copy(base + off, eval(a), et->size);
+             else store(base + off, et, eval(a));
+         }
+     }
++    // An empty class has no bytes of its own: other data may live at its address.
++    bool empty_over_data(Type* t, i64 dst) const {
++        if (!cxx || !t->is_struct() || !p->empty_class(t)) return false;
++        u64 blk = blk_of(dst);
++        return blk < mem.size() && !mem[blk].partial && (!mem[blk].check_init || mem[blk].written);
++    }
+     bool overlapped_empty(Type* outer, i64 off, Type* et) const {
+         if (!cxx || !et->is_struct() || !outer || !outer->is_struct() || !outer->sd || !p->empty_class(et))
+             return false;
+@@ -1362,14 +1368,15 @@
+                 if (e->b->kind == ExprKind::InitList) {
+                     i64 dst = addr(e->a);
+                     if (e->a->kind == ExprKind::Member && overlapped_empty(e->a->a->ty, e->a->ival, e->a->ty)) return dst;
+-                    zero(dst, e->a->ty->size);
++                    if (!empty_over_data(e->a->ty, dst)) zero(dst, e->a->ty->size);
+                     init_list(dst, e->a->ty, e->b);
+                     return dst;
+                 }
+                 if (e->ty->is_aggregate()) {
+                     i64 src = eval(e->b);
+                     i64 dst = addr(e->a);
+-                    if (!(e->a->kind == ExprKind::Member && overlapped_empty(e->a->a->ty, e->a->ival, e->ty)))
++                    if (!(e->a->kind == ExprKind::Member && overlapped_empty(e->a->a->ty, e->a->ival, e->ty))
++                        && !empty_over_data(e->ty, dst))
+                         copy(dst, src, e->ty->size);
+                     return dst;
+                 }
+diff -ruN tip0/src/front/sema_exceptions.cpp fk4/src/front/sema_exceptions.cpp
+--- x/src/front/sema_exceptions.cpp
++++ x/src/front/sema_exceptions.cpp
+@@ -142,6 +142,11 @@
+ }
+ 
+ Expr* Parser::exc_destroys(usize from, usize to, usize* pieces) {
++    // Never run: only that the call may throw matters. With T{a, b, ...} in a requires expression this was quadratic in T's members.
++    if (unevaluated() || (requires_fn_ && requires_fn_ == fn_)) {
++        if (pieces) *pieces = 0;
++        return int_lit(0, int_type);
++    }
+     Expr* seq = nullptr;
+     bool saved = no_exc_check_;
+     no_exc_check_ = true;
+diff -ruN tip0/src/front/sema_overload.cpp fk4/src/front/sema_overload.cpp
+--- x/src/front/sema_overload.cpp
++++ x/src/front/sema_overload.cpp
+@@ -1321,6 +1321,7 @@
+ bool Parser::list_converts(Type* b, Expr* a) {
+     complete_lazy(b);
+     if (!b->sd->complete) return false;
++    settle_pair(b);
+     bool desig = false;
+     const Field* last = nullptr;
+     for (Expr* x : a->args())
+diff -ruN tip0/src/front/sema_templates.cpp fk4/src/front/sema_templates.cpp
+--- x/src/front/sema_templates.cpp
++++ x/src/front/sema_templates.cpp
+@@ -5267,7 +5267,11 @@
+     if (!grows && owner == defining_.size() && !td->runtime)
+         for (const TArg& a : args)
+             if (a.ty && a.ty->is_class() && a.ty->sd && !a.ty->sd->complete && !a.ty->sd->lazy) grows = true;
+-    bool on_demand = !grows && ((decl_types_lazy_ && !td->runtime) || lib_instance_waits(td, args)
++    // std::pair's explicit(...) asks about its members: wait while a member's class is not defined yet.
++    static const u32 pair_sym = interner().intern("pair");
++    bool pair_waits = td->runtime && td->name == pair_sym && decl_types_lazy_ && !in_runtime()
++        && any_of(args, [](const TArg& a) { return a.ty && a.ty->is_struct() && a.ty->sd && !a.ty->sd->complete; });
++    bool on_demand = !grows && ((decl_types_lazy_ && !td->runtime) || pair_waits || lib_instance_waits(td, args)
+                                 || (td->runtime && td->is_class && !defining_.empty() && lazy_mark(td) == 2));
+     if (on_demand && owner == defining_.size()) grows = true;
+     Type* st = nullptr;
+@@ -6080,8 +6084,30 @@
+     return td->lazy_marked;
+ }
+ 
++// explicit(...) of a std::pair may have been decided before a member type was usable: decide it again at first use.
++void Parser::settle_pair(Type* t) {
++    if (early_pairs_.empty() || !t->is_struct() || !t->sd || !early_pairs_.contains(t->sd)) return;
++    for (const auto& [n, a] : t->sd->bindings)
++        if (a.ty && a.ty->is_struct() && a.ty->sd && !a.ty->sd->complete) return;
++    bool undecided = false;
++    for (usize i = 0; i < t->sd->methods.size(); ++i) {
++        Func* m = t->sd->methods[i];
++        if (!m->is_ctor || !m->is_explicit || m->tmpl_inst) continue;
++        usize first = sret_count(m) + 1;
++        if (m->ty->params.size() != first + 2 || t->sd->bindings.size() != 2) continue;
++        m->is_explicit = !probe_convertible(m->ty->params[first], t->sd->bindings[0].second.ty)
++            || !probe_convertible(m->ty->params[first + 1], t->sd->bindings[1].second.ty);
++        undecided |= m->is_explicit;  // perhaps only inside a nested check
++    }
++    if (!undecided) early_pairs_.erase(t->sd);
++}
++
+ void Parser::instance_body(TemplateDef* td, TemplateDef* ps, Type* st) {
+     StructDef* sd = st->sd;
++    static const u32 pair_sym = interner().intern("pair");
++    if (td->runtime && td->name == pair_sym)
++        for (const auto& [n, a] : sd->bindings)
++            if (a.ty && a.ty->is_struct() && a.ty->sd && (a.ty->sd->user_class || !a.ty->sd->complete)) early_pairs_.insert(sd);
+     SavedState s = enter_template(td->ns);
+     cur_class_ = nullptr;
+     this_var_ = nullptr;
+@@ -7708,6 +7734,33 @@
+     return r;
+ }
+ 
++// Trial fix for #121 and #147, after serenedb/ftlc ba04fb48: the concept of a nearer namespace hides an outer name, also one of std.
++bool Parser::concept_hides_outer(u32 sym) const {
++    if (in_runtime() || !is_concept_sym(sym)) return false;
++    auto it = concept_defs_.find(sym);
++    if (it == concept_defs_.end()) return false;
++    int rank = INT32_MAX;
++    for (const ConceptDef* c = it->second; c; c = c->other)
++        if (int r = ns_rank(c->ns); r >= 0 && r < rank) rank = r;
++    if (rank == INT32_MAX) return false;
++    const Entry* e = lookup(sym);
++    if (e && e->depth > 0) return false;
++    if (e && e->rt) return true;
++    u32 a = cur_ns_;
++    for (int r = 0; r <= rank; ++r, a = nss_[a].parent) {
++        if (lookup_in(a, sym)) return false;
++        if (!a) break;
++    }
++    return true;
++}
++
++bool Parser::lib_concept(u32 sym) const {
++    if (auto it = concept_defs_.find(sym); it != concept_defs_.end())
++        for (const ConceptDef* c = it->second; c; c = c->other)
++            if (runtime_at(c->expr_pos) || (c->td && c->td->runtime)) return true;
++    return false;
++}
++
+ bool Parser::concept_id_at(usize k) {
+     usize start = k;
+     while (peek(k).kind == Tok::Ident && peek(k + 1).kind == Tok::ColonColon) k += 2;
+@@ -7735,9 +7788,14 @@
+         if (const Entry* e = lookup(peek(k).sym);
+             e
+             && ((e->kind == EntryKind::Var && e->depth > 0)
+-                || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace))) {
++                || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace))
++            && !concept_hides_outer(peek(k).sym)) {
+             return in_runtime();
+         }
++        // A library class named like a concept of the program (glaze: glz::...::span), here or in library code.
++        if (const Entry* e = lookup(peek(k).sym); e && e->rt && (e->kind == EntryKind::Template || e->kind == EntryKind::Type)
++            && !concept_hides_outer(peek(k).sym) && !lib_concept(peek(k).sym))
++            return false;
+     }
+     return true;
+ }
+diff -ruN tip0/src/front/type_display.cpp fk4/src/front/type_display.cpp
+--- x/src/front/type_display.cpp
++++ x/src/front/type_display.cpp
+@@ -48,32 +48,38 @@
+     return m.empty() ? m : "&" + Types::gxx_display(vt->mem_of) + "::" + m;
+ }
+ 
++static const Type* pointee_at(const Type* t, u64 off) {
++    while (t && t->is_struct() && t->sd) {
++        const Field* in = nullptr;
++        for (const Field& fd : t->sd->fields)
++            if (fd.ty && !fd.bit_width && fd.offset <= off && off < fd.offset + fd.ty->size) in = &fd;
++        if (!in) return nullptr;
++        off -= in->offset, t = in->ty;
++    }
++    return t && t->kind == TypeKind::Ptr ? t->base : nullptr;
++}
++
++// The members that lead from an object to a part of it, as GCC prints them: ".S::b.T::c".
++String Parser::subobject_text(Type* t, i64 off, const Type* want) const {
++    String path;
++    if (!want || off < 0) return path;
++    Type* w = Types::unqual(const_cast<Type*>(want));
++    while (t && t->is_struct() && t->sd && (off || !same_type(Types::unqual(t), w))) {
++        const Field* in = nullptr;
++        for (const Field& fd : t->sd->fields)
++            if (fd.ty && fd.name && !fd.bit_width && i64(fd.offset) <= off && (off < i64(fd.offset + fd.ty->size) || i64(fd.offset) == off)
++                && (!in || !same_type(Types::unqual(in->ty), w)))
++                in = &fd;
++        if (!in) break;
++        path += "." + Types::gxx_display(Types::unqual(t)) + "::" + String(interner().name(in->name));
++        off -= in->offset, t = in->ty;
++    }
++    return path;
++}
++
+ String Parser::targ_value_text(const TArg& a, Type* vt, usize tp, String* type) const {
+     bool is_auto = tp && toks_[tp].kind == Tok::KwAuto;
+     String ty = is_auto ? "auto" : vt ? Types::gxx_display(vt) : "int", val = std::to_string(a.value);
+-    auto subobject_text = [&]() -> String {
+-        if (a.ref || !a.obj() || a.obj()->crelocs().size() != 1 || !a.obj()->crelocs()[0].target) return {};
+-        const Var::Reloc& rl = a.obj()->crelocs()[0];
+-        Type* pt = vt && vt->is_ptr() ? vt : a.obj()->ty && a.obj()->ty->is_ptr() ? a.obj()->ty : nullptr;
+-        if (!pt || rl.addend < 0) return {};
+-        Type *want = Types::unqual(pt->base), *t = Types::unqual(rl.target->ty);
+-        if (same_type(t, want)) return {};
+-        String path(interner().name(rl.target->name));
+-        u64 off = u64(rl.addend);
+-        while (t->is_struct() && t->sd) {
+-            const Field* hit = nullptr;
+-            for (const Field& fd : t->sd->fields)
+-                if (fd.name && !fd.bit_width && fd.offset <= off && off < fd.offset + fd.ty->size) {
+-                    hit = &fd;
+-                    break;
+-                }
+-            if (!hit) return {};
+-            path += "." + Types::gxx_display(t) + "::" + String(interner().name(hit->name));
+-            off -= hit->offset, t = Types::unqual(hit->ty);
+-            if (off == 0 && same_type(t, want)) return "(& " + path + ")";
+-        }
+-        return {};
+-    };
+     if (vt && vt->is_enum && !a.vph && !a.obj() && !a.fn()) {
+         if (tp && toks_[tp].kind == Tok::Ident && toks_[tp + 1].kind != Tok::ColonColon)
+             ty = interner().name(toks_[tp].sym);
+@@ -118,10 +124,11 @@
+         if (!is_auto) ty = Types::gxx_display(ft);
+     } else if (a.fn()) {
+         val = interner().name(a.fn()->name);
+-    } else if (String sub = subobject_text(); !sub.empty()) {
+-        val = sub;
+-    } else if (!a.ref && a.obj() && a.obj()->crelocs().size() == 1 && a.obj()->crelocs()[0].target && !a.obj()->crelocs()[0].addend) {
+-        val = "(& " + String(interner().name(a.obj()->crelocs()[0].target->name)) + ")";
++    } else if (!a.ref && a.obj() && a.obj()->crelocs().size() == 1 && a.obj()->crelocs()[0].target
++               && (!a.obj()->crelocs()[0].addend || a.obj()->crelocs()[0].target->ty->is_struct())) {
++        const auto& rl = a.obj()->crelocs()[0];
++        val = "(& " + String(interner().name(rl.target->name)) + subobject_text(rl.target->ty, rl.addend, pointee_at(a.obj()->ty, rl.offset)) + ")";
++        if (a.obj()->ty->is_struct()) val = Types::gxx_display(Types::unqual(a.obj()->ty)) + "{" + val + "}";
+     } else if (vt && vt->nullp) {
+         val = "nullptr";
+     } else if (String m = member_ptr_text(a); !m.empty()) {
+diff -ruN tip0/src/ir/mem2reg.cpp fk4/src/ir/mem2reg.cpp
+--- x/src/ir/mem2reg.cpp
++++ x/src/ir/mem2reg.cpp
+@@ -274,6 +274,8 @@
+                             if (x->op == Op::Arg || x->op == Op::Call || x->op == Op::CallHi || x->op == Op::Bitcast)
+                                 return !narrow_mem || leaves(x->mem == Ty::I8, x->mem_signed);
+                             if (x->op == Op::Load) return narrow_mem && leaves(x->mem == Ty::I8, x->mem_signed);
++                            // A small aggregate returned or passed in a register arrives as Trunc(call): same arbitrary upper bits.
++                            if (x->op == Op::Trunc) return true;
+                             if (x->op == Op::Mul) return true;
+                             if (x->op != Op::Phi && x->op != Op::Select) return false;
+                             if (depth == 0) return true;
+diff -ruN tip0/src/rt/prelude/array_optional.hpp fk4/src/rt/prelude/array_optional.hpp
+--- x/src/rt/prelude/array_optional.hpp
++++ x/src/rt/prelude/array_optional.hpp
+@@ -657,8 +657,13 @@
+     return c < 0 ? -1 : c == 0 ? 0 : 1;
+   }
+ }
+-template <unsigned long N, class T, class... R> struct __ftl_nth { using type = typename __ftl_nth<N - 1, R...>::type; };
+-template <class T, class... R> struct __ftl_nth<0, T, R...> { using type = T; };
++template <unsigned long I, class T> struct __ftl_nth_leaf { using type = T; };
++template <class S, class... Ts> struct __ftl_nth_all;
++template <unsigned long... I, class... Ts> struct __ftl_nth_all<index_sequence<I...>, Ts...> : __ftl_nth_leaf<I, Ts>... {};
++template <unsigned long N, class T> __ftl_nth_leaf<N, T> __ftl_nth_pick(__ftl_nth_leaf<N, T>*);
++template <unsigned long N, class... Ts> struct __ftl_nth {
++  using type = typename decltype(__ftl_nth_pick<N>(static_cast<__ftl_nth_all<index_sequence_for<Ts...>, Ts...>*>(nullptr)))::type;
++};
+ template <unsigned long N, class... Ts> using __type_pack_element = typename __ftl_nth<N, Ts...>::type;
+ template <class L, class... Us> struct __ftl_tup_const_assignable;
+ template <class... Ts, class... Us> struct __ftl_tup_const_assignable<tuple<Ts...>, Us...> {

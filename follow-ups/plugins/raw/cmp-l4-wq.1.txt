@@ -1,0 +1,5 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 1 errors, wall 7.9 s, CPU 7.4 user + 1.4 system s, 0.27 million page faults, peak memory 3.03 GiB
+full output: <qt>/scratch/report/plugins/wq/widgets-cmp-l4-wq.1.log
+  qtbase/src/corelib/serialization/qjsoncbor.cpp:52:18: error: no match for 'operator==' (operand types are 'QCborTag' and 'QCborKnownTags')

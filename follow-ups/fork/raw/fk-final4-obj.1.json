@@ -1,0 +1,1 @@
+{"name": "final4-obj.1", "rc": 0, "wall": 4.043, "cpu": 77.9, "anon_peak_GiB": 3.25, "memory_peak_GiB": 3.34, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbuild/agent/app/objs-f4.1", "24"]}

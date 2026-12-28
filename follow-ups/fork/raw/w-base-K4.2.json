@@ -1,0 +1,154 @@
+{
+"name": "w-base-K4.2",
+"row": "base",
+"compiler": "<qt>/scratch/report/v050all/../v050base/work/base/build/ftlc",
+"switches": "X=1",
+"workload": "widgets",
+"mode": "S",
+"K": 4,
+"P": 5,
+"J": 4,
+"wall": 15.929622628958896,
+"cpu": 78.109987,
+"fail": 0,
+"procs": 5,
+"peak_sum_GiB": 6.5040130615234375,
+"sum_rss_GiB": 9.266056060791016,
+"max_rss_GiB": 3.743133544921875,
+"longest": 15.927543948986568,
+"load_before": 6.32177734375,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 4,
+"n": 1,
+"first": "<qt>/scratch/cache/prog/main.cpp",
+"rc": 0,
+"wall": 0.40289334999397397,
+"end": 0.4041684869443998,
+"cpu": 0.408313,
+"rss": 0.2552986145019531,
+"ph": {
+"lexed": 0.06824627006426454,
+"parsed": 0.38427330704871565,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.38428991800174117,
+"tokens freed": 0.38429538102354854,
+"lowered": 0.3853627690114081,
+"trees freed": 0.385375312063843,
+"optimized": 0.38942883198615164
+},
+"err": []
+},
+{
+"i": 0,
+"n": 107,
+"first": "<qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp",
+"rc": 0,
+"wall": 10.54519705392886,
+"end": 10.545210075913928,
+"cpu": 14.279419,
+"rss": 1.5408668518066406,
+"ph": {
+"lexed": 5.580597621039487,
+"parsed": 9.22891588602215,
+"rebuilt: virtual dispatch 84 MB, function pointers": 9.228924516006373,
+"tokens freed": 9.237083395943046,
+"lowered": 9.341774989967234,
+"trees freed": 9.34389121294953,
+"optimized": 10.35669342300389
+},
+"err": []
+},
+{
+"i": 1,
+"n": 137,
+"first": "<qt>/qtbase/src/widgets/widgets/qtoolbutton.cpp",
+"rc": 0,
+"wall": 12.346137166023254,
+"end": 12.346514074946754,
+"cpu": 16.54582,
+"rss": 1.5704421997070312,
+"ph": {
+"lexed": 6.372602750081569,
+"parsed": 10.897568618995138,
+"rebuilt: virtual dispatch 28 MB, function pointers": 10.897577894036658,
+"tokens freed": 10.907407096005045,
+"lowered": 10.964541375054978,
+"trees freed": 10.966783995041624,
+"optimized": 12.148602419067174
+},
+"err": [
+"UNDEF QIODevice::errorString() in QImageWriterPrivate::canWriteHelper()",
+"UNDEF QFileDevice::error() in QImageReaderPrivate::initHandler()",
+"UNDEF QLibrary::errorString() in QGuiApplicationPrivate::init()"
+]
+},
+{
+"i": 2,
+"n": 206,
+"first": "<qt>/qtbase/src/gui/kernel/qplatformtheme.cpp",
+"rc": 0,
+"wall": 14.113934688968584,
+"end": 14.114659729995765,
+"cpu": 20.107689,
+"rss": 2.1563148498535156,
+"ph": {
+"lexed": 6.616043932968751,
+"parsed": 12.061693162890151,
+"rebuilt: virtual dispatch 6 MB, function pointers": 12.061710694921203,
+"tokens freed": 12.074184605968185,
+"lowered": 12.279593818937428,
+"trees freed": 12.281515976996161,
+"optimized": 13.949806644930504
+},
+"err": [
+"UNDEF qt_error_string(int) in QFileDevicePrivate::setError(int, int)",
+"UNDEF png_error(const png_struct_def*, const char*) in qpiw_write_fn(png_struct_def*, unsigned char*, unsigned long)",
+"UNDEF png_set_error_fn(png_struct_def*, void*, void(...)*, void(...)*) in QPNGImageWriter::writeImage(const QImage&, int, const QString&, int, int)"
+]
+},
+{
+"i": 3,
+"n": 357,
+"first": "<qt>/qtbase/src/corelib/io/qloggingcategory.cpp",
+"rc": 0,
+"wall": 15.927543948986568,
+"end": 15.928571307915263,
+"cpu": 26.768746,
+"rss": 3.743133544921875,
+"ph": {
+"lexed": 5.01195928407833,
+"parsed": 12.198071810067631,
+"rebuilt: virtual dispatch 13 MB, function pointers": 12.198081427020952,
+"tokens freed": 12.220084718079306,
+"lowered": 12.40011438599322,
+"trees freed": 12.400399344041944,
+"optimized": 15.671283052070066
+},
+"err": [
+"UNDEF QIODevice::errorString() in QOffscreenIntegration::resolveConfigFileConfiguration(const QList<QString>&)",
+"UNDEF qErrnoWarning(int, const char*, ...) in qt_report_pthread_error(int, const char*, const char*)",
+"UNDEF QIOOperation::errorOccurred(int) in QIOOperationPrivate::setError(int)"
+]
+}
+],
+"frontend_done": 12.199099168996327,
+"sum_frontend_wall": 44.770522785023786,
+"sum_after_frontend_wall": 8.565183422877453,
+"written_MB": 72.753824
+}

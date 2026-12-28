@@ -1,0 +1,13 @@
+WRONG min+cond -O1 [] 0 1 
+WRONG min+cond -O1 ['-fexceptions'] 0 1 
+WRONG min+cond -O1 ['-g'] 0 1 
+WRONG min+cond -O3 [] 0 1 
+WRONG min+cond -O3 ['-fexceptions'] 0 1 
+WRONG min+cond -O3 ['-g'] 0 1 
+WRONG loop -O1 [] 0 1 
+WRONG loop -O1 ['-fexceptions'] 0 1 
+WRONG loop -O1 ['-g'] 0 1 
+WRONG loop -O3 [] 0 1 
+WRONG loop -O3 ['-fexceptions'] 0 1 
+WRONG loop -O3 ['-g'] 0 1 
+done

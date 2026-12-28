@@ -1,0 +1,62 @@
+{
+"name": "e-one-median-l4s.2",
+"row": "l4s",
+"compiler": "<qt>/scratch/report/v050all/work/n/pack/build/ftlc",
+"switches": "FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1",
+"workload": "app",
+"mode": "S",
+"K": 0,
+"P": 1,
+"J": 24,
+"wall": 0.15361926308833063,
+"cpu": 0.350453,
+"fail": 0,
+"procs": 1,
+"peak_sum_GiB": 0.20240402221679688,
+"sum_rss_GiB": 0.21072006225585938,
+"max_rss_GiB": 0.21072006225585938,
+"longest": 0.15339410898741335,
+"load_before": 7.34326171875,
+"oom": [
+"low",
+"0",
+"high",
+"0",
+"max",
+"0",
+"oom",
+"0",
+"oom_kill",
+"0",
+"oom_group_kill",
+"0",
+"sock_throttled",
+"0"
+],
+"res": [
+{
+"i": 0,
+"n": 1,
+"first": "<qt>/app/src/src/ui/fieldvalidity.cpp",
+"rc": 0,
+"wall": 0.15339410898741335,
+"end": 0.15340721199754626,
+"cpu": 0.350453,
+"rss": 0.21072006225585938,
+"ph": {
+"lexed": 0.028112784028053284,
+"parsed": 0.12545506900642067,
+"rebuilt: virtual dispatch 0 MB, function pointers": 0.1254685140447691,
+"tokens freed": 0.12566812906879932,
+"lowered": 0.1303596809739247,
+"trees freed": 0.13043274101801217,
+"optimized": 0.1478759900201112
+},
+"err": []
+}
+],
+"frontend_done": 0.12546817201655358,
+"sum_frontend_wall": 0.12545506900642067,
+"sum_after_frontend_wall": 0.027939039980992675,
+"written_MB": 0.428496
+}
