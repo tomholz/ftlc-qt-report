@@ -1,5 +1,7 @@
 # Issue drafts from this investigation (73 to 86)
 
+> **Status, 2026-12-28.** Posted as issues: 73 is #864, 74 is #863, 75 is #865, 76 is #866, 78 is #868, 79 is #867, 80 is #869, 84 is #862. Posted as comments: 77 on #391, 81 on #386, 85 on #393. Not posted: 82 (probably covered by #359), 83 (#92 already has such examples), 86 (#132 is closed as tracked in #90). The text below is the state before posting, after a duplicate search on GitHub found nothing.
+
 > **Read with [`../final/`](../final/README.md)**, which measured the patches of drafts 73, 74 and 75 on the whole application: 16 s, 5 to 6 s and 0.6 GiB, and 0.3 GiB.
 
 Words used here. **Drafts 73 to 86** are our own file numbers, not GitHub issues; numbers with `#` are issues of `rysana-os/ftlc`. **"Released"** is ftlc 0.4.28 as published. **"Local fixes"** in the drafts are our correctness fixes ([`../patches/series/`](../patches/README.md), patch 01), without which 0.4.28 cannot compile Qt.

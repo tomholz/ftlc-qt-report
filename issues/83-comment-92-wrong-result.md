@@ -1,4 +1,4 @@
-<!-- comment on #92 (class templates are instantiated when they are named). DRAFT, not posted -->
+<!-- comment on #92 (class templates are instantiated when they are named). DRAFT, held: #92 already has wrong-result examples of the same cause in its comments -->
 This can also give a wrong result without a message (0.4.28, x64-linux). Naming `field<int>` through a pointer makes the instance, and that fixes the value of its static member before the specialization `meta<int>` is declared:
 
 ```cpp

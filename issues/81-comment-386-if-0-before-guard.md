@@ -1,4 +1,4 @@
-<!-- comment on #386 (the macros of a header are missing in the second file if there is an #if block before its include guard). DRAFT, not posted -->
+<!-- comment on #386 (the macros of a header are missing in the second file if there is an #if block before its include guard). posted on 2026-12-28: https://github.com/rysana-os/ftlc/issues/386#issuecomment-8150605636 -->
 A smaller case of this on 0.4.28 (x64-linux). It needs no macro with a different value, and a valid program is rejected. Both headers have an empty `#if 0` group before the include guard.
 
 ```cpp

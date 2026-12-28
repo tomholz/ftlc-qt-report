@@ -1,6 +1,6 @@
 # C++26 pack indexing: a member `using type = T...[I];` gives a silently wrong type, and valid uses are rejected
 <!-- PROBABLY A DUPLICATE of #359 ("C++26 pack indexing (P2662): sizeof(T...[I]) through an alias silently yields zero"): compare before posting -->
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. DRAFT, held: probably covered by #359; could not be tested against the fix proposed there -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 **Command:**

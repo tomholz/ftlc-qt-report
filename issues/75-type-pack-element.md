@@ -1,5 +1,5 @@
 # Compile time and memory: `__type_pack_element` and `std::tuple_element_t` are cubic when every element of a pack is read
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #865 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 This is about cost only. The results are correct.

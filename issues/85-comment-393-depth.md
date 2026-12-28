@@ -1,4 +1,4 @@
-<!-- comment on #393 (preprocessing is quadratic with two or more C++ files). DRAFT, not posted -->
+<!-- comment on #393 (preprocessing is quadratic with two or more C++ files). posted on 2026-12-28: https://github.com/rysana-os/ftlc/issues/393#issuecomment-8150607398 -->
 This is unchanged on 0.4.28: the last row of the table (16,000 macros, 800 headers) takes 0.63 s and 841 MB with two files, and 0.01 s and 39 MB with one.
 
 Nesting has the same effect as many headers side by side. Here one header with 20,000 macro tests is included through D headers that each include the next one:

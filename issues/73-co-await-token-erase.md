@@ -1,5 +1,5 @@
 # Compile time: each `operator co_await` moves all later tokens of the program by one place
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #864 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 This is about compile time only. The result is correct.

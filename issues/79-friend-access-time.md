@@ -1,5 +1,5 @@
 # Compile time: access checks in a friend operator are quadratic in the number of classes that befriend an operator of that name
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #867 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 This is about compile time only. The result is correct. From about 1,500 classes on, ftlc is slower than g++ here.

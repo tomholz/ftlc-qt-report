@@ -1,5 +1,5 @@
 # Compile time: the dispatchers for function pointers are updated after every C++ file, so the time is quadratic in the number of files
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #866 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 This is about compile time only. The results are correct. #139 is about the memory that these dispatchers need when many C files are linked. This is about time, with C++ files and without any casts.

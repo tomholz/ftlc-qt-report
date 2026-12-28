@@ -1,5 +1,5 @@
 # A local member function pointer variable `int (n::B<int>::*p)()` is rejected when the class is a template in a namespace
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #862 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 **Command:**

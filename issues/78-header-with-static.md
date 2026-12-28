@@ -1,5 +1,5 @@
 # Compile time and memory: one `static` function declaration in a header makes every C++ file read that header again
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #868 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 This is about cost only. The results are correct. ftlc reads a guarded header once and reuses it for the other C++ files, which works very well. A single `static int helper(int);` turns that off for the header, and for every header that includes it.

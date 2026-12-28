@@ -1,4 +1,4 @@
-<!-- comment on #391 (virtual call dispatchers are rebuilt for every file that adds a derived class). DRAFT, not posted -->
+<!-- comment on #391 (virtual call dispatchers are rebuilt for every file that adds a derived class). posted on 2026-12-28: https://github.com/rysana-os/ftlc/issues/391#issuecomment-8150603715 -->
 Some more numbers for this on 0.4.28 (x64-linux), with `gen.py` from the issue at larger sizes. With enough files the time grows quickly too, not only the memory.
 
 ```

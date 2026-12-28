@@ -1,5 +1,5 @@
 # Compile time: each unscoped enum in a class scans the enumerators of all earlier enums of that class
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #869 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 This is about compile time only. The result is correct, and ftlc is much faster than g++ on the same file. I report it because the repair is small.

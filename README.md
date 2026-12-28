@@ -61,13 +61,13 @@ exceptions: the first row was measured as a group, and delayed function bodies w
 | Change | Time saved | Peak saved | Reproduces on released 0.4.28 without Qt | Where |
 |---|---|---|---|---|
 | The front-end and dispatcher changes of patches 04 to 13 without 07 (header memo, operator index and result memo, friend access, dispatcher cases and others) | 50 s | 1.1 GiB | operator lookup: yes (#493) | [`patches/`](patches/) 04-13 |
-| One token erase per `operator co_await`, each moving every later token | 16 s | none | yes: 800 classes take 7.6 s, 0.08 s repaired | [draft 73](issues/73-co-await-token-erase.md) |
+| One token erase per `operator co_await`, each moving every later token | 16 s | none | yes: 800 classes take 7.6 s, 0.08 s repaired | [#864](https://github.com/rysana-os/ftlc/issues/864) |
 | Share the generated thunks for function pointers between signatures that pass the same machine words | 8 s | 3.2 GiB | not tried | [`memory/`](memory/) |
 | Free each part of the syntax tree once the last function in it is lowered | none (lowering 1 s slower) | 2.3 GiB | no: in generated programs the peak comes later, in the back end | [`memory/`](memory/) |
 | Delayed function bodies: analyse a body only when something uses it | 6 to 8 s | 1.2 GiB | yes, with the patch | [`patches/`](patches/) 14 |
-| `constexpr auto` variable template recomputed at every use | 5 to 6 s | 0.6 GiB | yes; also ends valid code in "token stream capacity exceeded" | [draft 74](issues/74-auto-variable-template.md) |
+| `constexpr auto` variable template recomputed at every use | 5 to 6 s | 0.6 GiB | yes; also ends valid code in "token stream capacity exceeded" | [#863](https://github.com/rysana-os/ftlc/issues/863) |
 | Drop the nodes of a constant initialiser once its bytes are stored | none | 0.6 GiB | not tried | [`memory/`](memory/) |
-| `__type_pack_element` is cubic over a pack | none | 0.3 GiB | yes: 400 types take 1.7 s and 1.0 GiB | [draft 75](issues/75-type-pack-element.md) |
+| `__type_pack_element` is cubic over a pack | none | 0.3 GiB | yes: 400 types take 1.7 s and 1.0 GiB | [#865](https://github.com/rysana-os/ftlc/issues/865) |
 
 Notes on this table:
 
@@ -118,7 +118,7 @@ Process size after each phase, whole application ([`memory/`](memory/), [`final/
 
 - **The baseline's peak is at the end of lowering,** because every syntax tree is kept until all IR exists.
 - **Generated dispatch functions are 76% of all functions lowered** in the application (688,756 of 902,018).
-  Function-pointer dispatchers are also updated after every C++ file ([draft 76](issues/76-function-pointer-dispatchers-time.md)), and the same 1,600
+  Function-pointer dispatchers are also updated after every C++ file (#866), and the same 1,600
   classes need 327 MB in one file but 7.3 GB in 1,600 files for virtual dispatchers (#391).
 - **1.9 GiB of the 4.0 GiB of syntax trees is reachable from nothing.** Nodes of constant initialisers are about 40%
   of that in the Widgets program; the split was not measured for the application.
@@ -189,10 +189,24 @@ Filed from this work, in rough order of effect on this workload: #493 (operator 
 (virtual dispatchers), #393 (macro tests), #386, #388, #389, #390 (wrong results from header reuse), #701
 (feature-test macros), then #357, #392, #394, #404 to #407 and #409. [`blockers/`](blockers/) lists every
 correctness issue the workload depends on, including some filed by others and some not yet filed. #139 and #132 are
-closed but still fail on 0.4.28.
+closed as tracked in #90 and still reproduce on 0.4.28.
 
-New drafts are in [`issues/`](issues/), each with a reproducer for the released compiler and, where we have one, a
-reference patch.
+Filed together with this report, each with a reproducer for the released compiler and, where we have one, a reference
+patch (the texts are in [`issues/`](issues/)):
+
+| Issue | Subject |
+|---|---|
+| #864 | One token erase per `operator co_await` |
+| #863 | `constexpr auto` variable template computed again at every use; can end in "token stream capacity exceeded" |
+| #865 | `__type_pack_element` and `std::tuple_element_t` are cubic over a pack |
+| #866 | Function-pointer dispatchers are updated after every C++ file |
+| #867 | Access checks in a friend operator are quadratic |
+| #868 | One `static` function declaration in a header stops its reuse |
+| #869 | Each unscoped enum in a class scans all earlier enumerators of that class |
+| #862 | A local `int (n::B<int>::*p)()` is rejected (found on the way; not a cost) |
+
+Comments with new measurements went to #391, #386 and #393. Three drafts in `issues/` were not posted: 82 (pack
+indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (#132 is tracked in #90).
 
 ## What is in this repository
 
@@ -204,7 +218,7 @@ reference patch.
 | [`patches/`](patches/) | The 17-patch series against clean 0.4.28, changes 04 to 15 each measured and checked alone |
 | [`blockers/`](blockers/) | What the released compiler needs to compile Qt; our Qt-side changes; the #190 regression |
 | [`reproducers/`](reproducers/) | Generators that show each cost on the released compiler without Qt |
-| [`issues/`](issues/) | Focused issue drafts with reproducers and reference patches |
+| [`issues/`](issues/) | The text of the focused issues and comments filed with this report, with reproducers and reference patches |
 | [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
 

@@ -1,4 +1,4 @@
-<!-- comment on #132 (headers are shared between C++ files but not between C files). DRAFT, not posted -->
+<!-- comment on #132 (headers are shared between C++ files but not between C files). DRAFT, held: #132 is closed as by design for now and tracked in #90 -->
 Still the same on 0.4.28 (x64-linux), with `gen.sh` from the issue. Best of 3 runs, and peak memory (maximum resident set size):
 
 ```

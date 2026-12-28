@@ -1,5 +1,5 @@
 # A `constexpr auto` variable template is computed again at every use, which can end in "token stream capacity exceeded"
-<!-- first line is the issue title; everything below is the body. DRAFT, not posted -->
+<!-- first line is the issue title; everything below is the body. posted as #863 on 2026-12-28 -->
 **Version** (`ftlc --version`): ftlc 0.4.28 (x64-linux)
 
 ftlc remembers the value of a `constexpr int` variable template for each set of arguments. If it is declared `constexpr auto`, the initializer is parsed and evaluated again at every use. Each use also takes new room in the token stream, so a valid program can fail.
