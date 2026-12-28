@@ -1,0 +1,4 @@
+python3 gen.py 1600 0 > d.cpp
+python3 gen.py 1600 5000 > e.cpp
+FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only d.cpp
+FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only e.cpp

@@ -11,13 +11,15 @@ update/recheck.py --old-bin <0.4.28 folder with ftlc> --old-src <0.4.28 source> 
                   --qtbase <qtbase at v6.12.1> --work w
 ```
 
-It writes `out/RECHECK.md` with four parts:
+It writes `out/RECHECK.md` with five parts:
 
 1. **Issues:** every command of every text in [`../issues/`](../issues/), as written, with both compilers: what it
    printed, time and peak memory. Rows whose result changed, or whose time or memory changed by more than 30%, are marked.
 2. **Blockers:** the reproducers in [`../blockers/repros/`](../blockers/repros/) with both compilers.
 3. **Patches:** which of our patches still apply to the new source (dry runs only).
-4. **Widgets:** the Widgets program of [`../kit/`](../kit/) with the new released compiler: error count by kind of
+4. **Earlier cost issues:** the commands of #493 (operator lookup) and #675 (rebuild with `--cache`), from
+   [`earlier/`](earlier/), with both compilers. #391 and #393 are covered in part 1 by the comments on them.
+5. **Widgets:** the Widgets program of [`../kit/`](../kit/) with the new released compiler: error count by kind of
    message, or time and peak memory if it builds. This part needs about 8 GB and is capped at 12 GB.
 
 [`ref-0.4.28/RECHECK.md`](ref-0.4.28/RECHECK.md) is the output with 0.4.28 on both sides: nothing is marked, every
@@ -27,7 +29,7 @@ patch applies, and the Widgets program stops with 283 errors of four kinds.
 
 - **If the Widgets program builds and prints its two lines with the released compiler,** the six fixes are no longer
   needed and the released compiler is the baseline for it.
-- **Otherwise** leave out the patches of fixed issues (parts 1 and 2 show which) and carry the others over:
+- **Otherwise** leave out the patches of fixed issues (parts 1, 2 and 4 show which) and carry the others over:
   [`../blockers/patches/`](../blockers/patches/) has one patch per issue for this. `../kit/build_compilers.sh` builds a
   compiler from a source folder and a list of patches.
 - The speed and memory changes ([`../patches/series/`](../patches/series/) 04 to 15, and

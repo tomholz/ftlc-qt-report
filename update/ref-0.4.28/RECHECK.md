@@ -8,18 +8,18 @@ First line printed, time and peak memory of each compiler command, as written in
 
 | Text | Issue | Command | Old | New | |
 |---|---|---|---|---|---|
-| 73 | #864 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only a.cpp` | ok; 1.95 s, 262 MB | ok; 1.96 s, 262 MB |  |
+| 73 | #864 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only a.cpp` | ok; 1.96 s, 262 MB | ok; 1.95 s, 262 MB |  |
 | 73 | #864 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only b.cpp` | ok; 0.07 s, 262 MB | ok; 0.07 s, 262 MB |  |
 | 74 | #863 | `ftlc -std=c++20 ok.cpp -o ok && ./ok; echo "exit $?"` | exit 0; 0.00 s, 23 MB | exit 0; 0.00 s, 23 MB |  |
-| 74 | #863 | `ftlc -std=c++20 fails.cpp -o fails && ./fails; echo "exit $?` | exit 4; 0.11 s, 216 MB | exit 4; 0.12 s, 216 MB |  |
+| 74 | #863 | `ftlc -std=c++20 fails.cpp -o fails && ./fails; echo "exit $?` | exit 4; 0.12 s, 216 MB | exit 4; 0.11 s, 216 MB |  |
 | 74 | #863 | `FTLC_NOCACHE=1 ftlc -std=c++20 chain.cpp -o chain && ./chain` | ok; 0.96 s, 814 MB | ok; 0.95 s, 814 MB |  |
 | 75 | #865 | `FTLC_NOCACHE=1 ftlc -std=c++20 a.cpp -o a && ./a; echo "exit` | exit 0; 1.66 s, 1006 MB | exit 0; 1.67 s, 1006 MB |  |
 | 75 | #865 | `FTLC_NOCACHE=1 ftlc -std=c++20 b.cpp -o b && ./b; echo "exit` | exit 0; 1.68 s, 1018 MB | exit 0; 1.69 s, 1018 MB |  |
-| 76 | #866 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w f*.cpp -o a && ./a; echo "` | exit 0; 0.86 s, 168 MB | exit 0; 0.88 s, 172 MB |  |
-| 77 | on #391 | `FTLC_NOCACHE=1 ftlc -std=c++20 u*.cpp -o a && ./a; echo "exi` | exit 0; 0.14 s, 957 MB | exit 0; 0.14 s, 955 MB |  |
+| 76 | #866 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w f*.cpp -o a && ./a; echo "` | exit 0; 0.89 s, 168 MB | exit 0; 0.85 s, 168 MB |  |
+| 77 | on #391 | `FTLC_NOCACHE=1 ftlc -std=c++20 u*.cpp -o a && ./a; echo "exi` | exit 0; 0.15 s, 955 MB | exit 0; 0.14 s, 951 MB |  |
 | 78 | #868 | `FTLC_NOCACHE=1 ftlc -std=c++20 *.cpp -o a && ./a; echo "exit` | exit 0; 0.01 s, 68 MB | exit 0; 0.01 s, 68 MB |  |
-| 79 | #867 | `FTLC_NOCACHE=1 ftlc -std=c++20 -fsyntax-only a.cpp` | ok; 1.30 s, 63 MB | ok; 1.32 s, 63 MB |  |
-| 80 | #869 | `FTLC_NOCACHE=1 ftlc -std=c++20 a.cpp -o a && ./a; echo "exit` | exit 0; 0.64 s, 82 MB | exit 0; 0.64 s, 82 MB |  |
+| 79 | #867 | `FTLC_NOCACHE=1 ftlc -std=c++20 -fsyntax-only a.cpp` | ok; 1.32 s, 63 MB | ok; 1.31 s, 63 MB |  |
+| 80 | #869 | `FTLC_NOCACHE=1 ftlc -std=c++20 a.cpp -o a && ./a; echo "exit` | exit 0; 0.64 s, 82 MB | exit 0; 0.64 s, 84 MB |  |
 | 81 | on #386 | `ftlc a.cpp b.cpp -o a && ./a; echo $?` | 1; 0.00 s, 17 MB | 1; 0.00 s, 17 MB |  |
 | 82 |  | `ftlc -std=c++26 a.cpp -o a && ./a; echo "exit $?"` | exit 1; 0.00 s, 18 MB | exit 1; 0.00 s, 18 MB |  |
 | 82 |  | `ftlc -std=c++26 b.cpp -o b` | b.cpp:4:36: error: expected '(' but found '::'; 0.00 s, 16 MB | b.cpp:4:36: error: expected '(' but found '::'; 0.00 s, 16 MB |  |
@@ -27,8 +27,8 @@ First line printed, time and peak memory of each compiler command, as written in
 | 83 | on #92 | `ftlc -std=c++23 a.cpp -o a && ./a; echo $?` | 1; 0.00 s, 18 MB | 1; 0.00 s, 18 MB |  |
 | 83 | on #92 | `ftlc -std=c++23 b.cpp -o b && ./b; echo $?` | 1; 0.00 s, 18 MB | 1; 0.00 s, 18 MB |  |
 | 84 | #862 | `ftlc -std=c++23 a.cpp -o a && ./a; echo $?` | 1; 0.00 s, 19 MB | 1; 0.00 s, 19 MB |  |
-| 85 | on #393 | `FTLC_NOCACHE=1 ftlc a.cpp -o a` | ok; 0.00 s, 39 MB | ok; 0.00 s, 39 MB |  |
-| 85 | on #393 | `FTLC_NOCACHE=1 ftlc a.cpp b.cpp -o a` | ok; 0.57 s, 886 MB | ok; 0.57 s, 886 MB |  |
+| 85 | on #393 | `FTLC_NOCACHE=1 ftlc a.cpp -o a` | ok; 0.00 s, 39 MB | ok; 0.00 s, 40 MB |  |
+| 85 | on #393 | `FTLC_NOCACHE=1 ftlc a.cpp b.cpp -o a` | ok; 0.56 s, 888 MB | ok; 0.57 s, 886 MB |  |
 | 86 | on #132 | `FTLC_NOCACHE=1 ftlc u*.cpp -o a` | ok; 0.01 s, 37 MB | ok; 0.01 s, 37 MB |  |
 | 86 | on #132 | `FTLC_NOCACHE=1 ftlc u*.c -o a` | ok; 0.19 s, 358 MB | ok; 0.19 s, 358 MB |  |
 
@@ -116,10 +116,21 @@ Dry runs with `patch -F0`. A patch for a fixed issue is expected to fail, or to 
 | `patches/series/17-not-proposed.patch` | applies |
 | | |
 
+## 5. Earlier cost issues
+
+| Issue | Command | Old | New | |
+|---|---|---|---|---|
+| #493 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only d.cpp` | ok; 0.01 s, 48 MB | ok; 0.01 s, 48 MB |  |
+| #493 | `FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only e.cpp` | ok; 1.16 s, 76 MB | ok; 1.15 s, 76 MB |  |
+| #675 | `ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app # cold` | ok; 2.39 s, 3650 MB | ok; 2.40 s, 3653 MB |  |
+| #675 | `ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app # unchanged` | ok; 0.01 s, 20 MB | ok; 0.01 s, 20 MB |  |
+| #675 | `ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app # main.cpp edited` | ok; 1.97 s, 3639 MB | ok; 1.95 s, 3642 MB |  |
+| #675 | `FTLC_CACHE_VERIFY=1 ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app # how m` | function code cache: 16389 reused (verified), 16391 generated; 2.35 s, 3672 MB | function code cache: 16389 reused (verified), 16391 generated; 2.34 s, 3673 MB |  |
+
 ## 4. The Widgets program with the new released compiler (`kit/`)
 
 ```
-exit code 1, 283 errors, wall 32.7 s, CPU 27.2 user + 9.3 system s, 2.36 million page faults, peak memory 7.53 GiB
+exit code 1, 283 errors, wall 32.6 s, CPU 27.2 user + 9.1 system s, 2.26 million page faults, peak memory 7.54 GiB
 ```
 
 | Errors | Message (names left out) |

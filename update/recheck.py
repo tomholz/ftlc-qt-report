@@ -8,6 +8,7 @@
 # 2. blockers   the numbered reproducers in ../blockers/repros with both compilers
 # 3. patches    which of our patches still apply to the new source (dry run; nothing is built)
 # 4. widgets    with --qtbase and --work: the Widgets program of ../kit with the new released compiler (about 8 GB)
+# 5. earlier    the commands of two earlier cost issues (#493 operator lookup, #675 rebuild with --cache), from update/earlier
 # Steps 1 and 2 run small programs only (up to 1 GB). Nothing here needs our local build folders.
 import argparse, glob, os, re, shutil, subprocess, sys, tempfile
 
@@ -18,7 +19,7 @@ for a in ("old-bin", "old-src", "new-bin", "new-src", "out"):
     ap.add_argument("--" + a, required=True)
 ap.add_argument("--qtbase")
 ap.add_argument("--work")
-ap.add_argument("--steps", default="issues,blockers,patches,widgets")
+ap.add_argument("--steps", default="issues,blockers,patches,earlier,widgets")
 A = ap.parse_args()
 OUT = os.path.abspath(A.out)
 os.makedirs(OUT + "/tmp", exist_ok=True)
@@ -169,8 +170,30 @@ def widgets():
         md.append("\nWith 0.4.28 this was: exit code 1, 283 errors (`kit/transcript.txt`, `update/ref-0.4.28/`).\n")
 
 
+# ---- 5. earlier cost issues: each folder of update/earlier has the issue's generator and its commands, one per line
+def earlier():
+    md.append("## 5. Earlier cost issues\n\n| Issue | Command | Old | New | |\n|---|---|---|---|---|")
+    for name in sorted(os.listdir(HERE + "/earlier")):
+        rows = {}
+        for which in ("old", "new"):
+            d = tempfile.mkdtemp(dir=OUT + "/tmp")
+            shutil.copy(f"{HERE}/earlier/{name}/gen.py", d)
+            env = {**os.environ, "PATH": BIN[which] + ":" + os.environ["PATH"], "FTLC_CACHE_DIR": d + "/cache"}
+            for line in open(f"{HERE}/earlier/{name}/cmds.txt").read().strip().split("\n"):
+                p = subprocess.run(["/usr/bin/time", "-f", "[%e s, %M KB]", "bash", "-c", line], cwd=d, env=env, capture_output=True, text=True, errors="replace", timeout=600)
+                if "ftlc" not in line:
+                    continue
+                e = [x for x in (p.stdout + p.stderr).strip().split("\n") if x.strip() and not x.startswith("Command exited")]
+                m = re.match(r"\[([\d.]+) s, (\d+) KB\]", e[-1])
+                out = re.sub(r"\x1b\[[0-9;]*m", "", e[0].strip())[:70].replace("|", "\\|") if len(e) > 1 else ""
+                rows.setdefault(line, {})[which] = {"rc": p.returncode, "s": float(m[1]), "mb": int(m[2]) // 1024, "out": out}
+        for line, r in rows.items():
+            md.append(f"| #{name.split('-')[0]} | `{' '.join(line.split())[:75]}` | {cell(r['old'])} | {cell(r['new'])} | {'**CHANGED**' if changed(r['old'], r['new']) else ''} |")
+    md.append("")
+
+
 md.append(f"# Re-check on a new release\n\nOld: `{version('old')}`. New: `{version('new')}`.\n")
 for step in A.steps.split(","):
-    {"issues": issues, "blockers": blockers, "patches": patches, "widgets": widgets}[step]()
+    {"issues": issues, "blockers": blockers, "patches": patches, "widgets": widgets, "earlier": earlier}[step]()
     open(OUT + "/RECHECK.md", "w").write("\n".join(md) + "\n")
 print(OUT + "/RECHECK.md")

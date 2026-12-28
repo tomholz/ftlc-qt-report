@@ -1,0 +1,7 @@
+python3 gen.py p 400 20
+ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app                      # cold
+ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app                      # unchanged
+sed -i 's/s + 1);/s + 2);/' p/main.cpp
+ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app                      # main.cpp edited
+sed -i 's/s + 2);/s + 3);/' p/main.cpp
+FTLC_CACHE_VERIFY=1 ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app  # how much is reused
