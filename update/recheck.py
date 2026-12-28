@@ -7,8 +7,8 @@
 # 1. issues     every command of every text in ../issues, run as written with both compilers: result, time, peak memory
 # 2. blockers   the numbered reproducers in ../blockers/repros with both compilers
 # 3. patches    which of our patches still apply to the new source (dry run; nothing is built)
-# 4. widgets    with --qtbase and --work: the Widgets program of ../kit with the new released compiler (about 8 GB)
-# 5. earlier    the commands of two earlier cost issues (#493 operator lookup, #675 rebuild with --cache), from update/earlier
+# 4. earlier    the commands of two earlier cost issues (#493 operator lookup, #675 rebuild with --cache), from update/earlier
+# 5. widgets    with --qtbase and --work: the Widgets program of ../kit with the new released compiler (about 8 GB)
 # Steps 1 and 2 run small programs only (up to 1 GB). Nothing here needs our local build folders.
 import argparse, glob, os, re, shutil, subprocess, sys, tempfile
 
@@ -147,9 +147,9 @@ def patches():
     md.append("")
 
 
-# ---- 4. widgets
+# ---- 5. widgets
 def widgets():
-    md.append("## 4. The Widgets program with the new released compiler (`kit/`)\n")
+    md.append("## 5. The Widgets program with the new released compiler (`kit/`)\n")
     if not (A.qtbase and A.work):
         md.append("Not run: give `--qtbase` and `--work`.\n")
         return
@@ -170,9 +170,9 @@ def widgets():
         md.append("\nWith 0.4.28 this was: exit code 1, 283 errors (`kit/transcript.txt`, `update/ref-0.4.28/`).\n")
 
 
-# ---- 5. earlier cost issues: each folder of update/earlier has the issue's generator and its commands, one per line
+# ---- 4. earlier cost issues: each folder of update/earlier has the issue's generator and its commands, one per line
 def earlier():
-    md.append("## 5. Earlier cost issues\n\n| Issue | Command | Old | New | |\n|---|---|---|---|---|")
+    md.append("## 4. Earlier cost issues\n\n| Issue | Command | Old | New | |\n|---|---|---|---|---|")
     for name in sorted(os.listdir(HERE + "/earlier")):
         rows = {}
         for which in ("old", "new"):

@@ -116,7 +116,7 @@ Dry runs with `patch -F0`. A patch for a fixed issue is expected to fail, or to 
 | `patches/series/17-not-proposed.patch` | applies |
 | | |
 
-## 5. Earlier cost issues
+## 4. Earlier cost issues
 
 | Issue | Command | Old | New | |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@ Dry runs with `patch -F0`. A patch for a fixed issue is expected to fail, or to 
 | #675 | `ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app # main.cpp edited` | ok; 1.97 s, 3639 MB | ok; 1.95 s, 3642 MB |  |
 | #675 | `FTLC_CACHE_VERIFY=1 ftlc --cache -std=c++20 -O3 -w p/*.cpp -o p/app # how m` | function code cache: 16389 reused (verified), 16391 generated; 2.35 s, 3672 MB | function code cache: 16389 reused (verified), 16391 generated; 2.34 s, 3673 MB |  |
 
-## 4. The Widgets program with the new released compiler (`kit/`)
+## 5. The Widgets program with the new released compiler (`kit/`)
 
 ```
 exit code 1, 283 errors, wall 32.6 s, CPU 27.2 user + 9.1 system s, 2.26 million page faults, peak memory 7.54 GiB
