@@ -1,0 +1,3134 @@
+diff --git a/cmake/modulecppexports.h.in b/cmake/modulecppexports.h.in
+index 4042d482..e6fa53b4 100644
+--- a/cmake/modulecppexports.h.in
++++ b/cmake/modulecppexports.h.in
+@@ -18,7 +18,7 @@
+ #  define Q_@module_define_infix@_EXPORT
+ #endif
+ 
+-#if !defined(QT_BUILD_@module_define_infix@_LIB) && !defined(QT_STATIC)
++#if (!defined(QT_BUILD_@module_define_infix@_LIB) && !defined(QT_STATIC)) || defined(__FTLC__) // ftlc links all files as one program
+ /* outside library -> inline decl + defi */
+ /* static builds treat everything as part of the library, so they never inline */
+ #  define QT_@module_define_infix@_INLINE_SINCE(major, minor) inline
+diff --git a/src/3rdparty/forkfd/forkfd_linux.c b/src/3rdparty/forkfd/forkfd_linux.c
+index 789d5a2f..49fb48cf 100644
+--- a/src/3rdparty/forkfd/forkfd_linux.c
++++ b/src/3rdparty/forkfd/forkfd_linux.c
+@@ -169,7 +169,15 @@ int system_vforkfd(int flags, pid_t *ppid, int (*childFn)(void *), void *token,
+     }
+     *system = 1;
+ 
++#ifdef __FTLC__ /* clone() in ftlc 0.4.22 rejects these flags; fork through the system call instead */
++    (void)childStack;
++    cloneflags = CLONE_PIDFD | SIGCHLD;
++    pid = sys_clone(cloneflags, &pidfd);
++    if (pid == 0)
++        _exit(childFn(token));
++#else
+     pid = clone(childFn, childStack + sizeof(childStack), cloneflags, token, &pidfd, NULL, NULL);
++#endif
+     if (pid < 0)
+         return pid;
+     if (ppid)
+diff --git a/src/3rdparty/freetype/src/sfnt/pngshim.c b/src/3rdparty/freetype/src/sfnt/pngshim.c
+index e588e6b3..c78802b9 100644
+--- a/src/3rdparty/freetype/src/sfnt/pngshim.c
++++ b/src/3rdparty/freetype/src/sfnt/pngshim.c
+@@ -64,7 +64,8 @@
+     /* Intel compilers do not currently support __builtin_shuffle;  */
+ 
+     /* The Intel check must be first. */
+-#if !defined( __INTEL_COMPILER )                                       && \
++    /* ftlc cannot link vector_size in C together with C++ (issue 118) */
++#if !defined( __INTEL_COMPILER ) && !defined( __FTLC__ )               && \
+     ( ( defined( __GNUC__ )                                &&             \
+         ( ( __GNUC__ >= 5 )                              ||               \
+         ( ( __GNUC__ == 4 ) && ( __GNUC_MINOR__ >= 7 ) ) ) )         ||   \
+diff --git a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh
+index e37d240b..e415aff4 100644
+--- a/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh
++++ b/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh
+@@ -43,11 +43,11 @@ struct EntryExitRecord
+   }
+ 
+   protected:
+-  typename Types::template OffsetTo<Anchor, struct CursivePosFormat1_2<Types>>
++  typename Types::template OffsetTo<Anchor, CursivePosFormat1_2<Types>>
+                 entryAnchor;            /* Offset to EntryAnchor table--from
+                                          * beginning of CursivePos
+                                          * subtable--may be NULL */
+-  typename Types::template OffsetTo<Anchor, struct CursivePosFormat1_2<Types>>
++  typename Types::template OffsetTo<Anchor, CursivePosFormat1_2<Types>>
+                 exitAnchor;             /* Offset to ExitAnchor table--from
+                                          * beginning of CursivePos
+                                          * subtable--may be NULL */
+diff --git a/src/3rdparty/harfbuzz-ng/src/hb-algs.hh b/src/3rdparty/harfbuzz-ng/src/hb-algs.hh
+index 1ad72da4..4571cd11 100644
+--- a/src/3rdparty/harfbuzz-ng/src/hb-algs.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-algs.hh
+@@ -385,14 +385,14 @@ hb_sincos (double rotation, double &s, double &c)
+ #define HB_CODEPOINT_DECODE3_11_7_14_3(v) ((hb_codepoint_t) (v) & 0x3FFFu)
+ 
+ 
+-struct
++struct hb_identity_funcobj_t
+ {
+   /* Note.  This is dangerous in that if it's passed an rvalue, it returns rvalue-reference. */
+   template <typename T> constexpr auto
+   operator () (T&& v) const HB_AUTO_RETURN ( std::forward<T> (v) )
+ }
+ HB_FUNCOBJ (hb_identity);
+-struct
++struct hb_lidentity_funcobj_t
+ {
+   /* Like identity(), but only retains lvalue-references.  Rvalues are returned as rvalues. */
+   template <typename T> constexpr T&
+@@ -402,7 +402,7 @@ struct
+   operator () (T&& v) const { return v; }
+ }
+ HB_FUNCOBJ (hb_lidentity);
+-struct
++struct hb_ridentity_funcobj_t
+ {
+   /* Like identity(), but always returns rvalue. */
+   template <typename T> constexpr hb_remove_reference<T>
+@@ -410,7 +410,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_ridentity);
+ 
+-struct
++struct hb_bool_funcobj_t
+ {
+   template <typename T> constexpr bool
+   operator () (T&& v) const { return bool (std::forward<T> (v)); }
+@@ -512,7 +512,7 @@ static inline uint32_t fasthash32(const void *buf, size_t len, uint32_t seed)
+ 	return h - (h >> 32);
+ }
+ 
+-struct
++struct hb_hash_funcobj_t
+ {
+   private:
+ 
+@@ -546,7 +546,7 @@ struct
+ HB_FUNCOBJ (hb_hash);
+ 
+ 
+-struct
++struct hb_invoke_funcobj_t
+ {
+   private:
+ 
+@@ -652,7 +652,7 @@ auto hb_partial (Appl&& a, V&& v) HB_AUTO_RETURN
+ #endif
+ 
+ 
+-struct
++struct hb_has_funcobj_t
+ {
+   private:
+ 
+@@ -680,7 +680,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_has);
+ 
+-struct
++struct hb_match_funcobj_t
+ {
+   private:
+ 
+@@ -708,7 +708,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_match);
+ 
+-struct
++struct hb_get_funcobj_t
+ {
+   private:
+ 
+@@ -743,7 +743,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_get);
+ 
+-struct
++struct hb_equal_funcobj_t
+ {
+   private:
+ 
+@@ -783,7 +783,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_equal);
+ 
+-struct
++struct hb_swap_funcobj_t
+ {
+   template <typename T> void
+   operator () (T& a, T& b) const
+@@ -850,14 +850,14 @@ hb_pair (T1&& a, T2&& b) { return hb_pair_t<T1, T2> (a, b); }
+ 
+ typedef hb_pair_t<hb_codepoint_t, hb_codepoint_t> hb_codepoint_pair_t;
+ 
+-struct
++struct hb_first_funcobj_t
+ {
+   template <typename Pair> constexpr typename Pair::first_t
+   operator () (const Pair& pair) const { return pair.first; }
+ }
+ HB_FUNCOBJ (hb_first);
+ 
+-struct
++struct hb_second_funcobj_t
+ {
+   template <typename Pair> constexpr typename Pair::second_t
+   operator () (const Pair& pair) const { return pair.second; }
+@@ -868,21 +868,21 @@ HB_FUNCOBJ (hb_second);
+  * However, that would silently convert between different-signedness integers.
+  * Instead we accept two different types, such that compiler can err if
+  * comparing integers of different signedness. */
+-struct
++struct hb_min_funcobj_t
+ {
+   template <typename T, typename T2> constexpr auto
+   operator () (T&& a, T2&& b) const HB_AUTO_RETURN
+   (a <= b ? a : b)
+ }
+ HB_FUNCOBJ (hb_min);
+-struct
++struct hb_max_funcobj_t
+ {
+   template <typename T, typename T2> constexpr auto
+   operator () (T&& a, T2&& b) const HB_AUTO_RETURN
+   (a >= b ? a : b)
+ }
+ HB_FUNCOBJ (hb_max);
+-struct
++struct hb_clamp_funcobj_t
+ {
+   template <typename T, typename T2, typename T3> constexpr auto
+   operator () (T&& x, T2&& min, T3&& max) const HB_AUTO_RETURN
+@@ -1643,110 +1643,110 @@ hb_codepoint_parse (const char *s, unsigned int len, int base, hb_codepoint_t *o
+ 
+ /* Operators. */
+ 
+-struct
++struct hb_bitwise_and_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (a & b)
+ }
+ HB_FUNCOBJ (hb_bitwise_and);
+-struct
++struct hb_bitwise_or_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (a | b)
+ }
+ HB_FUNCOBJ (hb_bitwise_or);
+-struct
++struct hb_bitwise_xor_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (a ^ b)
+ }
+ HB_FUNCOBJ (hb_bitwise_xor);
+-struct
++struct hb_bitwise_lt_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (~a & b)
+ }
+ HB_FUNCOBJ (hb_bitwise_lt);
+-struct
++struct hb_bitwise_gt_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (a & ~b)
+ }
+ HB_FUNCOBJ (hb_bitwise_gt); // aka sub
+-struct
++struct hb_bitwise_le_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (~a | b)
+ }
+ HB_FUNCOBJ (hb_bitwise_le);
+-struct
++struct hb_bitwise_ge_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T> constexpr auto
+   operator () (const T &a, const T &b) const HB_AUTO_RETURN (a | ~b)
+ }
+ HB_FUNCOBJ (hb_bitwise_ge);
+-struct
++struct hb_bitwise_neg_funcobj_t
+ {
+   template <typename T> constexpr auto
+   operator () (const T &a) const HB_AUTO_RETURN (~a)
+ }
+ HB_FUNCOBJ (hb_bitwise_neg);
+ 
+-struct
++struct hb_add_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T, typename T2> constexpr auto
+   operator () (const T &a, const T2 &b) const HB_AUTO_RETURN (a + b)
+ }
+ HB_FUNCOBJ (hb_add);
+-struct
++struct hb_sub_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T, typename T2> constexpr auto
+   operator () (const T &a, const T2 &b) const HB_AUTO_RETURN (a - b)
+ }
+ HB_FUNCOBJ (hb_sub);
+-struct
++struct hb_rsub_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T, typename T2> constexpr auto
+   operator () (const T &a, const T2 &b) const HB_AUTO_RETURN (b - a)
+ }
+ HB_FUNCOBJ (hb_rsub);
+-struct
++struct hb_mul_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T, typename T2> constexpr auto
+   operator () (const T &a, const T2 &b) const HB_AUTO_RETURN (a * b)
+ }
+ HB_FUNCOBJ (hb_mul);
+-struct
++struct hb_div_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T, typename T2> constexpr auto
+   operator () (const T &a, const T2 &b) const HB_AUTO_RETURN (a / b)
+ }
+ HB_FUNCOBJ (hb_div);
+-struct
++struct hb_mod_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename T, typename T2> constexpr auto
+   operator () (const T &a, const T2 &b) const HB_AUTO_RETURN (a % b)
+ }
+ HB_FUNCOBJ (hb_mod);
+-struct
++struct hb_pos_funcobj_t
+ {
+   template <typename T> constexpr auto
+   operator () (const T &a) const HB_AUTO_RETURN (+a)
+ }
+ HB_FUNCOBJ (hb_pos);
+-struct
++struct hb_neg_funcobj_t
+ {
+   template <typename T> constexpr auto
+   operator () (const T &a) const HB_AUTO_RETURN (-a)
+ }
+ HB_FUNCOBJ (hb_neg);
+-struct
++struct hb_inc_funcobj_t
+ {
+   template <typename T> constexpr auto
+   operator () (T &a) const HB_AUTO_RETURN (++a)
+ }
+ HB_FUNCOBJ (hb_inc);
+-struct
++struct hb_dec_funcobj_t
+ {
+   template <typename T> constexpr auto
+   operator () (T &a) const HB_AUTO_RETURN (--a)
+diff --git a/src/3rdparty/harfbuzz-ng/src/hb-iter.hh b/src/3rdparty/harfbuzz-ng/src/hb-iter.hh
+index 19866863..65630328 100644
+--- a/src/3rdparty/harfbuzz-ng/src/hb-iter.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-iter.hh
+@@ -153,7 +153,7 @@ using hb_item_type = decltype (*hb_deref (hb_declval (Iterable)).iter ());
+ template <typename> struct hb_array_t;
+ template <typename> struct hb_sorted_array_t;
+ 
+-struct
++struct hb_iter_funcobj_t
+ {
+   template <typename T> hb_iter_type<T>
+   operator () (T&& c) const
+@@ -171,7 +171,7 @@ struct
+ 
+ }
+ HB_FUNCOBJ (hb_iter);
+-struct
++struct hb_len_funcobj_t
+ {
+   template <typename T> auto
+   impl (T&& c, hb_priority<1>) const HB_RETURN (unsigned, c.len ())
+@@ -324,7 +324,7 @@ struct hb_is_sink_of
+ 	(hb_is_source_of(Iter, Item) && Iter::is_sorted_iterator)
+ 
+ 
+-struct
++struct hb_len_of_funcobj_t
+ {
+   template <typename Iterable,
+ 	    hb_requires (hb_is_iterable (Iterable))>
+@@ -421,7 +421,7 @@ struct hb_map_iter_factory_t
+   private:
+   Proj f;
+ };
+-struct
++struct hb_map_funcobj_t
+ {
+   template <typename Proj>
+   hb_map_iter_factory_t<Proj, hb_function_sortedness_t::NOT_SORTED>
+@@ -429,7 +429,7 @@ struct
+   { return hb_map_iter_factory_t<Proj, hb_function_sortedness_t::NOT_SORTED> (f); }
+ }
+ HB_FUNCOBJ (hb_map);
+-struct
++struct hb_map_retains_sorting_funcobj_t
+ {
+   template <typename Proj>
+   hb_map_iter_factory_t<Proj, hb_function_sortedness_t::RETAINS_SORTING>
+@@ -437,7 +437,7 @@ struct
+   { return hb_map_iter_factory_t<Proj, hb_function_sortedness_t::RETAINS_SORTING> (f); }
+ }
+ HB_FUNCOBJ (hb_map_retains_sorting);
+-struct
++struct hb_map_sorted_funcobj_t
+ {
+   template <typename Proj>
+   hb_map_iter_factory_t<Proj, hb_function_sortedness_t::SORTED>
+@@ -500,7 +500,7 @@ struct hb_filter_iter_factory_t
+   Pred p;
+   Proj f;
+ };
+-struct
++struct hb_filter_funcobj_t
+ {
+   template <typename Pred = decltype ((hb_identity)),
+ 	    typename Proj = decltype ((hb_identity))>
+@@ -531,7 +531,7 @@ struct hb_reduce_t
+   Redu r;
+   InitT init_value;
+ };
+-struct
++struct hb_reduce_funcobj_t
+ {
+   template <typename Redu, typename InitT>
+   hb_reduce_t<Redu, InitT>
+@@ -599,7 +599,7 @@ struct hb_zip_iter_t :
+   A a;
+   B b;
+ };
+-struct
++struct hb_zip_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename A, typename B,
+ 	    hb_requires (hb_is_iterable (A) && hb_is_iterable (B))>
+@@ -684,7 +684,7 @@ struct hb_concat_iter_t :
+   A a;
+   B b;
+ };
+-struct
++struct hb_concat_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename A, typename B,
+ 	    hb_requires (hb_is_iterable (A) && hb_is_iterable (B))>
+@@ -712,7 +712,7 @@ struct hb_apply_t
+   private:
+   Appl a;
+ };
+-struct
++struct hb_apply_funcobj_t
+ {
+   template <typename Appl> hb_apply_t<Appl>
+   operator () (Appl&& a) const
+@@ -764,7 +764,7 @@ struct hb_range_iter_t :
+   T end_;
+   S step;
+ };
+-struct
++struct hb_range_funcobj_t
+ {
+   template <typename T = unsigned> hb_range_iter_t<T, unsigned>
+   operator () (T end = (unsigned) -1) const
+@@ -812,7 +812,7 @@ struct hb_iota_iter_t :
+   T v;
+   S step;
+ };
+-struct
++struct hb_iota_funcobj_t
+ {
+   template <typename T = unsigned, typename S = unsigned> hb_iota_iter_t<T, S>
+   operator () (T start = 0u, S step = 1u) const
+@@ -843,7 +843,7 @@ struct hb_repeat_iter_t :
+   private:
+   T v;
+ };
+-struct
++struct hb_repeat_funcobj_t
+ {
+   template <typename T> hb_repeat_iter_t<T>
+   operator () (T value) const
+@@ -853,7 +853,7 @@ HB_FUNCOBJ (hb_repeat);
+ 
+ /* hb_enumerate()/hb_take() */
+ 
+-struct
++struct hb_enumerate_funcobj_t
+ {
+   template <typename Iterable,
+ 	    typename Index = unsigned,
+@@ -863,7 +863,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_enumerate);
+ 
+-struct
++struct hb_take_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename Iterable,
+ 	    hb_requires (hb_is_iterable (Iterable))>
+@@ -882,7 +882,7 @@ struct
+ }
+ HB_FUNCOBJ (hb_take);
+ 
+-struct
++struct hb_chop_funcobj_t
+ { HB_PARTIALIZE(2);
+   template <typename Iter,
+ 	    hb_requires (hb_is_iterator (Iter))>
+@@ -913,7 +913,7 @@ struct hb_sink_t
+   private:
+   Sink s;
+ };
+-struct
++struct hb_sink_funcobj_t
+ {
+   template <typename Sink> hb_sink_t<Sink>
+   operator () (Sink&& s) const
+@@ -927,7 +927,7 @@ HB_FUNCOBJ (hb_sink);
+ 
+ /* hb-drain: hb_sink to void / blackhole / /dev/null. */
+ 
+-struct
++struct hb_drain_funcobj_t
+ {
+   template <typename Iter,
+ 	    hb_requires (hb_is_iterator (Iter))>
+@@ -962,7 +962,7 @@ struct hb_unzip_t
+   Sink1 s1;
+   Sink2 s2;
+ };
+-struct
++struct hb_unzip_funcobj_t
+ {
+   template <typename Sink1, typename Sink2> hb_unzip_t<Sink1, Sink2>
+   operator () (Sink1&& s1, Sink2&& s2) const
+@@ -977,7 +977,7 @@ HB_FUNCOBJ (hb_unzip);
+ 
+ /* hb-all, hb-any, hb-none. */
+ 
+-struct
++struct hb_all_funcobj_t
+ {
+   template <typename Iterable,
+ 	    typename Pred = decltype ((hb_identity)),
+@@ -994,7 +994,7 @@ struct
+   }
+ }
+ HB_FUNCOBJ (hb_all);
+-struct
++struct hb_any_funcobj_t
+ {
+   template <typename Iterable,
+ 	    typename Pred = decltype ((hb_identity)),
+@@ -1011,7 +1011,7 @@ struct
+   }
+ }
+ HB_FUNCOBJ (hb_any);
+-struct
++struct hb_none_funcobj_t
+ {
+   template <typename Iterable,
+ 	    typename Pred = decltype ((hb_identity)),
+diff --git a/src/3rdparty/harfbuzz-ng/src/hb-meta.hh b/src/3rdparty/harfbuzz-ng/src/hb-meta.hh
+index 52ff4a84..6cd25699 100644
+--- a/src/3rdparty/harfbuzz-ng/src/hb-meta.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-meta.hh
+@@ -125,7 +125,7 @@ using hb_is_cr_convertible = hb_bool_constant<
+ #define hb_is_cr_convertible(From,To) hb_is_cr_convertible<From, To>::value
+ 
+ 
+-struct
++struct hb_deref_funcobj_t
+ {
+   template <typename T> constexpr auto
+   operator () (T&& v) const HB_AUTO_RETURN (std::forward<T> (v))
+diff --git a/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh b/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh
+index 7b4754ac..c2f0a397 100644
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-layout-common.hh
+@@ -294,7 +294,7 @@ struct subset_offset_array_arg_t
+  * and discards the offset in the array if the subset operation results in an empty
+  * thing.
+  */
+-struct
++struct subset_offset_array_funcobj_t
+ {
+   template<typename OutputArray>
+   subset_offset_array_t<OutputArray>
+@@ -363,7 +363,7 @@ struct subset_record_array_arg_t
+  * Helper to subset a RecordList/record array. Subsets each Record in the array and
+  * discards the record if the subset operation returns false.
+  */
+-struct
++struct subset_record_array_funcobj_t
+ {
+   template<typename OutputArray>
+   subset_record_array_t<OutputArray>
+@@ -409,7 +409,7 @@ struct serialize_math_record_array_t
+ /*
+  * Helper to serialize an array of MATH records.
+  */
+-struct
++struct serialize_math_record_array_funcobj_t
+ {
+   template<typename OutputArray>
+   serialize_math_record_array_t<OutputArray>
+diff --git a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-thai.cc b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-thai.cc
+index 52566fe2..f47ab535 100644
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-thai.cc
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-thai.cc
+@@ -191,6 +191,9 @@ static const struct thai_above_state_machine_edge_t {
+ };
+ 
+ 
++#ifdef __FTLC__ /* ftlc leaks this <termios.h> macro from other files when linking */
++#undef B0
++#endif
+ static const enum thai_below_state_t
+ {
+   B0, /* No descender */
+diff --git a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh
+index 5072e4d3..a9c96217 100644
+--- a/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh
++++ b/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh
+@@ -886,7 +886,7 @@ struct machine_index_t :
+   Iter it;
+   bool is_null = false;
+ };
+-struct
++struct machine_index_funcobj_t
+ {
+   template <typename Iter,
+ 	    hb_requires (hb_is_iterable (Iter))>
+diff --git a/src/3rdparty/pcre2/src/config.h b/src/3rdparty/pcre2/src/config.h
+index 72518dca..6b4e86f3 100644
+--- a/src/3rdparty/pcre2/src/config.h
++++ b/src/3rdparty/pcre2/src/config.h
+@@ -53,3 +53,7 @@
+ #  define SUPPORT_JIT
+ #endif
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 silently skips calls through a function pointer read from a union
++#  undef SUPPORT_JIT
++#endif
++
+diff --git a/src/corelib/animation/qvariantanimation.cpp b/src/corelib/animation/qvariantanimation.cpp
+index a23cb818..6c61e78d 100644
+--- a/src/corelib/animation/qvariantanimation.cpp
++++ b/src/corelib/animation/qvariantanimation.cpp
+@@ -424,9 +424,12 @@ void QVariantAnimation::registerInterpolator(QVariantAnimation::Interpolator fun
+ }
+ 
+ 
+-template<typename T> static inline QVariantAnimation::Interpolator castToInterpolator(QVariant (*func)(const T &from, const T &to, qreal progress))
++// Converts through a typed wrapper: calling a function through a pointer of another type is undefined.
++template<typename T> static inline QVariantAnimation::Interpolator castToInterpolator(QVariant (*)(const T &from, const T &to, qreal progress))
+ {
+-     return reinterpret_cast<QVariantAnimation::Interpolator>(reinterpret_cast<void(*)()>(func));
++    return [](const void *from, const void *to, qreal progress) -> QVariant {
++        return _q_interpolateVariant<T>(*static_cast<const T *>(from), *static_cast<const T *>(to), progress);
++    };
+ }
+ 
+ QVariantAnimation::Interpolator QVariantAnimationPrivate::getInterpolator(int interpolationType)
+diff --git a/src/corelib/animation/qvariantanimation.h b/src/corelib/animation/qvariantanimation.h
+index 172ee0d6..ad633e7c 100644
+--- a/src/corelib/animation/qvariantanimation.h
++++ b/src/corelib/animation/qvariantanimation.h
+@@ -78,9 +78,22 @@ private:
+     Q_DECLARE_PRIVATE(QVariantAnimation)
+ };
+ 
++namespace QtPrivate {
++// Calls a registered interpolator with its own type: calling it through another function pointer type is undefined.
++template <typename T>
++struct AnimationInterpolator
++{
++    static inline QVariant (*func)(const T &from, const T &to, qreal progress) = nullptr;
++    static QVariant call(const void *from, const void *to, qreal progress)
++    { return func(*static_cast<const T *>(from), *static_cast<const T *>(to), progress); }
++};
++} // namespace QtPrivate
++
+ template <typename T>
+ void qRegisterAnimationInterpolator(QVariant (*func)(const T &from, const T &to, qreal progress)) {
+-    QVariantAnimation::registerInterpolator(reinterpret_cast<QVariantAnimation::Interpolator>(reinterpret_cast<void(*)()>(func)), qMetaTypeId<T>());
++    if (func)
++        QtPrivate::AnimationInterpolator<T>::func = func;
++    QVariantAnimation::registerInterpolator(func ? &QtPrivate::AnimationInterpolator<T>::call : nullptr, qMetaTypeId<T>());
+ }
+ 
+ QT_END_NAMESPACE
+diff --git a/src/corelib/animation/qvariantanimation_p.h b/src/corelib/animation/qvariantanimation_p.h
+index 5fdd9666..6727dc73 100644
+--- a/src/corelib/animation/qvariantanimation_p.h
++++ b/src/corelib/animation/qvariantanimation_p.h
+@@ -78,6 +78,18 @@ public:
+ };
+ 
+ //this should make the interpolation faster
++#ifdef __FTLC__ // ftlc 0.4.22 calls the two enable_if overloads ambiguous when linking
++template<typename T>
++T _q_interpolate(const T &f, const T &t, qreal progress)
++{
++    if constexpr (std::is_unsigned_v<T>)
++        return T(f + t * progress - f * progress);
++    else if constexpr (requires(const T &v) { requires std::is_same_v<decltype(v.x()), float>; })
++        return T(f + (t - f) * float(progress)); // QVector2D and others: QtWidgets' QVariant * double would compete
++    else
++        return T(f + (t - f) * progress);
++}
++#else
+ template<typename T>
+ typename std::enable_if<std::is_unsigned<T>::value, T>::type
+ _q_interpolate(const T &f, const T &t, qreal progress)
+@@ -92,6 +104,7 @@ _q_interpolate(const T &f, const T &t, qreal progress)
+ {
+     return T(f + (t - f) * progress);
+ }
++#endif
+ 
+ template<typename T > inline QVariant _q_interpolateVariant(const T &from, const T &to, qreal progress)
+ {
+diff --git a/src/corelib/compat/removed_api.cpp b/src/corelib/compat/removed_api.cpp
+index 47b8a137..87e68b92 100644
+--- a/src/corelib/compat/removed_api.cpp
++++ b/src/corelib/compat/removed_api.cpp
+@@ -2,6 +2,8 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifndef __FTLC__ // redeclares classes differently, which clashes when ftlc links all files as one program
++
+ #define QT_CORE_BUILD_REMOVED_API
+ 
+ #include "qglobal.h"
+@@ -1608,3 +1610,5 @@ bool QTimeZone::isTimeZoneIdAvailable(const QByteArray &ianaId)
+ // order sections alphabetically to reduce chances of merge conflicts
+ 
+ #endif // QT_CORE_REMOVED_SINCE(6, 12)
++
++#endif // __FTLC__
+diff --git a/src/corelib/global/q20algorithm.h b/src/corelib/global/q20algorithm.h
+index cd45673a..cb60cc0f 100644
+--- a/src/corelib/global/q20algorithm.h
++++ b/src/corelib/global/q20algorithm.h
+@@ -140,7 +140,7 @@ transform(InputIterator first, InputIterator last, OutputIterator dest, UnaryFun
+ 
+ namespace q20::ranges {
+ // like std::ranges::{any,all,none}_of, just unconstrained, so no range-overload
+-#ifdef __cpp_lib_ranges
++#if defined(__cpp_lib_ranges) && !defined(__FTLC__) // ftlc 0.4.22 loses these using-declarations
+ using std::ranges::any_of;
+ using std::ranges::all_of;
+ using std::ranges::none_of;
+diff --git a/src/corelib/global/q20chrono.h b/src/corelib/global/q20chrono.h
+index 6e9ffb30..153c6915 100644
+--- a/src/corelib/global/q20chrono.h
++++ b/src/corelib/global/q20chrono.h
+@@ -30,7 +30,7 @@ QT_BEGIN_NAMESPACE
+ namespace q20 {
+ namespace chrono {
+ 
+-#if defined(__GLIBCXX__)
++#if defined(__GLIBCXX__) || defined(__FTLC__)
+ // https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=libstdc%2B%2B-v3/include/bits/chrono.h
+ using IntRep = int64_t;
+ #else
+diff --git a/src/corelib/global/q23type_traits.h b/src/corelib/global/q23type_traits.h
+index 538eb701..f4726ae0 100644
+--- a/src/corelib/global/q23type_traits.h
++++ b/src/corelib/global/q23type_traits.h
+@@ -26,7 +26,7 @@ QT_BEGIN_NAMESPACE
+ 
+ namespace q23 {
+ // like std::is_scoped_enum
+-#ifdef __cpp_lib_is_scoped_enum
++#if defined(__cpp_lib_is_scoped_enum) && !defined(__FTLC__) // ftlc 0.4.22 cannot use it as a base class
+ using std::is_scoped_enum;
+ using std::is_scoped_enum_v;
+ #else
+diff --git a/src/corelib/global/qcompare.h b/src/corelib/global/qcompare.h
+index 28b9d959..16cc8d86 100644
+--- a/src/corelib/global/qcompare.h
++++ b/src/corelib/global/qcompare.h
+@@ -50,6 +50,8 @@ enum class Uncomparable : CompareUnderlyingType
+     Unordered =
+         #if   defined(Q_STL_LIBCPP)
+                 -127
++        #elif defined(__FTLC__) // the value for ftlc-shim, which presents itself as GCC 15
++                   2
+         #elif defined(Q_STL_LIBSTDCPP) && QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+         // GCC 10 to 15 ABI
+                    2
+diff --git a/src/corelib/global/qcomparehelpers.h b/src/corelib/global/qcomparehelpers.h
+index 25f38482..84eb156c 100644
+--- a/src/corelib/global/qcomparehelpers.h
++++ b/src/corelib/global/qcomparehelpers.h
+@@ -1142,12 +1142,17 @@ private:
+     MAKE_RELOP(auto, <=>, compare_three_way)
+ #endif
+ #undef MAKE_RELOP
++#ifndef __FTLC__ // ftlc 0.4.22: 'using namespace Qt::Literals' makes these hide the global overloads
+     friend constexpr void qt_ptr_swap(totally_ordered_wrapper &lhs, totally_ordered_wrapper &rhs) noexcept
+     { qt_ptr_swap(lhs.ptr, rhs.ptr); }
+     friend constexpr void swap(totally_ordered_wrapper &lhs, totally_ordered_wrapper &rhs) noexcept
+     { qt_ptr_swap(lhs, rhs); }
+     friend size_t qHash(totally_ordered_wrapper key, size_t seed = 0) noexcept
+     { return qHash(key.ptr, seed); }
++#else
++    friend constexpr void swap(totally_ordered_wrapper &lhs, totally_ordered_wrapper &rhs) noexcept
++    { ::qt_ptr_swap(lhs.ptr, rhs.ptr); }
++#endif
+ };
+ 
+ template <typename T, typename U, if_compatible_pointers<T, U> = true>
+@@ -1187,6 +1192,15 @@ compareThreeWay(std::nullptr_t lhs, Qt::totally_ordered_wrapper<T*> rhs) noexcep
+ 
+ } //Qt
+ 
++#ifdef __FTLC__ // global replacements for the two friends left out above
++template <typename P>
++constexpr void qt_ptr_swap(Qt::totally_ordered_wrapper<P> &lhs, Qt::totally_ordered_wrapper<P> &rhs) noexcept
++{ P l = lhs.get(); lhs.reset(rhs.get()); rhs.reset(l); }
++template <typename P>
++size_t qHash(Qt::totally_ordered_wrapper<P> key, size_t seed = 0) noexcept
++{ return qHash(key.get(), seed); }
++#endif
++
+ template <typename P>
+ class QTypeInfo<Qt::totally_ordered_wrapper<P>> : public QTypeInfo<P> {};
+ 
+diff --git a/src/corelib/global/qendian.h b/src/corelib/global/qendian.h
+index 8e0429ad..e84be457 100644
+--- a/src/corelib/global/qendian.h
++++ b/src/corelib/global/qendian.h
+@@ -186,11 +186,11 @@ template <typename T> inline void qToLittleEndian(T src, void *dest)
+ template <typename T> inline void qToBigEndian(const void *source, qsizetype count, void *dest)
+ { if (source != dest) memcpy(dest, source, count * sizeof(T)); }
+ template <typename T> inline void qToLittleEndian(const void *source, qsizetype count, void *dest)
+-{ qbswap<sizeof(T)>(source, count, dest); }
++{ qbswap<int(sizeof(T))>(source, count, dest); }
+ template <typename T> inline void qFromBigEndian(const void *source, qsizetype count, void *dest)
+ { if (source != dest) memcpy(dest, source, count * sizeof(T)); }
+ template <typename T> inline void qFromLittleEndian(const void *source, qsizetype count, void *dest)
+-{ qbswap<sizeof(T)>(source, count, dest); }
++{ qbswap<int(sizeof(T))>(source, count, dest); }
+ #else // Q_LITTLE_ENDIAN
+ 
+ template <typename T> inline constexpr T qToBigEndian(T source)
+@@ -207,11 +207,11 @@ template <typename T> inline void qToLittleEndian(T src, void *dest)
+ { qToUnaligned<T>(src, dest); }
+ 
+ template <typename T> inline void qToBigEndian(const void *source, qsizetype count, void *dest)
+-{ qbswap<sizeof(T)>(source, count, dest); }
++{ qbswap<int(sizeof(T))>(source, count, dest); }
+ template <typename T> inline void qToLittleEndian(const void *source, qsizetype count, void *dest)
+ { if (source != dest) memcpy(dest, source, count * sizeof(T)); }
+ template <typename T> inline void qFromBigEndian(const void *source, qsizetype count, void *dest)
+-{ qbswap<sizeof(T)>(source, count, dest); }
++{ qbswap<int(sizeof(T))>(source, count, dest); }
+ template <typename T> inline void qFromLittleEndian(const void *source, qsizetype count, void *dest)
+ { if (source != dest) memcpy(dest, source, count * sizeof(T)); }
+ #endif // Q_BYTE_ORDER == Q_BIG_ENDIAN
+diff --git a/src/corelib/global/qflags.h b/src/corelib/global/qflags.h
+index 88580ed4..773cb206 100644
+--- a/src/corelib/global/qflags.h
++++ b/src/corelib/global/qflags.h
+@@ -63,7 +63,11 @@ class QFlagsStorage
+     static constexpr size_t IntegerSize = (std::max)(sizeof(Enum), sizeof(int));
+     using Integers = QIntegerForSize<IntegerSize>;
+ 
++#ifndef __FTLC__ // ftlc 0.4.23 rejects QFlags' use of Int in some contexts
+ protected:
++#else
++public:
++#endif
+     typedef typename std::conditional<
+             std::is_unsigned<typename std::underlying_type<Enum>::type>::value,
+             typename Integers::Unsigned,
+diff --git a/src/corelib/global/qfloat16.cpp b/src/corelib/global/qfloat16.cpp
+index 0abe2805..c87a4341 100644
+--- a/src/corelib/global/qfloat16.cpp
++++ b/src/corelib/global/qfloat16.cpp
+@@ -212,8 +212,18 @@ static QT_FUNCTION_TARGET(ARCH_SKYLAKE_AVX512)
+ void qFloatToFloat16_tail_avx256(quint16 *out, const float *in, qsizetype len) noexcept
+ {
+     __mmask16 mask = _bzhi_u32(-1, len);
++#ifdef __FTLC__ // no _mm256_maskz_loadu_ps in ftlc 0.4.22
++    alignas(32) float tmp[8] = {};
++    memcpy(tmp, in, size_t(len) * sizeof(float));
++    __m256 f32 = _mm256_load_ps(tmp);
++#else
+     __m256 f32 = _mm256_maskz_loadu_ps(mask, in );
++#endif
++#ifdef __FTLC__ // no _mm256_maskz_cvtps_ph; the masked store below ignores the other lanes
++    __m128i f16 = _mm256_cvtps_ph(f32, _MM_FROUND_TO_NEAREST_INT);
++#else
+     __m128i f16 = _mm256_maskz_cvtps_ph(mask, f32, _MM_FROUND_TO_NEAREST_INT);
++#endif
+     _mm_mask_storeu_epi16(out, mask, f16);
+ };
+ 
+@@ -223,7 +233,13 @@ void qFloatFromFloat16_tail_avx256(float *out, const quint16 *in, qsizetype len)
+     __mmask16 mask = _bzhi_u32(-1, len);
+     __m128i f16 = _mm_maskz_loadu_epi16(mask, in);
+     __m256 f32 = _mm256_cvtph_ps(f16);
++#ifdef __FTLC__ // no _mm256_mask_storeu_ps in ftlc 0.4.22
++    alignas(32) float tmp[8];
++    _mm256_store_ps(tmp, f32);
++    memcpy(out, tmp, size_t(len) * sizeof(float));
++#else
+     _mm256_mask_storeu_ps(out, mask, f32);
++#endif
+ };
+ #endif
+ 
+diff --git a/src/corelib/global/qfloat16.h b/src/corelib/global/qfloat16.h
+index 7f569499..715fc390 100644
+--- a/src/corelib/global/qfloat16.h
++++ b/src/corelib/global/qfloat16.h
+@@ -268,6 +268,28 @@ QT_WARNING_DISABLE_FLOAT_COMPARE
+ #endif
+ #undef QF16_MAKE_ORDER_OP_FP
+ 
++#ifdef __FTLC__ // ftlc 0.4.22: a template friend hides same-named non-template friends
++#define QF16_FTLC_INT(T) \
++    friend QF16_CONSTEXPR bool comparesEqual(const qfloat16 &lhs, T rhs) noexcept \
++    { return static_cast<NearestFloat>(lhs) == static_cast<NearestFloat>(rhs); } \
++    friend QF16_CONSTEXPR Qt::partial_ordering compareThreeWay(const qfloat16 &lhs, T rhs) noexcept \
++    { return Qt::compareThreeWay(static_cast<NearestFloat>(lhs), static_cast<NearestFloat>(rhs)); }
++    QF16_FTLC_INT(qint8)
++    QF16_FTLC_INT(quint8)
++    QF16_FTLC_INT(qint16)
++    QF16_FTLC_INT(quint16)
++    QF16_FTLC_INT(qint32)
++    QF16_FTLC_INT(quint32)
++    QF16_FTLC_INT(long)
++    QF16_FTLC_INT(unsigned long)
++    QF16_FTLC_INT(qint64)
++    QF16_FTLC_INT(quint64)
++#ifdef QT_SUPPORTS_INT128
++    QF16_FTLC_INT(qint128)
++    QF16_FTLC_INT(quint128)
++#endif
++#undef QF16_FTLC_INT
++#else
+     template <typename T, if_type_is_integral<T> = true>
+     friend QF16_CONSTEXPR bool comparesEqual(const qfloat16 &lhs, T rhs) noexcept
+     { return static_cast<NearestFloat>(lhs) == static_cast<NearestFloat>(rhs); }
+@@ -275,6 +297,7 @@ QT_WARNING_DISABLE_FLOAT_COMPARE
+     friend QF16_CONSTEXPR Qt::partial_ordering compareThreeWay(const qfloat16 &lhs, T rhs) noexcept
+     { return Qt::compareThreeWay(static_cast<NearestFloat>(lhs), static_cast<NearestFloat>(rhs)); }
+ 
++#endif
+     QF16_PARTIALLY_ORDERED(qfloat16, qint8)
+     QF16_PARTIALLY_ORDERED(qfloat16, quint8)
+     QF16_PARTIALLY_ORDERED(qfloat16, qint16)
+diff --git a/src/corelib/global/qnativeinterface_p.h b/src/corelib/global/qnativeinterface_p.h
+index bcd89943..6c6272b4 100644
+--- a/src/corelib/global/qnativeinterface_p.h
++++ b/src/corelib/global/qnativeinterface_p.h
+@@ -24,8 +24,13 @@ QT_BEGIN_NAMESPACE
+ QT_DECLARE_EXPORTED_QT_LOGGING_CATEGORY(lcNativeInterface, Q_CORE_EXPORT)
+ 
+ // Provides a definition for the interface destructor
++#ifdef __FTLC__ // ftlc 0.4.23 reads '::N::A::~A()' as an expression
++#define QT_DEFINE_NATIVE_INTERFACE_2(Namespace, InterfaceClass) \
++    Namespace::InterfaceClass::~InterfaceClass() = default
++#else
+ #define QT_DEFINE_NATIVE_INTERFACE_2(Namespace, InterfaceClass)                                    \
+     QT_PREPEND_NAMESPACE(Namespace)::InterfaceClass::~InterfaceClass() = default
++#endif
+ 
+ #define QT_DEFINE_NATIVE_INTERFACE(...)                                                            \
+     QT_OVERLOADED_MACRO(QT_DEFINE_NATIVE_INTERFACE, QNativeInterface, __VA_ARGS__)
+diff --git a/src/corelib/global/qnumeric_p.h b/src/corelib/global/qnumeric_p.h
+index 7d55777e..1e5d1695 100644
+--- a/src/corelib/global/qnumeric_p.h
++++ b/src/corelib/global/qnumeric_p.h
+@@ -329,7 +329,7 @@ convertDoubleTo(double v, T *value, bool allow_precision_upgrade = true)
+     // so it's not a loss.
+     // See https://github.com/llvm/llvm-project/issues/83661.
+     if constexpr (std::is_same_v<T, float>) {
+-#  ifdef __AVX__
++#  if defined(__AVX__) && !defined(__FTLC__) // ftlc 0.4.22 cannot assemble vldmxcsr
+         asm ("vldmxcsr  %[csr]\n\t"
+              "vcvtsd2ss %[in], %[in], %[out]\n\t"
+              "vstmxcsr  %[csr]"
+diff --git a/src/corelib/global/qttypetraits.h b/src/corelib/global/qttypetraits.h
+index 3b5853e1..5a296d86 100644
+--- a/src/corelib/global/qttypetraits.h
++++ b/src/corelib/global/qttypetraits.h
+@@ -91,6 +91,20 @@ constexpr bool is_standard_or_extended_integer_type_v = is_standard_or_extended_
+ 
+ namespace QTypeTraits {
+ 
++#ifdef __FTLC__ // ftlc 0.4.23 ignores the enable_if default argument used below
++namespace detail {
++template <typename T, typename U, bool = std::is_arithmetic_v<T> && std::is_arithmetic_v<U> &&
++                                         std::is_floating_point_v<T> == std::is_floating_point_v<U> &&
++                                         std::is_signed_v<T> == std::is_signed_v<U> &&
++                                         !std::is_same_v<T, bool> && !std::is_same_v<U, bool> &&
++                                         !std::is_same_v<T, char> && !std::is_same_v<U, char>>
++struct Promoted {};
++template <typename T, typename U> struct Promoted<T, U, true> { using type = decltype(T() + U()); };
++}
++
++template <typename T, typename U>
++using Promoted = typename detail::Promoted<T, U>::type;
++#else
+ namespace detail {
+ template<typename T, typename U,
+          typename = std::enable_if_t<std::is_arithmetic_v<T> && std::is_arithmetic_v<U> &&
+@@ -106,6 +120,7 @@ struct Promoted
+ 
+ template <typename T, typename U>
+ using Promoted = typename detail::Promoted<T, U>::type;
++#endif
+ 
+ /*
+     The templates below aim to find out whether one can safely instantiate an operator==() or
+@@ -183,9 +198,19 @@ struct expand_operator_equal_tuple<std::variant<T...>> : expand_operator_equal_r
+ // the same for operator<(), see above for explanations
+ template <typename, typename = void>
+ struct has_operator_less_than : std::false_type{};
++#ifdef __FTLC__ // ftlc 0.4.23: a '<' in this kind of specialization breaks linking files with different macros
++namespace detail {
++template<typename T> auto test_less_than(int) -> decltype(bool(std::declval<const T&>() < std::declval<const T&>()), std::true_type{});
++template<typename T> std::false_type test_less_than(...);
++}
++template<typename T>
++struct has_operator_less_than<T, std::enable_if_t<decltype(detail::test_less_than<T>(0))::value>>
++        : std::true_type {};
++#else
+ template <typename T>
+ struct has_operator_less_than<T, std::void_t<decltype(bool(std::declval<const T&>() < std::declval<const T&>()))>>
+         : std::true_type{};
++#endif
+ 
+ template<typename T, bool = is_container<T>::value>
+ struct expand_operator_less_than_container;
+diff --git a/src/corelib/io/qfile.h b/src/corelib/io/qfile.h
+index 928d0ead..ebbc8a44 100644
+--- a/src/corelib/io/qfile.h
++++ b/src/corelib/io/qfile.h
+@@ -80,8 +80,13 @@ public:
+ #ifdef Q_QDOC
+     QFILE_MAYBE_EXPLICIT QFile(const std::filesystem::path &name);
+ #elif QT_CONFIG(cxx17_filesystem)
++#ifdef __FTLC__ // ftlc 0.4.22: templated constructors here break uses of the class name
++    QFILE_MAYBE_EXPLICIT QFile(const std::filesystem::path &name) :
++#else
+     template<typename T, QtPrivate::ForceFilesystemPath<T> = 0>
+-    QFILE_MAYBE_EXPLICIT QFile(const T &name) : QFile(QtPrivate::fromFilesystemPath(name))
++    QFILE_MAYBE_EXPLICIT QFile(const T &name) :
++#endif
++        QFile(QtPrivate::fromFilesystemPath(name))
+     {
+     }
+ #endif // QT_CONFIG(cxx17_filesystem)
+@@ -93,8 +98,13 @@ public:
+ #ifdef Q_QDOC
+     QFile(const std::filesystem::path &path, QObject *parent);
+ #elif QT_CONFIG(cxx17_filesystem)
++#ifdef __FTLC__ // ftlc 0.4.22: templated constructors here break uses of the class name
++    QFile(const std::filesystem::path &path, QObject *parent) :
++#else
+     template<typename T, QtPrivate::ForceFilesystemPath<T> = 0>
+-    QFile(const T &path, QObject *parent) : QFile(QtPrivate::fromFilesystemPath(path), parent)
++    QFile(const T &path, QObject *parent) :
++#endif
++        QFile(QtPrivate::fromFilesystemPath(path), parent)
+     {
+     }
+ #endif // QT_CONFIG(cxx17_filesystem)
+diff --git a/src/corelib/io/qfilesystemwatcher_inotify.cpp b/src/corelib/io/qfilesystemwatcher_inotify.cpp
+index 4971b41c..7ff492c7 100644
+--- a/src/corelib/io/qfilesystemwatcher_inotify.cpp
++++ b/src/corelib/io/qfilesystemwatcher_inotify.cpp
+@@ -218,7 +218,7 @@ QInotifyFileSystemWatcherEngine::QInotifyFileSystemWatcherEngine(int fd, QObject
+       notifier(fd, QSocketNotifier::Read, this)
+ {
+     fcntl(inotifyFd, F_SETFD, FD_CLOEXEC);
+-    QObject::connect(&notifier, &QSocketNotifier::activated,
++    QObject::connect(&notifier, QSOCKETNOTIFIER_ACTIVATED,
+                      this, &QInotifyFileSystemWatcherEngine::readFromInotify);
+ }
+ 
+diff --git a/src/corelib/io/qioring_linux.cpp b/src/corelib/io/qioring_linux.cpp
+index ad758007..f8ca5a5a 100644
+--- a/src/corelib/io/qioring_linux.cpp
++++ b/src/corelib/io/qioring_linux.cpp
+@@ -131,7 +131,7 @@ bool QIORing::initializeIORing()
+     io_uring_register(io_uringFd, IORING_REGISTER_EVENTFD, &eventDescriptor, 1);
+ 
+     notifier.emplace(eventDescriptor, QSocketNotifier::Read);
+-    QObject::connect(std::addressof(*notifier), &QSocketNotifier::activated,
++    QObject::connect(std::addressof(*notifier), QSOCKETNOTIFIER_ACTIVATED,
+                      std::addressof(*notifier), [this]() { completionReady(); });
+     return true;
+ }
+diff --git a/src/corelib/io/qlockfile.cpp b/src/corelib/io/qlockfile.cpp
+index 0cfb2553..0bdda728 100644
+--- a/src/corelib/io/qlockfile.cpp
++++ b/src/corelib/io/qlockfile.cpp
+@@ -565,7 +565,7 @@ bool QLockFilePrivate::isApparentlyStale(const LockFileInfo &current) const
+         std::ignore = QFileSystemEngine::fillMetaData(fd.get(), md);
+         const QDateTime lastMod = md.fileTime(QFile::FileModificationTime);
+         const milliseconds age{lastMod.msecsTo(QDateTime::currentDateTimeUtc())};
+-        if (abs(age) > staleLockTime)
++        if (std::chrono::abs(age) > staleLockTime)
+             return true;
+     }
+ 
+diff --git a/src/corelib/io/qloggingcategory.h b/src/corelib/io/qloggingcategory.h
+index 16e271e7..10d4f072 100644
+--- a/src/corelib/io/qloggingcategory.h
++++ b/src/corelib/io/qloggingcategory.h
+@@ -106,10 +106,15 @@ template <> const bool QLoggingCategoryMacroHolder<QtWarningMsg>::IsOutputEnable
+ #endif
+ } // unnamed namespace
+ 
++#ifdef __FTLC__ // ftlc links all files as one program: Qt and applications must declare categories alike
++#define QT_DECLARE_EXPORTED_QT_LOGGING_CATEGORY(name, export_macro) \
++    export_macro const QLoggingCategory &name();
++#else
+ #define QT_DECLARE_EXPORTED_QT_LOGGING_CATEGORY(name, export_macro) \
+     inline namespace QtPrivateLogging { export_macro const QLoggingCategory &name(); }
++#endif
+ 
+-#ifdef QT_BUILDING_QT
++#if defined(QT_BUILDING_QT) && !defined(__FTLC__)
+ #define Q_DECLARE_LOGGING_CATEGORY(name) \
+     inline namespace QtPrivateLogging { const QLoggingCategory &name(); }
+ 
+diff --git a/src/corelib/io/qloggingregistry_p.h b/src/corelib/io/qloggingregistry_p.h
+index 2d1301d6..58c27a2a 100644
+--- a/src/corelib/io/qloggingregistry_p.h
++++ b/src/corelib/io/qloggingregistry_p.h
+@@ -39,6 +39,10 @@ QT_BEGIN_NAMESPACE
+         return category;                                                            \
+     }
+ 
++#ifdef __FTLC__ // see qloggingcategory.h
++#define Q_LOGGING_CATEGORY_WITH_ENV_OVERRIDE(name, env, categoryName) \
++    Q_LOGGING_CATEGORY_WITH_ENV_OVERRIDE_IMPL(name, env, categoryName)
++#else
+ #define Q_LOGGING_CATEGORY_WITH_ENV_OVERRIDE(name, env, categoryName) \
+     inline namespace QtPrivateLogging { \
+     Q_LOGGING_CATEGORY_WITH_ENV_OVERRIDE_IMPL(name, env, categoryName) \
+@@ -46,6 +50,7 @@ QT_BEGIN_NAMESPACE
+     Q_WEAK_OVERLOAD \
+     Q_DECL_DEPRECATED_X("Logging categories should either be static or declared in a header") \
+     const QLoggingCategory &name() { return QtPrivateLogging::name(); }
++#endif
+ 
+ #define Q_STATIC_LOGGING_CATEGORY_WITH_ENV_OVERRIDE(name, env, categoryName) \
+     static Q_LOGGING_CATEGORY_WITH_ENV_OVERRIDE_IMPL(name, env, categoryName)
+diff --git a/src/corelib/io/qprocess_unix.cpp b/src/corelib/io/qprocess_unix.cpp
+index 58d582b2..388d8799 100644
+--- a/src/corelib/io/qprocess_unix.cpp
++++ b/src/corelib/io/qprocess_unix.cpp
+@@ -371,12 +371,13 @@ struct QChildProcess
+     int startChild(pid_t *pid)
+     {
+         int ffdflags = FFD_CLOEXEC | (isUsingVfork ? 0 : FFD_USE_FORK);
+-        return ::vforkfd(ffdflags, pid, &QChildProcess::startProcess, this);
++        return ::vforkfd(ffdflags, pid, &QChildProcess::startProcessCallback, this);
+     }
+ 
+ private:
+     Q_NORETURN void startProcess() const noexcept;
+-    static int startProcess(void *self) noexcept
++    // not an overload of startProcess(): ftlc 0.4.22 silently skips calls through its address
++    static int startProcessCallback(void *self) noexcept
+     {
+         static_cast<QChildProcess *>(self)->startProcess();
+         Q_UNREACHABLE_RETURN(-1);
+@@ -538,14 +539,14 @@ bool QProcessPrivate::openChannel(Channel &channel)
+             if (&channel == &stdinChannel) {
+                 channel.notifier = new QSocketNotifier(QSocketNotifier::Write, q);
+                 channel.notifier->setSocket(channel.pipe[1]);
+-                QObjectPrivate::connect(channel.notifier, &QSocketNotifier::activated, this,
++                QObjectPrivate::connect(channel.notifier, QSOCKETNOTIFIER_ACTIVATED, this,
+                                         &QProcessPrivate::_q_canWrite);
+             } else {
+                 channel.notifier = new QSocketNotifier(QSocketNotifier::Read, q);
+                 channel.notifier->setSocket(channel.pipe[0]);
+                 auto receiver = &channel == &stdoutChannel ? &QProcessPrivate::_q_canReadStandardOutput
+                                                            : &QProcessPrivate::_q_canReadStandardError;
+-                QObjectPrivate::connect(channel.notifier, &QSocketNotifier::activated, this,
++                QObjectPrivate::connect(channel.notifier, QSOCKETNOTIFIER_ACTIVATED, this,
+                                         receiver);
+             }
+         }
+@@ -763,7 +764,7 @@ void QProcessPrivate::startProcess()
+         // notifier to watch the fork_fd for expected death.
+         stateNotifier = new QSocketNotifier(childStartedPipe[0],
+                                             QSocketNotifier::Read, q);
+-        QObjectPrivate::connect(stateNotifier, &QSocketNotifier::activated, this,
++        QObjectPrivate::connect(stateNotifier, QSOCKETNOTIFIER_ACTIVATED, this,
+                                 &QProcessPrivate::_q_startupNotification);
+     }
+ 
+@@ -1016,7 +1017,7 @@ bool QProcessPrivate::processStarted(QString *errorMessage)
+ 
+     if (ret <= 0) {  // process successfully started
+         if (stateNotifier) {
+-            QObjectPrivate::connect(stateNotifier, &QSocketNotifier::activated, this,
++            QObjectPrivate::connect(stateNotifier, QSOCKETNOTIFIER_ACTIVATED, this,
+                                     &QProcessPrivate::_q_processDied);
+             stateNotifier->setSocket(forkfd);
+             stateNotifier->setEnabled(true);
+diff --git a/src/corelib/io/qrandomaccessasyncfile_threadpool.cpp b/src/corelib/io/qrandomaccessasyncfile_threadpool.cpp
+index 774fbadc..aedcd752 100644
+--- a/src/corelib/io/qrandomaccessasyncfile_threadpool.cpp
++++ b/src/corelib/io/qrandomaccessasyncfile_threadpool.cpp
+@@ -220,7 +220,7 @@ QIOVectoredReadOperation *
+ QRandomAccessAsyncFileThreadPoolBackend::readInto(qint64 offset, QSpan<std::byte> buffer)
+ {
+     auto *dataStorage =
+-            new QtPrivate::QIOOperationDataStorage(QSpan<const QSpan<std::byte>>{buffer});
++            new QtPrivate::QIOOperationDataStorage(QSpan<const QSpan<std::byte>>(&buffer, 1));
+ 
+     auto *priv = new QIOOperationPrivate(dataStorage);
+     priv->offset = offset;
+@@ -236,7 +236,7 @@ QIOVectoredWriteOperation *
+ QRandomAccessAsyncFileThreadPoolBackend::writeFrom(qint64 offset, QSpan<const std::byte> buffer)
+ {
+     auto *dataStorage =
+-            new QtPrivate::QIOOperationDataStorage(QSpan<const QSpan<const std::byte>>{buffer});
++            new QtPrivate::QIOOperationDataStorage(QSpan<const QSpan<const std::byte>>(&buffer, 1));
+ 
+     auto *priv = new QIOOperationPrivate(dataStorage);
+     priv->offset = offset;
+diff --git a/src/corelib/io/qsavefile.h b/src/corelib/io/qsavefile.h
+index d4a39b83..8e62b64c 100644
+--- a/src/corelib/io/qsavefile.h
++++ b/src/corelib/io/qsavefile.h
+@@ -51,7 +51,10 @@ public:
+     bool directWriteFallback() const;
+ 
+ #if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
+-    Q_WEAK_OVERLOAD QSaveFile(const std::filesystem::path &path, QObject *parent = nullptr)
++#ifndef __FTLC__ // ftlc 0.4.22: a templated constructor here breaks uses of the class name
++    Q_WEAK_OVERLOAD
++#endif
++    QSaveFile(const std::filesystem::path &path, QObject *parent = nullptr)
+         : QSaveFile(QtPrivate::fromFilesystemPath(path), parent)
+     {
+     }
+diff --git a/src/corelib/io/qtemporaryfile.h b/src/corelib/io/qtemporaryfile.h
+index 330d97b5..e8712c71 100644
+--- a/src/corelib/io/qtemporaryfile.h
++++ b/src/corelib/io/qtemporaryfile.h
+@@ -35,7 +35,9 @@ public:
+     QTemporaryFile(const QString &templateName, QObject *parent);
+ 
+ #  if QT_CONFIG(cxx17_filesystem) || defined(Q_QDOC)
++#ifndef __FTLC__ // ftlc 0.4.22: a templated constructor here breaks uses of the class name
+     Q_WEAK_OVERLOAD
++#endif
+     explicit QTemporaryFile(const std::filesystem::path &templateName, QObject *parent = nullptr)
+         : QTemporaryFile(QtPrivate::fromFilesystemPath(templateName), parent)
+     {
+diff --git a/src/corelib/io/qurlquery.h b/src/corelib/io/qurlquery.h
+index 6da00f20..94c5e7ad 100644
+--- a/src/corelib/io/qurlquery.h
++++ b/src/corelib/io/qurlquery.h
+@@ -34,7 +34,11 @@ public:
+ 
+     QUrlQuery(const QUrlQuery &other);
+     QT_CORE_INLINE_SINCE(6, 12)
++#ifdef __FTLC__ // ftlc 0.4.22: a move constructor defined outside the class breaks the copy constructor when linking
++    QUrlQuery(QUrlQuery &&other) noexcept = default;
++#else
+     QUrlQuery(QUrlQuery &&other) noexcept;
++#endif
+     QUrlQuery &operator=(const QUrlQuery &other);
+     QT_MOVE_ASSIGNMENT_OPERATOR_IMPL_VIA_PURE_SWAP(QUrlQuery)
+     ~QUrlQuery();
+@@ -88,8 +92,10 @@ public:
+ Q_DECLARE_SHARED(QUrlQuery)
+ 
+ #if QT_CORE_INLINE_IMPL_SINCE(6, 12)
++#ifndef __FTLC__
+ QUrlQuery::QUrlQuery(QUrlQuery &&other) noexcept = default;
+ #endif
++#endif
+ 
+ QT_END_NAMESPACE
+ 
+diff --git a/src/corelib/itemmodels/qabstractitemmodel_p.h b/src/corelib/itemmodels/qabstractitemmodel_p.h
+index 2c73c490..6e0085e5 100644
+--- a/src/corelib/itemmodels/qabstractitemmodel_p.h
++++ b/src/corelib/itemmodels/qabstractitemmodel_p.h
+@@ -51,12 +51,21 @@ struct QModelIndexWrapper // ### Qt 7: Remove again, use QModelIndex directly.
+     friend bool operator!=(const QModelIndexWrapper &l, const QModelIndex &r) { return !(operator==(l.index,r)); }
+     friend bool operator==(const QModelIndex &l, const QModelIndexWrapper &r) { return l == r.index; }
+     friend bool operator!=(const QModelIndex &l, const QModelIndexWrapper &r) { return !(operator==(l,r.index)); }
++#ifndef __FTLC__ // ftlc 0.4.22: this friend would hide the global qHash()s from QtPrivate
+     friend inline size_t qHash(const QtPrivate::QModelIndexWrapper &index, size_t seed = 0) noexcept
+     {
+         return qHashMulti(seed, index.index.row(), index.index.column(), index.index.internalId());
+     }
++#endif
+ };
+ }
++#ifdef __FTLC__
++template <> struct std::hash<QtPrivate::QModelIndexWrapper>
++{
++    size_t operator()(const QtPrivate::QModelIndexWrapper &w, size_t seed = 0) const noexcept
++    { return qHashMulti(seed, w.index.row(), w.index.column(), w.index.internalId()); }
++};
++#endif
+ 
+ class Q_CORE_EXPORT QAbstractItemModelPrivate : public QObjectPrivate
+ {
+diff --git a/src/corelib/itemmodels/qrangemodel_impl.h b/src/corelib/itemmodels/qrangemodel_impl.h
+index 6ac47213..0b21d9f2 100644
+--- a/src/corelib/itemmodels/qrangemodel_impl.h
++++ b/src/corelib/itemmodels/qrangemodel_impl.h
+@@ -391,7 +391,7 @@ namespace QRangeModelDetails
+     template <typename C>
+     using is_range = range_traits<C>;
+     template <typename C>
+-    [[maybe_unused]] static constexpr bool is_range_v = is_range<C>();
++    [[maybe_unused]] static constexpr bool is_range_v = bool(range_traits<C>::value);
+ 
+     // Detect an ItemAccess specialization with static read/writeRole members
+     template <typename T> struct QRangeModelItemAccess;
+diff --git a/src/corelib/itemmodels/qstringlistmodel.cpp b/src/corelib/itemmodels/qstringlistmodel.cpp
+index 0c5c5b3d..6c05f693 100644
+--- a/src/corelib/itemmodels/qstringlistmodel.cpp
++++ b/src/corelib/itemmodels/qstringlistmodel.cpp
+@@ -115,10 +115,10 @@ QMap<int, QVariant> QStringListModel::itemData(const QModelIndex &index) const
+     if (!checkIndex(index, CheckIndexOption::IndexIsValid | CheckIndexOption::ParentIsInvalid))
+         return QMap<int, QVariant>{};
+     const QVariant displayData = lst.at(index.row());
+-    return QMap<int, QVariant>{{
++    return QMap<int, QVariant>({
+         std::make_pair<int>(Qt::DisplayRole, displayData),
+         std::make_pair<int>(Qt::EditRole, displayData)
+-    }};
++    });
+ }
+ 
+ /*!
+diff --git a/src/corelib/kernel/qassociativeiterable.cpp b/src/corelib/kernel/qassociativeiterable.cpp
+index c66192f4..32c38de2 100644
+--- a/src/corelib/kernel/qassociativeiterable.cpp
++++ b/src/corelib/kernel/qassociativeiterable.cpp
+@@ -2,6 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 keeps QList<QString> incomplete for later files otherwise
++#  include <QtCore/qstringlist.h>
++#endif
+ #include <QtCore/qassociativeiterable.h>
+ #include <QtCore/qiterable_impl.h>
+ #include <QtCore/qvariant.h>
+diff --git a/src/corelib/kernel/qmetaassociation.cpp b/src/corelib/kernel/qmetaassociation.cpp
+index be05ae4a..68c26089 100644
+--- a/src/corelib/kernel/qmetaassociation.cpp
++++ b/src/corelib/kernel/qmetaassociation.cpp
+@@ -2,6 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 keeps QList<QString> incomplete for later files otherwise
++#  include <QtCore/qstringlist.h>
++#endif
+ #include <QtCore/qmetaassociation.h>
+ #include <QtCore/qmetatype.h>
+ 
+diff --git a/src/corelib/kernel/qmetaobject.cpp b/src/corelib/kernel/qmetaobject.cpp
+index bd841698..f2806f6c 100644
+--- a/src/corelib/kernel/qmetaobject.cpp
++++ b/src/corelib/kernel/qmetaobject.cpp
+@@ -187,7 +187,9 @@ static auto parse_scope(QByteArrayView qualifiedKey) noexcept
+         return R{qualifiedKey.first(scopePos), qualifiedKey.sliced(scopePos + 2)};
+ }
+ 
++#ifndef __FTLC__ // see qmetaobject_p.h
+ namespace {
++#endif
+ class QMetaMethodPrivate : public QMetaMethodInvoker
+ {
+ public:
+@@ -218,7 +220,9 @@ private:
+     void checkMethodMetaTypeConsistency(const QtPrivate::QMetaTypeInterface *iface, int index) const;
+     QMetaMethodPrivate();
+ };
++#ifndef __FTLC__
+ } // unnamed namespace
++#endif
+ 
+ enum { MaximumParamCount = 11 }; // up to 10 arguments + 1 return value
+ 
+diff --git a/src/corelib/kernel/qmetaobject_p.h b/src/corelib/kernel/qmetaobject_p.h
+index e8510cd2..52057ceb 100644
+--- a/src/corelib/kernel/qmetaobject_p.h
++++ b/src/corelib/kernel/qmetaobject_p.h
+@@ -76,7 +76,11 @@ Q_DECLARE_TYPEINFO(QArgumentType, Q_RELOCATABLE_TYPE);
+ 
+ typedef QVarLengthArray<QArgumentType, 10> QArgumentTypeArray;
+ 
++#ifdef __FTLC__ // ftlc links all files as one program, so this must be one type
++class QMetaMethodPrivate;
++#else
+ namespace { class QMetaMethodPrivate; }
++#endif
+ class QMetaMethodInvoker : public QMetaMethod
+ {
+     QMetaMethodInvoker() = delete;
+diff --git a/src/corelib/kernel/qmetasequence.cpp b/src/corelib/kernel/qmetasequence.cpp
+index 0d570c6e..eda681e8 100644
+--- a/src/corelib/kernel/qmetasequence.cpp
++++ b/src/corelib/kernel/qmetasequence.cpp
+@@ -2,6 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 keeps QList<QString> incomplete for later files otherwise
++#  include <QtCore/qstringlist.h>
++#endif
+ #include <QtCore/qmetasequence.h>
+ #include <QtCore/qmetatype.h>
+ 
+diff --git a/src/corelib/kernel/qmetatype.h b/src/corelib/kernel/qmetatype.h
+index 9d482dfc..dfadd12b 100644
+--- a/src/corelib/kernel/qmetatype.h
++++ b/src/corelib/kernel/qmetatype.h
+@@ -347,10 +347,23 @@ To convertImplicit(const From& from)
+     };
+     } // namespace detail
+ 
++#ifdef __FTLC__ // ftlc 0.4.23 makes sizeof(incomplete type) in a return type a hard error
++    namespace detail {
++    template <typename T, typename ODR_VIOLATION_PREVENTER, typename = void>
++    struct is_complete_ftlc : std::false_type {};
++    template <typename T, typename ODR_VIOLATION_PREVENTER>
++    struct is_complete_ftlc<T, ODR_VIOLATION_PREVENTER, std::void_t<decltype(sizeof(T))>> : std::true_type {};
++    } // namespace detail
++    template <typename T, typename ODR_VIOLATION_PREVENTER = void>
++    struct is_complete :
++            detail::is_complete_ftlc<std::remove_reference_t<T>, ODR_VIOLATION_PREVENTER>
++    {};
++#else
+     template <typename T, typename ODR_VIOLATION_PREVENTER = void>
+     struct is_complete :
+             detail::is_complete_helper<std::remove_reference_t<T>, ODR_VIOLATION_PREVENTER>::type
+     {};
++#endif
+ 
+     template <typename T> struct MetatypeDecay              { using type = T; };
+     template <typename T> struct MetatypeDecay<const T>     { using type = T; };
+diff --git a/src/corelib/kernel/qobject.h b/src/corelib/kernel/qobject.h
+index f8a866f8..98db34a9 100644
+--- a/src/corelib/kernel/qobject.h
++++ b/src/corelib/kernel/qobject.h
+@@ -275,7 +275,7 @@ public:
+                            type, types, &SignalType::Object::staticMetaObject);
+     }
+ 
+-#ifndef QT_NO_CONTEXTLESS_CONNECT
++#if !defined(QT_NO_CONTEXTLESS_CONNECT) || defined(__FTLC__) // ftlc links all files as one program, so the class must look the same in each
+     //connect without context
+     template <typename Func1, typename Func2>
+     static inline QMetaObject::Connection
+@@ -295,7 +295,7 @@ public:
+         { return disconnect(this, signal, receiver, member); }
+     inline bool disconnect(const QObject *receiver, const char *member = nullptr) const
+         { return disconnect(this, nullptr, receiver, member); }
+-#ifndef QT_NO_DISCONNECT_CONST_CONNECTION
++#if !defined(QT_NO_DISCONNECT_CONST_CONNECTION) || defined(__FTLC__) // ftlc links all files as one program, so the class must look the same in each
+     static bool disconnect(const QMetaObject::Connection &);
+ #endif
+     static bool disconnect(QMetaObject::Connection &);
+diff --git a/src/corelib/kernel/qpointer.h b/src/corelib/kernel/qpointer.h
+index 2a7fb774..1a5e5849 100644
+--- a/src/corelib/kernel/qpointer.h
++++ b/src/corelib/kernel/qpointer.h
+@@ -111,6 +111,12 @@ private:
+ };
+ template <class T> Q_DECLARE_TYPEINFO_BODY(QPointer<T>, Q_RELOCATABLE_TYPE);
+ 
++#ifdef __FTLC__ // ftlc 0.4.23 finds the QObject * and const QObject * overloads ambiguous
++template <typename T, typename U>
++inline T qobject_cast(const QPointer<U> &p)
++{ return qobject_cast<T>(p.data()); }
++#endif
++
+ template<typename T>
+ QPointer<T>
+ qPointerFromVariant(const QVariant &variant)
+diff --git a/src/corelib/kernel/qsequentialiterable.cpp b/src/corelib/kernel/qsequentialiterable.cpp
+index ba94cea5..8c92711c 100644
+--- a/src/corelib/kernel/qsequentialiterable.cpp
++++ b/src/corelib/kernel/qsequentialiterable.cpp
+@@ -2,6 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 keeps QList<QString> incomplete for later files otherwise
++#  include <QtCore/qstringlist.h>
++#endif
+ #include <QtCore/qiterable_impl.h>
+ #include <QtCore/qsequentialiterable.h>
+ #include <QtCore/qvariant.h>
+diff --git a/src/corelib/kernel/qsocketnotifier.h b/src/corelib/kernel/qsocketnotifier.h
+index d80b123c..6e060eb9 100644
+--- a/src/corelib/kernel/qsocketnotifier.h
++++ b/src/corelib/kernel/qsocketnotifier.h
+@@ -48,10 +48,22 @@ Q_SIGNALS:
+     // The old signal is compiled internally, but hidden outside of this class.
+     // This means the PMF-based connect(..) will automatically, on recompile, pick up the new
+     // version while the old-style connect(..) can query the metaobject system for this version.
+-#if defined(Q_MOC_RUN) || defined(BUILDING_QSOCKETNOTIFIER) || defined(Q_QDOC)
++#if defined(Q_MOC_RUN) || defined(BUILDING_QSOCKETNOTIFIER) || defined(Q_QDOC) || defined(__FTLC__) // ftlc links all files as one program, so the class must look the same in each
+     QT_MOC_COMPAT void activated(int socket, QPrivateSignal);
+ #endif
+ 
++#ifdef __FTLC__ // both overloads are visible here, so &QSocketNotifier::activated is ambiguous
++public:
++    static constexpr auto activatedSignal()
++    {
++        return static_cast<void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QPrivateSignal)>(
++                &QSocketNotifier::activated);
++    }
++#  define QSOCKETNOTIFIER_ACTIVATED QSocketNotifier::activatedSignal()
++#else
++#  define QSOCKETNOTIFIER_ACTIVATED &QSocketNotifier::activated
++#endif
++
+ protected:
+     bool event(QEvent *) override;
+ 
+diff --git a/src/corelib/kernel/qtestsupport_core.h b/src/corelib/kernel/qtestsupport_core.h
+index c5a85b4e..f0e8fe50 100644
+--- a/src/corelib/kernel/qtestsupport_core.h
++++ b/src/corelib/kernel/qtestsupport_core.h
+@@ -67,7 +67,7 @@ qWaitFor(Functor predicate, QDeadlineTimer deadline = QDeadlineTimer(
+         using namespace std::chrono;
+ 
+         if (const auto remaining = deadline.remainingTimeAsDuration(); remaining > 0ns)
+-            qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
++            qSleep((std::min)(10ms, std::chrono::ceil<milliseconds>(remaining)));
+ 
+     } while (!deadline.hasExpired());
+ 
+diff --git a/src/corelib/kernel/qtmochelpers.h b/src/corelib/kernel/qtmochelpers.h
+index 4c549e78..e3b7b964 100644
+--- a/src/corelib/kernel/qtmochelpers.h
++++ b/src/corelib/kernel/qtmochelpers.h
+@@ -259,7 +259,8 @@ template <typename... Block> struct UintData
+             input.adjustOffsets(ptr, uint(dataoffset), uint(payloadoffset), metatypeoffset);
+ 
+             // copy the metatypes
+-            decltype(input.metaTypes())::template copyTo<Unique>(result, metatypeoffset);
++            using MetaTypes = decltype(input.metaTypes()); // ftlc 0.4.22 cannot parse decltype(x)::template
++            MetaTypes::template copyTo<Unique>(result, metatypeoffset);
+ 
+             dataoffset += input.headerSize();
+             payloadoffset += input.payloadSize();
+diff --git a/src/corelib/kernel/qvariant.h b/src/corelib/kernel/qvariant.h
+index fa006407..9554ee15 100644
+--- a/src/corelib/kernel/qvariant.h
++++ b/src/corelib/kernel/qvariant.h
+@@ -18,6 +18,9 @@
+ #include <QtCore/q23utility.h>
+ #include <variant>
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 keeps QList<QString> incomplete for later files otherwise
++#  include <QtCore/qstringlist.h>
++#endif
+ #if !defined(QT_LEAN_HEADERS) || QT_LEAN_HEADERS < 1
+ #  include <QtCore/qlist.h>
+ #  include <QtCore/qstringlist.h>
+diff --git a/src/corelib/mimetypes/qmimemagicrule.cpp b/src/corelib/mimetypes/qmimemagicrule.cpp
+index 410d9480..6355b561 100644
+--- a/src/corelib/mimetypes/qmimemagicrule.cpp
++++ b/src/corelib/mimetypes/qmimemagicrule.cpp
+@@ -2,7 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:critical reason:data-parser
+ 
++#ifndef __FTLC__ // must match the other files when ftlc links them
+ #define QT_NO_CAST_FROM_ASCII
++#endif
+ 
+ #include "qmimemagicrule_p.h"
+ 
+diff --git a/src/corelib/mimetypes/qmimemagicrulematcher.cpp b/src/corelib/mimetypes/qmimemagicrulematcher.cpp
+index 95a0bef5..2bd855fb 100644
+--- a/src/corelib/mimetypes/qmimemagicrulematcher.cpp
++++ b/src/corelib/mimetypes/qmimemagicrulematcher.cpp
+@@ -2,7 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifndef __FTLC__ // must match the other files when ftlc links them
+ #define QT_NO_CAST_FROM_ASCII
++#endif
+ 
+ #include "qmimemagicrulematcher_p.h"
+ 
+diff --git a/src/corelib/mimetypes/qmimetypeparser.cpp b/src/corelib/mimetypes/qmimetypeparser.cpp
+index 163ad7cb..28405f4e 100644
+--- a/src/corelib/mimetypes/qmimetypeparser.cpp
++++ b/src/corelib/mimetypes/qmimetypeparser.cpp
+@@ -2,7 +2,9 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:trusted-data-only
+ 
++#ifndef __FTLC__ // must match the other files when ftlc links them
+ #define QT_NO_CAST_FROM_ASCII
++#endif
+ 
+ #include "qmimetypeparser_p.h"
+ 
+diff --git a/src/corelib/plugin/quuid.cpp b/src/corelib/plugin/quuid.cpp
+index 10afc6d5..6f30e28d 100644
+--- a/src/corelib/plugin/quuid.cpp
++++ b/src/corelib/plugin/quuid.cpp
+@@ -125,8 +125,15 @@ static QUuid createFromName(QUuid ns, QByteArrayView baseData, QCryptographicHas
+ {
+     std::byte buffer[20];
+     Q_ASSERT(sizeof buffer >= size_t(QCryptographicHash::hashLength(algorithm)));
++#ifdef __FTLC__ // ftlc 0.4.22 ignores inherited initializer_list constructor templates
++    const auto nsBytes = ns.toBytes();
++    const QByteArrayView parts[] = { QByteArrayView{nsBytes}, baseData };
++    QByteArrayView hashResult
++        = QCryptographicHash::hashInto(buffer, QSpan<const QByteArrayView>(parts, 2), algorithm);
++#else
+     QByteArrayView hashResult
+         = QCryptographicHash::hashInto(buffer, {QByteArrayView{ns.toBytes()}, baseData}, algorithm);
++#endif
+     Q_ASSERT(hashResult.size() >= 16);
+     hashResult.truncate(16); // Sha1 will be too long
+ 
+diff --git a/src/corelib/serialization/qcborstreamreader.cpp b/src/corelib/serialization/qcborstreamreader.cpp
+index 0fe30a05..9f1fb888 100644
+--- a/src/corelib/serialization/qcborstreamreader.cpp
++++ b/src/corelib/serialization/qcborstreamreader.cpp
+@@ -1797,7 +1797,7 @@ QCborStreamReaderPrivate::readStringChunk_unicode(ReadStringChunk params, qsizet
+ 
+     QChar *begin = const_cast<QChar *>(params.string->constBegin());
+     QChar *ptr = begin + currentSize;
+-    QStringConverter::State cs(QStringConverter::Flag::Stateless);
++    QStringConverter::State cs{QStringConverter::Flag::Stateless};
+     if (device == nullptr) {
+         // Easy case: we can decode straight from the buffer we already have
+         ptr = QUtf8::convertToUnicode(ptr, { buffer.constBegin() + bufferStart, utf8len }, &cs);
+diff --git a/src/corelib/serialization/qcborvalue_p.h b/src/corelib/serialization/qcborvalue_p.h
+index 3dee6dd6..0dabd9e2 100644
+--- a/src/corelib/serialization/qcborvalue_p.h
++++ b/src/corelib/serialization/qcborvalue_p.h
+@@ -100,6 +100,9 @@ Q_DECLARE_TYPEINFO(QtCbor::Element, Q_PRIMITIVE_TYPE);
+ class QCborContainerPrivate : public QSharedData
+ {
+     friend class QExplicitlySharedDataPointer<QCborContainerPrivate>;
++#ifdef __FTLC__ // see qshareddata.h
++    friend void qt_ftlc_release(QCborContainerPrivate *);
++#endif
+     ~QCborContainerPrivate();
+ 
+ public:
+diff --git a/src/corelib/serialization/qjsondocument.h b/src/corelib/serialization/qjsondocument.h
+index dd93d24e..04846680 100644
+--- a/src/corelib/serialization/qjsondocument.h
++++ b/src/corelib/serialization/qjsondocument.h
+@@ -45,7 +45,11 @@ public:
+     QJsonDocument &operator =(const QJsonDocument &other);
+ 
+     QT_CORE_INLINE_SINCE(6, 12)
++#ifdef __FTLC__ // ftlc 0.4.22: a move constructor defined outside the class breaks the copy constructor when linking
++    QJsonDocument(QJsonDocument &&other) noexcept : d(std::exchange(other.d, nullptr)) {}
++#else
+     QJsonDocument(QJsonDocument &&other) noexcept;
++#endif
+     QT_MOVE_ASSIGNMENT_OPERATOR_IMPL_VIA_PURE_SWAP(QJsonDocument)
+ 
+     QT_CORE_INLINE_SINCE(6, 12)
+@@ -110,10 +114,12 @@ private:
+ Q_DECLARE_SHARED(QJsonDocument)
+ 
+ #if QT_CORE_INLINE_IMPL_SINCE(6, 12)
++#ifndef __FTLC__
+ QJsonDocument::QJsonDocument(QJsonDocument &&other) noexcept
+     : d(std::exchange(other.d, nullptr))
+ {
+ }
++#endif
+ 
+ void QJsonDocument::swap(QJsonDocument &other) noexcept
+ {
+diff --git a/src/corelib/serialization/qjsonvalue.h b/src/corelib/serialization/qjsonvalue.h
+index 7a637b53..1c45cc44 100644
+--- a/src/corelib/serialization/qjsonvalue.h
++++ b/src/corelib/serialization/qjsonvalue.h
+@@ -70,7 +70,11 @@ public:
+     QJsonValue &operator =(const QJsonValue &other) noexcept;
+ 
+     QT_CORE_INLINE_SINCE(6, 12)
++#ifdef __FTLC__ // ftlc 0.4.22: a move constructor defined outside the class breaks the copy constructor when linking
++    QJsonValue(QJsonValue &&other) noexcept = default;
++#else
+     QJsonValue(QJsonValue &&other) noexcept;
++#endif
+     QT_MOVE_ASSIGNMENT_OPERATOR_IMPL_VIA_PURE_SWAP(QJsonValue)
+ 
+     QT_CORE_INLINE_SINCE(6, 12)
+@@ -341,7 +345,9 @@ inline QJsonValue QCborValueConstRef::toJsonValue() const
+ }
+ 
+ #if QT_CORE_INLINE_IMPL_SINCE(6, 12)
++#ifndef __FTLC__
+ QJsonValue::QJsonValue(QJsonValue &&other) noexcept = default;
++#endif
+ 
+ void QJsonValue::swap(QJsonValue &other) noexcept
+ {
+diff --git a/src/corelib/text/qbytearray.cpp b/src/corelib/text/qbytearray.cpp
+index 40649740..743678c7 100644
+--- a/src/corelib/text/qbytearray.cpp
++++ b/src/corelib/text/qbytearray.cpp
+@@ -2493,9 +2493,9 @@ QByteArray &QByteArray::replace(qsizetype pos, qsizetype len, QByteArrayView aft
+         return remove(pos, len);
+ 
+     using A = QStringAlgorithms<QByteArray>;
+-    const qsizetype newlen = A::newSize(*this, len, after, {pos});
++    const qsizetype newlen = A::newSize(*this, len, after, QSpan<const qsizetype>(&pos, 1));
+     if (data_ptr().needsDetach() || A::needsReallocate(*this, newlen)) {
+-        A::replace_into_copy(*this, len, after, {pos}, newlen);
++        A::replace_into_copy(*this, len, after, QSpan<const qsizetype>(&pos, 1), newlen);
+         return *this;
+     }
+ 
+@@ -3713,7 +3713,7 @@ QByteArray QByteArray::rightJustified(qsizetype width, char fill, bool truncate)
+     return QStringAlgorithms<QByteArray>::aligned(*this, width, fill, Qt::AlignRight, truncate);
+ }
+ 
+-auto QtPrivate::toSignedInteger(QByteArrayView data, int base) -> ParsedNumber<qlonglong>
++auto QtPrivate::toSignedInteger(QByteArrayView data, int base) -> QtPrivate::ParsedNumber<qlonglong>
+ {
+ #if defined(QT_CHECK_RANGE)
+     if (base != 0 && (base < 2 || base > 36)) {
+@@ -3730,7 +3730,7 @@ auto QtPrivate::toSignedInteger(QByteArrayView data, int base) -> ParsedNumber<q
+     return {};
+ }
+ 
+-auto QtPrivate::toUnsignedInteger(QByteArrayView data, int base) -> ParsedNumber<qulonglong>
++auto QtPrivate::toUnsignedInteger(QByteArrayView data, int base) -> QtPrivate::ParsedNumber<qulonglong>
+ {
+ #if defined(QT_CHECK_RANGE)
+     if (base != 0 && (base < 2 || base > 36)) {
+@@ -4023,7 +4023,7 @@ double QByteArray::toDouble(bool *ok) const
+     return QByteArrayView(*this).toDouble(ok);
+ }
+ 
+-auto QtPrivate::toDouble(QByteArrayView a) noexcept -> ParsedNumber<double>
++auto QtPrivate::toDouble(QByteArrayView a) noexcept -> QtPrivate::ParsedNumber<double>
+ {
+     a = a.trimmed();
+     auto r = qt_asciiToDouble(a.data(), a.size());
+@@ -4063,7 +4063,7 @@ float QByteArray::toFloat(bool *ok) const
+     return QLocaleData::convertDoubleToFloat(toDouble(ok), ok);
+ }
+ 
+-auto QtPrivate::toFloat(QByteArrayView a) noexcept -> ParsedNumber<float>
++auto QtPrivate::toFloat(QByteArrayView a) noexcept -> QtPrivate::ParsedNumber<float>
+ {
+     if (const auto r = toDouble(a)) {
+         bool ok = true;
+diff --git a/src/corelib/text/qchar.h b/src/corelib/text/qchar.h
+index 84d43236..dff6d0c2 100644
+--- a/src/corelib/text/qchar.h
++++ b/src/corelib/text/qchar.h
+@@ -691,10 +691,14 @@ private:
+     Q_DECL_CONST_FUNCTION compare_helper(QChar lhs, const char *rhs) noexcept;
+ 
+ #if !defined(QT_NO_CAST_FROM_ASCII) && !defined(QT_RESTRICTED_CAST_FROM_ASCII)
++#ifndef __FTLC__ // ftlc 0.4.22: a template friend hides same-named non-template friends
+     Q_WEAK_OVERLOAD
++#endif
+     friend bool comparesEqual(const QChar &lhs, const char *rhs) noexcept
+     { return equal_helper(lhs, rhs); }
++#ifndef __FTLC__ // ftlc 0.4.22: a template friend hides same-named non-template friends
+     Q_WEAK_OVERLOAD
++#endif
+     friend Qt::strong_ordering compareThreeWay(const QChar &lhs, const char *rhs) noexcept
+     {
+         const int res = compare_helper(lhs, rhs);
+diff --git a/src/corelib/text/qstring.cpp b/src/corelib/text/qstring.cpp
+index 4faaff09..fd164ef0 100644
+--- a/src/corelib/text/qstring.cpp
++++ b/src/corelib/text/qstring.cpp
+@@ -9484,7 +9484,7 @@ QDataStream &operator<<(QDataStream &out, const QString &str)
+                                static_cast<qsizetype>(sizeof(QChar) * str.size()));
+             } else {
+                 QVarLengthArray<char16_t> buffer(str.size());
+-                qbswap<sizeof(char16_t)>(str.constData(), str.size(), buffer.data());
++                qbswap<int(sizeof(char16_t))>(str.constData(), str.size(), buffer.data());
+                 out.writeBytes(reinterpret_cast<const char *>(buffer.data()),
+                                static_cast<qsizetype>(sizeof(char16_t) * buffer.size()));
+             }
+@@ -9551,7 +9551,7 @@ QDataStream &operator>>(QDataStream &in, QString &str)
+             if ((in.byteOrder() == QDataStream::BigEndian)
+                     != (QSysInfo::ByteOrder == QSysInfo::BigEndian)) {
+                 char16_t *data = reinterpret_cast<char16_t *>(str.data());
+-                qbswap<sizeof(*data)>(data, len, data);
++                qbswap<int(sizeof(*data))>(data, len, data);
+             }
+         } else {
+             str = QString(QLatin1StringView(""));
+diff --git a/src/corelib/text/qstring.h b/src/corelib/text/qstring.h
+index 38acf46b..7158c9f9 100644
+--- a/src/corelib/text/qstring.h
++++ b/src/corelib/text/qstring.h
+@@ -911,10 +911,14 @@ public:
+     { return compareThreeWay(QStringView(s1), QStringView(s2)); }
+     Q_DECLARE_STRONGLY_ORDERED(QString)
+ 
++#ifndef __FTLC__ // ftlc 0.4.22: a template friend hides same-named non-template friends
+     Q_WEAK_OVERLOAD
++#endif
+     friend bool comparesEqual(const QString &s1, QUtf8StringView s2) noexcept
+     { return QtPrivate::equalStrings(s1, s2); }
++#ifndef __FTLC__ // ftlc 0.4.22: a template friend hides same-named non-template friends
+     Q_WEAK_OVERLOAD
++#endif
+     friend Qt::strong_ordering compareThreeWay(const QString &s1, QUtf8StringView s2) noexcept
+     {
+         const int res = QtPrivate::compareStrings(s1, s2, Qt::CaseSensitive);
+diff --git a/src/corelib/text/qstringconverter.cpp b/src/corelib/text/qstringconverter.cpp
+index 48865270..b80cade3 100644
+--- a/src/corelib/text/qstringconverter.cpp
++++ b/src/corelib/text/qstringconverter.cpp
+@@ -1814,7 +1814,13 @@ QByteArray QLocal8Bit::convertFromUnicode_sys(QStringView in, quint32 codePage,
+ }
+ #endif
+ 
+-void QStringConverter::State::clear() noexcept
++#if defined(__FTLC__) && !defined(QT_BOOTSTRAPPED) // ftlc 0.4.22 cannot name an inherited nested class here
++#  define QSTRINGCONVERTER_STATE QStringConverterBase::State
++#else
++#  define QSTRINGCONVERTER_STATE QStringConverter::State
++#endif
++
++void QSTRINGCONVERTER_STATE::clear() noexcept
+ {
+     if (clearFn)
+         clearFn(this);
+@@ -1825,7 +1831,7 @@ void QStringConverter::State::clear() noexcept
+     internalState = 0;
+ }
+ 
+-void QStringConverter::State::reset() noexcept
++void QSTRINGCONVERTER_STATE::reset() noexcept
+ {
+     if (flags & Flag::UsesIcu) {
+ #if defined(QT_USE_ICU_CODECS)
+diff --git a/src/corelib/text/qstringview.h b/src/corelib/text/qstringview.h
+index f3edb1a8..2b454fff 100644
+--- a/src/corelib/text/qstringview.h
++++ b/src/corelib/text/qstringview.h
+@@ -530,7 +530,7 @@ template <typename QStringLike, typename std::enable_if<
+ inline QStringView qToStringViewIgnoringNull(const QStringLike &s) noexcept
+ { return QStringView(s.begin(), s.size()); }
+ 
+-qsizetype QtPrivate::findString(QStringView str, qsizetype from, QChar ch, Qt::CaseSensitivity cs) noexcept
++inline qsizetype QtPrivate::findString(QStringView str, qsizetype from, QChar ch, Qt::CaseSensitivity cs) noexcept
+ {
+     const qsizetype size = str.size();
+     if (from < 0)
+diff --git a/src/corelib/thread/qfuture.h b/src/corelib/thread/qfuture.h
+index d927983a..647dee48 100644
+--- a/src/corelib/thread/qfuture.h
++++ b/src/corelib/thread/qfuture.h
+@@ -168,8 +168,10 @@ QT_WARNING_POP
+     class const_iterator
+     {
+     public:
++#ifndef __FTLC__ // ftlc 0.4.22 instantiates nested classes with the enclosing one
+         static_assert(!std::is_void_v<T>,
+                       "It isn't possible to define QFuture<void>::const_iterator");
++#endif
+ 
+         typedef std::bidirectional_iterator_tag iterator_category;
+         typedef qptrdiff difference_type;
+diff --git a/src/corelib/thread/qfutureinterface.h b/src/corelib/thread/qfutureinterface.h
+index 6579aafc..ca347fae 100644
+--- a/src/corelib/thread/qfutureinterface.h
++++ b/src/corelib/thread/qfutureinterface.h
+@@ -512,7 +512,9 @@ public:
+     inline QFuture<void> future(); // implemented in qfuture.h
+ 
+     bool reportResult(const void *, int) { return false; }
++#ifndef __FTLC__ // ftlc 0.4.22 instantiates std::reverse_iterator<QList<void>::iterator> here
+     bool reportResults(const QList<void> &, int) { return false; }
++#endif
+     bool reportFinished(const void *)
+     {
+         reportFinished();
+diff --git a/src/corelib/thread/qmutex.cpp b/src/corelib/thread/qmutex.cpp
+index 5f920224..fc7b8fda 100644
+--- a/src/corelib/thread/qmutex.cpp
++++ b/src/corelib/thread/qmutex.cpp
+@@ -19,7 +19,11 @@
+ 
+ QT_BEGIN_NAMESPACE
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 loses the alias when linking with qlatch.cpp
++using namespace QtLinuxFutex;
++#else
+ using namespace QtFutex;
++#endif
+ static inline QMutexPrivate *dummyFutexValue()
+ {
+     return reinterpret_cast<QMutexPrivate *>(quintptr(3));
+diff --git a/src/corelib/thread/qthread_unix.cpp b/src/corelib/thread/qthread_unix.cpp
+index 7f5a5027..e0f03224 100644
+--- a/src/corelib/thread/qthread_unix.cpp
++++ b/src/corelib/thread/qthread_unix.cpp
+@@ -1002,6 +1002,11 @@ bool QThreadPrivate::wait(QMutexLocker<QMutex> &locker, QDeadlineTimer deadline)
+ 
+         pthread_cleanup_push(&CancelState::run, &nocancel);
+         pthread_t thrId = from_HANDLE<pthread_t>(data->threadId.loadRelaxed());
++#ifdef __FTLC__ // ftlc 0.4.22 crashes on a null timeout, which means "wait forever"
++        if (!pts)
++            r = pthread_join(thrId, nullptr);
++        else
++#endif
+         if constexpr (QT_CONFIG(pthread_clockjoin))
+             r = pthread_clockjoin_np(thrId, nullptr, QSteadyClockClockId, pts);
+         else
+diff --git a/src/corelib/thread/qthreadpool.h b/src/corelib/thread/qthreadpool.h
+index 921ea9f8..a0752638 100644
+--- a/src/corelib/thread/qthreadpool.h
++++ b/src/corelib/thread/qthreadpool.h
+@@ -47,11 +47,11 @@ public:
+     void startOnReservedThread(std::function<void()> functionToRun);
+ #endif
+ 
+-    template <typename Callable, QRunnable::if_callable<Callable> = true>
++    template <typename Callable, std::enable_if_t<std::is_invocable_r_v<void, Callable>, bool> = true>
+     void start(Callable &&functionToRun, int priority = 0);
+-    template <typename Callable, QRunnable::if_callable<Callable> = true>
++    template <typename Callable, std::enable_if_t<std::is_invocable_r_v<void, Callable>, bool> = true>
+     bool tryStart(Callable &&functionToRun);
+-    template <typename Callable, QRunnable::if_callable<Callable> = true>
++    template <typename Callable, std::enable_if_t<std::is_invocable_r_v<void, Callable>, bool> = true>
+     void startOnReservedThread(Callable &&functionToRun);
+ 
+     int expiryTimeout() const;
+@@ -85,13 +85,13 @@ public:
+     [[nodiscard]] bool tryTake(QRunnable *runnable);
+ };
+ 
+-template <typename Callable, QRunnable::if_callable<Callable>>
++template <typename Callable, std::enable_if_t<std::is_invocable_r_v<void, Callable>, bool>>
+ void QThreadPool::start(Callable &&functionToRun, int priority)
+ {
+     start(QRunnable::create(std::forward<Callable>(functionToRun)), priority);
+ }
+ 
+-template <typename Callable, QRunnable::if_callable<Callable>>
++template <typename Callable, std::enable_if_t<std::is_invocable_r_v<void, Callable>, bool>>
+ bool QThreadPool::tryStart(Callable &&functionToRun)
+ {
+     QRunnable *runnable = QRunnable::create(std::forward<Callable>(functionToRun));
+@@ -101,7 +101,7 @@ bool QThreadPool::tryStart(Callable &&functionToRun)
+     return false;
+ }
+ 
+-template <typename Callable, QRunnable::if_callable<Callable>>
++template <typename Callable, std::enable_if_t<std::is_invocable_r_v<void, Callable>, bool>>
+ void QThreadPool::startOnReservedThread(Callable &&functionToRun)
+ {
+     startOnReservedThread(QRunnable::create(std::forward<Callable>(functionToRun)));
+diff --git a/src/corelib/tools/qeasingcurve.cpp b/src/corelib/tools/qeasingcurve.cpp
+index 8149ca64..4d465b33 100644
+--- a/src/corelib/tools/qeasingcurve.cpp
++++ b/src/corelib/tools/qeasingcurve.cpp
+@@ -1468,7 +1468,7 @@ QEasingCurve::EasingFunction QEasingCurve::customType() const
+  */
+ qreal QEasingCurve::valueForProgress(qreal progress) const
+ {
+-    progress = qBound<qreal>(0, progress, 1);
++    progress = qBound(qreal(0), progress, qreal(1));
+     if (d_ptr->func)
+         return d_ptr->func(progress);
+     else if (d_ptr->config)
+diff --git a/src/corelib/tools/qhash.cpp b/src/corelib/tools/qhash.cpp
+index 0ed84793..d959d505 100644
+--- a/src/corelib/tools/qhash.cpp
++++ b/src/corelib/tools/qhash.cpp
+@@ -290,13 +290,13 @@ static inline uint64_t murmurhash(const void *key, uint64_t len, uint64_t seed)
+ #endif
+ 
+ enum ZeroExtension {
+-    None = 0,
++    NoZeroExtension = 0,
+     ByteToWord = 1,
+ };
+ 
+-template <ZeroExtension = None> static size_t
++template <ZeroExtension = NoZeroExtension> static size_t
+ qHashBits_fallback(const uchar *p, size_t size, size_t seed, size_t seed2) noexcept;
+-template <> size_t qHashBits_fallback<None>(const uchar *p, size_t size, size_t seed, size_t seed2) noexcept
++template <> size_t qHashBits_fallback<NoZeroExtension>(const uchar *p, size_t size, size_t seed, size_t seed2) noexcept
+ {
+     if (size <= QT_POINTER_SIZE)
+         return murmurhash(p, size, seed);
+@@ -389,9 +389,9 @@ namespace {
+     //
+     // [1] https://en.wikipedia.org/wiki/Advanced_Encryption_Standard#High-level_description_of_the_algorithm
+ 
+-    template <ZeroExtension ZX, typename T> static const T *advance(const T *ptr, ptrdiff_t n)
++    template <ZeroExtension ZX, typename T> static const T *advanceInput(const T *ptr, ptrdiff_t n)
+     {
+-        if constexpr (ZX == None)
++        if constexpr (ZX == NoZeroExtension)
+             return ptr + n;
+ 
+         // see note above on ZX == ByteToWord hashing
+@@ -401,7 +401,7 @@ namespace {
+     }
+ 
+     template <ZeroExtension> static __m128i loadu128(const void *ptr);
+-    template <> Q_ALWAYS_INLINE QT_FUNCTION_TARGET(AES) __m128i loadu128<None>(const void *ptr)
++    template <> Q_ALWAYS_INLINE QT_FUNCTION_TARGET(AES) __m128i loadu128<NoZeroExtension>(const void *ptr)
+     {
+         return _mm_loadu_si128(reinterpret_cast<const __m128i *>(ptr));
+     }
+@@ -481,8 +481,8 @@ static size_t QT_FUNCTION_TARGET(AES) QT_VECTORCALL
+ aeshash128_16to32(__m128i state0, __m128i state1, const __m128i *src, const __m128i *srcend)
+ {
+     {
+-        const __m128i *src2 = advance<ZX>(srcend, -1);
+-        if (advance<ZX>(src, 1) < srcend) {
++        const __m128i *src2 = advanceInput<ZX>(srcend, -1);
++        if (advanceInput<ZX>(src, 1) < srcend) {
+             // epilogue: between 16 and 31 bytes
+             hash2x16bytes<ZX>(state0, state1, src, src2);
+         } else if (src != srcend) {
+@@ -531,7 +531,7 @@ aeshash128_lt16(__m128i state0, const __m128i *src, const __m128i *srcend, size_
+         } else {
+             // upper half of the cacheline:
+             __m128i control = _mm_loadu_si128(reinterpret_cast<const __m128i *>(shufflecontrol + 15 - len));
+-            data = loadu128<ZX>(advance<ZX>(srcend, -1));
++            data = loadu128<ZX>(advanceInput<ZX>(srcend, -1));
+             data = _mm_shuffle_epi8(data, control);
+         }
+ 
+@@ -545,15 +545,15 @@ static size_t QT_FUNCTION_TARGET(AES) QT_VECTORCALL
+ aeshash128_ge32(__m128i state0, __m128i state1, const __m128i *src, const __m128i *srcend)
+ {
+     // main loop: scramble two 16-byte blocks
+-    for ( ; advance<ZX>(src, 2) < srcend; src = advance<ZX>(src, 2))
+-        hash2x16bytes<ZX>(state0, state1, src, advance<ZX>(src, 1));
++    for ( ; advanceInput<ZX>(src, 2) < srcend; src = advanceInput<ZX>(src, 2))
++        hash2x16bytes<ZX>(state0, state1, src, advanceInput<ZX>(src, 1));
+ 
+     return aeshash128_16to32<ZX>(state0, state1, src, srcend);
+ }
+ 
+ #  if QT_COMPILER_SUPPORTS_HERE(VAES)
+ template <ZeroExtension> static __m256i loadu256(const void *ptr);
+-template <> Q_ALWAYS_INLINE QT_FUNCTION_TARGET(VAES) __m256i loadu256<None>(const void *ptr)
++template <> Q_ALWAYS_INLINE QT_FUNCTION_TARGET(VAES) __m256i loadu256<NoZeroExtension>(const void *ptr)
+ {
+     return _mm256_loadu_si256(reinterpret_cast<const __m256i *>(ptr));
+ }
+@@ -571,7 +571,7 @@ aeshash256_lt32_avx256(__m256i state0, const uchar *p, size_t len)
+     __m128i state0_128 = _mm256_castsi256_si128(state0);
+     if (len) {
+         __m256i data;
+-        if constexpr (ZX == None) {
++        if constexpr (ZX == NoZeroExtension) {
+             __mmask32 mask = _bzhi_u32(-1, unsigned(len));
+             data = _mm256_maskz_loadu_epi8(mask, p);
+         } else {
+@@ -628,11 +628,11 @@ aeshash256_ge32(__m256i state0, const __m128i *s, const __m128i *end, size_t len
+     __m256i state1 = _mm256_aesenc_epi128(state0, mm256_set1_epz(len));
+ 
+     // main loop: scramble two 32-byte blocks
+-    for ( ; advance<ZX>(src, 2) < srcend; src = advance<ZX>(src, 2))
+-        hash2x32bytes(state0, state1, src, advance<ZX>(src, 1));
++    for ( ; advanceInput<ZX>(src, 2) < srcend; src = advanceInput<ZX>(src, 2))
++        hash2x32bytes(state0, state1, src, advanceInput<ZX>(src, 1));
+ 
+-    const __m256i *src2 = advance<ZX>(srcend, -1);
+-    if (advance<ZX>(src, 1) < srcend) {
++    const __m256i *src2 = advanceInput<ZX>(srcend, -1);
++    if (advanceInput<ZX>(src, 1) < srcend) {
+         // epilogue: between 32 and 31 bytes
+         hash2x32bytes(state0, state1, src, src2);
+     } else if (src != srcend) {
+@@ -656,7 +656,7 @@ aeshash256(const uchar *p, size_t len, size_t seed, size_t seed2) noexcept
+ {
+     AESHashSeed state(seed, seed2);
+     auto src = reinterpret_cast<const __m128i *>(p);
+-    const auto srcend = reinterpret_cast<const __m128i *>(advance<ZX>(p, len));
++    const auto srcend = reinterpret_cast<const __m128i *>(advanceInput<ZX>(p, len));
+ 
+     if (len < sizeof(__m128i))
+         return aeshash128_lt16<ZX>(state.state0, src, srcend, len);
+@@ -673,7 +673,7 @@ aeshash256_avx256(const uchar *p, size_t len, size_t seed, size_t seed2) noexcep
+ {
+     AESHashSeed state(seed, seed2);
+     auto src = reinterpret_cast<const __m128i *>(p);
+-    const auto srcend = reinterpret_cast<const __m128i *>(advance<ZX>(p, len));
++    const auto srcend = reinterpret_cast<const __m128i *>(advanceInput<ZX>(p, len));
+ 
+     if (len <= sizeof(__m256i))
+         return aeshash256_lt32_avx256<ZX>(state.state0_256(), p, len);
+@@ -688,7 +688,7 @@ aeshash128(const uchar *p, size_t len, size_t seed, size_t seed2) noexcept
+ {
+     AESHashSeed state(seed, seed2);
+     auto src = reinterpret_cast<const __m128i *>(p);
+-    const auto srcend = reinterpret_cast<const __m128i *>(advance<ZX>(p, len));
++    const auto srcend = reinterpret_cast<const __m128i *>(advanceInput<ZX>(p, len));
+ 
+     if (len < sizeof(__m128i))
+         return aeshash128_lt16<ZX>(state.state0, src, srcend, len);
+@@ -699,7 +699,7 @@ aeshash128(const uchar *p, size_t len, size_t seed, size_t seed2) noexcept
+     return aeshash128_ge32<ZX>(state.state0, state.state1(), src, srcend);
+ }
+ 
+-template <ZeroExtension ZX = None>
++template <ZeroExtension ZX = NoZeroExtension>
+ static size_t aeshash(const uchar *p, size_t len, size_t seed, size_t seed2) noexcept
+ {
+     if constexpr (ZX == ByteToWord)
+diff --git a/src/corelib/tools/qhash.h b/src/corelib/tools/qhash.h
+index 9bbbdd1d..d46cf4a2 100644
+--- a/src/corelib/tools/qhash.h
++++ b/src/corelib/tools/qhash.h
+@@ -1144,6 +1144,9 @@ public:
+         friend class const_iterator;
+         friend class QHash<Key, T>;
+         friend class QSet<Key>;
++#ifdef __FTLC__ // ftlc 0.4.23 sometimes ignores the QSet friendship
++    public:
++#endif
+         piter i;
+         explicit inline iterator(piter it) noexcept : i(it) { }
+ 
+@@ -1186,6 +1189,9 @@ public:
+         friend class iterator;
+         friend class QHash<Key, T>;
+         friend class QSet<Key>;
++#ifdef __FTLC__ // ftlc 0.4.23 sometimes ignores the QSet friendship
++    public:
++#endif
+         piter i;
+         explicit inline const_iterator(piter it) : i(it) { }
+ 
+@@ -1289,7 +1295,7 @@ public:
+         // Implicit conversion _to_ the return-type of try_emplace:
+         Q_IMPLICIT operator std::pair<key_value_iterator, bool>()
+         {
+-            return { key_value_iterator(iterator), inserted };
++            return { key_value_iterator(this->iterator), inserted };
+         }
+     };
+ 
+diff --git a/src/corelib/tools/qhashfunctions.h b/src/corelib/tools/qhashfunctions.h
+index d1b34ca8..99341c16 100644
+--- a/src/corelib/tools/qhashfunctions.h
++++ b/src/corelib/tools/qhashfunctions.h
+@@ -386,12 +386,17 @@ struct QHashCombineCommutativeMixer : std::plus<size_t>
+ using QHashCombineCommutative = QHashCombiner<QHashCombineCommutativeMixer>;
+ using QHashCombineCommutativeWithSeed = QHashCombinerWithSeed<QHashCombineCommutativeMixer>;
+ 
++#ifdef __FTLC__ // ftlc 0.4.22: friend qHash()s in QtPrivate hide the global ones here
++template <typename... T>
++using QHashMultiReturnType = size_t;
++#else
+ template <typename... T>
+ using QHashMultiReturnType = decltype(
+     std::declval< std::enable_if_t<(sizeof...(T) > 0)> >(),
+     (qHash(std::declval<const T &>(), size_t(0)), ...),
+     size_t{}
+ );
++#endif
+ 
+ template <typename T, typename Enable = void>
+ struct QNothrowHashable : std::false_type {};
+diff --git a/src/corelib/tools/qquasivirtual_impl.h b/src/corelib/tools/qquasivirtual_impl.h
+index 9509589a..277b16b6 100644
+--- a/src/corelib/tools/qquasivirtual_impl.h
++++ b/src/corelib/tools/qquasivirtual_impl.h
+@@ -130,16 +130,16 @@ public:
+     template <auto prototype>
+     struct Method : MethodImpl<Method<prototype>, decltype(prototype)> {};
+ 
+-    template <typename Method, typename... Args>
++    template <typename Method_, typename... Args> // not "Method": ftlc 0.4.22 finds the member of that name
+     auto call(Args &&... args) const
+     {
+-        return Method::invoke(static_cast<const Interface &>(*this), std::forward<Args>(args)...);
++        return Method_::invoke(static_cast<const Interface &>(*this), std::forward<Args>(args)...);
+     }
+ 
+-    template <typename Method, typename... Args>
++    template <typename Method_, typename... Args> // not "Method": ftlc 0.4.22 finds the member of that name
+     auto call(Args &&... args)
+     {
+-        return Method::invoke(static_cast<Interface &>(*this), std::forward<Args>(args)...);
++        return Method_::invoke(static_cast<Interface &>(*this), std::forward<Args>(args)...);
+     }
+ 
+     void destroy(); // quasi-virtual pure destructor
+diff --git a/src/corelib/tools/qset.h b/src/corelib/tools/qset.h
+index 5e970e73..5b1a4665 100644
+--- a/src/corelib/tools/qset.h
++++ b/src/corelib/tools/qset.h
+@@ -292,7 +292,8 @@ Q_INLINE_TEMPLATE void QSet<T>::_emplace_or_overwrite(E &&e)
+         // QHash never overwrites the key, but that's what we need
+         // here, so do it using private QHash API:
+         // NB: `e` was _not_ moved from by tryEmplace()!
+-        typename Hash::Data::Bucket(r.iterator.i).node()->key = std::forward<E>(e);
++        typename Hash::Data::Bucket bucket(r.iterator.i);
++        bucket.node()->key = std::forward<E>(e);
+     }
+ }
+ 
+diff --git a/src/corelib/tools/qshareddata.h b/src/corelib/tools/qshareddata.h
+index 13875294..a00ec8cb 100644
+--- a/src/corelib/tools/qshareddata.h
++++ b/src/corelib/tools/qshareddata.h
+@@ -370,6 +370,17 @@ void swap(QExplicitlySharedDataPointer<T> &p1, QExplicitlySharedDataPointer<T> &
+ template<typename T> Q_DECLARE_TYPEINFO_BODY(QSharedDataPointer<T>, Q_RELOCATABLE_TYPE);
+ template<typename T> Q_DECLARE_TYPEINFO_BODY(QExplicitlySharedDataPointer<T>, Q_RELOCATABLE_TYPE);
+ 
++#ifdef __FTLC__ // ftlc 0.4.22 rejects a declared destructor specialization when linking files together
++#define QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(Pointer, Class, ExportMacro) \
++    ExportMacro void qt_ftlc_release(Class *p);                                 \
++    template<> inline Pointer<Class>::~Pointer() { qt_ftlc_release(d.get()); }
++#define QT_DEFINE_QSDP_SPECIALIZATION_DTOR_COMMON(Pointer, Class, Inline)       \
++    Inline void qt_ftlc_release(Class *p)                                       \
++    {                                                                           \
++        if (p && !p->ref.deref())                                               \
++            delete p;                                                           \
++    }
++#else
+ #define QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(Pointer, Class, ExportMacro) \
+     template<> ExportMacro Pointer<Class>::~Pointer();
+ #define QT_DEFINE_QSDP_SPECIALIZATION_DTOR_COMMON(Pointer, Class, Inline)       \
+@@ -378,6 +389,7 @@ template<typename T> Q_DECLARE_TYPEINFO_BODY(QExplicitlySharedDataPointer<T>, Q_
+         if (d && !d->ref.deref()) \
+             delete d.get(); \
+     }
++#endif
+ 
+ #define QT_DECLARE_QSDP_SPECIALIZATION_DTOR(Class) \
+     QT_DECLARE_QSDP_SPECIALIZATION_DTOR_COMMON(QSharedDataPointer, Class, )
+diff --git a/src/corelib/tools/qshareddata_impl.h b/src/corelib/tools/qshareddata_impl.h
+index 397c3a83..f16bc4ed 100644
+--- a/src/corelib/tools/qshareddata_impl.h
++++ b/src/corelib/tools/qshareddata_impl.h
+@@ -119,19 +119,19 @@ public:
+     constexpr explicit operator bool() const noexcept { return d.get(); }
+ 
+ private:
+-    constexpr friend bool comparesEqual(const QExplicitlySharedDataPointerV2 &lhs,
++    friend constexpr bool comparesEqual(const QExplicitlySharedDataPointerV2 &lhs,
+                                         const QExplicitlySharedDataPointerV2 &rhs) noexcept
+     { return lhs.d == rhs.d; }
+-    constexpr friend Qt::strong_ordering
++    friend constexpr Qt::strong_ordering
+     compareThreeWay(const QExplicitlySharedDataPointerV2 &lhs,
+                     const QExplicitlySharedDataPointerV2 &rhs) noexcept
+     { return Qt::compareThreeWay(lhs.d, rhs.d); }
+     Q_DECLARE_STRONGLY_ORDERED_LITERAL_TYPE(QExplicitlySharedDataPointerV2)
+ 
+-    constexpr friend bool
++    friend constexpr bool
+     comparesEqual(const QExplicitlySharedDataPointerV2 &lhs, std::nullptr_t) noexcept
+     { return lhs.d == nullptr; }
+-    constexpr friend Qt::strong_ordering
++    friend constexpr Qt::strong_ordering
+     compareThreeWay(const QExplicitlySharedDataPointerV2 &lhs, std::nullptr_t) noexcept
+     { return Qt::compareThreeWay(lhs.d, nullptr); }
+     Q_DECLARE_STRONGLY_ORDERED_LITERAL_TYPE(QExplicitlySharedDataPointerV2, std::nullptr_t)
+diff --git a/src/corelib/tools/qspan.h b/src/corelib/tools/qspan.h
+index f538dac9..33719045 100644
+--- a/src/corelib/tools/qspan.h
++++ b/src/corelib/tools/qspan.h
+@@ -111,7 +111,11 @@ using range_reference_t = q20::iter_reference_t<QSpanPrivate::iterator_t<Range>>
+ 
+ template <typename T>
+ class QSpanCommon {
++#ifdef __FTLC__ // ftlc 0.4.22 rejects protected aliases in constructor template parameters
++public:
++#else
+ protected:
++#endif
+     template <typename Iterator>
+     using is_compatible_iterator = std::conjunction<
+             // ### C++20: extend to contiguous_iteratorss
+diff --git a/src/corelib/tools/qvarlengtharray.h b/src/corelib/tools/qvarlengtharray.h
+index de83ade9..c60e1f62 100644
+--- a/src/corelib/tools/qvarlengtharray.h
++++ b/src/corelib/tools/qvarlengtharray.h
+@@ -43,8 +43,10 @@ protected:
+     QT_WARNING_DISABLE_DEPRECATED
+     // ensure we maintain BC: std::aligned_storage_t was only specified by a
+     // minimum size, but for BC we need the substitution to be exact in size:
++#ifndef __FTLC__ // ftlc 0.4.22: sizeof(array) is wrong here for a member named 'array'
+     static_assert(std::is_same_v<print<sizeof(std::aligned_storage_t<Size, Align>[Prealloc])>,
+                                  print<sizeof(array)>>);
++#endif
+     QT_WARNING_POP
+ };
+ 
+diff --git a/src/gui/compat/removed_api.cpp b/src/gui/compat/removed_api.cpp
+index 5a0150d2..d48c6714 100644
+--- a/src/gui/compat/removed_api.cpp
++++ b/src/gui/compat/removed_api.cpp
+@@ -1,6 +1,8 @@
+ // Copyright (C) 2023 The Qt Company Ltd.
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ 
++#ifndef __FTLC__ // redeclares classes differently, which clashes when ftlc links all files as one program
++
+ #define QT_GUI_BUILD_REMOVED_API
+ 
+ #include "qtguiglobal.h"
+@@ -101,3 +103,5 @@ void QWindowSystemInterface::handleContextMenuEvent(QWindow *window, bool mouseT
+ // order sections alphabetically
+ 
+ #endif // QT_GUI_REMOVED_SINCE(6, 11)
++
++#endif // __FTLC__
+diff --git a/src/gui/kernel/qevent.h b/src/gui/kernel/qevent.h
+index e4df2221..bc7faa9a 100644
+--- a/src/gui/kernel/qevent.h
++++ b/src/gui/kernel/qevent.h
+@@ -658,14 +658,14 @@ public:
+     inline int replacementStart() const { return m_replacementStart; }
+     inline int replacementLength() const { return m_replacementLength; }
+ 
+-    inline friend bool operator==(const QInputMethodEvent::Attribute &lhs,
++    friend inline bool operator==(const QInputMethodEvent::Attribute &lhs,
+                                   const QInputMethodEvent::Attribute &rhs)
+     {
+         return lhs.type == rhs.type && lhs.start == rhs.start
+                 && lhs.length == rhs.length && lhs.value == rhs.value;
+     }
+ 
+-    inline friend bool operator!=(const QInputMethodEvent::Attribute &lhs,
++    friend inline bool operator!=(const QInputMethodEvent::Attribute &lhs,
+                                   const QInputMethodEvent::Attribute &rhs)
+     {
+         return !(lhs == rhs);
+diff --git a/src/gui/kernel/qguiapplication_p.h b/src/gui/kernel/qguiapplication_p.h
+index 47d4d9b8..5fa81c4e 100644
+--- a/src/gui/kernel/qguiapplication_p.h
++++ b/src/gui/kernel/qguiapplication_p.h
+@@ -212,7 +212,7 @@ public:
+     static bool closeAllPopups();
+ 
+     static Qt::MouseButton mousePressButton;
+-    static struct QLastCursorPosition {
++    struct QLastCursorPosition {
+         // Initialize to a far-offscreen position.  2^23 is small enough for accurate arithmetic
+         // (even manhattanLength()) even when stored in the mantissa of a 32-bit float.
+         constexpr inline QLastCursorPosition() noexcept : thePoint(1 << 23, 1 << 23) {}
+@@ -248,7 +248,8 @@ public:
+ 
+     private:
+         QPointF thePoint;
+-    } lastCursorPosition;
++    };
++    static QLastCursorPosition lastCursorPosition;
+     static QWindow *currentMouseWindow;
+     static QWindow *currentMousePressWindow;
+     static Qt::ApplicationState applicationState;
+diff --git a/src/gui/kernel/qsimpledrag.cpp b/src/gui/kernel/qsimpledrag.cpp
+index 10ca9073..ef28888d 100644
+--- a/src/gui/kernel/qsimpledrag.cpp
++++ b/src/gui/kernel/qsimpledrag.cpp
+@@ -180,7 +180,7 @@ Qt::DropAction QBasicDrag::drag(QDrag *o)
+     m_dragEndRequested = false;
+     m_eventLoop = new QEventLoop;
+     startDrag();
+-    qCDebug(lcDnd) << "entering drag event loop; drag" << m_drag
++    qCDebug(lcDnd) << "entering drag event loop; drag" << m_drag.data()
+                    << "already ended?" << m_dragEndRequested;
+     if (m_drag && !m_dragEndRequested)
+         m_eventLoop->exec();
+diff --git a/src/gui/math3d/qvectornd.h b/src/gui/math3d/qvectornd.h
+index 25acb4bd..a51d28ea 100644
+--- a/src/gui/math3d/qvectornd.h
++++ b/src/gui/math3d/qvectornd.h
+@@ -76,58 +76,58 @@ public:
+ 
+ QT_WARNING_PUSH
+ QT_WARNING_DISABLE_FLOAT_COMPARE
+-    constexpr friend inline bool operator==(QVector2D v1, QVector2D v2) noexcept
++    friend constexpr inline bool operator==(QVector2D v1, QVector2D v2) noexcept
+     {
+         return v1.v[0] == v2.v[0] && v1.v[1] == v2.v[1];
+     }
+ 
+-    constexpr friend inline bool operator!=(QVector2D v1, QVector2D v2) noexcept
++    friend constexpr inline bool operator!=(QVector2D v1, QVector2D v2) noexcept
+     {
+         return v1.v[0] != v2.v[0] || v1.v[1] != v2.v[1];
+     }
+ QT_WARNING_POP
+-    constexpr friend size_t qHash(QVector2D key, size_t seed = 0) noexcept
++    friend constexpr size_t qHash(QVector2D key, size_t seed = 0) noexcept
+     {
+         return qHashMulti(seed, key.x(), key.y());
+     }
+ 
+-    constexpr friend inline QVector2D operator+(QVector2D v1, QVector2D v2) noexcept
++    friend constexpr inline QVector2D operator+(QVector2D v1, QVector2D v2) noexcept
+     {
+         return QVector2D(v1.v[0] + v2.v[0], v1.v[1] + v2.v[1]);
+     }
+ 
+-    constexpr friend inline QVector2D operator-(QVector2D v1, QVector2D v2) noexcept
++    friend constexpr inline QVector2D operator-(QVector2D v1, QVector2D v2) noexcept
+     {
+         return QVector2D(v1.v[0] - v2.v[0], v1.v[1] - v2.v[1]);
+     }
+ 
+-    constexpr friend inline QVector2D operator*(float factor, QVector2D vector) noexcept
++    friend constexpr inline QVector2D operator*(float factor, QVector2D vector) noexcept
+     {
+         return QVector2D(vector.v[0] * factor, vector.v[1] * factor);
+     }
+ 
+-    constexpr friend inline QVector2D operator*(QVector2D vector, float factor) noexcept
++    friend constexpr inline QVector2D operator*(QVector2D vector, float factor) noexcept
+     {
+         return QVector2D(vector.v[0] * factor, vector.v[1] * factor);
+     }
+ 
+-    constexpr friend inline QVector2D operator*(QVector2D v1, QVector2D v2) noexcept
++    friend constexpr inline QVector2D operator*(QVector2D v1, QVector2D v2) noexcept
+     {
+         return QVector2D(v1.v[0] * v2.v[0], v1.v[1] * v2.v[1]);
+     }
+ 
+-    constexpr friend inline QVector2D operator-(QVector2D vector) noexcept
++    friend constexpr inline QVector2D operator-(QVector2D vector) noexcept
+     {
+         return QVector2D(-vector.v[0], -vector.v[1]);
+     }
+ 
+-    constexpr friend inline QVector2D operator/(QVector2D vector, float divisor)
++    friend constexpr inline QVector2D operator/(QVector2D vector, float divisor)
+     {
+         Q_ASSERT(divisor < 0 || divisor > 0);
+         return QVector2D(vector.v[0] / divisor, vector.v[1] / divisor);
+     }
+ 
+-    constexpr friend inline QVector2D operator/(QVector2D vector, QVector2D divisor)
++    friend constexpr inline QVector2D operator/(QVector2D vector, QVector2D divisor)
+     {
+         Q_ASSERT(divisor.v[0] < 0 || divisor.v[0] > 0);
+         Q_ASSERT(divisor.v[1] < 0 || divisor.v[1] > 0);
+@@ -228,17 +228,17 @@ public:
+ 
+ QT_WARNING_PUSH
+ QT_WARNING_DISABLE_FLOAT_COMPARE
+-    constexpr friend inline bool operator==(QVector3D v1, QVector3D v2) noexcept
++    friend constexpr inline bool operator==(QVector3D v1, QVector3D v2) noexcept
+     {
+         return v1.v[0] == v2.v[0] && v1.v[1] == v2.v[1] && v1.v[2] == v2.v[2];
+     }
+ 
+-    constexpr friend inline bool operator!=(QVector3D v1, QVector3D v2) noexcept
++    friend constexpr inline bool operator!=(QVector3D v1, QVector3D v2) noexcept
+     {
+         return v1.v[0] != v2.v[0] || v1.v[1] != v2.v[1] || v1.v[2] != v2.v[2];
+     }
+ QT_WARNING_POP
+-    constexpr friend size_t qHash(QVector3D key, size_t seed = 0) noexcept
++    friend constexpr size_t qHash(QVector3D key, size_t seed = 0) noexcept
+     {
+         return qHashMulti(seed, key.x(), key.y(), key.z());
+     }
+@@ -248,43 +248,43 @@ QT_WARNING_POP
+     float distanceToLine(QVector3D point, QVector3D direction) const noexcept;
+ 
+ 
+-    constexpr friend inline QVector3D operator+(QVector3D v1, QVector3D v2) noexcept
++    friend constexpr inline QVector3D operator+(QVector3D v1, QVector3D v2) noexcept
+     {
+         return QVector3D(v1.v[0] + v2.v[0], v1.v[1] + v2.v[1], v1.v[2] + v2.v[2]);
+     }
+ 
+-    constexpr friend inline QVector3D operator-(QVector3D v1, QVector3D v2) noexcept
++    friend constexpr inline QVector3D operator-(QVector3D v1, QVector3D v2) noexcept
+     {
+         return QVector3D(v1.v[0] - v2.v[0], v1.v[1] - v2.v[1], v1.v[2] - v2.v[2]);
+     }
+ 
+-    constexpr friend inline QVector3D operator*(float factor, QVector3D vector) noexcept
++    friend constexpr inline QVector3D operator*(float factor, QVector3D vector) noexcept
+     {
+         return QVector3D(vector.v[0] * factor, vector.v[1] * factor, vector.v[2] * factor);
+     }
+ 
+-    constexpr friend inline QVector3D operator*(QVector3D vector, float factor) noexcept
++    friend constexpr inline QVector3D operator*(QVector3D vector, float factor) noexcept
+     {
+         return QVector3D(vector.v[0] * factor, vector.v[1] * factor, vector.v[2] * factor);
+     }
+ 
+-    constexpr friend inline QVector3D operator*(QVector3D v1, QVector3D v2) noexcept
++    friend constexpr inline QVector3D operator*(QVector3D v1, QVector3D v2) noexcept
+     {
+         return QVector3D(v1.v[0] * v2.v[0], v1.v[1] * v2.v[1], v1.v[2] * v2.v[2]);
+     }
+ 
+-    constexpr friend inline QVector3D operator-(QVector3D vector) noexcept
++    friend constexpr inline QVector3D operator-(QVector3D vector) noexcept
+     {
+         return QVector3D(-vector.v[0], -vector.v[1], -vector.v[2]);
+     }
+ 
+-    constexpr friend inline QVector3D operator/(QVector3D vector, float divisor)
++    friend constexpr inline QVector3D operator/(QVector3D vector, float divisor)
+     {
+         Q_ASSERT(divisor < 0 || divisor > 0);
+         return QVector3D(vector.v[0] / divisor, vector.v[1] / divisor, vector.v[2] / divisor);
+     }
+ 
+-    constexpr friend inline QVector3D operator/(QVector3D vector, QVector3D divisor)
++    friend constexpr inline QVector3D operator/(QVector3D vector, QVector3D divisor)
+     {
+         Q_ASSERT(divisor.v[0] > 0 || divisor.v[0] < 0);
+         Q_ASSERT(divisor.v[1] > 0 || divisor.v[1] < 0);
+@@ -386,58 +386,58 @@ public:
+ 
+ QT_WARNING_PUSH
+ QT_WARNING_DISABLE_FLOAT_COMPARE
+-    constexpr friend inline bool operator==(QVector4D v1, QVector4D v2) noexcept
++    friend constexpr inline bool operator==(QVector4D v1, QVector4D v2) noexcept
+     {
+         return v1.v[0] == v2.v[0] && v1.v[1] == v2.v[1] && v1.v[2] == v2.v[2] && v1.v[3] == v2.v[3];
+     }
+ 
+-    constexpr friend inline bool operator!=(QVector4D v1, QVector4D v2) noexcept
++    friend constexpr inline bool operator!=(QVector4D v1, QVector4D v2) noexcept
+     {
+         return v1.v[0] != v2.v[0] || v1.v[1] != v2.v[1] || v1.v[2] != v2.v[2] || v1.v[3] != v2.v[3];
+     }
+ QT_WARNING_POP
+-    constexpr friend size_t qHash(QVector4D key, size_t seed = 0) noexcept
++    friend constexpr size_t qHash(QVector4D key, size_t seed = 0) noexcept
+     {
+         return qHashMulti(seed, key.x(), key.y(), key.z(), key.w());
+     }
+ 
+-    constexpr friend inline QVector4D operator+(QVector4D v1, QVector4D v2) noexcept
++    friend constexpr inline QVector4D operator+(QVector4D v1, QVector4D v2) noexcept
+     {
+         return QVector4D(v1.v[0] + v2.v[0], v1.v[1] + v2.v[1], v1.v[2] + v2.v[2], v1.v[3] + v2.v[3]);
+     }
+ 
+-    constexpr friend inline QVector4D operator-(QVector4D v1, QVector4D v2) noexcept
++    friend constexpr inline QVector4D operator-(QVector4D v1, QVector4D v2) noexcept
+     {
+         return QVector4D(v1.v[0] - v2.v[0], v1.v[1] - v2.v[1], v1.v[2] - v2.v[2], v1.v[3] - v2.v[3]);
+     }
+ 
+-    constexpr friend inline QVector4D operator*(float factor, QVector4D vector) noexcept
++    friend constexpr inline QVector4D operator*(float factor, QVector4D vector) noexcept
+     {
+         return QVector4D(vector.v[0] * factor, vector.v[1] * factor, vector.v[2] * factor, vector.v[3] * factor);
+     }
+ 
+-    constexpr friend inline QVector4D operator*(QVector4D vector, float factor) noexcept
++    friend constexpr inline QVector4D operator*(QVector4D vector, float factor) noexcept
+     {
+         return QVector4D(vector.v[0] * factor, vector.v[1] * factor, vector.v[2] * factor, vector.v[3] * factor);
+     }
+ 
+-    constexpr friend inline QVector4D operator*(QVector4D v1, QVector4D v2) noexcept
++    friend constexpr inline QVector4D operator*(QVector4D v1, QVector4D v2) noexcept
+     {
+         return QVector4D(v1.v[0] * v2.v[0], v1.v[1] * v2.v[1], v1.v[2] * v2.v[2], v1.v[3] * v2.v[3]);
+     }
+ 
+-    constexpr friend inline QVector4D operator-(QVector4D vector) noexcept
++    friend constexpr inline QVector4D operator-(QVector4D vector) noexcept
+     {
+         return QVector4D(-vector.v[0], -vector.v[1], -vector.v[2], -vector.v[3]);
+     }
+ 
+-    constexpr friend inline QVector4D operator/(QVector4D vector, float divisor)
++    friend constexpr inline QVector4D operator/(QVector4D vector, float divisor)
+     {
+         Q_ASSERT(divisor < 0 || divisor > 0);
+         return QVector4D(vector.v[0] / divisor, vector.v[1] / divisor, vector.v[2] / divisor, vector.v[3] / divisor);
+     }
+ 
+-    constexpr friend inline QVector4D operator/(QVector4D vector, QVector4D divisor)
++    friend constexpr inline QVector4D operator/(QVector4D vector, QVector4D divisor)
+     {
+         Q_ASSERT(divisor.v[0] > 0 || divisor.v[0] < 0);
+         Q_ASSERT(divisor.v[1] > 0 || divisor.v[1] < 0);
+diff --git a/src/gui/painting/qicc.cpp b/src/gui/painting/qicc.cpp
+index fc0893a1..7ef4b134 100644
+--- a/src/gui/painting/qicc.cpp
++++ b/src/gui/painting/qicc.cpp
+@@ -1530,7 +1530,7 @@ static bool parseMabData(const QByteArray &data, const TagEntry &tagEntry, QColo
+             qFromBigEndian<uint16_t>(data.constData() + tagEntry.offset + mab.clutOffset + 20, clutTable.size(), clutTable.data());
+             parseCLUT(clutTable.constData(), (1.f/65535.f), &clutElement, outputChannels);
+         } else {
+-            const uint8_t *clutTable = reinterpret_cast<const uint8_t *>(data.constData() + tagEntry.offset + mab.clutOffset + 20);
++            const uint8_t *clutTable = reinterpret_cast<const uint8_t *>(data.constData() + (tagEntry.offset + mab.clutOffset + 20));
+             parseCLUT(clutTable, (1.f/255.f), &clutElement, outputChannels);
+         }
+     } else if (colorSpacePrivate->colorModel == QColorSpace::ColorModel::Cmyk) {
+diff --git a/src/gui/painting/qpainterpath.cpp b/src/gui/painting/qpainterpath.cpp
+index f13abac0..a4f8cb57 100644
+--- a/src/gui/painting/qpainterpath.cpp
++++ b/src/gui/painting/qpainterpath.cpp
+@@ -1905,7 +1905,7 @@ bool QPainterPath::contains(const QPointF &pt) const
+             : ((winding_number % 2) != 0));
+ }
+ 
+-enum PainterDirections { Left, Right, Top, Bottom };
++enum PainterDirections { DirectionLeft, DirectionRight, DirectionTop, DirectionBottom };
+ 
+ static bool qt_painterpath_isect_line_rect(qreal x1, qreal y1, qreal x2, qreal y2,
+                                            const QRectF &rect)
+@@ -1916,14 +1916,14 @@ static bool qt_painterpath_isect_line_rect(qreal x1, qreal y1, qreal x2, qreal y
+     qreal bottom = rect.bottom();
+ 
+     // clip the lines, after cohen-sutherland, see e.g. http://www.nondot.org/~sabre/graphpro/line6.html
+-    int p1 = ((x1 < left) << Left)
+-             | ((x1 > right) << Right)
+-             | ((y1 < top) << Top)
+-             | ((y1 > bottom) << Bottom);
+-    int p2 = ((x2 < left) << Left)
+-             | ((x2 > right) << Right)
+-             | ((y2 < top) << Top)
+-             | ((y2 > bottom) << Bottom);
++    int p1 = ((x1 < left) << DirectionLeft)
++             | ((x1 > right) << DirectionRight)
++             | ((y1 < top) << DirectionTop)
++             | ((y1 > bottom) << DirectionBottom);
++    int p2 = ((x2 < left) << DirectionLeft)
++             | ((x2 > right) << DirectionRight)
++             | ((y2 < top) << DirectionTop)
++             | ((y2 > bottom) << DirectionBottom);
+ 
+     if (p1 & p2)
+         // completely inside
+@@ -1949,10 +1949,10 @@ static bool qt_painterpath_isect_line_rect(qreal x1, qreal y1, qreal x2, qreal y
+             x2 = right;
+         }
+ 
+-        p1 = ((y1 < top) << Top)
+-             | ((y1 > bottom) << Bottom);
+-        p2 = ((y2 < top) << Top)
+-             | ((y2 > bottom) << Bottom);
++        p1 = ((y1 < top) << DirectionTop)
++             | ((y1 > bottom) << DirectionBottom);
++        p2 = ((y2 < top) << DirectionTop)
++             | ((y2 > bottom) << DirectionBottom);
+ 
+         if (p1 & p2)
+             return false;
+@@ -1973,10 +1973,10 @@ static bool qt_painterpath_isect_line_rect(qreal x1, qreal y1, qreal x2, qreal y
+             y2 = bottom;
+         }
+ 
+-        p1 = ((x1 < left) << Left)
+-             | ((x1 > right) << Right);
+-        p2 = ((x2 < left) << Left)
+-             | ((x2 > right) << Right);
++        p1 = ((x1 < left) << DirectionLeft)
++             | ((x1 > right) << DirectionRight);
++        p2 = ((x2 < left) << DirectionLeft)
++             | ((x2 > right) << DirectionRight);
+ 
+         if (p1 & p2)
+             return false;
+diff --git a/src/gui/text/qfont.h b/src/gui/text/qfont.h
+index c9835164..5a170df8 100644
+--- a/src/gui/text/qfont.h
++++ b/src/gui/text/qfont.h
+@@ -10,6 +10,9 @@
+ #include <QtGui/qtguiglobal.h>
+ #include <QtGui/qwindowdefs.h>
+ #include <QtCore/qstring.h>
++#ifdef __FTLC__ // ftlc 0.4.23 keeps QStringList incomplete if it is first seen through a forward declaration
++#include <QtCore/qstringlist.h>
++#endif
+ 
+ 
+ QT_BEGIN_NAMESPACE
+diff --git a/src/gui/text/qfontdatabase.h b/src/gui/text/qfontdatabase.h
+index cd5cc972..4f1f0cef 100644
+--- a/src/gui/text/qfontdatabase.h
++++ b/src/gui/text/qfontdatabase.h
+@@ -73,7 +73,7 @@ public:
+ 
+     static QList<int> standardSizes();
+ 
+-#if QT_DEPRECATED_SINCE(6, 0) && !defined(QT_BUILD_GUI_LIB)
++#if QT_DEPRECATED_SINCE(6, 0) && (!defined(QT_BUILD_GUI_LIB) || defined(__FTLC__)) // ftlc links all files as one program: same class everywhere
+     QT_DEPRECATED_VERSION_X_6_0("Call the static functions instead") explicit QFontDatabase() = default;
+ #else
+     QFontDatabase() = delete;
+diff --git a/src/gui/text/qsyntaxhighlighter.cpp b/src/gui/text/qsyntaxhighlighter.cpp
+index 6c1e2e74..596d4f59 100644
+--- a/src/gui/text/qsyntaxhighlighter.cpp
++++ b/src/gui/text/qsyntaxhighlighter.cpp
+@@ -133,7 +133,7 @@ void QSyntaxHighlighterPrivate::reformatBlocks(int from, int charsRemoved, int c
+     if (lastBlock.isValid())
+         endPosition = lastBlock.position() + lastBlock.length();
+     else
+-        endPosition = QTextDocumentPrivate::get(doc)->length();
++        endPosition = QTextDocumentPrivate::get(doc.data())->length();
+ 
+     bool forceHighlightOfNextBlock = false;
+ 
+diff --git a/src/network/access/qdecompresshelper.cpp b/src/network/access/qdecompresshelper.cpp
+index 3272d584..1838b525 100644
+--- a/src/network/access/qdecompresshelper.cpp
++++ b/src/network/access/qdecompresshelper.cpp
+@@ -627,7 +627,7 @@ qsizetype QDecompressHelper::readZLib(char *data, const qsizetype maxSize)
+             // streams.
+             if (inflateStream->avail_in != 0) {
+                 inflateEnd(inflateStream);
+-                Bytef *next_in = inflateStream->next_in;
++                auto next_in = inflateStream->next_in;
+                 uInt avail_in = inflateStream->avail_in;
+                 inflateStream->zalloc = Z_NULL;
+                 inflateStream->zfree = Z_NULL;
+diff --git a/src/network/access/qhttpnetworkconnectionchannel.cpp b/src/network/access/qhttpnetworkconnectionchannel.cpp
+index 249b2406..4d4a5748 100644
+--- a/src/network/access/qhttpnetworkconnectionchannel.cpp
++++ b/src/network/access/qhttpnetworkconnectionchannel.cpp
+@@ -579,7 +579,7 @@ void QHttpNetworkConnectionChannel::allDone()
+         if (connectionCloseEnabled)
+             if (QSocketAbstraction::socketState(socket) != QAbstractSocket::UnconnectedState)
+                 close();
+-        if (qobject_cast<QHttpNetworkConnection*>(connection))
++        if (qobject_cast<QHttpNetworkConnection*>(connection.data()))
+             QMetaObject::invokeMethod(connection, "_q_startNextRequest", Qt::QueuedConnection);
+     }
+ }
+@@ -621,7 +621,7 @@ void QHttpNetworkConnectionChannel::requeueCurrentlyPipelinedRequests()
+     // only run when the QHttpNetworkConnection is not currently being destructed, e.g.
+     // this function is called from _q_disconnected which is called because
+     // of ~QHttpNetworkConnectionPrivate
+-    if (qobject_cast<QHttpNetworkConnection*>(connection))
++    if (qobject_cast<QHttpNetworkConnection*>(connection.data()))
+         QMetaObject::invokeMethod(connection, "_q_startNextRequest", Qt::QueuedConnection);
+ }
+ 
+@@ -650,7 +650,7 @@ void QHttpNetworkConnectionChannel::handleStatus()
+             // this would lead to a long wait until it eventually failed and then retried.
+             // Instead of doing that we fail here instead, resetUploadData will already have emitted
+             // a ContentReSendError, so we're done.
+-        } else if (qobject_cast<QHttpNetworkConnection *>(connection)) {
++        } else if (qobject_cast<QHttpNetworkConnection *>(connection.data())) {
+             QMetaObject::invokeMethod(connection, "_q_startNextRequest", Qt::QueuedConnection);
+         }
+         break;
+@@ -688,7 +688,7 @@ void QHttpNetworkConnectionChannel::handleStatus()
+         }
+         break;
+     default:
+-        if (qobject_cast<QHttpNetworkConnection*>(connection))
++        if (qobject_cast<QHttpNetworkConnection*>(connection.data()))
+             QMetaObject::invokeMethod(connection, "_q_startNextRequest", Qt::QueuedConnection);
+     }
+ }
+@@ -807,7 +807,7 @@ void QHttpNetworkConnectionChannel::closeAndResendCurrentRequest()
+     close();
+     if (reply)
+         resendCurrent = true;
+-    if (qobject_cast<QHttpNetworkConnection*>(connection))
++    if (qobject_cast<QHttpNetworkConnection*>(connection.data()))
+         QMetaObject::invokeMethod(connection, "_q_startNextRequest", Qt::QueuedConnection);
+ }
+ 
+@@ -816,7 +816,7 @@ void QHttpNetworkConnectionChannel::resendCurrentRequest()
+     requeueCurrentlyPipelinedRequests();
+     if (reply)
+         resendCurrent = true;
+-    if (qobject_cast<QHttpNetworkConnection*>(connection))
++    if (qobject_cast<QHttpNetworkConnection*>(connection.data()))
+         QMetaObject::invokeMethod(connection, "_q_startNextRequest", Qt::QueuedConnection);
+ }
+ 
+diff --git a/src/network/compat/removed_api.cpp b/src/network/compat/removed_api.cpp
+index dda4a6e7..0f1dbc4e 100644
+--- a/src/network/compat/removed_api.cpp
++++ b/src/network/compat/removed_api.cpp
+@@ -1,6 +1,8 @@
+ // Copyright (c) 2023 LLC «V Kontakte»
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ 
++#ifndef __FTLC__ // redeclares classes differently, which clashes when ftlc links all files as one program
++
+ #define QT_NETWORK_BUILD_REMOVED_API
+ 
+ #include "qtnetworkglobal.h"
+@@ -125,3 +127,5 @@ QDebug operator<<(QDebug debug, QLocalSocket::LocalSocketState state)
+ // order sections alphabetically
+ 
+ #endif // QT_NETWORK_REMOVED_SINCE(6, 12)
++
++#endif // __FTLC__
+diff --git a/src/network/kernel/qnetworkinterface_unix.cpp b/src/network/kernel/qnetworkinterface_unix.cpp
+index 5313e170..a193b0d3 100644
+--- a/src/network/kernel/qnetworkinterface_unix.cpp
++++ b/src/network/kernel/qnetworkinterface_unix.cpp
+@@ -62,7 +62,7 @@ static auto &ifreq_index(Req &req, std::enable_if_t<sizeof(std::declval<Req>().i
+ }
+ 
+ template <typename Req> [[maybe_unused]]
+-static auto &ifreq_index(Req &req, std::enable_if_t<sizeof(std::declval<Req>().ifr_ifindex) != 0, int> = 0)
++static auto &ifreq_index(Req &req, decltype(std::declval<Req>().ifr_ifindex) * = nullptr)
+ {
+     return req.ifr_ifindex;
+ }
+diff --git a/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface.cpp b/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface.cpp
+index 53762edb..66c68d8c 100644
+--- a/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface.cpp
++++ b/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface.cpp
+@@ -38,7 +38,7 @@ QWaylandWlShellSurface::~QWaylandWlShellSurface()
+ 
+ bool QWaylandWlShellSurface::resize(QWaylandInputDevice *inputDevice, Qt::Edges edges)
+ {
+-    enum resize resizeEdges = convertToResizeEdges(edges);
++    enum QtWayland::wl_shell_surface::resize resizeEdges = convertToResizeEdges(edges);
+     resize(inputDevice->wl_seat(), inputDevice->serial(), resizeEdges);
+     return true;
+ }
+@@ -123,9 +123,9 @@ void QWaylandWlShellSurface::requestWindowStates(Qt::WindowStates states)
+     m_pending.states = states & ~Qt::WindowMinimized;
+ }
+ 
+-enum QWaylandWlShellSurface::resize QWaylandWlShellSurface::convertToResizeEdges(Qt::Edges edges)
++enum QtWayland::wl_shell_surface::resize QWaylandWlShellSurface::convertToResizeEdges(Qt::Edges edges)
+ {
+-    return static_cast<enum resize>(
++    return static_cast<enum QtWayland::wl_shell_surface::resize>(
+                 ((edges & Qt::TopEdge) ? resize_top : 0)
+                 | ((edges & Qt::BottomEdge) ? resize_bottom : 0)
+                 | ((edges & Qt::LeftEdge) ? resize_left : 0)
+@@ -204,7 +204,7 @@ void QWaylandWlShellSurface::shell_surface_ping(uint32_t serial)
+ void QWaylandWlShellSurface::shell_surface_configure(uint32_t edges, int32_t width, int32_t height)
+ {
+     m_pending.size = QSize(width, height);
+-    m_pending.edges = static_cast<enum resize>(edges);
++    m_pending.edges = static_cast<enum QtWayland::wl_shell_surface::resize>(edges);
+     if (m_pending.edges && !m_pending.size.isEmpty())
+         m_normalSize = m_pending.size;
+     m_window->applyConfigureWhenPossible();
+diff --git a/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface_p.h b/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface_p.h
+index 7b09c290..d1bf5246 100644
+--- a/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface_p.h
++++ b/src/plugins/platforms/wayland/plugins/shellintegration/wl-shell/qwaylandwlshellsurface_p.h
+@@ -58,7 +58,7 @@ protected:
+     void requestWindowStates(Qt::WindowStates states) override;
+ 
+ private:
+-    static enum resize convertToResizeEdges(Qt::Edges edges);
++    static enum QtWayland::wl_shell_surface::resize convertToResizeEdges(Qt::Edges edges);
+     void setTopLevel();
+     void updateTransientParent(QWindow *parent);
+     void setPopup(QWaylandWindow *parent, QWaylandInputDevice *device, uint serial);
+@@ -67,7 +67,7 @@ private:
+     struct {
+         Qt::WindowStates states = Qt::WindowNoState;
+         QSize size;
+-        enum resize edges = resize_none;
++        enum QtWayland::wl_shell_surface::resize edges = resize_none;
+     } m_applied, m_pending;
+     QSize m_normalSize;
+     // There's really no need to have pending and applied state on wl-shell, but we do it just to
+diff --git a/src/plugins/platforms/wayland/qwaylandtabletv2_p.h b/src/plugins/platforms/wayland/qwaylandtabletv2_p.h
+index cd5a2644..8a932f41 100644
+--- a/src/plugins/platforms/wayland/qwaylandtabletv2_p.h
++++ b/src/plugins/platforms/wayland/qwaylandtabletv2_p.h
+@@ -151,7 +151,7 @@ private:
+     // Static state (sent before done event)
+     QPointingDevice::PointerType m_pointerType = QPointingDevice::PointerType::Unknown;
+     QInputDevice::DeviceType m_tabletDevice = QInputDevice::DeviceType::Unknown;
+-    zwp_tablet_tool_v2::type m_toolType = type_pen;
++    QtWayland::zwp_tablet_tool_v2::type m_toolType = type_pen;
+     bool m_hasRotation = false;
+     quint64 m_uid = 0;
+ 
+diff --git a/src/plugins/platforms/wayland/qwaylandtextinputv2.cpp b/src/plugins/platforms/wayland/qwaylandtextinputv2.cpp
+index 0484bac1..621f4eb2 100644
+--- a/src/plugins/platforms/wayland/qwaylandtextinputv2.cpp
++++ b/src/plugins/platforms/wayland/qwaylandtextinputv2.cpp
+@@ -170,7 +170,7 @@ void QWaylandTextInputv2::updateState(Qt::InputMethodQueries queries, uint32_t f
+         set_preferred_language(language);
+     }
+ 
+-    update_state(m_serial, flags);
++    this->update_state(m_serial, flags);
+     if (flags != QtWayland::zwp_text_input_v2::update_state_change) {
+         if (m_resetCallback)
+             wl_callback_destroy(m_resetCallback);
+diff --git a/src/plugins/tls/openssl/CMakeLists.txt b/src/plugins/tls/openssl/CMakeLists.txt
+index f90d9c2e..b9401b34 100644
+--- a/src/plugins/tls/openssl/CMakeLists.txt
++++ b/src/plugins/tls/openssl/CMakeLists.txt
+@@ -1,6 +1,11 @@
+ # Copyright (C) 2022 The Qt Company Ltd.
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
++# ftlc links all files as one program; strict mode gives it a second, different QByteArray and QUrl.
++set(qt_tls_strict_mode "QT_ENABLE_STRICT_MODE_UP_TO=QT_VERSION_CHECK(6,11,0)")
++if(CMAKE_CXX_COMPILER MATCHES "ftlc")
++    set(qt_tls_strict_mode "")
++endif()
+ qt_internal_add_plugin(QTlsBackendOpenSSLPlugin
+     OUTPUT_NAME qopensslbackend
+     CLASS_NAME QTlsBackendOpenSSL
+@@ -22,7 +27,7 @@ qt_internal_add_plugin(QTlsBackendOpenSSLPlugin
+         Qt::CorePrivate
+     DEFINES
+         OPENSSL_API_COMPAT=0x10100000L
+-        "QT_ENABLE_STRICT_MODE_UP_TO=QT_VERSION_CHECK(6,11,0)"
++        ${qt_tls_strict_mode}
+         QT_NO_CAST_FROM_ASCII
+ )
+ 
+diff --git a/src/sql/compat/removed_api.cpp b/src/sql/compat/removed_api.cpp
+index 6cc9de2d..de2c3040 100644
+--- a/src/sql/compat/removed_api.cpp
++++ b/src/sql/compat/removed_api.cpp
+@@ -2,6 +2,8 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifndef __FTLC__ // redeclares classes differently, which clashes when ftlc links all files as one program
++
+ #define QT_SQL_BUILD_REMOVED_API
+ 
+ #include "qtsqlglobal.h"
+@@ -132,3 +134,5 @@ const char *QSqlDatabase::defaultConnection = QSqlDatabaseDefaultConnectionName:
+ // order sections alphabetically to reduce chances of merge conflicts
+ 
+ #endif // QT_SQL_REMOVED_SINCE(6, 10)
++
++#endif // __FTLC__
+diff --git a/src/testlib/qbenchmark_p.h b/src/testlib/qbenchmark_p.h
+index 3eb6094c..5470dd0a 100644
+--- a/src/testlib/qbenchmark_p.h
++++ b/src/testlib/qbenchmark_p.h
+@@ -20,7 +20,9 @@
+ #include <QtCore/qglobal.h>
+ 
+ #if defined(Q_OS_LINUX) && !defined(QT_LINUXBASE) && !defined(Q_OS_ANDROID) && !defined(Q_OS_HARMONY)
++#ifndef __FTLC__ // needs <linux/types.h> names that ftlc does not have
+ #define QTESTLIB_USE_PERF_EVENTS
++#endif
+ #else
+ #undef QTESTLIB_USE_PERF_EVENTS
+ #endif
+diff --git a/src/widgets/compat/removed_api.cpp b/src/widgets/compat/removed_api.cpp
+index 80d968ef..200d7ac5 100644
+--- a/src/widgets/compat/removed_api.cpp
++++ b/src/widgets/compat/removed_api.cpp
+@@ -2,6 +2,8 @@
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ // Qt-Security score:significant reason:default
+ 
++#ifndef __FTLC__ // redeclares classes differently, which clashes when ftlc links all files as one program
++
+ #define QT_WIDGETS_BUILD_REMOVED_API
+ 
+ #include "qtwidgetsglobal.h"
+@@ -102,3 +104,5 @@ void QFileDialog::saveFileContent(const QByteArray &fileContent, const QString &
+ // // implement removed functions from qotherheader.h
+ 
+ #endif // QT_WIDGETS_REMOVED_SINCE(6, 7)
++
++#endif // __FTLC__
+diff --git a/src/widgets/dialogs/qmessagebox.cpp b/src/widgets/dialogs/qmessagebox.cpp
+index a144e9a3..8e7540cd 100644
+--- a/src/widgets/dialogs/qmessagebox.cpp
++++ b/src/widgets/dialogs/qmessagebox.cpp
+@@ -71,7 +71,7 @@ static_assert(static_cast<int>(QMessageBox::StandardButton::LastButton) ==
+               static_cast<int>(QDialogButtonBox::StandardButton::LastButton),
+               "QMessageBox::StandardButton and QDialogButtonBox::StandardButton out of sync!");
+ 
+-enum Button { Old_Ok = 1, Old_Cancel = 2, Old_Yes = 3, Old_No = 4, Old_Abort = 5, Old_Retry = 6,
++enum OldButton { Old_Ok = 1, Old_Cancel = 2, Old_Yes = 3, Old_No = 4, Old_Abort = 5, Old_Retry = 6,
+               Old_Ignore = 7, Old_YesAll = 8, Old_NoAll = 9, Old_ButtonMask = 0xFF,
+               NewButtonMask = 0xFFFFFC00 };
+ 
+diff --git a/src/widgets/kernel/qwidget.cpp b/src/widgets/kernel/qwidget.cpp
+index a2a7b492..07ae07a1 100644
+--- a/src/widgets/kernel/qwidget.cpp
++++ b/src/widgets/kernel/qwidget.cpp
+@@ -12961,11 +12961,9 @@ void QWidget::initPainter(QPainter *painter) const
+     painterPrivate->state->deviceFont = f;
+     painterPrivate->state->font = f;
+ 
+-    painterPrivate->setEngineDirtyFlags({
+-        QPaintEngine::DirtyPen,
+-        QPaintEngine::DirtyBrush,
+-        QPaintEngine::DirtyFont,
+-    });
++    const QPaintEngine::DirtyFlags dirty[] = { QPaintEngine::DirtyPen, QPaintEngine::DirtyBrush,
++                                               QPaintEngine::DirtyFont };
++    painterPrivate->setEngineDirtyFlags(dirty);
+ 
+     if (painterPrivate->extended)
+         painterPrivate->extended->penChanged();
+diff --git a/src/widgets/kernel/qwidgetwindow.cpp b/src/widgets/kernel/qwidgetwindow.cpp
+index af691deb..6432e074 100644
+--- a/src/widgets/kernel/qwidgetwindow.cpp
++++ b/src/widgets/kernel/qwidgetwindow.cpp
+@@ -173,7 +173,7 @@ QWidgetWindow::~QWidgetWindow()
+     if (!m_widget)
+         return;
+ 
+-    QTLWExtra *topData = QWidgetPrivate::get(m_widget)->topData();
++    QTLWExtra *topData = QWidgetPrivate::get(m_widget.data())->topData();
+     Q_ASSERT(topData);
+ 
+     // The QPlaformBackingStore may hold a reference to the window,
+@@ -394,7 +394,7 @@ bool QWidgetWindow::event(QEvent *event)
+         break;
+ 
+     case QEvent::SafeAreaMarginsChange:
+-        QWidgetPrivate::get(m_widget)->updateContentsRect();
++        QWidgetPrivate::get(m_widget.data())->updateContentsRect();
+         break;
+ 
+     default:
+diff --git a/src/widgets/styles/qcommonstyle.cpp b/src/widgets/styles/qcommonstyle.cpp
+index 142b3e74..bae47277 100644
+--- a/src/widgets/styles/qcommonstyle.cpp
++++ b/src/widgets/styles/qcommonstyle.cpp
+@@ -671,7 +671,7 @@ void QCommonStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, Q
+ #if QT_CONFIG(itemviews)
+     case PE_PanelItemViewRow:
+         if (const QStyleOptionViewItem *vopt = qstyleoption_cast<const QStyleOptionViewItem *>(opt)) {
+-            QPalette::ColorGroup cg = (widget ? widget->isEnabled() : (vopt->state & QStyle::State_Enabled))
++            QPalette::ColorGroup cg = (widget ? widget->isEnabled() : bool(vopt->state & QStyle::State_Enabled))
+                                       ? QPalette::Normal : QPalette::Disabled;
+             if (cg == QPalette::Normal && !(vopt->state & QStyle::State_Active))
+                 cg = QPalette::Inactive;
+@@ -684,7 +684,7 @@ void QCommonStyle::drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, Q
+         break;
+     case PE_PanelItemViewItem:
+         if (const QStyleOptionViewItem *vopt = qstyleoption_cast<const QStyleOptionViewItem *>(opt)) {
+-            QPalette::ColorGroup cg = (widget ? widget->isEnabled() : (vopt->state & QStyle::State_Enabled))
++            QPalette::ColorGroup cg = (widget ? widget->isEnabled() : bool(vopt->state & QStyle::State_Enabled))
+                                       ? QPalette::Normal : QPalette::Disabled;
+             if (cg == QPalette::Normal && !(vopt->state & QStyle::State_Active))
+                 cg = QPalette::Inactive;
+diff --git a/src/widgets/util/qcompleter.cpp b/src/widgets/util/qcompleter.cpp
+index f03eeeff..7912c3be 100644
+--- a/src/widgets/util/qcompleter.cpp
++++ b/src/widgets/util/qcompleter.cpp
+@@ -399,7 +399,7 @@ void QCompletionModel::filter(const QStringList& parts)
+     // the QFileSystemModel (e.g. a path set via setText() and then edited). Start
+     // its listing so directoryLoaded() re-runs the completion. (QTBUG-148220)
+     if (engine->matchCount() == 0 && parts.size() > 1) {
+-        if (auto *fsModel = qobject_cast<QFileSystemModel *>(d->model)) {
++        if (auto *fsModel = qobject_cast<QFileSystemModel *>(d->model.value())) {
+             const QModelIndex dirIndex = fsModel->index(QFileInfo(c->prefix).path());
+             if (dirIndex.isValid() && fsModel->canFetchMore(dirIndex))
+                 fsModel->fetchMore(dirIndex);
+diff --git a/src/widgets/widgets/qmainwindowlayout.cpp b/src/widgets/widgets/qmainwindowlayout.cpp
+index 02e28891..2e0cfa11 100644
+--- a/src/widgets/widgets/qmainwindowlayout.cpp
++++ b/src/widgets/widgets/qmainwindowlayout.cpp
+@@ -2205,7 +2205,7 @@ void QMainWindowTabBar::mouseMoveEvent(QMouseEvent *e)
+                 d->dragStartPosition = QPoint();
+ 
+                 // Then starts the drag using QDockWidgetPrivate's API
+-                QDockWidgetPrivate *dockPriv = static_cast<QDockWidgetPrivate *>(QObjectPrivate::get(draggingDock));
++                QDockWidgetPrivate *dockPriv = static_cast<QDockWidgetPrivate *>(QObjectPrivate::get(draggingDock.data()));
+                 QDockWidgetLayout *dwlayout = static_cast<QDockWidgetLayout *>(draggingDock->layout());
+                 dockPriv->initDrag(dwlayout->titleArea().center(), true);
+                 dockPriv->startDrag(QDockWidgetPrivate::DragScope::Widget);
+@@ -2216,7 +2216,7 @@ void QMainWindowTabBar::mouseMoveEvent(QMouseEvent *e)
+     }
+ 
+     if (draggingDock) {
+-        QDockWidgetPrivate *dockPriv = static_cast<QDockWidgetPrivate *>(QObjectPrivate::get(draggingDock));
++        QDockWidgetPrivate *dockPriv = static_cast<QDockWidgetPrivate *>(QObjectPrivate::get(draggingDock.data()));
+         if (dockPriv->state && dockPriv->state->dragging) {
+             // move will call QMainWindowLayout::hover
+             moveToUnplugPosition(e->globalPosition().toPoint(), draggingDock);
+@@ -2243,7 +2243,7 @@ QMainWindowTabBar::~QMainWindowTabBar()
+ void QMainWindowTabBar::mouseReleaseEvent(QMouseEvent *e)
+ {
+     if (draggingDock && e->button() == Qt::LeftButton) {
+-        QDockWidgetPrivate *dockPriv = static_cast<QDockWidgetPrivate *>(QObjectPrivate::get(draggingDock));
++        QDockWidgetPrivate *dockPriv = static_cast<QDockWidgetPrivate *>(QObjectPrivate::get(draggingDock.data()));
+         if (dockPriv->state && dockPriv->state->dragging)
+             dockPriv->endDrag(QDockWidgetPrivate::EndDragMode::LocationChange);
+ 
+diff --git a/src/widgets/widgets/qwidgetlinecontrol.cpp b/src/widgets/widgets/qwidgetlinecontrol.cpp
+index e1ee4d1f..3e8df09b 100644
+--- a/src/widgets/widgets/qwidgetlinecontrol.cpp
++++ b/src/widgets/widgets/qwidgetlinecontrol.cpp
+@@ -1599,7 +1599,7 @@ void QWidgetLineControl::processKeyEvent(QKeyEvent* event)
+ #if QT_CONFIG(completer)
+     if (m_completer) {
+         QCompleter::CompletionMode completionMode = m_completer->completionMode();
+-        auto *popup = QCompleterPrivate::get(m_completer)->popup;
++        auto *popup = QCompleterPrivate::get(m_completer.data())->popup;
+         if ((completionMode == QCompleter::PopupCompletion
+              || completionMode == QCompleter::UnfilteredPopupCompletion)
+             && popup && popup->isVisible()) {
+diff --git a/src/xml/compat/removed_api.cpp b/src/xml/compat/removed_api.cpp
+index 6214a5b3..8178913f 100644
+--- a/src/xml/compat/removed_api.cpp
++++ b/src/xml/compat/removed_api.cpp
+@@ -1,6 +1,8 @@
+ // Copyright (C) 2024 The Qt Company Ltd.
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ 
++#ifndef __FTLC__ // redeclares classes differently, which clashes when ftlc links all files as one program
++
+ #define QT_XML_BUILD_REMOVED_API
+ 
+ #include "qtxmlglobal.h"
+@@ -30,3 +32,5 @@ bool QDomNodeList::operator!=(const QDomNodeList &other) const
+ // order sections alphabetically to reduce chances of merge conflicts
+ 
+ #endif // QT_XML_REMOVED_SINCE(6, 9)
++
++#endif // __FTLC__

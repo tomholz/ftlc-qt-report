@@ -1,0 +1,126 @@
++ ls -A /home
++ /mnt/kit/build_compilers.sh /mnt/in/ftlc-src /mnt/in/ftlc /mnt/out/compilers sixfix baseline everything
+/mnt/out/compilers/sixfix/build/ftlc
+/mnt/out/compilers/baseline/build/ftlc
+/mnt/out/compilers/everything/build/ftlc
+
+real	0m8.467s
+user	0m36.897s
+sys	0m11.529s
++ run --ftlc /mnt/in/ftlc --name released
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/in/ftlc --name released
+patch applied to the copy without fuzz
+generated files ready after 11 s
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 283 errors, wall 33.2 s, CPU 27.6 user + 8.7 system s, 2.74 million page faults, peak memory 7.52 GiB
+full output: /mnt/out/w/widgets-released.log
+  qtbase/src/gui/painting/qdrawhelper_p.h:855:36: error: call to 'interpolate_rgba32f' is ambiguous
+  qtbase/src/gui/painting/qdrawhelper_p.h:856:36: error: call to 'interpolate_rgba32f' is ambiguous
+  qtbase/src/gui/painting/qdrawhelper_p.h:855:36: error: call to 'interpolate_rgba32f' is ambiguous
+
+real	0m45.106s
+user	2m5.371s
+sys	0m28.226s
++ true
++ for r in 1 2
++ run --ftlc /mnt/out/compilers/sixfix/build/ftlc --name sixfix1
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/out/compilers/sixfix/build/ftlc --name sixfix1
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        10.1 s
+  parse + sema            24.6 s
+  lower to IR              0.4 s
+  optimize + codegen       3.7 s
+  write object             0.2 s
+  total                   38.9 s
+exit code 0, 0 errors, wall 39.2 s, CPU 44.0 user + 15.9 system s, 3.62 million page faults, peak memory 7.76 GiB
+full output: /mnt/out/w/widgets-sixfix1.log
+program: /mnt/out/w/widgets-sixfix1, 32751872 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
++ run --ftlc /mnt/out/compilers/baseline/build/ftlc --name baseline1
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/out/compilers/baseline/build/ftlc --name baseline1
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         9.5 s
+  parse + sema            24.2 s
+  lower to IR              0.4 s
+  optimize + codegen       3.7 s
+  write object             0.2 s
+  total                   38.0 s
+exit code 0, 0 errors, wall 38.2 s, CPU 43.3 user + 14.7 system s, 3.17 million page faults, peak memory 6.15 GiB
+full output: /mnt/out/w/widgets-baseline1.log
+program: /mnt/out/w/widgets-baseline1, 33009920 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
++ for r in 1 2
++ run --ftlc /mnt/out/compilers/sixfix/build/ftlc --name sixfix2
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/out/compilers/sixfix/build/ftlc --name sixfix2
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         9.1 s
+  parse + sema            24.2 s
+  lower to IR              0.4 s
+  optimize + codegen       3.7 s
+  write object             0.1 s
+  total                   37.5 s
+exit code 0, 0 errors, wall 37.8 s, CPU 43.3 user + 14.6 system s, 3.19 million page faults, peak memory 7.76 GiB
+full output: /mnt/out/w/widgets-sixfix2.log
+program: /mnt/out/w/widgets-sixfix2, 32751872 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
++ run --ftlc /mnt/out/compilers/baseline/build/ftlc --name baseline2
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/out/compilers/baseline/build/ftlc --name baseline2
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         8.7 s
+  parse + sema            23.2 s
+  lower to IR              0.4 s
+  optimize + codegen       3.7 s
+  write object             0.1 s
+  total                   36.2 s
+exit code 0, 0 errors, wall 36.5 s, CPU 42.0 user + 13.4 system s, 2.64 million page faults, peak memory 6.17 GiB
+full output: /mnt/out/w/widgets-baseline2.log
+program: /mnt/out/w/widgets-baseline2, 33009920 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
++ export FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1
++ FTLC_HDRMEMO=1
++ FTLC_FAST_OPS=1
++ FTLC_FAST_OPMEMO=1
++ FTLC_FAST_ACCESS=1
++ FTLC_X_ARMS=1
++ FTLC_LATE_WIDE=1
++ FTLC_FAST_SIG=1
++ FTLC_FAST_LINK=1
++ FTLC_LAZYALL=3
++ FTLC_FAST_COAWAIT=1
++ FTLC_AUTO_MEMO=1
++ FTLC_MEM_ARMS=1
++ FTLC_MEM_LOWER=1
++ FTLC_MEM_INIT=1
++ run --ftlc /mnt/out/compilers/everything/build/ftlc --name everything
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/out/compilers/everything/build/ftlc --name everything
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.4 s
+  parse + sema             8.4 s
+  lower to IR              0.4 s
+  optimize + codegen       3.3 s
+  write object             0.2 s
+  total                   13.8 s
+exit code 0, 0 errors, wall 14.0 s, CPU 23.8 user + 6.9 system s, 1.50 million page faults, peak memory 4.14 GiB
+full output: /mnt/out/w/widgets-everything.log
+program: /mnt/out/w/widgets-everything, 31934080 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
++ run --ftlc /mnt/out/compilers/everything/build/ftlc --name everythingb
++ /mnt/kit/build_widgets.py --qtbase /mnt/in/qtbase --work /mnt/out/w --wrap 'taskset -c 0-7' --ftlc /mnt/out/compilers/everything/build/ftlc --name everythingb
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.4 s
+  parse + sema             8.2 s
+  lower to IR              0.4 s
+  optimize + codegen       3.3 s
+  write object             0.2 s
+  total                   13.5 s
+exit code 0, 0 errors, wall 13.8 s, CPU 23.7 user + 6.3 system s, 1.33 million page faults, peak memory 4.13 GiB
+full output: /mnt/out/w/widgets-everythingb.log
+program: /mnt/out/w/widgets-everythingb, 31934080 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

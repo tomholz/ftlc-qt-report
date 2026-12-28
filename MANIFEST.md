@@ -54,7 +54,7 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `issues/repro-85/` | 1 | 0.5 kB | |
 | `issues/repro-86/` | 1 | 0.4 kB | |
 | `issues/scripts/` | 5 | 6.8 kB | |
-| **`kit`** | 1 | 0.2 kB | Scripts to build the Widgets program (being prepared) |
+| **`kit`** | 44 | 1.1 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout; transcript of a from-scratch run |
 | **`verify`** | 32 | 46.2 kB | Running without network, comparing results, measuring; the folder layout that local scripts expect |
 | `verify/measuring/` | 5 | 3.9 kB | |
 | `verify/qtcore-tests/` | 19 | 7.2 kB | |

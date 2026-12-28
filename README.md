@@ -15,7 +15,10 @@ release does not ship one. Treat the patches as evidence and as a starting point
   OpenSSL and the application's libraries, all from source in one ftlc command at `-O3`: 993 C and C++ files plus
   1,153 precompiled objects.
 - **The Widgets program:** a Qt Widgets hello world built the same way (664 C++ files plus 144 objects). It is the
-  small workload used for most experiments, and [`kit/`](kit/) lets you build it yourself.
+  small workload used for most experiments. [`kit/`](kit/) builds it from a pristine `qtbase` 6.12.1 checkout with a
+  compiler you choose: g++, python3 and `patch` are enough, no CMake. We ran the kit in a sandbox without network
+  that hid all our other files; the released compiler stops with 283 errors there, and the patched ones give the
+  expected program.
 - **Machine:** Intel Core Ultra 7 270K Plus, 24 cores, 30 GB of usable memory, Linux 7.3, GCC 16.2.1 as the reference.
 
 The released 0.4.28 cannot compile either workload. The Widgets program needs six fixes (#116 in two cases, #119,
@@ -41,6 +44,10 @@ Whole application, two runs each, idle machine ([`final/`](final/)):
 The last row is there because delayed function bodies hide errors in unused functions (see below).
 
 The Widgets program goes from 32 s and 6.2 GiB to 12 s and 4.15 GiB.
+
+Times are only comparable between runs made close together. Some hours after these runs the same Widgets build took
+36 to 39 s instead of 32 s, with the same program and peak memory but more page faults and system time; we did not
+establish why. Peak memory and instruction counts repeat.
 
 Both headline builds pass every check we have: 19 QtCore tests print what the GCC builds print, the application's own
 189 test programs pass all 3,424 checks, and the application starts and shows a first window identical to the
@@ -75,6 +82,8 @@ Notes on this table:
   program nor the 19 QtCore tests caught. We suggest them only as an option that is off by default, which is why the result table gives both headlines.
 - **Thunk sharing changes the generated program by design** (it is 8% smaller). It passed all checks, but should be
   tested with calling conventions that Qt does not use.
+- **A known fault in the combined patch:** with every change applied, a 0-byte source file together with a C object
+  stops the compiler with `FTLC_TAIL: an empty file`. The baseline patch is not affected.
 - **Not in the table:** a switch of ours that runs the back end at its level 0 brings everything-on to 30 s and
   10.2 GiB, for a less optimised program.
 
@@ -196,7 +205,7 @@ reference patch.
 | [`blockers/`](blockers/) | What the released compiler needs to compile Qt; our Qt-side changes; the #190 regression |
 | [`reproducers/`](reproducers/) | Generators that show each cost on the released compiler without Qt |
 | [`issues/`](issues/) | Focused issue drafts with reproducers and reference patches |
-| [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout |
+| [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
 
 The patches to ftlc's source are offered under ftlc's own MIT licence. The patch to Qt's source in `blockers/` and
