@@ -223,6 +223,7 @@ indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (
 | [`issues/`](issues/) | The text of the focused issues and comments filed with this report, with reproducers and reference patches |
 | [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
+| [`update/`](update/) | A script and a plan for repeating this on the next ftlc release, with its output for 0.4.28 as reference |
 
 ## Licence
 

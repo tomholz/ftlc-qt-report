@@ -1,0 +1,51 @@
+# Repeating this report on a new ftlc release
+
+Everything in this repository is pinned to ftlc 0.4.28. This folder is what we will run when the next release is out,
+so that the report can be updated quickly and so that anyone else can see what a release changed for this workload.
+
+## Step 1: what changed (about 2 minutes, no Qt build folders needed)
+
+```sh
+update/recheck.py --old-bin <0.4.28 folder with ftlc> --old-src <0.4.28 source> \
+                  --new-bin <new folder with ftlc>   --new-src <new source> --out out \
+                  --qtbase <qtbase at v6.12.1> --work w
+```
+
+It writes `out/RECHECK.md` with four parts:
+
+1. **Issues:** every command of every text in [`../issues/`](../issues/), as written, with both compilers: what it
+   printed, time and peak memory. Rows whose result changed, or whose time or memory changed by more than 30%, are marked.
+2. **Blockers:** the reproducers in [`../blockers/repros/`](../blockers/repros/) with both compilers.
+3. **Patches:** which of our patches still apply to the new source (dry runs only).
+4. **Widgets:** the Widgets program of [`../kit/`](../kit/) with the new released compiler: error count by kind of
+   message, or time and peak memory if it builds. This part needs about 8 GB and is capped at 12 GB.
+
+[`ref-0.4.28/RECHECK.md`](ref-0.4.28/RECHECK.md) is the output with 0.4.28 on both sides: nothing is marked, every
+patch applies, and the Widgets program stops with 283 errors of four kinds.
+
+## Step 2: a new baseline
+
+- **If the Widgets program builds and prints its two lines with the released compiler,** the six fixes are no longer
+  needed and the released compiler is the baseline for it.
+- **Otherwise** leave out the patches of fixed issues (parts 1 and 2 show which) and carry the others over:
+  [`../blockers/patches/`](../blockers/patches/) has one patch per issue for this. `../kit/build_compilers.sh` builds a
+  compiler from a source folder and a list of patches.
+- The speed and memory changes ([`../patches/series/`](../patches/series/) 04 to 15, and
+  [`../final/patches/`](../final/patches/)) are only worth carrying over where part 1 shows the cost is still there.
+
+## Step 3: measure again
+
+Times are only comparable between runs made close together (see the main report), so the 0.4.28 rows are run again
+on the same day as the new ones.
+
+| What | How | Needs |
+|---|---|---|
+| Widgets program: released, baseline, everything on | `../kit/build_widgets.py`, two runs each | this repository, 8 GB |
+| Cost without Qt | `../reproducers/run_all.sh 1` to `4` with `STOCK=<new ftlc>` | this repository |
+| Whole application: the rows of the result table | `../final/scripts/run.sh app` | our local build folders, 20 GB |
+| Checks: 19 QtCore tests, 189 application tests, start without network, picture of the first window | `../final/scripts/verify.sh` | our local build folders |
+
+## Step 4: update the report
+
+A dated section in the main `README.md` with the old and new result tables side by side, the issues that the release
+closed, and what is still open. The 0.4.28 text stays as it is.
