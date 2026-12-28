@@ -185,6 +185,8 @@ Limits:
 
 ## Issues
 
+The index issue for this report is [#870](https://github.com/rysana-os/ftlc/issues/870).
+
 Filed from this work, in rough order of effect on this workload: #493 (operator lookup), #675 (rebuilds), #391
 (virtual dispatchers), #393 (macro tests), #386, #388, #389, #390 (wrong results from header reuse), #701
 (feature-test macros), then #357, #392, #394, #404 to #407 and #409. [`blockers/`](blockers/) lists every
