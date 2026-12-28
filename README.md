@@ -8,6 +8,20 @@ measured, estimated or not checked.
 Everything is pinned to ftlc 0.4.28 (x64-linux). Nothing here has been run on ftlc's own test suite, because the
 release does not ship one. Treat the patches as evidence and as a starting point, not as merge-ready code.
 
+> **Update, 2026-12-28: ftlc 0.5.0.** The same builds were measured again on the day 0.5.0 came out:
+> [`update/0.5.0/`](update/0.5.0/README.md). Whole application, two runs each:
+>
+> | | 0.4.28 | 0.5.0 |
+> |---|---|---|
+> | Baseline (release plus our correctness fixes) | 104.1 / 105.1 s, 18.4 GiB | 139.4 / 145.0 s, 15.6 GiB |
+> | Everything on (our changes, carried over to 0.5.0) | 36.2 / 34.9 s, 10.5 GiB | 36.2 / 33.3 s, 9.7 GiB |
+> | Everything on except delayed function bodies | 41.2 / 41.4 s, 11.1 GiB | 40.5 / 39.6 s, 10.1 GiB |
+>
+> Released 0.5.0 still needs the same correctness fixes, plus one (#885). It reuses far fewer headers than 0.4.28
+> (#890), which is why its baseline is slower; its records are smaller, which is why the peak is lower. One of our
+> changes is no longer needed, the others save as much as before or more. The rest of this page is unchanged and
+> describes 0.4.28.
+
 ## The workload
 
 - **The application:** [acquisition-qt](https://github.com/smallcatlabs/acquisition-qt) at commit `50b9e87` (sources
@@ -207,6 +221,11 @@ patch (the texts are in [`issues/`](issues/)):
 | #869 | Each unscoped enum in a class scans all earlier enumerators of that class |
 | #862 | A local `int (n::B<int>::*p)()` is rejected (found on the way; not a cost) |
 
+Filed after the 0.5.0 release (2026-12-28): #885 (a `static` variable of a header is shared between two files when
+two other headers include each other; wrong code on both releases, and it stops the application's build on 0.5.0),
+#890 (0.5.0 reads headers again far more often: the application's build went from 106 s to 143 s) and a comment on
+#202 (its limit is lower on 0.5.0).
+
 Comments with new measurements went to #391, #386 and #393. Three drafts in `issues/` were not posted: 82 (pack
 indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (#132 is tracked in #90).
 
@@ -223,7 +242,8 @@ indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (
 | [`issues/`](issues/) | The text of the focused issues and comments filed with this report, with reproducers and reference patches |
 | [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
-| [`update/`](update/) | A script and a plan for repeating this on the next ftlc release, with its output for 0.4.28 as reference |
+| [`update/`](update/) | A script and a plan for repeating this on a new ftlc release, with its output for 0.4.28 as reference |
+| [`update/0.5.0/`](update/0.5.0/README.md) | The same builds with ftlc 0.5.0: what the release changed, the baseline and all changes carried over, patches against 0.5.0 |
 
 ## Licence
 

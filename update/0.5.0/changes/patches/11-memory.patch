@@ -1,0 +1,360 @@
+Switches: FTLC_MEM_ARMS=1 (share function pointer thunks), FTLC_MEM_LOWER=1 (free each part of the trees when its last function is lowered), FTLC_MEM_INIT=1 (drop the nodes of a constant initialiser).
+Changed for 0.5.0: Stmt::items shares its place with other members and is only read for blocks; the rare part of a variable is not counted as a new object.
+---
+--- a/src/front/ast.h
++++ b/src/front/ast.h
+@@ -523,18 +523,36 @@
+ inline const Vec<Expr*> no_exprs;
+ inline const Vec<Stmt*> no_stmts;
+ 
++// Nodes grow up from the start of a chunk. With FTLC_MEM_INIT, FTLC_MEM_LISTS or FTLC_MEM_LOWER the headers of argument and
++// statement lists grow down from its end, so that whoever drops a chunk can also free the elements, which are on the heap.
+ struct AstArena {
++    struct Chunk { void* m; usize size, lists; };
+     usize cur = 0, end = 0;
+-    Vec<Pair<void*, usize>> chunks;
++    Vec<Chunk> chunks;
++    bool rolling = false;
+     void* refill(usize size, usize align);
++    struct Mark { usize cur, end, chunks; };
++    Mark mark() const { return {cur, end, chunks.size()}; }
++    void roll_back(const Mark& m, bool poison);
++    void free_lists(const Chunk& c, usize to);
++    void drop(usize k);
+ };
+ inline AstArena ast_arena;
++inline const int mem_init = [] { const char* e = std::getenv("FTLC_MEM_INIT"); return e ? std::atoi(e) : 0; }();
++inline const bool mem_lower = std::getenv("FTLC_MEM_LOWER") != nullptr;
++inline const bool lists_on_top = mem_init || mem_lower || std::getenv("FTLC_MEM_LISTS");
+ inline void* ast_alloc(usize size, usize align) {
+     usize p = (ast_arena.cur + align - 1) & ~(align - 1);
+     if (p + size > ast_arena.end) return ast_arena.refill(size, align);
+     ast_arena.cur = p + size;
+     return reinterpret_cast<void*>(p);
+ }
++inline void* ast_list_alloc() {
++    constexpr usize size = sizeof(Vec<Expr*>);
++    if (!lists_on_top) return ast_alloc(size, alignof(Vec<Expr*>));
++    if (ast_arena.cur + size > ast_arena.end) ast_arena.cur = usize(ast_arena.refill(0, 8));
++    return reinterpret_cast<void*>(ast_arena.end -= size);
++}
+ void release_ast();
+ 
+ struct Expr {
+@@ -581,7 +599,7 @@
+     const Vec<Expr*>& args() const { return has_args(kind) && list ? *list : no_exprs; }
+     const Vec<Expr*>& cargs() const { return args(); }
+     void set_args(Vec<Expr*>&& v) {
+-        list = new (ast_alloc(sizeof(Vec<Expr*>), alignof(Vec<Expr*>))) Vec<Expr*>(std::move(v));
++        list = new (ast_list_alloc()) Vec<Expr*>(std::move(v));
+     }
+     Expr* third() const { return kind == ExprKind::Cond ? c : nullptr; }
+     Stmt* body_stmt() const { return kind == ExprKind::StmtExpr ? stmt : nullptr; }
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -7163,7 +7163,40 @@
+     return seq;
+ }
+ 
++// How many places outside the trees refer to expressions or statements.
++usize Parser::expr_refs() const {
++    usize n = noproto_calls_.size() + qual_prvalue_.size() + mfp_overloads_.size() + c_constexpr_overflows_.size() + overload_refs_.size()
++        + mixed_refs_.size() + partial_refs_.size() + exc_dtor_memo_.size() + ref_bound_.size() + ref_bound_prv_.size() + vec_masks_.size()
++        + param_size_effects_.size() + vla_exprs_.size() + decltype_types_.size() + trial_memo_.size() + constinit_later_.size() + collect_inits_.size() + header_statics_.size()
++        + constexpr_dyn_.size() + fp_cast_sites_.size() + bigint_switch_ty_.size() + wide_case_.size() + move_cands_.size() + thr_printfs_.size()
++        + new_releases_.size() + dup_chain_.size() + range_bindings_.size() + lazy_statics_.size() + static_objs_.size() + temps_.size();
++    for (const void* q : {static_cast<const void*>(adl_ref_), static_cast<const void*>(block_ref_), static_cast<const void*>(ns_fn_ref_),
++                          static_cast<const void*>(vtmpl_const_expr_), static_cast<const void*>(global_init_), static_cast<const void*>(tls_lazy_)})
++        n = n * 31 + usize(q);
++    for (const Func* f : {global_init_, tls_lazy_})
++        if (f && f->body) n = n * 31 + f->body->clist().size();
++    return n;
++}
++Parser::InitNodes::InitNodes(Parser& q) : p(q) {
++    if (!mem_init || ast_arena.rolling || soft_depth > 0) return;
++    if (!q.is(Tok::Assign) && !q.is(Tok::LBrace)) return;
++    for (Func* f : {q.global_init_, q.tls_lazy_})
++        if (f) f->body->list();  // makes the list before the mark
++    on = true, at = ast_arena.mark(), objects = kept_objects, refs = q.expr_refs();
++    ast_arena.rolling = true;
++}
++Parser::InitNodes::~InitNodes() {
++    if (!on) return;
++    ast_arena.rolling = false;
++    // One new object is the variable itself. Anything more may hold a node, and so may a longer list of them.
++    if (kept_objects <= objects + 1 && p.expr_refs() == refs) {
++        ast_arena.roll_back(at, mem_init == 2);
++        p.vtmpl_ref_ = {}, p.count_probe_ = {}, p.ce_last_ = {}, p.desig_miss_ = {}, p.elem_copy_use_ = {};
++    }
++}
+ void Parser::global_var(u32 name, Type* ty, DeclSpec& ds, SrcLoc loc) {
++    Optional<InitNodes> init_nodes;
++    if (!ds.is_tls) init_nodes.emplace(*this);
+     if (tu_main_lines_ && ds.is_extern && cxx()) [[unlikely]]
+         if (u32 r = parse_setup.line_reads ? read_of_line(loc.line) : 0) extern_reads_[u64{cur_ns_} << 32 | name].push_back(r);
+     LexResult::AttrRec attrs = in_runtime() ? LexResult::AttrRec{} : attrs_in(ds.from, pos_);
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -1969,6 +1969,19 @@
+     bool fp_served(Type* from, Type* to);
+     void warn_fp_casts();
+     UnorderedMap<String, Func*> thunks_;
++    // The nodes read for a global's initialiser are dropped once its bytes are known (FTLC_MEM_INIT=1; =2 fills them instead, to find uses).
++    struct InitNodes {
++        Parser& p;
++        AstArena::Mark at{};
++        usize objects = 0, refs = 0;
++        bool on = false;
++        explicit InitNodes(Parser& q);
++        ~InitNodes();
++        InitNodes(const InitNodes&) = delete;
++        InitNodes& operator=(const InitNodes&) = delete;
++    };
++    usize expr_refs() const;
++    UnorderedMap<String, Func*> shared_arms_;  // FTLC_MEM_ARMS: thunks for one function and one machine-level signature
+     UnorderedMap<u32, ConceptDef*> concept_defs_;
+     Vec<u8> concept_sym_;
+     bool is_concept_sym(u32 s) const { return s < concept_sym_.size() && concept_sym_[s]; }
+--- a/src/front/parse_stmts.cpp
++++ b/src/front/parse_stmts.cpp
+@@ -7,6 +7,7 @@
+ 
+ Stmt* Parser::mk_stmt(StmtKind k, SrcLoc loc) {
+     static const Stmt blank{};
++    kept_objects += 1000;  // a function body or run-time initialisation needs a statement, a constant table does not
+     Stmt* s = static_cast<Stmt*>(ast_alloc(sizeof(Stmt), alignof(Stmt)));
+     std::memcpy(static_cast<void*>(s), static_cast<const void*>(&blank), sizeof(Stmt));
+     s->kind = k;
+--- a/src/front/sema_funcptr.cpp
++++ b/src/front/sema_funcptr.cpp
+@@ -1955,7 +1955,23 @@
+             if (t && (f || info.null_arm_mode == mode)) return t;
+             if (!f) info.null_arm_mode = mode;
+             bool convert = f && (unknown(f) || ((open || data_arms) && !via_base.contains(f) && (info.noproto || other_sig(f))));
++            // Function types that pass and return the same machine words need one thunk per target, not one each.
++            static const bool share = std::getenv("FTLC_MEM_ARMS") != nullptr;
++            Func** same = nullptr;
++            if (share && f && !via_base.contains(f)) {
++                String key = std::to_string(usize(f)) + (convert ? "c" : "s") + (f->body ? "b" : "-") + (id_last ? "l" : "f");
++                auto word = [&](const Type* ty) {
++                    key += abi_ref(ty) ? 'R' : char('a' + int(ty->kind));
++                    key += char('0' + ty->size), key += ty->is_unsigned() ? 'u' : 's';
++                    if (ty->bitw) key += std::to_string(ty->bitw);
++                };
++                word(d->ty->base);
++                for (Var* p : d->params) word(p->ty);
++                same = &shared_arms_[key];
++                if (*same) return t = *same;
++            }
+             t = arena().make<Func>();
++            if (same) *same = t;
+             t->name = interner().intern(String(interner().name(f ? f->name : d->name)) + ".fnptr."
+                                         + std::to_string(info.thunks.size()));
+             t->ty = d->ty;
+--- a/src/front/types.cpp
++++ b/src/front/types.cpp
+@@ -9,25 +9,51 @@
+ void* AstArena::refill(usize size, usize align) {
+     usize chunk = size + align > arena_chunk_size ? size + align : arena_chunk_size;
+     void* m = new_arena_chunk(chunk);
+-    chunks.push_back({m, chunk});
++    if (!chunks.empty()) chunks.back().lists = end;
++    chunks.push_back({m, chunk, 0});
+     cur = reinterpret_cast<usize>(m);
+     end = cur + chunk;
+     usize p = (cur + align - 1) & ~(align - 1);
+     cur = p + size;
+     return reinterpret_cast<void*>(p);
+ }
++void AstArena::free_lists(const Chunk& c, usize to) {
++    usize from = &c == &chunks.back() ? end : c.lists;
++    if (lists_on_top)
++        for (; from < to; from += sizeof(Vec<Expr*>)) Vec<Expr*>().swap(*reinterpret_cast<Vec<Expr*>*>(from));
++}
++void AstArena::drop(usize k) {
++    Chunk& c = chunks[k];
++    if (!c.m) return;
++    free_lists(c, usize(c.m) + c.size);
++    release_arena_chunk(c.m, c.size);
++    c.m = nullptr;
++}
++void AstArena::roll_back(const Mark& m, bool poison) {
++    for (usize k = m.chunks ? m.chunks - 1 : 0; k < chunks.size(); ++k) {
++        bool first = k + 1 == m.chunks;
++        Chunk& c = chunks[k];
++        usize lists = k + 1 == chunks.size() ? end : c.lists, nodes = first ? m.cur : usize(c.m);
++        free_lists(c, first ? m.end : usize(c.m) + c.size);
++        if (poison) std::memset(reinterpret_cast<void*>(nodes), 0xEE, lists - nodes);
++        else if (!first) release_arena_chunk(c.m, c.size);
++    }
++    if (poison) return;
++    chunks.resize(m.chunks);
++    cur = m.cur, end = m.end;
++}
+ void release_ast() {
+-    for (auto [m, n] : ast_arena.chunks) release_arena_chunk(m, n);
++    for (usize k = 0; k < ast_arena.chunks.size(); ++k) ast_arena.drop(k);
+     ast_arena = AstArena{};
+ }
+-Vec<Expr*>* Expr::copy_list(const Vec<Expr*>& v) { return new (ast_alloc(sizeof(Vec<Expr*>), alignof(Vec<Expr*>))) Vec<Expr*>(v); }
++Vec<Expr*>* Expr::copy_list(const Vec<Expr*>& v) { return new (ast_list_alloc()) Vec<Expr*>(v); }
+ Vec<Expr*>& Expr::args_slow() {
+     if (!has_args(kind)) return no_args();
+-    return *(list = new (ast_alloc(sizeof(Vec<Expr*>), alignof(Vec<Expr*>))) Vec<Expr*>());
++    return *(list = new (ast_list_alloc()) Vec<Expr*>());
+ }
+ Vec<Stmt*>& Stmt::list_slow() {
+     if (!has_list(kind)) return no_list();
+-    items = new (ast_alloc(sizeof(Vec<Stmt*>), alignof(Vec<Stmt*>))) Vec<Stmt*>();
++    items = new (ast_list_alloc()) Vec<Stmt*>();
+     items->reserve(4);
+     return *items;
+ }
+--- a/src/ir/lower.cpp
++++ b/src/ir/lower.cpp
+@@ -356,7 +356,55 @@
+                     r.global_index = moved[r.global_index].first;
+ }
+ 
++// FTLC_MEM_LOWER: which chunks of the tree arena each function's tree lies in. A chunk is dropped when the last function in it is lowered.
++struct LowerTrees {
++    UnorderedMap<usize, u32> index;
++    Vec<Atomic<u32>> users;
++    Vec<Vec<u32>> of;  // by node index
++    usize unused = 0, planned = 0;
++    Atomic<usize> dropped{0};
++    LowerShared* sh = nullptr;
++    Vec<u32>* cur = nullptr;
++    usize last = 0;
++    u32 last_index = 0;
++    Vec<Func*> calls;
++    usize first_at(const Func* f) const { return usize(f->body); }
++    void at(const void* p) {
++        usize c = usize(p) / arena_chunk_size;
++        if (c != last) {
++            auto it = index.find(c);
++            if (it == index.end()) return;
++            last = c, last_index = it->second;
++        }
++        if (cur->empty() || (cur->back() != last_index && !contains(*cur, last_index))) cur->push_back(last_index);
++    }
++    void expr(const Expr* e) {
++        for (; e; e = e->a) {
++            at(e);
++            if ((e->kind == ExprKind::Call || e->kind == ExprKind::FuncRef) && e->fn) calls.push_back(e->fn);
++            if (Expr::has_args(e->kind) && e->list) {
++                at(e->list);
++                for (const Expr* x : *e->list) expr(x);
++            }
++            stmt(e->body_stmt()), expr(e->third()), expr(e->b);
++        }
++    }
++    void stmt(const Stmt* s) {
++        if (!s) return;
++        at(s), expr(s->expr), expr(s->step_expr()), stmt(s->init), stmt(s->body), stmt(s->else_stmt());
++        if (!Stmt::has_list(s->kind) || !s->items) return;
++        at(s->items);
++        for (const Stmt* x : *s->items) stmt(x);
++    }
++    void plan(LowerShared& shared, Program& prog);
++    void lowered(const Func* f) {
++        for (u32 c : of[LowerShared::node_of(f).index])
++            if (users[c].fetch_sub(1) == 1) ast_arena.drop(c), ++dropped;
++    }
++};
++
+ class Lowerer {
++    friend struct LowerTrees;
+    public:
+     Lowerer(LowerShared& sh, LoweredRefs& refs) : sh_(sh), prog_(sh.prog), opts_(sh.opts), refs_(refs) {}
+ 
+@@ -417,7 +465,23 @@
+             if (prog.main) l.func_of(prog.main);
+             for (Func* r : prog.roots) l.func_of(r);
+         }
+-        for (usize done = 0; done < sh.created.size();) {
++        LowerTrees trees;
++        if (mem_lower) trees.plan(sh, prog);
++        if (mem_lower) {
++            // Every function that a tree reached from the roots names, in the order their trees lie in memory: chunks fall free steadily.
++            Vec<Func*> all(sh.created.begin(), sh.created.end());
++            std::ranges::stable_sort(all, {}, [&](Func* f) { return trees.first_at(f); });
++            Vec<LoweredRefs*> out;
++            for (Func* f : all) out.push_back(sh.new_refs(f));
++            u64 work = 0;
++            for (Func* f : all) work += (16 + 8 * f->locals.size()) * work_ns;
++            parallel_for(iota_order(all.size()), work, [&](u32 k) {
++                Lowerer l(sh, *out[k]);
++                l.lower_func(all[k], LowerShared::node_of(all[k]).irf);
++                trees.lowered(all[k]);
++            });
++        }
++        for (usize done = mem_lower ? trees.planned : 0; done < sh.created.size();) {
+             Vec<Func*> wave(sh.created.begin() + done, sh.created.end());
+             Vec<LoweredRefs*> out;
+             Vec<Function*> irf;
+@@ -562,7 +626,7 @@
+         if (diag_error_limit_reached()) return;
+         String sig = Types::signature(g);
+         StringView name = interner().name(g->name);
+-        const Expr* use = user && !user->runtime ? use_in(user->body, g) : nullptr;
++        const Expr* use = user && !user->runtime && !mem_lower ? use_in(user->body, g) : nullptr;
+         if (use && !use->loc.line) use = nullptr;
+         if (const AbsentFacility* what = g->runtime || !g->cls ? absent_facility(name) : nullptr)
+             fatal_absent(use ? name_loc(use->loc, g) : SrcLoc{}, name, *what,
+@@ -3447,6 +3511,34 @@
+     }
+ };
+ 
++void LowerTrees::plan(LowerShared& shared, Program& prog) {
++    sh = &shared;
++    for (u32 k = 0; k < ast_arena.chunks.size(); ++k) index[usize(ast_arena.chunks[k].m) / arena_chunk_size] = k;
++    users = Vec<Atomic<u32>>(ast_arena.chunks.size());
++    LoweredRefs none;
++    Lowerer l(shared, none);
++    for (Func* f : {prog.uncaught, prog.alloca_mark, prog.alloca_release, prog.memset, prog.ubsan})
++        if (f) l.func_of(f);
++    for (auto& [at, refs] : prog.asm_refs)
++        for (const Program::AsmRef& r : refs)
++            if (r.fn) l.func_of(r.fn);
++    for (usize k = 0; k < shared.created.size(); ++k) {
++        Func* f = shared.created[k];
++        u32 node = LowerShared::node_of(f).index;
++        if (of.size() <= node) of.resize(max<usize>(node + 1, of.size() * 2));
++        Vec<u32> chunks;
++        cur = &chunks, calls.clear();
++        stmt(f->body);
++        for (u32 c : chunks) ++users[c];
++        of[node] = std::move(chunks);
++        for (auto [id, g] : f->rare.get().fp_table) l.func_of(g);
++        for (Func* g : calls) l.func_of(g);
++    }
++    planned = shared.created.size();
++    for (u32 k = 0; k < users.size(); ++k)
++        if (!users[k]) ast_arena.drop(k), ++unused;
++}
++
+ }
+ 
+ Module lower(Program& prog, const LowerOptions& opts) { return Lowerer::run(prog, opts); }
+--- a/src/support/common.h
++++ b/src/support/common.h
+@@ -93,6 +93,7 @@
+ inline constexpr bool skip_teardown = true;
+ #endif
+ inline bool free_parser = false;
++inline usize kept_objects = 0;  // counts what can outlive the statement being read: every arena object but types, and bodies parsed late
+ inline usize rebuild_stats[2];
+ 
+ inline constexpr usize arena_chunk_size = usize{2} << 20;
+@@ -121,7 +122,9 @@
+     }
+     template <class T, class... A>
+     T* make(A&&... args) {
+-        return new (alloc(sizeof(T), alignof(T))) T(std::forward<A>(args)...);
++        void* at = alloc(sizeof(T), alignof(T));
++        if constexpr (!requires(T* t) { t->ptr_cache; } && !requires(T* t) { t->reloc_order; }) kept_objects += requires(T* t) { t->tls_undef; } ? 1 : 1000;  // 1 for a variable, none for its rare part, 1000 for the rest
++        return new (at) T(std::forward<A>(args)...);
+     }
+ 
+     // Everything allocated before the mark goes; the next allocation after the mark starts a new chunk.

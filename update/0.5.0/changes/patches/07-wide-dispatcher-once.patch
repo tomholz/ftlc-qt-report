@@ -1,0 +1,15 @@
+Switch: FTLC_LATE_WIDE=1. As patch 10 of the 0.4.28 series.
+---
+--- a/src/front/sema_funcptr.cpp
++++ b/src/front/sema_funcptr.cpp
+@@ -1648,7 +1648,9 @@
+         for (auto& [k, fs] : addr_taken_)
+             if (auto f = find_if(fs, [](Func* f) { return !f->cls || f->is_static; }); f != fs.end())
+                 by_bare[bare(visible_func_type(*f))].push_back(k);
+-    changed |= build_fp_wide();
++    // The dispatcher for casted function types covers the whole program: build it with the last file.
++    static const bool late_wide = fast_on("FTLC_LATE_WIDE");
++    if (!late_wide || peek().kind == Tok::Eof) changed |= build_fp_wide();
+     bool cands_checked = false;
+     auto data_sigs = fp_to_data_ ? fp_cast_from_.find(String()) : fp_cast_from_.end();
+     for (auto& [key, info] : fp_dispatchers_) {

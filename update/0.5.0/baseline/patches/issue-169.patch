@@ -1,0 +1,40 @@
+--- a/src/front/sema_consteval.cpp
++++ b/src/front/sema_consteval.cpp
+@@ -1231,12 +1231,18 @@
+             else if (a->kind == ExprKind::Str && et->kind == TypeKind::Array) {
+                 const String& s = (*p->prog_.strings)[a->ival];
+                 put_text(base + off, s, et->size);
+-            } else if (et->is_aggregate() && overlapped_empty(ty, off, et)) {
++            } else if (et->is_aggregate() && (overlapped_empty(ty, off, et) || empty_over_data(et, base + off))) {
+                 eval(a);
+             } else if (et->is_aggregate()) copy(base + off, eval(a), et->size);
+             else store(base + off, et, eval(a));
+         }
+     }
++    // An empty class has no bytes of its own: other data may live at its address.
++    bool empty_over_data(Type* t, i64 dst) const {
++        if (!cxx || !t->is_struct() || !p->empty_class(t)) return false;
++        u64 blk = blk_of(dst);
++        return blk < mem.size() && !mem[blk].partial && (!mem[blk].check_init || mem[blk].written);
++    }
+     bool overlapped_empty(Type* outer, i64 off, Type* et) const {
+         if (!cxx || !et->is_struct() || !outer || !outer->is_struct() || !outer->sd || !p->empty_class(et))
+             return false;
+@@ -1362,14 +1368,15 @@
+                 if (e->b->kind == ExprKind::InitList) {
+                     i64 dst = addr(e->a);
+                     if (e->a->kind == ExprKind::Member && overlapped_empty(e->a->a->ty, e->a->ival, e->a->ty)) return dst;
+-                    zero(dst, e->a->ty->size);
++                    if (!empty_over_data(e->a->ty, dst)) zero(dst, e->a->ty->size);
+                     init_list(dst, e->a->ty, e->b);
+                     return dst;
+                 }
+                 if (e->ty->is_aggregate()) {
+                     i64 src = eval(e->b);
+                     i64 dst = addr(e->a);
+-                    if (!(e->a->kind == ExprKind::Member && overlapped_empty(e->a->a->ty, e->a->ival, e->ty)))
++                    if (!(e->a->kind == ExprKind::Member && overlapped_empty(e->a->a->ty, e->a->ival, e->ty))
++                        && !empty_over_data(e->ty, dst))
+                         copy(dst, src, e->ty->size);
+                     return dst;
+                 }

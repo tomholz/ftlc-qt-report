@@ -1,0 +1,12 @@
+base.3    rc 0 err 0 wall  133.4 lex 32.61 parse  87.56 lower  1.31 opt  9.85 write  1.21 user  164.2 sys  40.7 peak  15.54 GiB Ginstr  1051.2 load 2.41
+memo.2    rc 0 err 0 wall   68.4 lex  7.24 parse  48.08 lower  1.21 opt  9.82 write  1.20 user  103.1 sys  38.6 peak  14.80 GiB Ginstr   702.1 load 2.21
+ops.2     rc 0 err 0 wall  132.9 lex 40.71 parse  78.55 lower  1.52 opt  9.91 write  1.25 user  149.3 sys  57.9 peak  15.49 GiB Ginstr   923.2 load 2.45
+arms.2    rc 0 err 0 wall  142.3 lex 40.67 parse  92.15 lower  0.96 opt  6.31 write  1.19 user  150.3 sys  50.6 peak  13.97 GiB Ginstr  1018.4 load 2.16
+lower.2   rc 0 err 0 wall  173.1 lex 65.97 parse  92.96 lower  2.46 opt  9.57 write  1.19 user  172.8 sys  72.3 peak  15.11 GiB Ginstr  1056.1 load 1.48
+init.2    rc 0 err 0 wall  147.5 lex 42.85 parse  90.73 lower  1.92 opt  9.86 write  1.20 user  165.5 sys  54.5 peak  14.91 GiB Ginstr  1053.8 load 2.78
+auto.2    rc 0 err 0 wall  139.8 lex 39.07 parse  87.12 lower  1.48 opt 10.05 write  1.16 user  159.6 sys  54.5 peak  15.13 GiB Ginstr   959.4 load 1.71
+pack.2    rc 0 err 0 wall  145.2 lex 39.87 parse  91.40 lower  1.48 opt 10.32 write  1.22 user  164.0 sys  53.3 peak  15.31 GiB Ginstr  1043.3 load 2.15
+lazy.2    rc 0 err 0 wall  130.9 lex 40.82 parse  76.45 lower  2.10 opt  9.56 write  1.06 user  146.9 sys  55.9 peak  13.77 GiB Ginstr   885.0 load 2.09
+coaw.2    rc 0 err 0 wall  116.4 lex 40.35 parse  62.46 lower  1.39 opt 10.13 write  1.20 user  135.3 sys  57.2 peak  15.56 GiB Ginstr  1055.9 load 2.06
+base.4    rc 0 err 0 wall  147.5 lex 39.86 parse  94.25 lower  1.36 opt  9.91 write  1.15 user  166.3 sys  56.6 peak  15.58 GiB Ginstr  1051.2 load 2.88
+SESSION2 DONE

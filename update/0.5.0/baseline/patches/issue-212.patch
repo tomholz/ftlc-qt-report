@@ -1,0 +1,24 @@
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -454,6 +454,7 @@
+ 
+ void Parser::note_fn_view(Func* f, u32 sym, SrcLoc loc, bool first) {
+     note_fn_place(sym, loc);
++    if (fn_views_) forget_lookup(sym);
+     if (!view_filter_ || !cxx() || f->cls || in_runtime() || f->runtime || ((f->extern_c || f->c_linkage) && !decl_internal_)) return;
+     if (first && (depth() != 0 || class_body_depth_ || cur_class_)) return;
+     if (FnPlace& p = fn_places_[sym]; p.unit != ~0u) {
+@@ -680,7 +681,12 @@
+                     if (auto d = tu_defs_.find(f); d != tu_defs_.end() && d->second.unit != tu_count_) {
+                         Func* nf = make();
+                         nf->next_overload = f->next_overload;
+-                        if (read_of_line(f->loc.line)) nf->next_overload = f, f->view_exact = f->exact_older = nf->view_exact = true;
++                        if (read_of_line(f->loc.line)) {
++                            nf->next_overload = f, f->view_exact = f->exact_older = nf->view_exact = true;
++                            // A call before this point may have noted the other file's copy as seen in this one (`fn_view_hides`).
++                            if (auto v = tu_view_decls_.find(f); v != tu_view_decls_.end())
++                                erase_if(v->second, [&](const Pair<u32, u32>& x) { return x.first == u32(tu_count_) && !x.second; });
++                        }
+                         if (at) *at = nf;
+                         else const_cast<Entry*>(e)->p = nf, forget_lookup(name);
+                         overload_index_.erase(head);

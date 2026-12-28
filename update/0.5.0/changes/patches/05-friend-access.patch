@@ -1,0 +1,16 @@
+Switch: FTLC_FAST_ACCESS=1 (#867). As patch 08 of the 0.4.28 series.
+---
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -1450,7 +1450,10 @@
+     };
+     auto befriended = [&](u32 name, Type* cls = nullptr) {
+         auto it = befrienders_.find(plain_name(name));
+-        if (it != befrienders_.end())
++        static const bool fast = fast_on("FTLC_FAST_ACCESS");
++        // Only membership is asked of the result: no need to weed out repeats among thousands of classes.
++        if (it != befrienders_.end() && !cls && fast) for (StructDef* d : it->second) out.push_back(d);
++        else if (it != befrienders_.end())
+             for (StructDef* d : it->second)
+                 if (!cls || friend_spec_ok(d, cls)) add(d);
+     };

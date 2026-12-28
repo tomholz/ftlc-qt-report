@@ -1,0 +1,46 @@
+glz-six: 5 files, 5 fail; largest peak 178 MB
+  app/src/src/util/json_readers.cpp rc 1 2 errors, 170 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/json_writers.cpp rc 1 2 errors, 166 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/updatechecker.cpp rc 1 2 errors, 178 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  qtnetworkauth/src/oauth/qabstractoauth2.cpp rc 1 1 errors, 161 MB: :1719:30: error: no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initialize
+  qtnetworkauth/src/oauth/qoauth1signature.cpp rc 1 3 errors, 139 MB: qtbase/src/corelib/tools/qmap.h:1766:34: error: no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+3 distinct messages
+     6 static assertion failed
+     2 no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initia
+     2 no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+glz-no121: 5 files, 3 fail; largest peak 174 MB
+  app/src/src/util/json_readers.cpp rc 1 2 errors, 166 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/json_writers.cpp rc 1 2 errors, 162 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/updatechecker.cpp rc 1 2 errors, 174 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+1 distinct messages
+     6 static assertion failed
+glz-no122: 5 files, 3 fail; largest peak 195 MB
+  app/src/src/util/json_readers.cpp rc 1 14 errors, 195 MB: app-libs/glaze/include/glaze/util/string_literal.hpp:78:30: error: expression is not an integer constant
+  app/src/src/util/json_writers.cpp rc 1 4 errors, 185 MB: app/src/src/util/json_writers.cpp:16:26: error: no matching function for call to 'write_json(const poe::StashTab, std::string)'
+  app/src/src/util/updatechecker.cpp rc 1 9 errors, 193 MB: app-libs/glaze/include/glaze/util/string_literal.hpp:78:30: error: expression is not an integer constant
+10 distinct messages
+     7 no matching function for call to 'comparitor<KeyWithEndQuote>(const char*)'
+     5 expression is not an integer constant
+     3 inconsistent deduction for auto return type: 'glz::hash_info_t<poe::StashTab, 0>' and then 'glz::hash_info_t<poe::StashTab, 64>'
+     3 template argument is not a constant expression
+     3 inconsistent deduction for auto return type: 'glz::hash_info_t<GitHubReleaseTag, 0>' and then 'glz::hash_info_t<GitHubReleaseTag, 2>'
+     2 variable has incomplete type 'void'
+     1 inconsistent deduction for auto return type: 'glz::hash_info_t<poe::StashTab, 0>' and then 'glz::hash_info_t<poe::StashTab, 256>'
+     1 no matching function for call to 'write_json(const poe::StashTab, std::string)'
+     1 inconsistent deduction for auto return type: 'glz::hash_info_t<GitHubReleaseTag, 0>' and then 'glz::hash_info_t<GitHubReleaseTag, 256>'
+     1 constexpr variable 'begin' must be initialized by a constant expression
+glz-no184: 5 files, 2 fail; largest peak 2628 MB
+  qtnetworkauth/src/oauth/qabstractoauth2.cpp rc 1 1 errors, 161 MB: :1719:30: error: no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initialize
+  qtnetworkauth/src/oauth/qoauth1signature.cpp rc 1 3 errors, 139 MB: qtbase/src/corelib/tools/qmap.h:1766:34: error: no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+2 distinct messages
+     2 no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initia
+     2 no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+glz-no202: 5 files, 2 fail; largest peak 730 MB
+  app/src/src/util/json_readers.cpp rc 4 1 errors, 730 MB: ftlc: internal compiler error: token stream capacity exceeded
+  app/src/src/util/json_writers.cpp rc 4 1 errors, 722 MB: ftlc: internal compiler error: token stream capacity exceeded
+1 distinct messages
+     2 token stream capacity exceeded
+glz-no203: 5 files, 0 fail; largest peak 8103 MB
+0 distinct messages
+glz-all12: 5 files, 0 fail; largest peak 2625 MB
+0 distinct messages

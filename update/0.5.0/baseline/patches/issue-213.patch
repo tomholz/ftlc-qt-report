@@ -1,0 +1,19 @@
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -5966,6 +5966,7 @@
+             cur_ns_ = found;
+         }
+         while (is(Tok::Ident)) {
++            SrcLoc name_at = peek().loc();
+             u32 n = next().sym;
+             if (n == S_std && cur_ns_ == 0 && is(Tok::LBrace)) {
+                 in_user_std = true;
+@@ -5979,7 +5980,7 @@
+                 if (std_alias(n, false) || ranges_alias(n)) return;
+                 int target = namespace_alias_target();
+                 if (target >= 0)
+-                    declare(n, EntryKind::Namespace, arena().make<u8>(), target, peek().loc());
++                    declare(n, EntryKind::Namespace, arena().make<u8>(), target, name_at);  // the next token can be in another file
+                 cur_ns_ = saved;
+                 return;
+             }

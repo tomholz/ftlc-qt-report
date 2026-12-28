@@ -1,0 +1,31 @@
+reuse: 0 lines wrong with ours, 3 with the baseline
+887 valid programs of 1000, seed 1
+released     wrong 175 (76 rejected) [('tmpn6734pbs', '1 4 2
+baseline     wrong 175 (76 rejected) [('tmpn6734pbs', '1 4 2
+off          wrong 175 (76 rejected) [('tmpn6734pbs', '1 4 2
+memo         wrong 0 (0 rejected) 
+everything   wrong 0 (0 rejected) 
+no-delay     wrong 0 (0 rejected) 
+920 valid programs of 1000, seed 2
+released     wrong 162 (82 rejected) [('tmpe98z3exx', '52 52
+baseline     wrong 160 (81 rejected) [('tmpe98z3exx', '52 52
+off          wrong 160 (81 rejected) [('tmpe98z3exx', '52 52
+memo         wrong 0 (0 rejected) 
+everything   wrong 0 (0 rejected) 
+no-delay     wrong 0 (0 rejected) 
+896 valid programs of 1000, seed 3
+released     wrong 154 (80 rejected) [('tmp72b6x0m0', '17189
+baseline     wrong 154 (80 rejected) [('tmp72b6x0m0', '17189
+off          wrong 154 (80 rejected) [('tmp72b6x0m0', '17189
+memo         wrong 0 (0 rejected) 
+everything   wrong 0 (0 rejected) 
+no-delay     wrong 0 (0 rejected) 
+1000 valid programs of 1000, seed 1
+baseline               wrong 0 (0 rejected)  
+memo                   wrong 0 (0 rejected)  
+everything             wrong 0 (0 rejected)  
+no-delay               wrong 0 (0 rejected)  
+23
+everything: same 20, other order 3, different 0
+no-delay: same 20, other order 3, different 0
+baseline: same 20, other order 3, different 0

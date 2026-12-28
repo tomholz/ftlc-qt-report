@@ -1,0 +1,12 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        19.5 s
+  parse + sema            29.7 s
+  lower to IR              0.4 s
+  optimize + codegen       3.3 s
+  write object             0.1 s
+  total                   53.0 s
+exit code 0, 0 errors, wall 53.3 s, CPU 57.2 user + 15.7 system s, 3.73 million page faults, peak memory 8.81 GiB
+full output: w/widgets-k050-sixfix-2.log
+program: w/widgets-k050-sixfix-2, 32814976 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

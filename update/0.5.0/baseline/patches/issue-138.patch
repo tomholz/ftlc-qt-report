@@ -1,0 +1,12 @@
+--- a/src/front/lexer.cpp
++++ b/src/front/lexer.cpp
+@@ -161,7 +161,8 @@
+     auto put = [&](const Token& x) {
+         if (check_bad && !bad && (x.kind == Tok::CharLit || x.kind == Tok::StrLit) && (x.suffix & SufUnterminated))
+             bad_tok = x, bad = &bad_tok;
+-        if (x.kind == Tok::KwTemplate && lex_options.cxx) {
++        if (x.kind == Tok::KwTemplate && lex_options.cxx && r + 1 < toks.size()
++            && toks[r + 1].kind == Tok::Ident) {
+             Token* l = last();
+             if (l && (l->kind == Tok::ColonColon || l->kind == Tok::Dot || l->kind == Tok::Arrow)) {
+                 l->suffix |= SufTemplateNext;

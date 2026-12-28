@@ -1,0 +1,25 @@
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1548,7 +1548,9 @@
+         for (Func* m : poly_classes_[i]->sd->methods) {
+             const TemplateDef* td = poly_classes_[i]->sd->tmpl;
+             if (!m->is_virtual || m->body) continue;
+-            if (i >= poly_unit_start_ && m->lazy && (td ? constructed(poly_classes_[i]) : !m->runtime && in_tu_main(m->loc)))
++            // An implicit member's own location is where it was first needed, perhaps in this file for a header's class.
++            SrcLoc at = m->implicit && poly_classes_[i]->sd->def_pos ? toks_[poly_classes_[i]->sd->def_pos].loc() : m->loc;
++            if (i >= poly_unit_start_ && m->lazy && (td ? constructed(poly_classes_[i]) : !m->runtime && in_tu_main(at) && !(m->implicit && in_group_header(at))))
+                 lazy_queue_.push_back(m);
+             else if (td && !m->lazy && !m->queued && any_of(td->members, [&](const TemplateDef* d) {
+                          return d->name == m->method && d->pos >= tu_start_;
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -7838,7 +7838,8 @@
+     }
+     sw->body = body;
+     Stmt* outer = block_of({sw}, loc);
+-    if (!f->is_pure) outer->list().push_back(call_to(f, base));
++    // Before any object of the class exists, its implicit member may need types this unit does not define.
++    if (!f->is_pure && (!f->implicit || base->sd->has_objects || view_on_)) outer->list().push_back(call_to(f, base));
+     else
+         outer->list().push_back(expr_stmt(call(rt("__ftl_pure_virtual"), {}, loc), loc));
+     d->body = outer;

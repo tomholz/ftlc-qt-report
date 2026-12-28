@@ -1,0 +1,99 @@
+--- base/src/front/preprocess.cpp
++++ inst/src/front/preprocess.cpp
+@@ -5089,9 +5089,9 @@
+         if (d == read_deps.end()) return;
+         for (OpenRead& r : open_reads)
+             if (r.kept && n < r.n)
+-                r.kept = none_of(d->second, [&](const Dep& e) {
++                if (!none_of(d->second, [&](const Dep& e) {
+                     return e.sym != read_guard_sym[n] && r.defined.contains(e.sym) && !deps_hold({e}, n);
+-                });
++                })) drop(r, 3);
+     }
+     bool shared_include(u32 file, u32 twin) {
+         u32 id = program_files->id[file];
+@@ -5115,7 +5115,7 @@
+             if (auto it = file_reads.find(id); it != file_reads.end())
+                 for (const FileRead& r : it->second)
+                     if (r.ctx == include_ctx && deps_hold(r.deps, r.n) && nested_hold(r.n) && plain_hold(r.n)
+-                        && own_hold(r.own)) {
++                        && (off('o') || own_hold(r.own))) {
+                         same = r.n;
+                         break;
+                     }
+@@ -5124,9 +5124,9 @@
+         if (!n && !reread) n = unit_read_of.of(id);
+         u32 guard = g ? g : po ? ~0u : bg ? bg : ~0u;
+         u8 had = once[id];
+-        if (n && !hit) read_before(n);
+-        if (skip && !(g || po || bg))
+-            for (OpenRead& r : open_reads) r.kept = false;
++        if (n && !hit && !off('b')) read_before(n);
++        if (skip && !(g || po || bg) && !off('s'))
++            for (OpenRead& r : open_reads) drop(r, 2);
+         if (n) {
+             reuse(n, guard);
+             share_read(n);
+@@ -5146,6 +5146,9 @@
+         once[id] = had;
+         return true;
+     }
++    static bool off(char c) { static const char* e = getenv("X_OFF"); return e && strchr(e, c); }
++    UnorderedMap<u64, u32> why;
++    void drop(OpenRead& r, u32 w) { if (r.kept) ++why[u64{w} << 32 | read_file[r.n]]; r.kept = false; }
+     u32 plain_n = 0;
+     void plain_read(u32 file) {
+         if (file_state_of(file) == 1) return;
+@@ -5154,7 +5157,8 @@
+         read_parent.push_back(open_reads.empty() ? 0 : open_reads.back().n);
+         read_guard_sym.push_back(~0u);
+         unit_reads.insert(plain_n);
+-        for (OpenRead& r : open_reads) r.kept = false;
++        ++why[u64{9} << 32 | program_files->id[file]];
++        if (!off('p')) for (OpenRead& r : open_reads) drop(r, 1);
+         have_read(plain_n);
+     }
+     void open_read(u32 file) {
+@@ -5215,7 +5219,7 @@
+     void close_read() {
+         note_plain();
+         if (usize b = open_reads.back().state_from; b < dst->size() && token_state(TokenSpan(dst->data() + b, dst->size() - b)) != 1)
+-            for (OpenRead& r : open_reads) r.kept = false;
++            for (OpenRead& r : open_reads) drop(r, 4);
+         OpenRead r = std::move(open_reads.back());
+         open_reads.pop_back();
+         reads[r.n] = {r.log_from, u32(read_log.size())};
+@@ -5228,20 +5232,27 @@
+             }
+         sort(inside);
+         inside.erase(std::unique(inside.begin(), inside.end()), inside.end());
+-        // Also for a read that is not kept: the header around it may be kept (an include cycle), and depends on the same reads.
+-        Vec<u32> own = own_of(r.n);
+-        if (!own.empty() && read_internal(r.n)) {
+-            r.kept = false;
+-            for (OpenRead& o : open_reads) o.kept = false;
++        Vec<u32> own = r.kept ? own_of(r.n) : Vec<u32>{};
++        if (!own.empty() && read_internal(r.n) && !off('i')) {
++            drop(r, 5);
++            for (OpenRead& o : open_reads) drop(o, 5);
+         }
+         if (!r.kept) unshared.insert(r.n);
+-        if (!own.empty()) own_inside[r.n] = own;
++        else if (!own.empty()) own_inside[r.n] = own;
+         if (!inside.empty()) used_inside[r.n] = std::move(inside);
+         Vec<FileRead>& fr = file_reads[read_file[r.n]];
+         if (fr.size() < 32 && r.kept) fr.push_back({std::move(r.ctx), std::move(r.deps), r.n, std::move(own)});
+     }
+     bool sharing() const { return share && (!unit_langs || (*unit_langs)[unit]); }
++    String rn(u32 id) const { const LineMapEntry* e = line_map_find(line_map(), program_files->first_line[program_files->id_file[id]]); return e ? String(e->file) : String("?"); }
+     void end_sharing() {
++        if (const char* f = getenv("X_WHY")) if (!read_file.empty() && read_file.size() > 1) {
++            FILE* o = fopen(f, "w"); UnorderedMap<u32, u32> cnt;
++            for (u32 k = 1; k < read_file.size(); ++k) ++cnt[read_file[k]];
++            for (auto& [id, c] : cnt) fprintf(o, "read %u %s\n", c, rn(id).c_str());
++            for (auto& [k, c] : why) fprintf(o, "why%u %u %s\n", u32(k >> 32), c, rn(u32(k)).c_str());
++            fclose(o);
++        }
+         file_reads.clear(), read_deps.clear(), read_nested.clear(), reads_inside.clear(), read_guards.clear();
+         read_order.clear();
+         used_from.clear(), used_at.clear(), used_inside.clear(), same_value.clear(), plain_in.clear();

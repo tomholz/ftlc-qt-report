@@ -1,0 +1,15 @@
+Reads a switch (environment variable). Every patch below needs it.
+---
+--- a/src/support/common.h
++++ b/src/support/common.h
+@@ -289,6 +289,10 @@
+         return v && *v && *v != '0';
+     }();
+ };
++inline bool fast_on(const char* name) {
++    static const char* all = std::getenv("FTLC_FAST_ALL");
++    return all || std::getenv(name);
++}
+ inline const DebugEnv& debug_env() {
+     static const DebugEnv e;
+     return e;

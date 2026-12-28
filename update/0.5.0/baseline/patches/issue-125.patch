@@ -1,0 +1,33 @@
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1563,7 +1563,7 @@
+             if (Func* d = full_dtor(static_objs_[statics_unit_start_].obj->ty->elem())) use(d);
+         more = lazy_queue_.size() > queued;
+         for (usize k = fid_unit_start_; k < func_by_id_.size(); ++k)
+-            if (Func* f = func_by_id_[k]; !f->body && !f->queued && f->lazy && !f->runtime)
++            if (Func* f = func_by_id_[k]; !f->body && !f->queued && f->lazy && !f->runtime && func_id_used_.contains(f))
+                 f->queued = more = true, lazy_queue_.push_back(f);
+         if (more) drain_lazy();
+     }
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3229,6 +3229,7 @@
+     void end_translation_unit();
+     bool view_filter_ = parse_setup.unit_reads != nullptr;
+     UnorderedMap<const void*, Vec<Pair<u32, u32>>> tu_view_decls_;
++    UnorderedSet<const Func*> func_id_used_;
+     UnorderedMap<const void*, Vec<Pair<u32, u32>>> tu_view_enums_;
+     u32 read_of_line(u32 line) const;
+     bool reads_have(const Vec<u32>& reads, u32 read) const;
+--- a/src/front/sema_funcptr.cpp
++++ b/src/front/sema_funcptr.cpp
+@@ -103,6 +103,9 @@
+         func_by_id_.push_back(f);
+         addr_taken_[sig_key(view != f ? visible_func_type(f) : sig)].push_back(f);
+     }
++    if (!unevaluated()) {
++        func_id_used_.insert(f);
++    }
+     i64 r = id;
+     if (view != f && func_ids_.try_emplace(view, r).second) addr_taken_[sig_key(sig)].push_back(view);
+     return r;

@@ -1,0 +1,14 @@
+03 switch-helper
+04 header-memo
+05 operator-index
+06 operator-result-memo
+08 friend-access
+09 virtual-dispatcher-cases
+10 wide-dispatcher-once
+11 hidden-friends
+13 lazy-link-key
+14 delayed-bodies
+mem memory
+coaw co-await-one-pass
+amemo auto-variable-memo
+pack pack-element

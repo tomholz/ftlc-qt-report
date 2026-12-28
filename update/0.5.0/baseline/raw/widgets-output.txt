@@ -1,0 +1,8 @@
+## widgets-new.1
+label 1
+color #223344
+exit 0
+## widgets-old.1
+label 1
+color #223344
+exit 0

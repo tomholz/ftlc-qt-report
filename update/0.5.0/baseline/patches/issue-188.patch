@@ -1,0 +1,94 @@
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -5708,7 +5708,7 @@
+     if (is(Tok::KwUsing)) {
+         next();
+         if (accept(Tok::KwNamespace)) {
+-            if (!in_runtime() && peek().kind == Tok::Ident && peek().sym == S_std)
++            if (!in_runtime() && !cur_ns_ && peek().kind == Tok::Ident && peek().sym == S_std)
+                 using_std_ = true, using_std_at_.push_back(pos_);
+             using_directive();
+             return;
+--- a/src/front/parse_exprs.cpp
++++ b/src/front/parse_exprs.cpp
+@@ -4429,13 +4429,13 @@
+         for (u32 k = ns; k && !nss_[k].sym; k = nss_[k].parent)
+             if (nss_[nss_[k].parent].sym) return false;
+         if (encloses(ns, cur_ns_)) return false;
+-        if (using_std_) return true;
++        if (std_open()) return true;
+         const Entry* l = lookup_q(qual_std, id.sym);
+         return l && l->rt
+             && (l->kind == EntryKind::Func ? static_cast<Func*>(l->p)->c_runtime : rt_plain(l) || name == "abs");
+     };
+     auto hidden_friends = [&](const Entry* x) {
+-        if (x->kind != EntryKind::Func || !using_std_) return false;
++        if (x->kind != EntryKind::Func || !std_open()) return false;
+         for (Func* f = static_cast<Func*>(x->p); f; f = f->next_overload)
+             if (!f->hidden_in || !f->hidden_in->is_class()) return false;
+         return true;
+@@ -4447,7 +4447,7 @@
+         const Entry* l = lookup_q(qual_std, id.sym);
+         if (!l || !l->rt) return false;
+         if (l->kind == EntryKind::Template) {
+-            if (!using_std_) return false;
++            if (!std_open()) return false;
+             Vec<Func*> own;
+             for (Func* f = f0; f; f = f->next_overload) own.push_back(f);
+             Vec<Expr*> args = trial();
+@@ -4502,7 +4502,7 @@
+                 && !(static_cast<Func*>(e->p)->extern_c && !static_cast<Func*>(e->p)->body)));
+     if (!user_qualified && peek(1).kind == Tok::LParen) {
+         builtin_std_ = qualified && (qns == qual_std ? !(e && e->rt) || e->kind == EntryKind::Func : qns == 0 && !e);
+-        bool std_directive = !lib_using(id.sym) && using_std_;
++        bool std_directive = !lib_using(id.sym) && std_open();
+         if (!qualified && e && e->kind == EntryKind::Template && !e->rt
+             && (lib_using(id.sym)
+                 || (std_directive && static_cast<TemplateDef*>(e->p)->ns == 0 && lookup_q(qual_std, id.sym)
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -2211,7 +2211,12 @@
+     UnorderedMap<u64, u32> pack_elem_syms_;
+     Type* friend_class_ = nullptr;
+     bool ctor_guide_ = false;
+-    bool using_std_ = false;
++    bool using_std_ = false;  // at global scope
++    bool std_open() const {
++        for (u32 c = cur_ns_; c && !using_std_; c = nss_[c].parent)
++            if (nss_[c].using_std_pos) return true;
++        return using_std_;
++    }
+     Vec<usize> using_std_at_;
+     bool inline_nss_ = false;
+     bool req_plain_ = false;
+--- a/src/front/sema_library.cpp
++++ b/src/front/sema_library.cpp
+@@ -4667,7 +4667,7 @@
+         Expr* x = rvalue(builtin_operand(arg_at(a, 0), false, loc));
+         auto has = [&](const char* h) { return contains(lx_.includes, StringView(h)); };
+         bool cpp = cxx()
+-            && (std_named || using_std_ || lib_using(sym) || in_runtime()
++            && (std_named || std_open() || lib_using(sym) || in_runtime()
+                 || global_lib_usings_.contains(sym) || ns_used_lib_at_.contains(u64(cur_ns_) << 32 | sym)
+                 || !(x->ty->is_arith() || is_sf(x->ty)) || has("math.h") || (name == "abs" && has("stdlib.h")));
+         if (is_ld(x->ty) && (name == "abs" || name == "fabs") && cpp == cxx())
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -743,7 +743,7 @@
+         if (!index && cxx() && e->ns == cur_ns_ && depth() == 0 && !force_global_ && !in_runtime() && !head->runtime)
+             for (Func* g = head; g && !used_chain; g = g->next_overload) used_chain = g->ns != cur_ns_;
+     } else if (e && e->kind == EntryKind::Template && !static_cast<TemplateDef*>(e->p)->is_class
+-               && !(cxx() && static_cast<TemplateDef*>(e->p)->runtime && !in_runtime() && !using_std_ && !in_user_std_
++               && !(cxx() && static_cast<TemplateDef*>(e->p)->runtime && !in_runtime() && !std_open() && !in_user_std_
+                     && !static_cast<TemplateDef*>(e->p)->plain && !interner().name(name).starts_with("operator"))) {
+         TemplateDef* td = static_cast<TemplateDef*>(e->p);
+         for (Func* f = indexed(td->plain) ? nullptr : td->plain; f; f = f->next_overload)
+@@ -3805,7 +3805,7 @@
+                 t = Types::unqual(t->base);
+             return t->is_owning() || (t->is_struct() && t->sd && !t->sd->user_class);
+         };
+-        if (e->rt && !in_runtime() && cxx() && !using_std_
++        if (e->rt && !in_runtime() && cxx() && !std_open()
+             && any_of(cands, [](Func* f) { return !f->runtime; }) && none_of(args, lib_arg))
+             user_tmpl = true;
+     }

@@ -1,7 +1,17 @@
 # Repeating this report on a new ftlc release
 
-Everything in this repository is pinned to ftlc 0.4.28. This folder is what we will run when the next release is out,
-so that the report can be updated quickly and so that anyone else can see what a release changed for this workload.
+The main report is pinned to ftlc 0.4.28. This folder is what we run when a new release is out, so that the report
+can be updated quickly and so that anyone else can see what a release changed for this workload.
+
+**Done for 0.5.0 on 2026-12-28: [`0.5.0/`](0.5.0/README.md).** What we learned doing it:
+
+- Step 1 took 2 minutes and was right about everything except one issue: it compares the first line of each command's
+  output, and #388 has two examples of which 0.5.0 repairs only the second.
+- Step 2 could not use the one-patch-per-issue route for most fixes: 10 of the 21 one-issue patches no longer applied. A three-way
+  merge of the whole baseline tree (old clean source, old baseline, new clean source) left 11 conflicts to settle by
+  hand; the same for the speed and memory changes left 27.
+- A new release can need a new fix (#885), and can change where the time goes (#890), so step 3 has to profile again
+  before it trusts the old ranking.
 
 ## Step 1: what changed (about 2 minutes, no Qt build folders needed)
 

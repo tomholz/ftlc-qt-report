@@ -1,0 +1,87 @@
+base: 19 SAME, 0 DIFF
+off: 19 SAME, 0 DIFF
+QtCore tests, off against baseline: 19 programs, 0 differ
+Widgets program, off against baseline: same bytes
+work/out/app-base.1 work/out/app-off.1 differ: byte 132459980, line 141814
+co | 0.4.28 | 7.72 s 268796 KB 
+co | 0.5.0 | 7.66 s 233432 KB 
+co | baseline | 7.74 s 233036 KB 
+chain | 0.4.28 | 0.96 s 833896 KB 
+chain | 0.5.0 | 0.63 s 736764 KB 
+chain | baseline | 0.62 s 737320 KB 
+count | 0.4.28 | ftlc: internal compiler error: token stream capacity exceeded 0.12 s 222024 KB 
+count | 0.5.0 | ftlc: internal compiler error: token stream capacity exceeded 0.10 s 175208 KB 
+count | baseline | 0.19 s 156996 KB 
+elem | 0.4.28 | 1.64 s 1031108 KB 
+elem | 0.5.0 | 1.75 s 981844 KB 
+elem | baseline | 1.86 s 981412 KB 
+elemstd | 0.4.28 | 1.69 s 1043404 KB 
+elemstd | 0.5.0 | 1.76 s 990104 KB 
+elemstd | baseline | 1.87 s 989772 KB 
+sig | 0.4.28 | 1.23 s 75728 KB 
+sig | 0.5.0 | 0.02 s 69552 KB 
+sig | baseline | 0.02 s 71424 KB 
+co | ours | 0.09 s 233876 KB 
+chain | ours | 0.01 s 50380 KB 
+count | ours | 0.00 s 24700 KB 
+elem | ours | 0.07 s 60036 KB 
+elemstd | ours | 0.07 s 68156 KB 
+co | 0.4.28 | 7.68 s 268844 KB 
+co | 0.5.0 | 7.50 s 233520 KB 
+co | baseline | 7.47 s 233696 KB 
+chain | 0.4.28 | 0.96 s 833896 KB 
+chain | 0.5.0 | 0.61 s 736768 KB 
+chain | baseline | 0.62 s 737320 KB 
+count | 0.4.28 | ftlc: internal compiler error: token stream capacity exceeded 0.12 s 222028 KB 
+count | 0.5.0 | ftlc: internal compiler error: token stream capacity exceeded 0.09 s 175264 KB 
+count | baseline | 0.18 s 156896 KB 
+elem | 0.4.28 | 1.68 s 1031072 KB 
+elem | 0.5.0 | 1.76 s 981812 KB 
+elem | baseline | 1.86 s 981272 KB 
+elemstd | 0.4.28 | 1.71 s 1043356 KB 
+elemstd | 0.5.0 | 1.80 s 990044 KB 
+elemstd | baseline | 1.89 s 989664 KB 
+sig | 0.4.28 | 1.24 s 75836 KB 
+sig | 0.5.0 | 0.02 s 73648 KB 
+sig | baseline | 0.02 s 71428 KB 
+co | ours | 0.08 s 233888 KB 
+chain | ours | 0.01 s 50248 KB 
+count | ours | 0.00 s 24700 KB 
+elem | ours | 0.06 s 60220 KB 
+elemstd | ours | 0.07 s 68060 KB 
+plain base: 0.02 s, 72576 KB
+59700
+plain off: 0.02 s, 72496 KB
+59700
+plain memo: 0.02 s, 72400 KB
+59700
+plain l4: 0.01 s, 70500 KB
+59700
+plain l4s: 0.02 s, 74468 KB
+59700
+static base: 0.37 s, 637316 KB
+59700
+static off: 0.37 s, 637680 KB
+59700
+static memo: 0.37 s, 635528 KB
+59700
+static l4: 0.36 s, 640688 KB
+59700
+static l4s: 0.37 s, 635572 KB
+59700
+g++: 1
+base: 1
+memo: 1
+l4: 1
+l4s: 1
+guard-after-if0 g++: 1
+guard-after-if0 base: 3
+guard-after-if0 memo: 1
+guard-after-if0 l4: 1
+guard-after-if0 l4s: 1
+cycle-if0 g++: 2
+cycle-if0 base: error: call to 'next' is ambiguous
+cycle-if0 memo: 2
+cycle-if0 l4: 2
+cycle-if0 l4s: 2
+CHECKS3 DONE

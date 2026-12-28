@@ -1,0 +1,14 @@
+--- a/src/front/sema_exceptions.cpp
++++ b/src/front/sema_exceptions.cpp
+@@ -91,6 +91,11 @@
+ }
+ 
+ Expr* Parser::exc_destroys(usize from, usize to, usize* pieces) {
++    // Never run: only that the call may throw matters. With T{a, b, ...} in a requires expression this was quadratic in T's members.
++    if (unevaluated() || (requires_fn_ && requires_fn_ == fn_)) {
++        if (pieces) *pieces = 0;
++        return int_lit(0, int_type);
++    }
+     Expr* seq = nullptr;
+     bool saved = no_exc_check_;
+     no_exc_check_ = true;

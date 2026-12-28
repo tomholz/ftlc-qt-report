@@ -1,0 +1,11 @@
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -620,6 +620,8 @@
+             sym_co_ret_val_ = interner().intern("__ftl_co_ret_val");
+         }
+         token_room_ = 65536 + lx.lazy_bytes / 2 + lx.lib_demand_room + coro_room;
++        // Template instances of the program's own code append too (glaze needs millions of tokens): scale with it.
++        token_room_ += max<usize>(usize{1} << 22, 4 * (toks_.size() - user_start));
+         usize room = toks_.size() + token_room_ + min<usize>(lx.plugin_attrs.size() * 16384, usize{1} << 22);
+         if (room > UINT32_MAX) fatal("too many tokens: a compile holds at most 4G (token positions are 32-bit)");
+         toks_.reserve(room);

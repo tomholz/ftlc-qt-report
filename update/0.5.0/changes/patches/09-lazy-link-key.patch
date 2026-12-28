@@ -1,0 +1,20 @@
+Switch: FTLC_FAST_LINK=1. As patch 13 of the 0.4.28 series.
+---
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1942,10 +1942,13 @@
+         named.push_back(prog_.funcs[i]);
+     if (named.empty()) return false;
+     reverse(named);
+-    String sig = Types::signature(f), fk = key(f);
++    static const bool fast = fast_on("FTLC_FAST_LINK");
++    String sig = Types::signature(f), fk = fast ? String() : key(f);
++    bool have_fk = !fast;
++    auto fkey = [&]() -> const String& { if (!have_fk) fk = key(f), have_fk = true; return fk; };
+     for (Func* g : named)
+         if (g != f && g->name == f->name && g->inst_of && g->inst_of != f->inst_of && g->body && !g->runtime
+-            && same_type(g->ty, f->ty) && Types::signature(g) == sig && key(g) == fk) {
++            && same_type(g->ty, f->ty) && Types::signature(g) == sig && key(g) == fkey()) {
+             f->link = g;
+             f->lazy = nullptr;
+             use(g);

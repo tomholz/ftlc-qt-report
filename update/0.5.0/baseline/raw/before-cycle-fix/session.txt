@@ -1,0 +1,8 @@
+old.1     rc 0 err 0 wall   35.5 lex  7.44 parse  23.61 lower  0.48 opt  3.68 write  0.16 user   42.1 sys  13.5 peak   6.16 GiB Ginstr   328.3 load 1.00
+new.1     rc 0 err 0 wall   55.5 lex 20.84 parse  30.47 lower  0.47 opt  3.39 write  0.19 user   56.2 sys  17.9 peak   6.47 GiB Ginstr   497.9 load 1.07
+old.1     rc 0 err 0 wall  106.8 lex 20.50 parse  71.65 lower  1.37 opt 11.09 write  1.26 user  141.6 sys  45.8 peak  18.38 GiB Ginstr   835.4 load 1.03
+new.1     rc 1 err 1 wall  124.9 lex  0.00 parse   0.00 lower  0.00 opt  0.00 write  0.00 user  100.1 sys  28.5 peak  12.86 GiB Ginstr   775.3 load 2.13
+old.2     rc 0 err 0 wall   35.5 lex  8.09 parse  22.72 lower  0.34 opt  3.62 write  0.15 user   41.9 sys  11.8 peak   6.19 GiB Ginstr   328.3 load 1.46
+new.2     rc 0 err 0 wall   54.4 lex 20.02 parse  30.15 lower  0.37 opt  3.38 write  0.18 user   56.2 sys  15.7 peak   6.47 GiB Ginstr   497.9 load 1.78
+old.2     rc 0 err 0 wall  104.4 lex 18.68 parse  71.07 lower  1.38 opt 10.90 write  1.21 user  140.1 sys  44.2 peak  18.37 GiB Ginstr   835.4 load 1.86
+Terminated                 timeout 900 env $L STAT=1 TAIL=200000 $E python3 $Q/bc/integrate/apprun.py $F $C $H/work/out/$w-$n.$r 2>&1 | grep -avE '^\s*$' >> $o

@@ -1,0 +1,28 @@
+left out: all: 0 errors; WALL 54.95 s CPU 56.53 sys 18.46 PEAK 9282500 KB minflt 3500937 majflt 28;    505,437,552,124  
+label 1
+color #223344
+exit 0
+left out: 183: 1 errors; WALL 50.31 s CPU 41.08 sys 13.35 PEAK 9183480 KB minflt 2825856 majflt 21;    415,290,152,730  
+      1 invalid conversion from 'char' to 'const QMetaObject*'
+left out: 119: 15 errors; WALL 49.58 s CPU 41.07 sys 12.90 PEAK 9184028 KB minflt 2824257 majflt 12;    414,456,377,740  
+      8 call to 'operator==' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+      1 invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+      1 invalid operands 'QList<QShaderDescription::InOutVariable>' and 'QList<QShaderDescription::InOutVariable>' to binary 'operator=='
+left out: 116: 352 errors; WALL 48.69 s CPU 40.19 sys 12.77 PEAK 8749256 KB minflt 2715029 majflt 0;    403,273,228,789  
+    116 call to 'operator~' is ambiguous
+     56 call to 'pick' is ambiguous
+     54 call to 'interpolate_rgba32f' is ambiguous
+     27 call to 'operator|=' is ambiguous
+left out: 116c: 282 errors; WALL 49.90 s CPU 41.09 sys 13.03 PEAK 9229320 KB minflt 2829934 majflt 0;    412,122,636,253  
+    253 call to 'operator~' is ambiguous
+     26 call to 'operator|=' is ambiguous
+      2 call to 'operator|' is ambiguous
+      1 call to 'operator^=' is ambiguous
+left out: 125: 1 errors; WALL 50.07 s CPU 41.05 sys 13.37 PEAK 9222960 KB minflt 2835891 majflt 0;    414,432,693,432  
+      1 call to deleted copy constructor of 'hb::unique_ptr<hb_set_t>'
+left out: 211: 0 errors; WALL 55.43 s CPU 56.88 sys 19.13 PEAK 9270180 KB minflt 3503122 majflt 0;    505,795,828,396  
+scripts/six.sh: line 5: 3005808 Segmentation fault         QT_QPA_PLATFORM=offscreen timeout 20 work/out/six-$x 2> /dev/null
+exit 139
+4d87d43884dbe87e7ebd3c04b1f26207d0c2b7a52db4b2339a1e5e27a96e1cb2  <qt>/scratch/report/baseline/work/min/build/ftlc
+rc -15

@@ -1,0 +1,19 @@
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -5222,13 +5222,14 @@
+             }
+         sort(inside);
+         inside.erase(std::unique(inside.begin(), inside.end()), inside.end());
+-        Vec<u32> own = r.kept ? own_of(r.n) : Vec<u32>{};
++        // Also for a read that is not kept: the header around it may be kept (an include cycle), and depends on the same reads.
++        Vec<u32> own = own_of(r.n);
+         if (!own.empty() && read_internal(r.n)) {
+             r.kept = false;
+             for (OpenRead& o : open_reads) o.kept = false;
+         }
+         if (!r.kept) unshared.insert(r.n);
+-        else if (!own.empty()) own_inside[r.n] = own;
++        if (!own.empty()) own_inside[r.n] = own;
+         if (!inside.empty()) used_inside[r.n] = std::move(inside);
+         Vec<FileRead>& fr = file_reads[read_file[r.n]];
+         if (fr.size() < 32 && r.kept) fr.push_back({std::move(r.ctx), std::move(r.deps), r.n, std::move(own)});

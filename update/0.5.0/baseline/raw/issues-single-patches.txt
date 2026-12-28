@@ -1,0 +1,48 @@
+20-static-overload-mixed-c.md
+      20 compilers => rc 1 out='' h.h:9:26: error: call to 'f' is ambiguous
+      base50 only-116 => rc 0 out='' 
+22-using-operator-two-files.md
+      20 compilers => rc 1 out='' main.cpp:4:33: error: call to 'operator==' is ambiguous
+      base50 only-119 => rc 0 out='' 
+26-decltype-member-address-instantiates.md
+      20 compilers => rc 1 out='' a.cpp:3:54: error: call to deleted copy constructor of 'M'
+      base50 only-125 => rc 0 out='' 
+30-c-member-named-template.md
+      20 compilers => rc 1 out='' a.c:3:42: error: expected 'identifier' but found ';'
+      base50 only-138 => rc 0 out='' 
+37-second-file-later-function.md
+      20 compilers => rc 1 out='' 
+      base50 only-168 => rc 0 out='' 
+38-empty-base-overwrites.md
+      20 compilers => rc 1 out='' 
+      base50 only-169 => rc 0 out='' 
+40-later-using-directive.md
+      20 compilers => rc 1 out='' a.cpp:8:49: error: invalid conversion from 'char' to 'int*'
+      base50 only-183 => rc 0 out='' 
+41-pair-incomplete-explicit.md
+      20 compilers => rc 1 out='' a.cpp:7:45: error: converting to 'std::pair<S, V>' from initializer list would use explicit constructor
+      base50 only-184 => rc 0 out='' 
+45-using-std-in-namespace.md
+      20 compilers => rc 1 out='' a.cpp:10:21: error: invalid operands 'std::unique_ptr<int>' and 'int' to binary 'operator=='
+      base50 only-188 => rc 0 out='' 
+46-template-of-other-file.md
+      20 compilers => rc 1 out='' 
+      base50 only-190 => rc 0 out='' 
+47-token-stream-capacity.md
+      20 compilers => rc 4 out='' ftlc: internal compiler error: token stream capacity exceeded
+      base50 only-202 => rc 0 out='' 
+48-requires-memory.md
+      20 compilers => rc 4 out='' ftlc: internal compiler error: token stream capacity exceeded
+      base50 only-202 => rc 0 out='' 
+49-implicit-dtor-with-c-file.md
+      20 compilers => rc 0 out='160 4' 
+      base50 only-211 => rc 0 out='160 168' 
+50-static-overload-recursive.md
+      20 compilers => rc 0 out='1' h.h:8:26: error: call to 'f' is ambiguous
+      base50 only-212 => rc 0 out='22' 
+51-alias-last-in-header.md
+      20 compilers => rc 0 out='1' b.cpp:4:27: error: use of undeclared identifier 'l'
+      base50 only-213 => rc 0 out='2' 
+52-static-overload-late-body.md
+      20 compilers => rc 0 out='1' fix.h:3:45: error: no matching function for call to 'test::f(B*)'
+      base50 only-214 => rc 0 out='210' 

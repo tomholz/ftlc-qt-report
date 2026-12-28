@@ -1,0 +1,21 @@
+887 valid programs of 1000, seed 1
+released     wrong 175 (76 rejected) [('tmpn6734pbs', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmpex27ahmz', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpicif9_49', '1209 369 1214 374 ', '1209 73 1214 74 ')]
+baseline     wrong 175 (76 rejected) [('tmpn6734pbs', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmpex27ahmz', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpicif9_49', '1209 369 1214 374 ', '1209 73 1214 74 ')]
+off          wrong 175 (76 rejected) [('tmpn6734pbs', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmpex27ahmz', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpicif9_49', '1209 369 1214 374 ', '1209 73 1214 74 ')]
+memo         wrong 0 (0 rejected) 
+everything   wrong 0 (0 rejected) 
+no-delay     wrong 0 (0 rejected) 
+920 valid programs of 1000, seed 2
+released     wrong 162 (82 rejected) [('tmpe98z3exx', '52 52 61 61 ', '52 61 70 79 '), ('tmps5xxvb32', '60 31 207 8 70 71 407 14 ', "ERR call to '(anonymous1)::s0' is ambiguous"), ('tmpcxykzcyu', '466 474 2205 2213 ', '466 558 2697 1885 ')]
+baseline     wrong 160 (81 rejected) [('tmpe98z3exx', '52 52 61 61 ', '52 61 70 79 '), ('tmps5xxvb32', '60 31 207 8 70 71 407 14 ', "ERR call to '(anonymous1)::s0' is ambiguous"), ('tmpcxykzcyu', '466 474 2205 2213 ', '466 558 2697 1885 ')]
+off          wrong 160 (81 rejected) [('tmpe98z3exx', '52 52 61 61 ', '52 61 70 79 '), ('tmps5xxvb32', '60 31 207 8 70 71 407 14 ', "ERR call to '(anonymous1)::s0' is ambiguous"), ('tmpcxykzcyu', '466 474 2205 2213 ', '466 558 2697 1885 ')]
+memo         wrong 0 (0 rejected) 
+everything   wrong 0 (0 rejected) 
+no-delay     wrong 0 (0 rejected) 
+896 valid programs of 1000, seed 3
+released     wrong 154 (80 rejected) [('tmp72b6x0m0', '17189 1191 4021 163439 26789 3996 13671 325739 ', "ERR call to 's0' is ambiguous"), ('tmpfriot_5g', '17733 17781 78113 5808 18858 18906 78338 6033 ', '17733 18456 78563 6483 20883 21606 79463 7383 '), ('tmpnwudy_0l', '1970 2 147 1210 4260 2 315 3300 ', '1970 2 315 3994 9960 2 903 8868 ')]
+baseline     wrong 154 (80 rejected) [('tmp72b6x0m0', '17189 1191 4021 163439 26789 3996 13671 325739 ', "ERR call to 's0' is ambiguous"), ('tmpfriot_5g', '17733 17781 78113 5808 18858 18906 78338 6033 ', '17733 18456 78563 6483 20883 21606 79463 7383 '), ('tmpnwudy_0l', '1970 2 147 1210 4260 2 315 3300 ', '1970 2 315 3994 9960 2 903 8868 ')]
+off          wrong 154 (80 rejected) [('tmp72b6x0m0', '17189 1191 4021 163439 26789 3996 13671 325739 ', "ERR call to 's0' is ambiguous"), ('tmpfriot_5g', '17733 17781 78113 5808 18858 18906 78338 6033 ', '17733 18456 78563 6483 20883 21606 79463 7383 '), ('tmpnwudy_0l', '1970 2 147 1210 4260 2 315 3300 ', '1970 2 315 3994 9960 2 903 8868 ')]
+memo         wrong 0 (0 rejected) 
+everything   wrong 0 (0 rejected) 
+no-delay     wrong 0 (0 rejected) 

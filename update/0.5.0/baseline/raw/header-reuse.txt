@@ -1,0 +1,16 @@
+plain <qt>/ftlc-0.4.28/ftlc: 0.07 s, 45568 KB
+59700
+plain <qt>/ftlc-0.5.0/ftlc: 0.06 s, 39800 KB
+59700
+static <qt>/ftlc-0.4.28/ftlc: 0.08 s, 45080 KB
+59700
+static <qt>/ftlc-0.5.0/ftlc: 1.29 s, 622344 KB
+59700
+plain <qt>/ftlc-0.4.28/ftlc: 0.06 s, 43392 KB
+59700
+plain <qt>/ftlc-0.5.0/ftlc: 0.04 s, 41984 KB
+59700
+static <qt>/ftlc-0.4.28/ftlc: 0.04 s, 45388 KB
+59700
+static <qt>/ftlc-0.5.0/ftlc: 1.13 s, 622876 KB
+59700

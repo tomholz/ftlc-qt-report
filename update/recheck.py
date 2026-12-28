@@ -53,11 +53,13 @@ def issues():
         p = subprocess.run([sys.executable, REPO + "/issues/scripts/verify.py"], env=env, capture_output=True, text=True, timeout=3600)
         open(f"{OUT}/issues-{which}.txt", "w").write(p.stdout + p.stderr)
         draft = cur = None
+        seen = {}
         for line in p.stdout.split("\n"):
             if line.startswith("===== "):
                 draft, cur = line[6:], None
             elif m := re.match(r"\$ (.*) -> (\d+) \[([\d.]+) s, (\d+) KB\]$", line):
-                cur = res.setdefault((draft, m[1]), {}).setdefault(which, {"rc": int(m[2]), "s": float(m[3]), "mb": int(m[4]) // 1024, "out": ""})
+                k = seen[draft, m[1]] = seen.get((draft, m[1]), 0) + 1  # a text may run the same command twice
+                cur = res.setdefault((draft, m[1], k), {})[which] = {"rc": int(m[2]), "s": float(m[3]), "mb": int(m[4]) // 1024, "out": ""}
             elif m := re.match(r"patch (\d+)", line):
                 patch.setdefault(draft, {})[which] = "applies" if m[1] == "0" else "DOES NOT APPLY"
             elif line.startswith(("$ ", "quoted:")):
@@ -69,7 +71,7 @@ def issues():
     md.append("## 1. Issues\n\nFirst line printed, time and peak memory of each compiler command, as written in the issue text. "
               "A row is marked when the result differs, or time or memory differ by more than 30%.\n")
     md.append("| Text | Issue | Command | Old | New | |\n|---|---|---|---|---|---|")
-    for (draft, cmd), r in res.items():
+    for (draft, cmd, _), r in res.items():
         head = open(glob.glob(f"{REPO}/issues/{draft}")[0]).read(600)
         m = re.search(r"posted as (#\d+)|comment on (#\d+)", head)
         o, n = r.get("old"), r.get("new")

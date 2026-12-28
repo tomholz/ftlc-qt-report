@@ -1,0 +1,100 @@
+  14.56 s  analyse
+  12.78 s  other threads
+   3.16 s  rest of the main thread
+   0.61 s  read
+
+## read: own time, library helpers given to their caller
+  0.05 s   8.0%  front/preprocess.cpp: Preprocessor::token_state
+  0.05 s   7.3%  front/preprocess.cpp: Preprocessor::run_tokens
+  0.04 s   7.2%  front/lexer.cpp: Ftl::lex
+  0.04 s   7.0%  front/lexer.cpp: Ftl::lex_chunked
+  0.04 s   6.4%  front/preprocess.cpp: Preprocessor::reading
+  0.03 s   5.5%  front/preprocess.cpp: Preprocessor::expand
+  0.02 s   3.9%  front/libimage.cpp: Filter::mark
+  0.02 s   3.6%  front/preprocess.cpp: Preprocessor::replay
+  0.02 s   3.4%  front/preprocess.cpp: Preprocessor::save_macro
+  0.02 s   3.3%  front/lexer_raw.cpp: RawLexer::run_common
+  0.02 s   2.4%  front/preprocess.cpp: Preprocessor::rescan
+  0.02 s   2.4%  front/preprocess.cpp: Preprocessor::order_unit_strings
+  0.01 s   2.1%  front/include_expand.cpp: (anonymous16)::IncludeText::guard_of
+  0.01 s   2.1%  front/preprocess.cpp: Preprocessor::restore
+  0.01 s   2.0%  front/preprocess.cpp: Preprocessor::note_unit_reads
+  0.01 s   1.8%  front/preprocess.cpp: Preprocessor::note_plain
+  0.01 s   1.8%  front/preprocess.cpp: Preprocessor::unit_change
+  0.01 s   1.6%  front/preprocess.cpp: Preprocessor::expand_plain
+  0.01 s   1.6%  front/preprocess.cpp: Preprocessor::run_files
+  0.01 s   1.5%  front/preprocess.cpp: Preprocessor::end_unit
+  0.01 s   1.5%  front/preprocess.cpp: Preprocessor::replay_include
+  0.01 s   1.5%  front/preprocess.cpp: lambda in is_keyword (front/preprocess.cpp:2582)
+
+## read: including callees
+  0.61 s 100.0%  front/lexer.cpp: Ftl::lex
+  0.61 s 100.0%  driver/main.cpp: compile
+  0.61 s 100.0%  driver/main.cpp: compile_main
+  0.61 s 100.0%  driver/main.cpp: main_on_large_stack
+  0.61 s 100.0%  support/support.cpp: large_stack_entry
+  0.61 s 100.0%  ??: __ftl_thread_main
+  0.61 s 100.0%  ??: __ftl_clone
+  0.39 s  63.6%  front/preprocess.cpp: Preprocessor::run_files
+  0.34 s  55.6%  front/preprocess.cpp: Preprocessor::run_tokens
+  0.20 s  33.3%  front/preprocess.cpp: Preprocessor::directive
+  0.17 s  27.6%  front/preprocess.cpp: Preprocessor::include_program_file
+  0.17 s  27.2%  front/preprocess.cpp: Preprocessor::include_file
+  0.11 s  18.6%  ??: memcpy
+  0.09 s  15.0%  front/preprocess.cpp: Preprocessor::try_expand_from
+  0.09 s  14.0%  front/preprocess.cpp: Preprocessor::expand
+  0.08 s  12.2%  front/preprocess.cpp: Preprocessor::replay
+  0.08 s  12.2%  front/preprocess.cpp: Preprocessor::replay_include
+  0.07 s  12.1%  front/lexer.cpp: Ftl::lex_chunked
+  0.07 s  12.1%  front/lexer.cpp: lambda in lex (front/lexer.cpp:842)
+  0.07 s  11.9%  front/preprocess.cpp: Preprocessor::rescan
+  0.05 s   8.0%  front/preprocess.cpp: Preprocessor::token_state
+  0.05 s   7.5%  front/preprocess.cpp: Preprocessor::next_unit
+
+## analyse: own time, library helpers given to their caller
+  1.43 s   9.9%  front/sema_overload.cpp: Parser::adl_cands
+  1.11 s   7.6%  front/sema_overload.cpp: lambda in Parser::user_operator_found (front/sema_overload.cpp:4711)
+  0.57 s   3.9%  front/sema_overload.cpp: Parser::user_operator_found
+  0.51 s   3.5%  front/sema_overload.cpp: lambda in Parser::adl_cands (front/sema_overload.cpp:3802)
+  0.43 s   3.0%  front/sema_overload.cpp: Parser::conv_seq_full
+  0.35 s   2.4%  front/sema_funcptr.cpp: Parser::build_fp_wide
+  0.33 s   2.3%  front/sema_classes.cpp: Parser::access_classes
+  0.33 s   2.3%  front/sema_funcptr.cpp: Parser::build_fn_dispatchers
+  0.32 s   2.2%  front/sema_overload.cpp: lambda in Parser::keep_operand_matches (front/sema_overload.cpp:5164)
+  0.29 s   2.0%  front/parser.cpp: lambda in Parser::link_earlier_unit_instance (front/parser.cpp:2345)
+  0.23 s   1.6%  front/sema_templates.cpp: Parser::type_key_to
+  0.19 s   1.3%  front/sema_overload.cpp: Parser::same_signature_from
+  0.18 s   1.2%  front/sema_overload.cpp: Parser::deleted_overload_check
+  0.15 s   1.0%  front/parse_exprs.cpp: Parser::primary_full
+  0.15 s   1.0%  front/lint.cpp: Parser::declarator
+  0.15 s   1.0%  front/sema_overload.cpp: Parser::pick_ranked
+  0.14 s   1.0%  front/sema_classes.cpp: Parser::class_body
+  0.13 s   0.9%  front/sema_exprs.cpp: Parser::same_type
+  0.13 s   0.9%  front/sema_exceptions.cpp: collect_calls
+  0.11 s   0.8%  front/sema_templates.cpp: Parser::parse_template_arg_list
+  0.10 s   0.7%  front/sema_overload.cpp: Parser::declare_func_impl
+  0.09 s   0.6%  front/parse_decls.cpp: Parser::enum_spec
+
+## analyse: including callees
+ 13.79 s  94.7%  front/parser.cpp: Ftl::parse
+ 13.79 s  94.7%  driver/main.cpp: compile
+ 13.78 s  94.7%  driver/main.cpp: compile_main
+ 13.78 s  94.7%  driver/main.cpp: main_on_large_stack
+ 13.78 s  94.7%  support/support.cpp: large_stack_entry
+ 13.78 s  94.7%  ??: __ftl_thread_main
+ 13.78 s  94.7%  ??: __ftl_clone
+ 13.62 s  93.6%  front/parser.cpp: Parser::run
+ 10.74 s  73.8%  front/parse_exprs.cpp: Parser::binary_expr
+ 10.58 s  72.7%  front/parse_exprs.cpp: Parser::conditional
+ 10.18 s  69.9%  front/parse_stmts.cpp: Parser::block
+ 10.18 s  69.9%  front/parse_stmts.cpp: Parser::statement_scoped
+ 10.18 s  69.9%  front/parse_stmts.cpp: Parser::statement_inner
+ 10.17 s  69.8%  front/parse_decls.cpp: Parser::function_block
+  9.85 s  67.7%  front/recover.cpp: Parser::guarded_statement
+  9.26 s  63.6%  front/parse_exprs.cpp: Parser::expression
+  7.23 s  49.6%  front/sema_classes.cpp: Parser::method_body
+  7.16 s  49.2%  front/sema_overload.cpp: Parser::user_operator_impl
+  7.15 s  49.1%  front/sema_overload.cpp: Parser::user_operator
+  7.08 s  48.6%  front/sema_overload.cpp: Parser::user_operator_found
+  7.07 s  48.6%  front/sema_templates.cpp: Parser::parse_lazy_body
+  6.77 s  46.5%  front/parse_decls.cpp: Parser::top_level

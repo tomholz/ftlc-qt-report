@@ -7,7 +7,7 @@ prints the time per phase and the peak memory.
 ## You need
 - Linux x86-64 (the options include `-march=haswell`: AVX2). About 9 GB of free memory and 1 GB of disk.
 - Python 3.8 or later, g++ and `ar` with C++17, `patch`, bash. **No CMake, no Qt, no network** once the inputs are there.
-- the released ftlc 0.4.28 binary and its source
+- the released ftlc 0.4.28 binary and its source (or those of 0.5.0: see "With ftlc 0.5.0" below)
 - `git clone --depth 1 -b v6.12.1 https://code.qt.io/qt/qtbase.git`
 
 Tested with g++ 16.2.1, Python 3.15.3, GNU patch 2.8.1, Linux 7.3 only.
@@ -59,6 +59,21 @@ export FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC
 `FTLC_LAZYALL=3` leaves out unused function bodies, so errors in them are not reported; `2` keeps them.
 Known fault of this compiler: a source file of 0 bytes together with a C object file stops it with `FTLC_TAIL: an empty file`,
 even when that variable is not set. Released, `sixfix` and `baseline` do not have it.
+
+## With ftlc 0.5.0
+`build_compilers.sh` reads the version from the source's `src/version.h` and takes the 0.5.0 patches (`patches/*-0.5.0.patch`). The commands are the same.
+In the switch list leave out `FTLC_FAST_SIG=1`: 0.5.0 does that itself and the patch is gone. The fault with the 0-byte source file is not in the 0.5.0 `everything` compiler.
+
+Measured on 2026-12-28 with these scripts on our machine, CPUs 0-7, 12 GB cap, two runs each (not repeated in the sandbox; the work folder was prepared by an earlier run):
+
+| Compiler | Result | Wall, s | Peak, GiB | Program, bytes |
+|---|---|---|---|---|
+| released 0.5.0 (one run) | exit 1, 403 errors | 49.7 | 8.39 | none |
+| `sixfix` | runs, output as expected | 53.9 / 53.3 | 8.85 / 8.81 | 32,814,976 |
+| `baseline` | runs, output as expected | 53.7 / 54.8 | 6.45 / 6.47 | 33,081,280 |
+| `everything`, switches on | runs, output as expected | 12.0 / 12.3 | 3.79 / 3.79 | 31,978,752 |
+
+The `baseline` and `everything` compilers built this way are byte for byte the ones measured in [`../update/0.5.0/`](../update/0.5.0/README.md).
 
 ## How it works
 1. **Qt's sources.** `src`, `mkspecs` and `cmake` are copied and `patches/qtbase-6.12.1-ftlc.patch` is applied: 113 files, +588 -240 lines,

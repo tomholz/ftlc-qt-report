@@ -1,0 +1,73 @@
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -222,6 +222,7 @@
+                 type_lookup_ = false;
+                 if (te && (te->kind == EntryKind::Type || te->kind == EntryKind::Template)) e = te;
+             }
++            if (cxx() && !qual && concept_hides_outer(t.sym)) return false;
+             if (e && e->kind == EntryKind::Type && static_cast<Type*>(e->p)->ntv) return false;
+             if (member_hides_outer_name(e, t.sym)) return false;
+             if (member_hides_base_type(e, t.sym)) return false;
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -1922,6 +1922,8 @@
+     int closure_accepts(Type* callee, ListRef<Type*> args, bool pred);
+     int shape_concept(const ConceptDef* cd, const Vec<TArg>& args);
+     bool eval_concept(ConceptDef* cd, Vec<TArg> args);
++    bool concept_hides_outer(u32 sym) const;
++    bool lib_concept(u32 sym) const;
+     bool concept_id_at(usize k);
+     bool type_constraint(TArg first);
+     Expr* requires_expr(SrcLoc loc);
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -7643,6 +7643,33 @@
+     return r;
+ }
+ 
++// Trial fix for #121 and #147, after serenedb/ftlc ba04fb48: the concept of a nearer namespace hides an outer name, also one of std.
++bool Parser::concept_hides_outer(u32 sym) const {
++    if (in_runtime() || !is_concept_sym(sym)) return false;
++    auto it = concept_defs_.find(sym);
++    if (it == concept_defs_.end()) return false;
++    int rank = INT32_MAX;
++    for (const ConceptDef* c = it->second; c; c = c->other)
++        if (int r = ns_rank(c->ns); r >= 0 && r < rank) rank = r;
++    if (rank == INT32_MAX) return false;
++    const Entry* e = lookup(sym);
++    if (e && e->depth > 0) return false;
++    if (e && e->rt) return true;
++    u32 a = cur_ns_;
++    for (int r = 0; r <= rank; ++r, a = nss_[a].parent) {
++        if (lookup_in(a, sym)) return false;
++        if (!a) break;
++    }
++    return true;
++}
++
++bool Parser::lib_concept(u32 sym) const {
++    if (auto it = concept_defs_.find(sym); it != concept_defs_.end())
++        for (const ConceptDef* c = it->second; c; c = c->other)
++            if (runtime_at(c->expr_pos) || (c->td && c->td->runtime)) return true;
++    return false;
++}
++
+ bool Parser::concept_id_at(usize k) {
+     usize start = k;
+     while (peek(k).kind == Tok::Ident && peek(k + 1).kind == Tok::ColonColon) k += 2;
+@@ -7670,9 +7697,14 @@
+         if (const Entry* e = lookup(peek(k).sym);
+             e
+             && ((e->kind == EntryKind::Var && e->depth > 0)
+-                || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace))) {
++                || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace))
++            && !concept_hides_outer(peek(k).sym)) {
+             return in_runtime();
+         }
++        // A library class named like a concept of the program (glaze: glz::...::span), here or in library code.
++        if (const Entry* e = lookup(peek(k).sym); e && e->rt && (e->kind == EntryKind::Template || e->kind == EntryKind::Type)
++            && !concept_hides_outer(peek(k).sym) && !lib_concept(peek(k).sym))
++            return false;
+     }
+     return true;
+ }

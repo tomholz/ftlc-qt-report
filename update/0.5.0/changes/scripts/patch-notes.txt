@@ -1,0 +1,51 @@
+## switch-helper
+Reads a switch (environment variable). Every patch below needs it.
+
+## header-memo
+Switch: FTLC_HDRMEMO=1. Carried over from 04 of the 0.4.28 series and extended for 0.5.0's rules on per-file state:
+a read is kept as the ordered list of its macro questions, changes and includes; a later #include replays the list instead of lexing the header.
+- A header that produced a changeable static variable, a static function without a body or such an unnamed namespace is not kept. Headers around it are, because replaying them asks for the inner header.
+- A header with internal functions or constants also records which reads of the headers inside it was bound to, and is reused only in a file that has the same reads.
+- An unnamed namespace that holds only types, constants and functions without changeable static variables does not stop reuse.
+Not repaired, as in released 0.5.0: a header whose static function uses a name from before the #include that no header inside it provides (repro/file-static, option-static).
+A stored header is reused only if every header inside it can be skipped or replayed; if one must be read, the whole header is read again (baseline/repro/header-reuse gains nothing).
+Does not share headers of C files, or headers without a guard (they belong to the header around them).
+
+## operator-index
+Switch: FTLC_FAST_OPS=1 (#493). As patch 05 of the 0.4.28 series. Used before 0.5.0's own overload_index_, which serves operands without classes only.
+
+## operator-result-memo
+Switch: FTLC_FAST_OPMEMO=1. As patch 06 of the 0.4.28 series.
+
+## friend-access
+Switch: FTLC_FAST_ACCESS=1 (#867). As patch 08 of the 0.4.28 series.
+
+## virtual-dispatcher-cases
+Switch: FTLC_X_ARMS=1 (#391). As patch 09 of the 0.4.28 series.
+
+## wide-dispatcher-once
+Switch: FTLC_LATE_WIDE=1. As patch 10 of the 0.4.28 series.
+
+## hidden-friends
+Switch: FTLC_LAZYALL=2. As patch 11 of the 0.4.28 series; needed by delayed-bodies for the switch variable.
+
+## lazy-link-key
+Switch: FTLC_FAST_LINK=1. As patch 13 of the 0.4.28 series.
+
+## delayed-bodies
+Switch: FTLC_LAZYALL=3 (with hidden-friends). As patch 14 of the 0.4.28 series.
+THIS CHANGES WHICH PROGRAMS ARE ACCEPTED: an error in a function that nothing uses is not reported.
+
+## memory
+Switches: FTLC_MEM_ARMS=1 (share function pointer thunks), FTLC_MEM_LOWER=1 (free each part of the trees when its last function is lowered), FTLC_MEM_INIT=1 (drop the nodes of a constant initialiser).
+Changed for 0.5.0: Stmt::items shares its place with other members and is only read for blocks; the rare part of a variable is not counted as a new object.
+
+## co-await-one-pass
+Switch: FTLC_FAST_COAWAIT=1 (#864).
+
+## auto-variable-memo
+Switch: FTLC_AUTO_MEMO=1 (#863).
+
+## pack-element
+No switch: changes library source (#865).
+

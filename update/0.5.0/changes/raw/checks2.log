@@ -1,0 +1,22 @@
+off: 19 SAME, 0 DIFF
+memo: 19 SAME, 0 DIFF
+l4: 19 SAME, 0 DIFF
+l4s: 19 SAME, 0 DIFF
+l4: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[3591201]: [session uid=1001 pid=3591201 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=3591204 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[3591201]: [session uid=1001 pid=3591201 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-l4.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 28 13:23 <qt>/scratch/report/changes/work/start/l4/shot/shot.png
+l4s: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[3591586]: [session uid=1001 pid=3591586 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=3591589 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[3591586]: [session uid=1001 pid=3591586 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-l4s.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 28 13:23 <qt>/scratch/report/changes/work/start/l4s/shot/shot.png
+l4: first window is the same file as the 0.5.0 baseline's
+l4s: first window is the same file as the 0.5.0 baseline's
+l4.1      rc 0 err 0 wall   23.2 lex  1.97 parse  14.01 lower  0.77 opt  5.34 write  0.58 user   57.7 sys  12.7 peak   9.25 GiB Ginstr   381.3 load 2.06
+l4: 189 of 189 programs ok, 3424 checks passed
+l4s.1     rc 0 err 0 wall   29.9 lex  2.64 parse  19.35 lower  0.91 opt  5.78 write  0.73 user   63.9 sys  19.3 peak   9.59 GiB Ginstr   411.5 load 2.52
+l4s: 189 of 189 programs ok, 3424 checks passed

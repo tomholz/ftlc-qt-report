@@ -1,0 +1,90 @@
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -1001,6 +1001,7 @@
+     String func_name() const;
+     String pretty_name(const Func* f) const;
+     String member_ptr_text(const TArg& a) const;
++    String subobject_text(Type* t, i64 off, const Type* want) const;
+     String targ_value_text(const TArg& a, Type* vt, usize tp, String* type) const;
+     u8 written_auto(const Func* f) const {
+         const Type* b = f->ty->base;
+--- a/src/front/type_display.cpp
++++ b/src/front/type_display.cpp
+@@ -48,32 +48,38 @@
+     return m.empty() ? m : "&" + Types::gxx_display(vt->mem_of) + "::" + m;
+ }
+ 
++static const Type* pointee_at(const Type* t, u64 off) {
++    while (t && t->is_struct() && t->sd) {
++        const Field* in = nullptr;
++        for (const Field& fd : t->sd->fields)
++            if (fd.ty && !fd.bit_width && fd.offset <= off && off < fd.offset + fd.ty->size) in = &fd;
++        if (!in) return nullptr;
++        off -= in->offset, t = in->ty;
++    }
++    return t && t->kind == TypeKind::Ptr ? t->base : nullptr;
++}
++
++// The members that lead from an object to a part of it, as GCC prints them: ".S::b.T::c".
++String Parser::subobject_text(Type* t, i64 off, const Type* want) const {
++    String path;
++    if (!want || off < 0) return path;
++    Type* w = Types::unqual(const_cast<Type*>(want));
++    while (t && t->is_struct() && t->sd && (off || !same_type(Types::unqual(t), w))) {
++        const Field* in = nullptr;
++        for (const Field& fd : t->sd->fields)
++            if (fd.ty && fd.name && !fd.bit_width && i64(fd.offset) <= off && (off < i64(fd.offset + fd.ty->size) || i64(fd.offset) == off)
++                && (!in || !same_type(Types::unqual(in->ty), w)))
++                in = &fd;
++        if (!in) break;
++        path += "." + Types::gxx_display(Types::unqual(t)) + "::" + String(interner().name(in->name));
++        off -= in->offset, t = in->ty;
++    }
++    return path;
++}
++
+ String Parser::targ_value_text(const TArg& a, Type* vt, usize tp, String* type) const {
+     bool is_auto = tp && toks_[tp].kind == Tok::KwAuto;
+     String ty = is_auto ? "auto" : vt ? Types::gxx_display(vt) : "int", val = std::to_string(a.value);
+-    auto subobject_text = [&]() -> String {
+-        if (a.ref || !a.obj() || a.obj()->crelocs().size() != 1 || !a.obj()->crelocs()[0].target) return {};
+-        const Var::Reloc& rl = a.obj()->crelocs()[0];
+-        Type* pt = vt && vt->is_ptr() ? vt : a.obj()->ty && a.obj()->ty->is_ptr() ? a.obj()->ty : nullptr;
+-        if (!pt || rl.addend < 0) return {};
+-        Type *want = Types::unqual(pt->base), *t = Types::unqual(rl.target->ty);
+-        if (same_type(t, want)) return {};
+-        String path(interner().name(rl.target->name));
+-        u64 off = u64(rl.addend);
+-        while (t->is_struct() && t->sd) {
+-            const Field* hit = nullptr;
+-            for (const Field& fd : t->sd->fields)
+-                if (fd.name && !fd.bit_width && fd.offset <= off && off < fd.offset + fd.ty->size) {
+-                    hit = &fd;
+-                    break;
+-                }
+-            if (!hit) return {};
+-            path += "." + Types::gxx_display(t) + "::" + String(interner().name(hit->name));
+-            off -= hit->offset, t = Types::unqual(hit->ty);
+-            if (off == 0 && same_type(t, want)) return "(& " + path + ")";
+-        }
+-        return {};
+-    };
+     if (vt && vt->is_enum && !a.vph && !a.obj() && !a.fn()) {
+         if (tp && toks_[tp].kind == Tok::Ident && toks_[tp + 1].kind != Tok::ColonColon)
+             ty = interner().name(toks_[tp].sym);
+@@ -118,10 +124,11 @@
+         if (!is_auto) ty = Types::gxx_display(ft);
+     } else if (a.fn()) {
+         val = interner().name(a.fn()->name);
+-    } else if (String sub = subobject_text(); !sub.empty()) {
+-        val = sub;
+-    } else if (!a.ref && a.obj() && a.obj()->crelocs().size() == 1 && a.obj()->crelocs()[0].target && !a.obj()->crelocs()[0].addend) {
+-        val = "(& " + String(interner().name(a.obj()->crelocs()[0].target->name)) + ")";
++    } else if (!a.ref && a.obj() && a.obj()->crelocs().size() == 1 && a.obj()->crelocs()[0].target
++               && (!a.obj()->crelocs()[0].addend || a.obj()->crelocs()[0].target->ty->is_struct())) {
++        const auto& rl = a.obj()->crelocs()[0];
++        val = "(& " + String(interner().name(rl.target->name)) + subobject_text(rl.target->ty, rl.addend, pointee_at(a.obj()->ty, rl.offset)) + ")";
++        if (a.obj()->ty->is_struct()) val = Types::gxx_display(Types::unqual(a.obj()->ty)) + "{" + val + "}";
+     } else if (vt && vt->nullp) {
+         val = "nullptr";
+     } else if (String m = member_ptr_text(a); !m.empty()) {

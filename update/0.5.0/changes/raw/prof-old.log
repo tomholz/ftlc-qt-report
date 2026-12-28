@@ -1,0 +1,63 @@
+rc 0
+WALL 35.43 s CPU 42.59 sys 12.09 PEAK 6469916 KB minflt 2440820 majflt 0
+42095 samples; 28829 on the main thread; deep stacks completed 1306 not completed 1291
+  20.64 s  analyse
+  13.31 s  other threads
+   4.46 s  read
+   3.82 s  rest of the main thread
+
+## read: own time, library helpers given to their caller
+  2.22 s  49.6%  front/preprocess.cpp: Preprocessor::note_dep
+  0.41 s   9.1%  front/preprocess.cpp: Preprocessor::shared_include
+  0.31 s   7.0%  front/preprocess.cpp: Preprocessor::macro_value
+  0.19 s   4.2%  front/lexer.cpp: OpenRead::~OpenRead
+  0.11 s   2.6%  front/preprocess.cpp: Preprocessor::reading
+  0.11 s   2.4%  front/preprocess.cpp: spell_text
+  0.10 s   2.2%  front/preprocess.cpp: Preprocessor::share_read
+  0.10 s   2.2%  front/preprocess.cpp: Preprocessor::expand
+  0.09 s   2.0%  front/preprocess.cpp: Preprocessor::note_plain
+  0.07 s   1.6%  front/preprocess.cpp: Preprocessor::run_tokens
+  0.07 s   1.5%  front/lexer.cpp: Ftl::finish_tokens
+  0.06 s   1.2%  front/preprocess.cpp: Preprocessor::close_read
+  0.05 s   1.2%  front/lexer.cpp: Ftl::lex
+  0.05 s   1.0%  front/preprocess.cpp: Preprocessor::end_sharing
+  0.04 s   1.0%  front/lexer.cpp: Ftl::lex_chunked
+  0.04 s   0.9%  front/preprocess.cpp: Preprocessor::nested_hold
+  0.03 s   0.7%  front/preprocess.cpp: Preprocessor::order_unit_strings
+  0.03 s   0.7%  front/preprocess.cpp: lambda in spell_text (front/preprocess.cpp:2942)
+  0.03 s   0.7%  front/preprocess.cpp: Preprocessor::reuse
+  0.03 s   0.6%  front/libimage.cpp: Filter::mark
+  0.02 s   0.4%  front/preprocess.cpp: Preprocessor::restore
+  0.02 s   0.4%  front/preprocess.cpp: Preprocessor::have_read
+
+## read: including callees
+  4.46 s 100.0%  front/lexer.cpp: Ftl::lex
+  4.46 s 100.0%  driver/main.cpp: compile
+  4.46 s 100.0%  driver/main.cpp: compile_main
+  4.46 s 100.0%  driver/main.cpp: main_on_large_stack
+  4.46 s 100.0%  support/support.cpp: large_stack_entry
+  4.46 s 100.0%  ??: __ftl_thread_main
+  4.46 s 100.0%  ??: __ftl_clone
+  3.75 s  84.1%  front/preprocess.cpp: Preprocessor::run_tokens
+  3.43 s  76.9%  front/preprocess.cpp: Preprocessor::directive
+  3.32 s  74.3%  front/preprocess.cpp: Preprocessor::include_program_file
+  3.31 s  74.2%  front/preprocess.cpp: Preprocessor::include_file
+  3.17 s  71.0%  front/preprocess.cpp: Preprocessor::shared_include
+  2.25 s  50.4%  front/preprocess.cpp: Preprocessor::share_read
+  2.22 s  49.6%  front/preprocess.cpp: Preprocessor::note_dep
+  0.73 s  16.3%  ??: __ranges_all_of<Preprocessor::Dep~k*,Preprocessor::Dep~k*,__lambda3768,identity>
+  0.41 s   9.1%  front/preprocess.cpp: Preprocessor::macro_value
+  0.33 s   7.4%  front/preprocess.cpp: Preprocessor::pop_file
+  0.33 s   7.3%  front/preprocess.cpp: Preprocessor::close_read
+  0.30 s   6.7%  ??: memcpy
+  0.26 s   5.7%  front/preprocess.cpp: Preprocessor::try_expand_from
+  0.25 s   5.6%  front/preprocess.cpp: Preprocessor::expand
+  0.22 s   5.0%  ??: __ftl_vec_reserve
+
+## analyse: own time, library helpers given to their caller
+  2.29 s  11.1%  front/sema_overload.cpp: Parser::adl_cands
+  1.46 s   7.1%  front/sema_overload.cpp: append_chain<lambda>
+  0.79 s   3.8%  front/sema_overload.cpp: lambda in Parser::deleted_operator_check (front/sema_overload.cpp:2675)
+  0.78 s   3.8%  front/sema_overload.cpp: Parser::conv_seq
+  0.72 s   3.5%  front/sema_overload.cpp: Parser::user_operator_found
+  0.52 s   2.5%  front/sema_overload.cpp: Parser::pick_ranked

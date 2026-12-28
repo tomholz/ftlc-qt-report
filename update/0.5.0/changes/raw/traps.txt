@@ -1,0 +1,23 @@
+t [a.cpp b.cpp m.cpp] everything:same-lines-other-order no-delay:same-lines-other-order baseline:same-lines-other-order
+t [m.cpp a.cpp b.cpp] everything:same-lines-other-order no-delay:same-lines-other-order baseline:same-lines-other-order
+t [b.cpp m.cpp a.cpp] everything:same-lines-other-order no-delay:same-lines-other-order baseline:same-lines-other-order
+t2 [a.cpp b.cpp c.c m.cpp] everything:same no-delay:same baseline:same
+t2 [m.cpp c.c b.cpp a.cpp] everything:same no-delay:same baseline:same
+t3 [a.cpp b.cpp m.cpp z.cpp] everything:same no-delay:same baseline:same
+t3 [z.cpp m.cpp b.cpp a.cpp] everything:same no-delay:same baseline:same
+t4 [pl.cpp u.cpp c.c m.cpp] everything:same no-delay:same baseline:same
+t4 [m.cpp u.cpp pl.cpp c.c] everything:same no-delay:same baseline:same
+t4 [pl.cpp m.cpp c.c u.cpp] everything:same no-delay:same baseline:same
+t4 [pl.o u.o c.o m.o] everything:same no-delay:same baseline:same
+t4 [m.cpp c.o pl.o u.cpp] everything:same no-delay:same baseline:same
+t4 [c.o pl.o u.cpp m.cpp] everything:same no-delay:same baseline:same
+t4 [pl.o c.o m.cpp u.o] everything:same no-delay:same baseline:same
+t4 [u.o m.cpp c.o pl.o] everything:same no-delay:same baseline:same
+t5 [r.cpp s1.cpp s2.cpp s3.cpp] everything:same no-delay:same baseline:same
+t5 [s1.cpp r.cpp s2.cpp s3.cpp] everything:same no-delay:same baseline:same
+t5 [s1.cpp s2.cpp s3.cpp r.cpp] everything:same no-delay:same baseline:same
+t5 [r.o s1.o s2.o s3.o] everything:same no-delay:same baseline:same
+t5 [s1.cpp r.cpp s2.cpp s3.o] everything:same no-delay:same baseline:same
+t5 [v1.cpp v2.cpp v3.cpp] everything:same no-delay:same baseline:same
+t5 [v1.cpp v3.cpp v2.cpp] everything:same no-delay:same baseline:same
+t5 [v3.cpp v1.cpp v2.cpp] everything:same no-delay:same baseline:same

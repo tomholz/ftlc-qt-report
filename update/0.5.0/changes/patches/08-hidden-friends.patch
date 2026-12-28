@@ -1,0 +1,83 @@
+Switch: FTLC_LAZYALL=2. As patch 11 of the 0.4.28 series; needed by delayed-bodies for the switch variable.
+---
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -5918,6 +5918,8 @@
+     [[gnu::always_inline]] bool lib_attr_ahead() const;
+     void file_scope_asm();
+     void function_body(Func* f, Vec<Var*>& params);
++    static inline const int lazy_all_set_ = [] { const char* e = std::getenv("FTLC_LAZYALL"); return e ? std::atoi(e) : 0; }();
++    const bool adl_filter_ = lazy_all_set_ & 2;
+     Stmt* function_block(u32 fn_depth);
+     struct OuterBody {
+         Var *nrvo_var, *nrvo_flag;
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -3749,6 +3749,10 @@
+     const auto& work = as.classes;
+     bool lib_class = as.lib_class;
+     auto own = [&](u32 n) { return (!as.unnamed && (!n || !nss_[n].inl)) || contains(as.own, adl_ns(n)); };
++    // A friend defined in a class that has no part in the call is never found.
++    auto foreign = [&](const Func* f) {
++        return adl_filter_ && f->hidden_in && f->hidden_in->is_class() && !contains(work, f->hidden_in->sd, &Type::sd);
++    };
+     Vec<Pair<usize, bool>> found;
+     for (u32 ns : nss) {
+         if (!lookup_in(ns, sym, false)) continue;
+@@ -3792,9 +3796,12 @@
+             auto same = [&](const Func* c, const Func* f) {
+                 return c->own_entry && c->ns == f->ns && same_signature(c->ty, f->ty) && c->param_cv == f->param_cv;
+             };
++            Vec<Func*> owned;
++            if (adl_filter_ && !latest)
++                for (Func* c : cands) if (c->own_entry) owned.push_back(c);
+             auto hidden = [&](const Func* f) {
+                 if (latest) return false;
+-                if (any_of(cands, [&](const Func* c) { return same(c, f); })) return true;
++                if (any_of(adl_filter_ ? owned : cands, [&](const Func* c) { return same(c, f); })) return true;
+                 if (seen && seen->kind == EntryKind::Func)
+                     for (const Func* c = static_cast<const Func*>(seen->p); c; c = c->next_overload)
+                         if (same(c, f)) return true;
+@@ -3803,11 +3810,17 @@
+             if (flt) {
+                 Vec<Func*> some;
+                 op_candidates(static_cast<Func*>(e->p), *flt, some);
+-                for (Func* f : some)
+-                    if (!hidden(f) && (f->runtime || own(f->ns))) cands.push_back(f);
++                for (Func* f : some)  // the index leaves out the friends of other classes, as `foreign` does
++                    if (!hidden(f) && (f->runtime || own(f->ns))) {
++                        cands.push_back(f);
++                        if (f->own_entry) owned.push_back(f);
++                    }
+             } else
+             for (Func* f = static_cast<Func*>(e->p); f; f = f->next_overload)
+-                if (!hidden(f) && (f->runtime || own(f->ns))) cands.push_back(f);
++                if (!foreign(f) && !hidden(f) && (f->runtime || own(f->ns))) {
++                    cands.push_back(f);
++                    if (f->own_entry) owned.push_back(f);
++                }
+         } else if (e->kind == EntryKind::Template && !static_cast<TemplateDef*>(e->p)->is_class) {
+             TemplateDef* first = static_cast<TemplateDef*>(e->p);
+             if (!explicit_args && flt) {
+@@ -3817,7 +3830,7 @@
+                     if (f->runtime || own(f->ns)) cands.push_back(f);
+             } else if (!explicit_args)
+                 for (Func* f = first->plain; f; f = f->next_overload)
+-                    if (f->runtime || own(f->ns)) cands.push_back(f);
++                    if (!foreign(f) && (f->runtime || own(f->ns))) cands.push_back(f);
+             for (TemplateDef* td = first; td; td = td->next) {
+                 if ((!latest && td->fwd_decl && !td->def) || (!td->runtime && !own(td->ns))) continue;
+                 Vec<TArg> bound = explicit_args ? *explicit_args : Vec<TArg>{};
+@@ -4715,7 +4728,11 @@
+                     cands.push_back(r.f);
+             return;
+         }
+-        append_chain(cands, f, [](const Func*) { return true; });
++        if (!adl_filter_) return append_chain(cands, f, [](const Func*) { return true; });
++        const Vec<Type*> work = adl_set(operands).classes;
++        append_chain(cands, f, [&](const Func* f) {
++            return !(f->hidden_in && f->hidden_in->is_class()) || contains(work, f->hidden_in->sd, &Type::sd);
++        });
+     };
+     auto add_entry = [&](const Entry* x) {
+         if (x && x->kind == EntryKind::Func) {

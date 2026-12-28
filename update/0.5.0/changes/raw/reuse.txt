@@ -1,0 +1,12 @@
+90-memo-if-before-guard a.cpp b.cpp g++ debug: baseline WRONG (lost); memo ok; everything ok; no-delay ok;
+90-memo-if-before-guard b.cpp a.cpp g++ debug: baseline ok; memo ok; everything ok; no-delay ok;
+first                  a.cpp b.cpp g++ 100: baseline WRONG (6); memo ok; everything ok; no-delay ok;
+first                  b.cpp a.cpp g++ 100: baseline ok; memo ok; everything ok; no-delay ok;
+second                 a.cpp b.cpp g++ 100: baseline ok; memo ok; everything ok; no-delay ok;
+second                 b.cpp a.cpp g++ 100: baseline ok; memo ok; everything ok; no-delay ok;
+92-memo-nested-include a.cpp b.cpp g++ 0: baseline WRONG (1); memo ok; everything ok; no-delay ok;
+92-memo-nested-include b.cpp a.cpp g++ 0: baseline ok; memo ok; everything ok; no-delay ok;
+93-memo-include-cycle  a.cpp b.cpp g++ 2: baseline ok; memo ok; everything ok; no-delay ok;
+93-memo-include-cycle  b.cpp a.cpp g++ 2: baseline ok; memo ok; everything ok; no-delay ok;
+include-cycle          a.cpp b.cpp g++ 1: baseline ok; memo ok; everything ok; no-delay ok;
+include-cycle          b.cpp a.cpp g++ 1: baseline ok; memo ok; everything ok; no-delay ok;

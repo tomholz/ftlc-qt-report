@@ -1,0 +1,28 @@
+## widgets-new.1
+label 1
+color #223344
+exit 0
+## widgets-old.1
+label 1
+color #223344
+exit 0
+core19: 19 SAME, 0 DIFF
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  
+ftlc                   wrong 0 (0 rejected)  
+new: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[3001317]: [session uid=1001 pid=3001317 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=3001320 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[3001317]: [session uid=1001 pid=3001317 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-new.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 28 11:05 <qt>/scratch/report/baseline/work/start/new/shot/shot.png
+old: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[3001517]: [session uid=1001 pid=3001517 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=3001520 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[3001517]: [session uid=1001 pid=3001517 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-old.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 28 11:06 <qt>/scratch/report/baseline/work/start/old/shot/shot.png
+first window: same file as the published 0.4.28 baseline's
+first window: same file as today's 0.4.28 baseline's
+new.1     rc 0 err 0 wall  121.6 lex 34.42 parse  78.21 lower  0.90 opt  6.74 write  0.71 user  140.2 sys  43.2 peak  11.47 GiB Ginstr   950.7 load 1.86
+new: 189 of 189 programs ok, 3424 checks passed

@@ -1,0 +1,5 @@
+1000 valid programs of 1000, seed 1
+baseline               wrong 0 (0 rejected)  
+memo                   wrong 0 (0 rejected)  
+everything             wrong 0 (0 rejected)  
+no-delay               wrong 0 (0 rejected)  

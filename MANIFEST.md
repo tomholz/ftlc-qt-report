@@ -54,12 +54,15 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `issues/repro-85/` | 1 | 0.5 kB | |
 | `issues/repro-86/` | 1 | 0.4 kB | |
 | `issues/scripts/` | 5 | 6.8 kB | |
-| **`kit`** | 44 | 1.1 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout; transcript of a from-scratch run |
-| **`update`** | 3 | 30 kB | Re-check script and plan for the next ftlc release; reference output for 0.4.28 |
+| **`kit`** | 47 | 1.22 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout; transcript of a from-scratch run |
+| **`update`** | 297 | 13.94 MB | Re-check script and plan for a new ftlc release; reference output for 0.4.28; the 0.5.0 update |
+| `update/0.5.0/baseline/` | 114 | 4.72 MB | 0.5.0 baseline: patches, scripts, small examples, raw output |
+| `update/0.5.0/changes/` | 166 | 9.16 MB | Speed and memory changes on 0.5.0: patches, scripts, small examples, raw output |
+| `update/0.5.0/kit-run/` | 8 | 5 kB | The kit with the 0.5.0 compilers |
 | **`verify`** | 32 | 46.2 kB | Running without network, comparing results, measuring; the folder layout that local scripts expect |
 | `verify/measuring/` | 5 | 3.9 kB | |
 | `verify/qtcore-tests/` | 19 | 7.2 kB | |
-| **Total** | **897** | **13.09 MB** | |
+| **Total** | **1241** | **28.25 MB** | |
 
 ## What was left out
 
@@ -67,5 +70,5 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 - Three dumps of allocation samples of the memory chapter (0.9, 1.6 and 5 MB).
 - The stored build commands (`w6.json`, `app-cmd.json`): they work only with our build folders. Raw logs under `final/raw/` show the commands.
 
-No file is larger than 0.3 MB. In all files `<qt>` stands for our working folder and `<home>` for the home folder.
+No file is larger than 0.4 MB. In all files `<qt>` stands for our working folder and `<home>` for the home folder.
 `blockers/raw/qtbase-working-tree.patch` changes Qt's source and falls under Qt's licences.

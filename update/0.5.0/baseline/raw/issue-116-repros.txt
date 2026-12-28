@@ -1,0 +1,10 @@
+51-static-overload-mixed-c released50: error: call to 'f' is ambiguous
+51-static-overload-mixed-c only-116: ok
+51-static-overload-mixed-c only-116c: error: call to 'f' is ambiguous
+51-static-overload-mixed-c six: ok
+51-static-overload-mixed-c base50: ok
+53-static-operator-mixed-c released50: error: call to 'operator~' is ambiguous
+53-static-operator-mixed-c only-116: error: call to 'operator~' is ambiguous
+53-static-operator-mixed-c only-116c: ok
+53-static-operator-mixed-c six: ok
+53-static-operator-mixed-c base50: ok
