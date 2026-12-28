@@ -224,5 +224,14 @@ indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (
 | [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
 
-The patches to ftlc's source are offered under ftlc's own MIT licence. The patch to Qt's source in `blockers/` and
-`kit/` falls under Qt's licences.
+## Licence
+
+Everything written for this report (text, scripts, generators, test programs, measurements) is under the MIT licence
+in [`LICENSE`](LICENSE). The patches to ftlc's source are changes to ftlc, which is MIT too. Not covered, because they
+are other people's work under their own terms:
+
+- the patches to Qt's source (`kit/patches/qtbase-6.12.1-ftlc.patch`, `blockers/raw/qtbase-working-tree.patch`) and the
+  files in `kit/data/generated`, which follow Qt's licences;
+- `kit/shim/third-party/xkbcommon`, which has its own licence file.
+
+[`kit/README.md`](kit/README.md) has the details.

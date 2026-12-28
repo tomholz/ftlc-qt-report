@@ -95,4 +95,4 @@ the zlib forwarding headers (a comment), and the resource files (layout; the nam
 | `data/generated` | made by Qt's build system from Qt's sources, so Qt's terms as above. The headers with a licence line say LGPL-3.0, GPL-2.0, GPL-3.0 or commercial; the `_init.cpp` files in `.qt/rcc` say BSD-3-Clause or commercial. Shipped because making them needs CMake (or `uic`, which needs a g++ build of QtCore) |
 | `shim/third-party/xkbcommon` | libxkbcommon 1.13.1, unchanged headers, MIT and similar (`LICENSE` there). Shipped because QtGui includes them and they are often not installed. The library is not needed |
 | the ftlc patches | changes to ftlc, which is MIT |
-| `build_widgets.py`, `build_compilers.sh`, `hello.cpp`, `shim/shim.h`, `data/manifest.json` | written for this report |
+| `build_widgets.py`, `build_compilers.sh`, `hello.cpp`, `shim/shim.h`, `data/manifest.json` | written for this report: MIT, see `../LICENSE` |
