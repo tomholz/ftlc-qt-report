@@ -1,0 +1,20 @@
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  
+ftlc.all               wrong 58 (58 rejected) work/fz/tmpwd4n6y50 ERR no matching function for call to 'm0(S0,
+ftlc.only-190g         wrong 0 (0 rejected)  
+ftlc.allg              wrong 0 (0 rejected)  
+2000 valid programs of 2000, seed 2
+ftlc                   wrong 0 (0 rejected)  
+ftlc.all               wrong 91 (91 rejected) work/fz/tmp_28qmw8e ERR no matching function for call to 'm0(S0,
+ftlc.only-190g         wrong 0 (0 rejected)  
+ftlc.allg              wrong 0 (0 rejected)  
+2000 valid programs of 2000, seed 3
+ftlc                   wrong 0 (0 rejected)  
+ftlc.all               wrong 110 (110 rejected) work/fz/tmpdr9svffs ERR no matching function for call to 'm0(S0,
+ftlc.only-190g         wrong 0 (0 rejected)  
+ftlc.allg              wrong 0 (0 rejected)  
+2000 valid programs of 2000, seed 4
+ftlc                   wrong 0 (0 rejected)  
+ftlc.r190c             wrong 0 (0 rejected)  
+ftlc.all               wrong 87 (87 rejected) work/fz/tmp0ugrwgfe ERR no matching function for call to 'm1(S1,
+ftlc.allg              wrong 0 (0 rejected)  

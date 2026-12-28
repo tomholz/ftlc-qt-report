@@ -1,0 +1,37 @@
+--- a/src/front/sema_overload.cpp	2026-12-26 09:00:45.837297509 -0600
++++ b/src/front/sema_overload.cpp	2026-12-26 09:17:20.235760309 -0600
+@@ -451,6 +451,11 @@
+     while (ns != cur_ns_ && ns && nss_[ns].inl) unnamed |= nss_[ns].sym == 0, ns = nss_[ns].parent;
+     if (ns != cur_ns_) return 0;
+     if (unnamed) return 1;
++    if (std::getenv("DBGN")) {
++        std::fprintf(stderr, "NSRE unit=%u sym=%.*s cur=%u f=", u32(tu_count_), int(interner().name(sym).size()), interner().name(sym).data(), cur_ns_);
++        for (u32 k = f->ns; ; k = nss_[k].parent) { StringView n = interner().name(nss_[k].sym); std::fprintf(stderr, " %u:%.*s(inl=%d hdr=%d)", k, int(n.size()), n.data(), nss_[k].inl, nss_[k].header); if (!k) break; }
++        std::fprintf(stderr, " depth=%d\n", depth());
++    }
+     StringView name = interner().name(sym);
+     diag_note_at(f->loc, "the other '{}'", name);
+     error(loc, "'{}' is already declared in an inline namespace inside this one: this declaration is another "
+@@ -705,6 +710,7 @@
+         }
+     }
+     if (chain) {
++        if (decl_internal_ && e->kind == EntryKind::Func && static_cast<Func*>(e->p)->own_entry) f->own_entry = true;
+         if (used_chain && static_cast<Func*>(e->p)->ns != cur_ns_)
+             f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
+         else if (used_chain) {
+@@ -4264,6 +4270,14 @@
+     };
+     if (nss_.size() > 1 || !friend_tmpls_.empty() || in_runtime() || (e && !e->rt && any_of(operands, befriends)))
+         adl_cands(sym, operands, e, nullptr, cands);
++    if (any_of(cands, [](Func* c) { return c->own_entry; })) {
++        auto same_own = [&](Func* f, Func* c) {
++            return c != f && c->own_entry && !has_this(c) && !has_this(f) && c->ns == f->ns && same_signature(c->ty, f->ty)
++                && c->param_cv == f->param_cv && (!f->own_entry || f->loc.line < c->loc.line);
++        };
++        Vec<Func*> all = cands;
++        erase_if(cands, [&](Func* f) { return any_of(all, [&](Func* c) { return same_own(f, c); }); });
++    }
+     if (std::all_of(operands.begin(), operands.end(), [&](Expr* o) { return library_type(o->ty); })) {
+         if (sym < table_.size())
+             for (usize i = table_[sym].size(); i-- > 0;)

@@ -1,0 +1,4 @@
+Fix for #409: `const A t[]` loses its const if A names a class template instance that is still to be instantiated.
+declared_array completes the class while the array suffix is parsed, and parsing the members' declarators overwrites decl_cv_.
+The value is now restored after that loop instead of before it.
+Switch: none, always on.

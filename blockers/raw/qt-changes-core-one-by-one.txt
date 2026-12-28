@@ -1,0 +1,101 @@
+animation-cast | 2 files | compiles, output same as g++ | 0 errors
+animation-interpolate | 1 files | FAILS | 4 errors
+       4 qvariantanimation_p.h:98: call to '_q_interpolate' is ambiguous
+removed_api-core | 1 files | compiles, output same as g++ | 0 errors
+q20algorithm | 1 files | FAILS | 1 errors
+       1 qlibrary.cpp:674: use of undeclared identifier 'all_of'
+q20chrono | 1 files | FAILS | 4 errors
+       1 q20chrono.h:49: static assertion failed
+       1 q20chrono.h:50: static assertion failed
+       1 q20chrono.h:51: static assertion failed
+q23type_traits | 1 files | FAILS | 6 errors
+       1 qcoreapplication.cpp:2283: no matching member function for call to 'arg(int)'
+       1 qcbordiagnostic.cpp:77: no matching member function for call to 'arg(unsigned long long)'
+       1 qcbordiagnostic.cpp:282: no matching member function for call to 'arg(unsigned char)'
+qcompare | 1 files | compiles, output same as g++ | 0 errors
+qcomparehelpers | 1 files | compiles, output same as g++ | 0 errors
+qendian+qstring.cpp | 2 files | FAILS | 1 errors
+       1 qendian.h:162: 'qbswap<unsigned long:2>(const void*, long long, void*)' is declared but never defined
+qflags | 1 files | compiles, output same as g++ | 0 errors
+qfloat16.cpp | 1 files | FAILS | 1 errors
+       1 qfloat16.cpp:216: use of undeclared identifier '_mm256_maskz_cvtps_ph'
+qfloat16.h | 1 files | FAILS | 2 errors
+       1 qfloat16.h:253: no matching function for call to 'comparesEqual(const qfloat16, const qfloat16)'
+       1 qfloat16.h:263: no matching function for call to 'compareThreeWay(const qfloat16, const long double)'
+qnativeinterface_p | 1 files | compiles, output same as g++ | 0 errors
+qnumeric_p | 1 files | FAILS | 1 errors
+       1 qnumeric_p.h:333: cannot assemble this inline assembly: the instruction 'vldmxcsr' is not supported by FTLC yet in "vldmxcsr  %[csr]
+qttypetraits | 1 files | compiles, output same as g++ | 0 errors
+qfile | 1 files | compiles, output same as g++ | 0 errors
+qsavefile | 1 files | compiles, output same as g++ | 0 errors
+qtemporaryfile | 1 files | compiles, output same as g++ | 0 errors
+socketnotifier | 4 files | FAILS | 5 errors
+       1 qsocketnotifier.h:14: redefinition of 'class QSocketNotifier'
+       1 qfilesystemwatcher_inotify.cpp:221: no matching function for call to 'connect(QSocketNotifier*, void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateS
+       1 qprocess_unix.cpp:541: no matching function for call to 'connect(QSocketNotifier*, void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal), QProc
+qlockfile | 1 files | compiles, output same as g++ | 0 errors
+logging | 2 files | compiles, output same as g++ | 0 errors
+qrandomaccess | 1 files | FAILS | 2 errors
+       1 qrandomaccessasyncfile_threadpool.cpp:223: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QSpan<std::byte, 18446744073709551615>, 18446744073709551615>(QSpan<std::byte, 1
+       1 qrandomaccessasyncfile_threadpool.cpp:239: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(QSpan<const 
+qurlquery | 1 files | FAILS | 1 errors
+       1 qurlquery.cpp:367: no declaration of 'QUrlQuery' in 'QUrlQuery' matches this definition
+qabstractitemmodel_p | 1 files | compiles, output same as g++ | 0 errors
+qrangemodel | 1 files | compiles, output same as g++ | 0 errors
+qstringlistmodel | 1 files | FAILS | 1 errors
+       1 qstringlistmodel.cpp:118: no matching constructor for call to 'std::pair<int, QVariant>(std::pair<int, QVariant>, std::pair<int, QVariant>)'
+qstringlist-includes | 5 files | compiles, output same as g++ | 0 errors
+qmetaobject | 2 files | FAILS | 1 errors
+       1 qmetaobject.cpp:1082: no declaration of 'checkConnectArgs' in 'QMetaObjectPrivate' matches this definition
+qmetatype | 1 files | compiles, output same as g++ | 0 errors
+qobject | 1 files | compiles, output same as g++ | 0 errors
+qpointer | 1 files | compiles, output same as g++ | 0 errors
+qtestsupport_core | 1 files | compiles, output same as g++ | 0 errors
+qtmochelpers | 1 files | compiles, output same as g++ | 0 errors
+mimetypes | 3 files | FAILS | 23 errors
+       3 qstring.h:176: redefinition of 'class QString'
+       3 qstringbuilder.h:150: redefinition of 'struct QConcatenable<char>'
+       3 qstringbuilder.h:166: redefinition of 'struct QConcatenable<QByteArrayView>'
+quuid | 1 files | FAILS | 1 errors
+       1 quuid.cpp:129: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(QByteArrayView, QByteArrayView)'
+qcborstreamreader | 1 files | FAILS | 1 errors
+       1 qcborstreamreader.cpp:1800: expected ')' but found '::'
+qshareddata-dtor | 2 files | FAILS | 1 errors
+       1 qcollator.h:17: no declaration of '~' in 'QExplicitlySharedDataPointer<QCollatorSortKeyPrivate>' matches this definition
+qjsondocument | 1 files | FAILS | 1 errors
+       1 qjsondocument.cpp:129: no declaration of 'QJsonDocument' in 'QJsonDocument' matches this definition
+qjsonvalue | 1 files | FAILS | 1 errors
+       1 qjsonvalue.cpp:263: no declaration of 'QJsonValue' in 'QJsonValue' matches this definition
+qbytearray | 1 files | FAILS | 1 errors
+       1 qbytearray.cpp:2496: no matching constructor for call to 'QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(long long)'
+qchar+qstring.h friends | 2 files | FAILS | 4 errors
+       1 qchar.h:672: no matching function for call to 'comparesEqual(const QChar, const QChar)'
+       1 qchar.h:679: no matching function for call to 'compareThreeWay(const QChar, const std::nullptr_t)'
+       1 qstring.h:909: no matching function for call to 'comparesEqual(QStringView, QStringView)'
+qstringconverter | 1 files | FAILS | 2 errors
+       1 qstringconverter.cpp:1817: unknown class or namespace 'State'
+       1 qstringconverter.cpp:1828: unknown class or namespace 'State'
+qstringview | 1 files | FAILS | 1 errors
+       1 qstringview.h:533: multiple definition of 'QtPrivate::findString(QStringView&, long long, QChar&, Qt::CaseSensitivity)'
+qfuture | 1 files | FAILS | 1 errors
+       1 qfuture.h:171: static assertion failed: It isn't possible to define QFuture<void>::const_iterator
+qfutureinterface | 1 files | FAILS | 1 errors
+       1 qlist.h:243: dereferencing 'void*'
+qmutex | 1 files | compiles, output same as g++ | 0 errors
+qthread_unix | 1 files | compiles, output same as g++ | 0 errors
+qthreadpool | 1 files | compiles, output same as g++ | 0 errors
+qeasingcurve | 1 files | compiles, output same as g++ | 0 errors
+qhash.cpp | 1 files | compiles, output same as g++ | 0 errors
+qhash.h | 1 files | FAILS | 1 errors
+       1 qhash.h:1292: expected '(' but found ')'
+qhashfunctions | 1 files | compiles, output same as g++ | 0 errors
+qquasivirtual | 1 files | compiles, output same as g++ | 0 errors
+qset | 1 files | compiles, output same as g++ | 0 errors
+qshareddata_impl | 1 files | compiles, output same as g++ | 0 errors
+qspan | 1 files | FAILS | 30 errors
+       1 qmetaobject.cpp:803: no matching function for call to 'indexOfConstructor(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+       1 qmetaobject.cpp:830: no matching function for call to 'indexOfMethod(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+       1 qmetaobject.cpp:877: no matching function for call to 'indexOfSignal(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+qvarlengtharray | 1 files | FAILS | 2 errors
+       1 qvarlengtharray.h:46: static assertion failed
+       1 qproperty_p.h:906: variable has incomplete type 'QtPrivate::BindingEvaluationState'

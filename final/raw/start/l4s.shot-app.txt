@@ -1,0 +1,10 @@
+[2026-12-28 00:02:53.066] [info] -------------------------------------------------------------------------------
+[2026-12-28 00:02:53.066] [info] acquisition 0.20.0-beta.2
+[2026-12-28 00:02:53.066] [info] Built with Qt 6.12.1 on Sun Dec 27 23:57:33 2026
+[2026-12-28 00:02:53.066] [info] Running on Qt 6.12.1
+[2026-12-28 00:02:53.066] [info] Crash reporting is enabled
+[2026-12-28 00:02:53.066] [info] Logging level will be info
+[2026-12-28 00:02:53.066] [info] Running application...
+[2026-12-28 00:02:53.091] [error] League reply was: 
+[2026-12-28 00:02:53.091] [error] LoginDialog: Error requesting leagues: Host api.pathofexile.com not found
+[2026-12-28 00:02:53.091] [error] Network error HostNotFoundError occurred while checking for an update: Host api.github.com not found

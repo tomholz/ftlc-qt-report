@@ -1,0 +1,14 @@
+rc 0
+ftlc --time  <qt>/scratch/cache/prog/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   11749383.5 us   20.6%  █████
+    9 parallel loops, 9 threaded: work 599482.2 us, took 314176.9 us
+  parse + sema       39387816.1 us   69.0%  █████████████████
+  lower to IR         458555.1 us    0.8%  
+    2 parallel loops, 1 threaded: work 33095.0 us, took 279121.4 us
+  optimize + codegen 5221522.4 us    9.2%  ██
+    141 parallel loops, 102 threaded: work 12366834.8 us, took 4575726.9 us
+  write object        235695.3 us    0.4%  
+    1 parallel loops, 1 threaded: work 16319.6 us, took 13042.2 us
+  total              57052972.5 us
+WALL 57.52 s CPU 54.86 sys 21.08 PEAK 8153680 KB minflt 2669289 majflt 49
+

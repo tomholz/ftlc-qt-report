@@ -1,0 +1,70 @@
+# Contents of this repository
+
+File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 bytes). `MANIFEST.md` itself is not counted.
+
+| Folder | Files | Size | Contents |
+|---|---:|---:|---|
+| **`(top)`** | 1 | 13.5 kB | `README.md`, `MANIFEST.md` |
+| **`final`** | 118 | 8.37 MB | All changes together: result table, savings per change, checks, GCC comparison, combined patches |
+| `final/patches/` | 7 | 0.33 MB | |
+| `final/raw/` | 98 | 8.00 MB | |
+| `final/scripts/` | 12 | 19.2 kB | |
+| **`memory`** | 74 | 0.83 MB | Memory by phase and kind of object; the three memory prototypes |
+| `memory/patches/` | 2 | 41.8 kB | |
+| `memory/raw/` | 62 | 0.75 MB | |
+| `memory/scripts/` | 9 | 26.6 kB | |
+| **`profile`** | 70 | 1.29 MB | Sampling profiles before and after; the `co_await` finding |
+| `profile/raw/` | 46 | 1.21 MB | |
+| `profile/repro/` | 3 | 3.3 kB | |
+| `profile/scripts/` | 20 | 41.1 kB | |
+| **`patches`** | 313 | 0.80 MB | The 17-patch series, standalone patches, their measurements and safety checks |
+| `patches/gens/` | 11 | 7.6 kB | |
+| `patches/optional/` | 1 | 4.0 kB | |
+| `patches/raw/` | 189 | 0.25 MB | |
+| `patches/series/` | 34 | 0.31 MB | |
+| `patches/small/` | 37 | 13.8 kB | |
+| `patches/standalone/` | 10 | 0.12 MB | |
+| `patches/tools/` | 30 | 67.6 kB | |
+| **`blockers`** | 203 | 1.49 MB | What released ftlc needs to compile Qt; one patch per issue; our Qt-side changes; the #190 regression |
+| `blockers/patches/` | 23 | 60.9 kB | |
+| `blockers/raw/` | 120 | 1.35 MB | |
+| `blockers/repros/` | 35 | 9.5 kB | |
+| `blockers/scripts/` | 24 | 47.7 kB | |
+| **`reproducers`** | 33 | 0.16 MB | Generators that show each cost without Qt |
+| `reproducers/1-repeated-headers/` | 1 | 5.4 kB | |
+| `reproducers/2-auto-variable-template/` | 6 | 7.3 kB | |
+| `reproducers/3-peak-memory/` | 1 | 2.4 kB | |
+| `reproducers/4-dispatchers/` | 1 | 3.0 kB | |
+| `reproducers/extra/` | 16 | 2.5 kB | |
+| `reproducers/raw/` | 4 | 0.11 MB | |
+| **`issues`** | 52 | 85.0 kB | Issue drafts 73 to 86 with reproducers and reference patches |
+| `issues/raw/` | 4 | 9.7 kB | |
+| `issues/repro-73/` | 2 | 2.1 kB | |
+| `issues/repro-74/` | 3 | 3.0 kB | |
+| `issues/repro-75/` | 2 | 2.1 kB | |
+| `issues/repro-76/` | 2 | 1.4 kB | |
+| `issues/repro-77/` | 1 | 0.9 kB | |
+| `issues/repro-78/` | 1 | 0.7 kB | |
+| `issues/repro-79/` | 2 | 1.0 kB | |
+| `issues/repro-80/` | 2 | 1.7 kB | |
+| `issues/repro-81/` | 4 | 0.2 kB | |
+| `issues/repro-82/` | 3 | 0.4 kB | |
+| `issues/repro-83/` | 2 | 0.6 kB | |
+| `issues/repro-84/` | 2 | 1.8 kB | |
+| `issues/repro-85/` | 1 | 0.5 kB | |
+| `issues/repro-86/` | 1 | 0.4 kB | |
+| `issues/scripts/` | 5 | 6.8 kB | |
+| **`kit`** | 1 | 0.2 kB | Scripts to build the Widgets program (being prepared) |
+| **`verify`** | 32 | 46.2 kB | Running without network, comparing results, measuring; the folder layout that local scripts expect |
+| `verify/measuring/` | 5 | 3.9 kB | |
+| `verify/qtcore-tests/` | 19 | 7.2 kB | |
+| **Total** | **897** | **13.09 MB** | |
+
+## What was left out
+
+- Compiler binaries, built programs, object files, profiler data, and copies of the source of ftlc, Qt and the g++ library.
+- Three dumps of allocation samples of the memory chapter (0.9, 1.6 and 5 MB).
+- The stored build commands (`w6.json`, `app-cmd.json`): they work only with our build folders. Raw logs under `final/raw/` show the commands.
+
+No file is larger than 0.3 MB. In all files `<qt>` stands for our working folder and `<home>` for the home folder.
+`blockers/raw/qtbase-working-tree.patch` changes Qt's source and falls under Qt's licences.

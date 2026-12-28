@@ -1,0 +1,19 @@
+# compiler q12-SIG; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_LAZYALL=2 FTLC_FAST_SIG=1
+rc 0 load before 5.22 after 4.38
+MEM lexed 868 MB
+MEM parsed 5014 MB
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4633 MB
+MEM lowered 5573 MB
+MEM trees freed 2388 MB
+MEM optimized 4512 MB
+  lex + preprocess   1252612.2 us    7.4%  
+  parse + sema       11508404.2 us   68.1%  
+  lower to IR         363348.4 us    2.1%  
+  optimize + codegen 3582429.5 us   21.2%  
+  write object        204283.4 us    1.2%  
+  total              16911077.6 us
+cpu_core/instructions/u 177094187699
+cpu_core/cycles/u 148156299174
+WALL 17.13 s USER 27.75 SYS 7.45 PEAK 5705772 KB
+sha256 8921d0543eaf241b size 33005888

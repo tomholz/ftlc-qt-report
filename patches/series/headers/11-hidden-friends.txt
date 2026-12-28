@@ -1,0 +1,8 @@
+Switch: FTLC_LAZYALL=2 (bit 2).
+
+What: in argument-dependent lookup, a friend that is only defined inside a class can be found only through that class ([basic.lookup.argdep]). Candidates that are friends of classes with no part in
+the call are dropped before they are ranked, for named functions and for operators. Patch 05 already does this for operators, so this one adds little after it.
+
+What could go wrong: a function that also has a declaration in the namespace must stay visible. That case clears Func::hidden_in already.
+
+Without patch 05, this one and patch 14 save more together than the sum of the two alone (measured; reason not checked).

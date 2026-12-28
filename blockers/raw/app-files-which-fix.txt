@@ -1,0 +1,31 @@
+q-p-122: 3 files, 3 fail; largest peak 225 MB
+  app/src/src/util/updatechecker.cpp rc 1 2 errors, 225 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  qtnetworkauth/src/oauth/qabstractoauth2.cpp rc 1 1 errors, 195 MB: :1719:30: error: no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initializer list>)'
+  qtnetworkauth/src/oauth/qoauth1signature.cpp rc 1 3 errors, 151 MB: qtbase/src/corelib/tools/qmap.h:1766:34: error: no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+3 distinct messages
+     2 static assertion failed
+     2 no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initia
+     2 no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+q-p-121: 3 files, 3 fail; largest peak 233 MB
+  app/src/src/util/updatechecker.cpp rc 1 9 errors, 233 MB: app-libs/glaze/include/glaze/util/string_literal.hpp:78:30: error: expression is not an integer constant
+  qtnetworkauth/src/oauth/qabstractoauth2.cpp rc 1 1 errors, 184 MB: :1719:30: error: no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initializer list>)'
+  qtnetworkauth/src/oauth/qoauth1signature.cpp rc 1 3 errors, 159 MB: qtbase/src/corelib/tools/qmap.h:1766:34: error: no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+8 distinct messages
+     3 inconsistent deduction for auto return type: 'glz::hash_info_t<GitHubReleaseTag, 0>' and then 'glz::hash_info_t<GitHubReleaseTag, 2>'
+     2 no matching function for call to 'comparitor<KeyWithEndQuote>(const char*)'
+     2 no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initia
+     2 no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+     1 expression is not an integer constant
+     1 inconsistent deduction for auto return type: 'glz::hash_info_t<GitHubReleaseTag, 0>' and then 'glz::hash_info_t<GitHubReleaseTag, 256>'
+     1 template argument is not a constant expression
+     1 constexpr variable 'begin' must be initialized by a constant expression
+q-p-122-121: 3 files, 2 fail; largest peak 248 MB
+  qtnetworkauth/src/oauth/qabstractoauth2.cpp rc 1 1 errors, 208 MB: :1719:30: error: no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initializer list>)'
+  qtnetworkauth/src/oauth/qoauth1signature.cpp rc 1 3 errors, 168 MB: qtbase/src/corelib/tools/qmap.h:1766:34: error: no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+2 distinct messages
+     2 no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initia
+     2 no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+q-p-184: 3 files, 1 fail; largest peak 217 MB
+  app/src/src/util/updatechecker.cpp rc 1 2 errors, 217 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+1 distinct messages
+     2 static assertion failed

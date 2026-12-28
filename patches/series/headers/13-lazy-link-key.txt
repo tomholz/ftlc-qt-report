@@ -1,0 +1,6 @@
+Switch: FTLC_FAST_LINK=1.
+
+What: link_earlier_unit_instance computed the key of the new instance by a search through all instances of its template, before knowing whether any earlier function could match. It is now computed at the first candidate that
+passes all other tests.
+
+What could go wrong: nothing we can think of; the value and the comparison are the same.

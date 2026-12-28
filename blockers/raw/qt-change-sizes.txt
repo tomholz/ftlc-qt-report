@@ -1,0 +1,7 @@
+  78 files +379 -122  ftlc bug: other source changes
+  21 files +81 -15  one program: a class or macro must be the same in every file
+   9 files +104 -101  renamed or named things that clash between files (ftlc bugs)
+   2 files +3 -1  library identity macros
+   2 files +17 -1  ftlc limit: instruction or intrinsic missing
+   1 files +4 -0  ftlc limit: JIT code
+113 588 240

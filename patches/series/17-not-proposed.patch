@@ -1,0 +1,1218 @@
+Subject: [17/17] not-proposed
+
+Not proposed for adoption. What is left of our experimental compiler, so that the series ends in exactly the source that was measured: a compile server that keeps the analysed state and forks (FTLC_SERVE, FTLC_TAIL), changes to
+the --cache keys (FTLC_X_CACHEFIX), C files first (FTLC_C_FIRST), all dispatchers with the last file (FTLC_LATE_DISPATCH), shared C headers (FTLC_HDRMEMO=2), a memo for conversions that did not help (FTLC_FAST_CONV).
+
+Lines: +607 -55
+---
+--- a/src/arch/x64/codegen.cpp
++++ b/src/arch/x64/codegen.cpp
+@@ -8269,6 +8269,26 @@
+ };
+ 
+ void key_u64(KeyWords& h, u64 v) { h.add_u64(v); }
++// FTLC_X_CACHEFIX: more functions can be stored and found again (--cache). The compile server needs it for its own store.
++bool cache_fix() {
++    static const bool on = std::getenv("FTLC_X_CACHEFIX") || std::getenv("FTLC_SERVE_CODE");
++    return on;
++}
++// Names in keys: closures are numbered over the whole program ("__lambda2190"), so one new lambda would rename all later ones.
++void key_name(KeyWords& h, StringView n) {
++    const bool fix = cache_fix();
++    constexpr StringView mark = "__lambda";
++    usize at = fix ? n.find(mark) : StringView::npos;
++    if (at == StringView::npos) return void(h.field(n));
++    String r;
++    for (; at != StringView::npos; at = n.find(mark)) {
++        r.append(n.substr(0, at + mark.size()));
++        n.remove_prefix(at + mark.size());
++        while (!n.empty() && n[0] >= '0' && n[0] <= '9') n.remove_prefix(1);
++    }
++    r.append(n);
++    h.field(r);
++}
+ template <class T>
+ void key_bytes(KeyWords& h, const Vec<T>& v) {
+     h.field(StringView(reinterpret_cast<const char*>(v.data()), v.size() * sizeof(T)));
+@@ -8293,7 +8313,7 @@
+ }
+ 
+ void key_signature(KeyWords& h, const Function& f) {
+-    h.field(f.name);
++    key_name(h, f.name);
+     key_bytes(h, f.no_capture);
+     key_u64(h, f.written_params);
+     key_u64(h, key_flags(f) | u64(f.reachable) << 12);
+@@ -8314,7 +8334,7 @@
+     if (g < 0 || u64(g) >= m.globals.size()) return key_u64(h, ~u64{0});
+     const Global& x = m.globals[g];
+     usize dot = refs ? x.name.find_last_not_of("0123456789") : 0;
+-    h.field(dot + 1 < x.name.size() && dot && dot != StringView::npos && x.name[dot] == '.' ? StringView(x.name).substr(0, dot) : StringView(x.name));
++    key_name(h, dot + 1 < x.name.size() && dot && dot != StringView::npos && x.name[dot] == '.' ? StringView(x.name).substr(0, dot) : StringView(x.name));
+     if (bytes) key_bytes(h, x.data);
+     key_u64(h, u64(x.size) | u64(x.align) << 32);
+     key_u64(h, u64(x.zero) | u64(x.tls) << 1);
+@@ -8382,7 +8402,7 @@
+                     key_u64(h, u64(k) | u64(i->callee == &f) << 40);
+                     if (refs.callees.size() > n) {
+                         const Function& c = *i->callee;
+-                        h.field(c.name);
++                        key_name(h, c.name);
+                         key_u64(h, u64(c.attrs) | u64(c.reg_ret) << 16 | u64(c.is_runtime) << 17
+                                        | u64(c.fnptr_table.size()) << 18
+                                        | u64(c.fnptr_unchecked) << 63);
+@@ -8567,7 +8587,7 @@
+ }
+ 
+ static void key_callee_facts(KeyWords& h, const Function& c) {
+-    h.field(c.name);
++    key_name(h, c.name);
+     key_u64(h, c.target_isa);
+     key_bytes(h, c.no_capture);
+     key_u64(h, c.written_params);
+@@ -8582,7 +8602,7 @@
+     key_bytes(h, c.params);
+     key_pieces(h, c);
+     h.add_u64(c.fnptr_table.size());
+-    for (const Function* t : c.fnptr_table) h.field(t ? StringView(t->name) : StringView());
++    for (const Function* t : c.fnptr_table) key_name(h, t ? StringView(t->name) : StringView());
+ }
+ 
+ static void key_reached_globals(KeyWords& h, const Module& m, const CodeRefs& refs) {
+@@ -8605,6 +8625,35 @@
+     }
+ }
+ 
++// The constants a function made while it was optimised go before its code in the pack (cache_fix).
++static String encode_consts(const Function& f) {
++    String s;
++    code_put(s, f.local_consts.size());
++    for (const Vec<u8>& c : f.local_consts) code_put(s, c.size()), s.append(reinterpret_cast<const char*>(c.data()), c.size());
++    return s;
++}
++static bool decode_consts(StringView& s, Vec<Vec<u8>>& out) {
++    auto get = [&](u64& v) {
++        if (s.size() < 8) return false;
++        std::memcpy(&v, s.data(), 8);
++        s.remove_prefix(8);
++        return true;
++    };
++    u64 n = 0, z = 0;
++    if (!get(n)) return false;
++    for (; n; --n) {
++        if (!get(z) || z > s.size()) return false;
++        out.emplace_back(reinterpret_cast<const u8*>(s.data()), reinterpret_cast<const u8*>(s.data()) + z);
++        s.remove_prefix(z);
++    }
++    return true;
++}
++static String pack_code(const Function& f, const FuncCode& out, CodeRefs& refs) {
++    if (f.asm_impossible_at || (!cache_fix() && !f.local_consts.empty())) return {};
++    String code = encode_code(out, refs);
++    return code.empty() || !cache_fix() ? code : encode_consts(f) + code;
++}
++
+ bool Executable::memo(IR::Function& f, int level) {
+     FuncMemo* fm = func_memo;
+     FuncCodeCache* cc = func_code_cache;
+@@ -8636,6 +8685,20 @@
+                            | u64(m.gnu_vectors) << 4 | u64(f.align) << 8);
+             key_u64(h, f.low_isa);
+         }
++        const bool fix = exact && cache_fix();
++        if (fix) {
++            // Code generation itself calls these: without a place in the list the code is never stored.
++            if (opts_.stack_chk_fail && !opts_.stack_chk_fail->undefined) p->refs.callees.ordinal(opts_.stack_chk_fail);
++            // A checked call through a table jumps to the table's entry 0 for a number that is too large.
++            for (usize k = 0, n = p->refs.callees.size(); k < n; ++k)
++                if (Function* c = p->refs.callees.list[k]; !c->fnptr_table.empty() && c->fnptr_table[0]) p->refs.callees.ordinal(c->fnptr_table[0]);
++            // sincos only if it is in the key too (see runtime_calls): the numbers must follow from the key.
++            bool calls_sincos = any_of(p->refs.callees.list, [](Function* c) {
++                return c->is_runtime && (c->name == "sinf" || c->name == "cosf" || c->name == "sin" || c->name == "cos");
++            });
++            for (const Function* g : s_->memo_calls)
++                if (!g->undefined && (calls_sincos || !g->name.starts_with("__ftl_sincos"))) p->refs.callees.ordinal(const_cast<Function*>(g));
++        }
+         bool trig = false, trig2 = false;
+         for (Function* c : p->refs.callees.list) {
+             if (c->undefined) return false;
+@@ -8726,13 +8789,16 @@
+         std::memcpy(p->pack_key.data() + 8, &k.hi, 8);
+         auto it = cc->old.find(p->pack_key);
+         auto* out = it == cc->old.end() ? nullptr : new FuncCode;
+-        if (out && !decode_code(it->second, p->refs, *out)) {
++        Vec<Vec<u8>> consts;
++        StringView bytes = out ? StringView(it->second) : StringView();
++        if (out && ((cache_fix() && !decode_consts(bytes, consts)) || !decode_code(bytes, p->refs, *out))) {
+             delete out;
+         } else if (out && !cc->verify) {
+             ++cc->hits;
+             out->code_hash
+                 = std::hash<StringView>{}({reinterpret_cast<const char*>(out->a.code.data()), out->a.code.size()});
+             out->cached = {std::move(p->pack_key), {}, it->second};
++            f.local_consts = std::move(consts);
+             f.code = out;
+             delete p;
+             return true;
+@@ -8749,6 +8815,10 @@
+ 
+ static void memo_done(const Function& f, MemoPending& p, const FuncCode& out) {
+     FuncMemo* fm = func_memo;
++    if (p.from_pack && cache_fix()) {
++        if (pack_code(f, out, p.refs) != p.stored) fatal("FTLC_CACHE_VERIFY: the cached code of '{}' differs from its code generated now", f.name);
++        return;
++    }
+     if (!f.local_consts.empty() || f.asm_impossible_at) return;
+     if (p.stored.empty() && fm->disk.empty() && fm->record.empty()) return;
+     CodeRefs mem = f.byte_loop && !p.mem.empty() ? memo_refs_mem(p) : CodeRefs();
+@@ -8809,8 +8879,7 @@
+     if (p && !p->pack_key.empty()) {
+         ++func_code_cache->misses;
+         generate(&f, *m_, opts_, out);
+-        bool keep = f.local_consts.empty() && !f.asm_impossible_at;
+-        out.cached = {std::move(p->pack_key), keep ? encode_code(out, p->refs) : String(), {}};
++        out.cached = {std::move(p->pack_key), pack_code(f, out, p->refs), {}};
+     } else {
+         code_of(f, *m_, opts_, out);
+     }
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -2295,13 +2295,13 @@
+         q = forced.find('\n', q) + 1;
+     }
+ }
+-bool pull_units(const Vec<Unit>& units, IncludePlan& plan, Vec<u8>& main_lines) {
++bool pull_units(const Vec<Unit>& units, usize n_units, IncludePlan& plan, Vec<u8>& main_lines) {
+     auto cxx_units = usize(count_if(units, [](const Unit& u) { return u.cxx; }));
+     Vec<String> own(units.size()), targets;
+     Vec<Ftl::ProgramFiles::UnitFiles> us;
+     Vec<Pair<StringView, StringView>> roots;
+     Vec<u32> unit_search;
+-    for (usize k = 0; k < units.size(); ++k) {
++    for (usize k = 0; k < n_units; ++k) {
+         const Unit& u = units[k];
+         own[k] = u.predefs;
+         Pair<Vec<String>, usize> search{u.include_dirs, u.quote_count};
+@@ -2320,16 +2320,165 @@
+                       may_include_intrinsics(u.src, !u.include_dirs.empty(), u.predefs), u.shown.empty() ? u.path : u.shown,
+                       !u.fresh && !u.shown.empty() && canonical_path(u.shown) != u.path ? u.path : String()});
+     }
+-    for (usize k = 0; k < units.size(); ++k) {
++    for (usize k = 0; k < n_units; ++k) {
+         us[k].root = u32(targets.size() + k);
+         roots.push_back({own[k], units[k].src});
+     }
+     plan.main_lines = &main_lines;
+     plan.share = cxx_units > 1;
+     std::tie(plan.lib_image, plan.lib_image_size) = library_image();
++    plan.late_defs |= n_units < units.size();  // a later file may define any macro: blank nothing
++    plan.targets = targets;
+     return plan.build_units(targets, us, roots, unit_search);
+ }
+ 
++
++// Compile server (FTLC_SERVE=<fifo>, FTLC_TAIL=<path>[:<path>...]). The files named in FTLC_TAIL go last. The compiler reads
++// and analyses the others, then waits. Each line written to the fifo ("<output> <reply file>") starts a fork that reads
++// the tail files as they are now and finishes the build.
++struct Tail {
++    Vec<Unit>* units = nullptr;
++    IncludePlan* plan = nullptr;
++    Ftl::LexResult* lx = nullptr;
++    Options* opt = nullptr;
++    usize next = 0;
++    bool serving = false, intrinsics = false;
++    Vec<Pair<String, struct stat>> prefix_files;
++
++    static bool save_points() { return std::getenv("FTLC_SAVEPOINTS") != nullptr; }
++    static inline usize first = 0;
++
++    // Waits for requests at the boundary before tail file `at` (0: before all of them). With FTLC_SAVEPOINTS a build leaves
++    // a waiting process at every such boundary, on "<fifo>.<at>"; `child` is the build that goes on from here.
++    void serve(usize at = 0, int child = 0) {
++        const char* base = std::getenv("FTLC_SERVE");
++        if (!base) return;
++        String fifo = at ? String(base) + "." + std::to_string(at) : String(base);
++        if (!at) {
++            first = next;
++            auto note = [&](const String& p) {
++                struct stat st;
++                if (stat(p.c_str(), &st) == 0) prefix_files.push_back({p, st});
++            };
++            for (u32 f : plan->pushed) note(plan->paths[f]);
++            for (usize k = 0; k < next; ++k)
++                if ((*units)[k].fresh) note((*units)[k].path);
++            if (std::getenv("FTLC_SERVE_CODE")) pack_path = String(base) + ".pack", code.salt = "server";
++        }
++        auto wait_for = [&](int pid) {
++            int status = 0;
++            waitpid(pid, &status, 0);
++            std::fprintf(stderr, "SERVER %zu: child done in %.3f s, status %d\n", at, Ftl::since_fork(), status);
++            if (status)
++                if (FILE* r = std::fopen(reply_path.c_str(), "w")) std::fprintf(r, "%d\n", WIFEXITED(status) && WEXITSTATUS(status) == 77 ? 0 : status), std::fclose(r);  // 77: FTLC_LEARN_ONLY
++            struct stat st;
++            if (!pack_path.empty() && stat(pack_path.c_str(), &st) == 0) load_pack();
++        };
++        static bool warmed = false;
++        const char* lazy = std::getenv("FTLC_LAZYALL");
++        const bool learns = !at && lazy && (std::atoi(lazy) & 1) && !std::getenv("FTLC_SERVE_COLD");
++        if (learns) Ftl::parse_setup.learned = String(base) + ".need";
++        std::fprintf(stderr, "SERVER %zu: ready\n", at);
++        if (child) wait_for(child);
++        for (;;) {
++            FILE* in = std::fopen(fifo.c_str(), "r");
++            if (!in) Ftl::fatal("FTLC_SERVE: cannot open '%s'", fifo.c_str());
++            char out[4096], reply[4096], more_env[4096] = "";
++            int n = std::fscanf(in, "%4095s %4095s %4095s", out, reply, more_env);
++            std::fclose(in);
++            if (n >= 1 && StringView(out) == "quit") _exit(0);
++            if (n < 2) continue;
++            for (auto& [path, was] : prefix_files) {
++                struct stat st;
++                if (stat(path.c_str(), &st) != 0 || st.st_size != was.st_size || st.st_mtim.tv_sec != was.st_mtim.tv_sec
++                    || st.st_mtim.tv_nsec != was.st_mtim.tv_nsec) {
++                    std::fprintf(stderr, "SERVER %zu: '%s' changed: restart\n", at, path.c_str());
++                    if (FILE* r = std::fopen(reply, "w")) std::fprintf(r, "restart\n"), std::fclose(r);
++                    _exit(3);
++                }
++            }
++            reply_path = reply;
++            const bool learn = learns && !warmed;  // the first build tells which delayed bodies the program needs
++            int pid = Ftl::fork_compiler();
++            if (pid == 0) {
++                serving = true;
++                if (learn) unsetenv("FTLC_SAVEPOINTS");
++                opt->output = out;
++                for (char* kv = std::strtok(more_env, ","); kv; kv = std::strtok(nullptr, ",")) putenv(strdup(kv));
++                if (!pack_path.empty()) Ftl::Backend::func_code_cache = &code, code.verify = std::getenv("FTLC_CACHE_VERIFY") != nullptr;
++                if (std::getenv("FTLC_CHILD_O0")) opt->opt_level = 0;
++                if (const char* j = std::getenv("FTLC_CHILD_JOBS")) Ftl::set_jobs(std::atoi(j));
++                return;
++            }
++            if (learn || !save_points()) {
++                wait_for(pid);
++                if (learns && Ftl::parse_setup.warm) Ftl::parse_setup.warm(Ftl::parse_setup.warm_arg), warmed = true;
++                unlink(Ftl::parse_setup.learned.c_str());
++            }
++            else signal(SIGCHLD, SIG_IGN);
++        }
++    }
++
++    // Machine code of the last build, per function, keyed by the function's IR and what it depends on (as for --cache).
++    static inline Ftl::Backend::FuncCodeCache code;
++    static inline String pack, pack_path, reply_path;
++    void load_pack() {
++        code.old.clear(), pack.clear();
++        if (Ftl::read_regular_file(pack_path, pack) && !Ftl::BuildCache::decode_pack(pack, code.old)) code.old.clear();
++        std::fprintf(stderr, "SERVER code of %zu functions, %zu MB\n", code.old.size(), pack.size() >> 20);
++    }
++    static void finished() {
++        if (reply_path.empty()) return;
++        if (FILE* r = std::fopen(reply_path.c_str(), "w")) std::fprintf(r, "0\n"), std::fclose(r);
++        std::fprintf(stderr, "AT reply sent %.3f s; code: %zu reused, %zu generated\n", Ftl::since_fork(), code.hits.load(), code.misses.load());
++        if (!pack_path.empty() && (code.misses.load() || code.old.empty()))
++            Ftl::BuildCache::put_atomic(pack_path, Ftl::BuildCache::encode_pack(code.fresh));
++    }
++
++    bool more(Vec<Ftl::Token>& toks) {
++        if (next == plan->units.size() && next == units->size()) return false;
++        if (!serving) serve();
++        else if (save_points() && next > first && (*units)[next].fresh) {
++            signal(SIGCHLD, SIG_DFL);
++            int pid = Ftl::fork_compiler(false);
++            if (pid) serve(next - first, pid);
++            std::fprintf(stderr, "AT save point %zu left at %.3f s\n", next - first, Ftl::since_fork());
++        }
++        Unit& u = (*units)[next];
++        if (u.fresh) {
++            String owned;
++            StringView body = read_included(u.path.c_str(), owned);
++            u.src = owned.empty() ? String(body) : std::move(owned);
++        }
++        String own = u.predefs, forced = take_forced_includes(own);
++        IncludeFiles inc{u.include_dirs, u.quote_count};
++        resolve_forced(forced, inc, u.cxx);
++        own += forced;
++        auto t = std::ranges::find(plan->targets, isa_predefs(pragma_target_isa(u.src, u.isa)));
++        usize s = 0;
++        Pair<Vec<String>, usize> search{u.include_dirs, u.quote_count};
++        while (s < plan->searches.size() && (plan->searches[s] != search || plan->search_cxx[s] != u.cxx)) ++s;
++        if (t == plan->targets.end()) Ftl::fatal("restart the compile server: '%s' has new instruction set options", u.path.c_str());
++        if (s == plan->searches.size()) {
++            if (s == 1 && false) Ftl::fatal("restart the compile server: '%s' has other include directories", u.path.c_str());
++            plan->searches.push_back(std::move(search)), plan->search_cxx.push_back(u.cxx);
++        }
++        plan->add_late_unit({u32(t - plan->targets.begin()), 0, 0,
++                             intrinsics && may_include_intrinsics(u.src, !u.include_dirs.empty(), u.predefs),
++                             u.shown.empty() ? u.path : u.shown,
++                             !u.fresh && !u.shown.empty() && canonical_path(u.shown) != u.path ? u.path : String()},
++                            own, u.src, u32(s));
++        ++next;
++        if (serving) Ftl::stamp(("  read " + u.path.substr(u.path.rfind('/') + 1)).c_str());
++        UnorderedSet<String> had(lx->includes.begin(), lx->includes.end());
++        Ftl::lex_more(*lx, plan, next == units->size(), toks);
++        for (const String& h : lx->includes)
++            if (!had.contains(h) && Ftl::builtin_header(h, u.cxx, true))
++                Ftl::fatal("restart the compile server: '%s' is the first file to include <%s>", u.path.c_str(), h.c_str());
++        return true;
++    }
++};
++
+ struct ProviderPass {
+     IncludeFiles* x = nullptr;
+     Vec<String>* deps = nullptr;
+@@ -2840,17 +2989,54 @@
+     String main_text;
+     bool hygiene = false;
+     bool every_header = false;
++    usize n_front = units ? units->size() : 0;
++    Tail tail;
+     Ftl::unit_base_files.clear();
+     if (front_units) {
+         opt.isa = 0;
+         for (const Unit& u : *units) mixed |= u.cxx != (*units)[0].cxx;
+-        if (mixed) {
++        String tail_names = std::getenv("FTLC_TAIL") ? ":" + String(std::getenv("FTLC_TAIL")) + ":" : String();
++        auto in_tail = [&](const Unit& u) { return !tail_names.empty() && tail_names.contains(":" + u.path + ":"); };
++        n_front = usize(count_if(*units, [&](const Unit& u) { return !in_tail(u); }));
++        if (mixed || n_front < units->size()) {
+             Vec<Unit> by_lang;
+-            for (int c = 1; c >= 0; --c)
++            // FTLC_C_FIRST: C files before all C++ files. Otherwise they follow the tail, and the compile server's child reads them.
++            static const bool c_first = std::getenv("FTLC_C_FIRST") != nullptr;
++            // The parser forgets the types that C made when the C++ files begin (Parser::forget_c_types).
++            auto put = [&](bool lang, bool tail) {
+                 for (Unit& u : *units)
+-                    if (u.cxx == (c == 1)) by_lang.push_back(std::move(u));
++                    if (!u.src.empty() && u.cxx == lang && in_tail(u) == tail) by_lang.push_back(std::move(u));
++            };
++            // FTLC_C_LATE=<part of a path>[:...]: with FTLC_C_FIRST, C files that go last all the same.
++            String late = std::getenv("FTLC_C_LATE") ? std::getenv("FTLC_C_LATE") : "";
++            auto put_c = [&](bool want_late) {
++                for (Unit& u : *units) {
++                    if (u.src.empty() || u.cxx || in_tail(u)) continue;
++                    bool is_late = false;
++                    for (usize a = 0; a < late.size();) {
++                        usize e = min(late.find(':', a), late.size());
++                        is_late |= e > a && (u.shown + " " + u.path).contains(late.substr(a, e - a));
++                        a = e + 1;
++                    }
++                    if (is_late == want_late) by_lang.push_back(std::move(u));
++                }
++            };
++            if (c_first) put_c(false);
++            usize early_c = by_lang.size();
++            put(true, false);
++            usize tail_at = by_lang.size();
++            put(true, true);
++            std::stable_sort(by_lang.begin() + tail_at, by_lang.end(), [&](const Unit& a, const Unit& b) {
++                return tail_names.find(":" + a.path + ":") < tail_names.find(":" + b.path + ":");
++            });
++            if (!c_first) put(false, false);
++            else put_c(true);
++            if (c_first && n_front < units->size()) n_front = early_c + usize(count_if(by_lang.begin() + early_c, by_lang.end(), [&](const Unit& u) { return u.cxx && !in_tail(u); }));
++            if (!c_first && n_front < units->size()) n_front = usize(count_if(by_lang, [&](const Unit& u) { return u.cxx && !in_tail(u); }));
++            if (by_lang.size() != units->size()) Ftl::fatal("FTLC_TAIL: an empty file");
+             units->swap(by_lang);
+         }
++        if (n_front == units->size() || std::getenv("FTLC_TAIL_ORDER_ONLY")) n_front = units->size();
+         const Unit* first_c = nullptr;
+         for (const Unit& u : *units)
+             if (!u.cxx && !first_c) first_c = &u;
+@@ -2886,7 +3072,7 @@
+         }
+         code_flags(opt);
+         opt.input = (u0.shown.empty() ? u0.path : u0.shown).c_str();
+-        every_header = !pull_units(*units, plan, main_lines);
++        every_header = !pull_units(*units, n_front, plan, main_lines);
+         bool may = any_of(plan.units, [](const auto& u) { return u.intrinsics; });
+         if (may && (every_header || includes_intrinsics(plan.text, include_offsets(plan.text)))) {
+             if (!plan.text.empty() && plan.text.back() != '\n') plan.text += '\n', ++plan.next_line;
+@@ -2979,8 +3165,9 @@
+     if (!Ftl::target_is_x64 && x87_long_double) Ftl::fatal("-fx87-long-double: the x87 80-bit type exists on x86-64 only");
+ 
+     LexResult lx;
++    Ftl::hold_program_files = front_units && n_front < units->size();
+     PreludeSelection sel = prelude_selection(src, spliced_known ? &spliced : nullptr, cxx || mixed);
+-    sel.all |= every_header;
++    sel.all |= every_header || (front_units && n_front < units->size() && !std::getenv("FTLC_LATE_EXACT"));
+     auto [img, img_size] = library_image();
+     const char* lib_from = Ftl::debug_env().libimage ? "image (FTLC_LIBIMAGE)" : "image (embedded)";
+     LibraryLoad load;
+@@ -3055,6 +3242,37 @@
+         explicit LineMarks(const Vec<Ftl::LineMark>* m) { Ftl::diag_set_line_marks(m); }
+         ~LineMarks() { Ftl::diag_set_line_marks(nullptr); }
+     } line_marks_guard(&lx.line_marks);
++    if (Ftl::hold_program_files) {
++        // The preprocessor and the parser want to know every standard header of the program before they start: read the
++        // later files once as they are now, just for these names.
++        Vec<Unit> later(units->begin() + n_front, units->end());
++        IncludePlan look;
++        IncludeFiles look_files{opt.include_dirs, opt.quote_count};
++        look.files = &look_files;
++        Vec<u8> look_lines;
++        pull_units(later, later.size(), look, look_lines);
++        for (usize a = 0, n = look.text.size(); a < n; ++a) {
++            auto ident = [&](char c) { return std::isalnum(u8(c)) || c == '_'; };
++            if (!ident(look.text[a])) continue;
++            usize b = a;
++            while (b < n && ident(look.text[b])) ++b;
++            Ftl::later_names.emplace(look.text.substr(a, b - a));
++            a = b;
++        }
++        for (usize at : include_offsets(look.text)) {
++            usize a = look.text.find_first_of("<\"\n", at + 8);
++            if (a == String::npos || look.text[a] == '\n') continue;
++            usize b = look.text.find_first_of(">\"\n", a + 1);
++            if (b == String::npos) break;
++            StringView h = StringView(look.text).substr(a + 1, b - a - 1);
++            if (Ftl::builtin_header(h, true, true) || Ftl::builtin_header(h, false, true))
++                if (!contains(lx.includes, h)) lx.includes.emplace_back(h);
++        }
++        tail.units = units, tail.plan = &plan, tail.lx = &lx, tail.opt = &opt, tail.intrinsics = deferred, tail.next = n_front;
++        parse_setup.more = [](void* t, Vec<Token>& toks) { return static_cast<Tail*>(t)->more(toks); };
++        parse_setup.more_left = [](void* t) { auto* s = static_cast<Tail*>(t); return s->next < s->units->size(); };
++        parse_setup.more_arg = &tail, parse_setup.more_room = (usize{1} << 22) + (units->size() - n_front) * 40000;  // C files included
++    }
+     if (mixed && from_image) lex(src, lx, false, place_mixed_library, &mixed_lib);
+     else lex(src, lx, false, from_image ? place_library_tokens : nullptr, &load);
+     if (lex_options.files) {
+@@ -3148,7 +3366,7 @@
+     };
+     mem("lexed");
+     if (memlog) std::fprintf(stderr, "MEM tokens %zu\n", lx.tokens.size() - user_start);
+-    Ftl::free_parser = (units && units->size() > 64) || std::getenv("FTLC_TEARDOWN");
++    Ftl::free_parser = (!parse_setup.more && units && units->size() > 64) || std::getenv("FTLC_TEARDOWN");
+     Program prog = parse(lx, user_start, cxx);
+     mem("parsed");
+     if (memlog) std::fprintf(stderr, "MEM rebuilt: virtual dispatch %zu MB, function pointers %zu MB\n", Ftl::rebuild_stats[0] >> 20, Ftl::rebuild_stats[1] >> 20);
+@@ -3491,6 +3709,7 @@
+         std::fprintf(stderr, "  %s%-18s %9.1f us%s\n", B, "total", total, R);
+     }
+     diag_summary();
++    Tail::finished();
+     if (skip_teardown && !cache_session && !std::getenv("FTLC_PROFILE")) {
+         std::fflush(nullptr);
+         _exit(0);
+@@ -3536,7 +3755,7 @@
+     static constexpr StringView same_output[] = {"FTLC_CACHE=", "FTLC_CACHE_DIR=", "FTLC_CACHE_SIZE=",
+         "FTLC_CACHE_VERIFY=", "FTLC_NOCACHE=", "FTLC_JOBS=", "FTLC_MIN_PARALLEL_WORK=",
+         "FTLC_VERIFY_IR=", "FTLC_RUN_CACHE_MAX=", "FTLC_DIFF_TIMEOUT=", "FTLC_REQUIRE_LEVEL=",
+-        "FTLC_LINK_AGAIN="};
++        "FTLC_LINK_AGAIN=", "FTLC_X_"};
+     for (char** e = environ; *e; ++e) {
+         StringView v(*e);
+         if (v.starts_with("FTLC_") && none_of(same_output, [&](StringView a) { return v.starts_with(a); }))
+@@ -3583,6 +3802,8 @@
+         if (a.starts_with("-m") && a.ends_with("=native")) h.add_u64(isa_native()), p.add_u64(isa_native());
+     }
+     if (const char* sde = std::getenv("SOURCE_DATE_EPOCH")) h.field("SOURCE_DATE_EPOCH"), h.field(sde);
++    for (char** e = environ; *e; ++e)
++        if (StringView v(*e); v.starts_with("FTLC_X_")) h.field(v), p.field(v);
+     key = h.finish();
+     pack = p.finish();
+     return true;
+--- a/src/front/include_expand.cpp
++++ b/src/front/include_expand.cpp
+@@ -688,6 +688,21 @@
+         if (share && !late_defs) blank_dead_groups();
+         return named;
+     }
++    Vec<String> targets;
++    // A unit that joins after the program's files were laid out: its text is a late file.
++    void add_late_unit(UnitFiles u, const String& predefs, const String& src, u32 s) {
++        u32 head = u32(std::ranges::count(predefs, '\n'));
++        u.root = u32(paths.size()), u.main_line = next_line + head;
++        if (!u.home.empty()) homes[u.root] = u.home;
++        own_file(u.base, s);
++        String& owned = *late_owned.emplace_back(std::make_unique<String>(predefs + src));
++        late_files.push_back({owned, next_line});
++        if (head) map.push_back({.file = "<command line>", .first = next_line, .orig_line = 1});
++        map.push_back({.file = u.base, .first = next_line + head, .orig_line = 1});
++        next_line += u32(std::ranges::count(owned, '\n')) + 2;
++        late_end.push_back(next_line);
++        units.push_back(std::move(u));
++    }
+     u8 known_if(u32 f, StringView rest) {
+         usize z = rest.find_first_not_of(" \t", 2);
+         StringView c = z == StringView::npos ? StringView() : rest.substr(z);
+--- a/src/front/lexer.cpp
++++ b/src/front/lexer.cpp
+@@ -725,6 +725,44 @@
+     return true;
+ }
+ 
++struct LexHold {
++    Vec<Token> raw;
++    Vec<TokenBytes> store;
++    Unique<Preprocessor> pp;
++    String spliced;
++};
++static LexHold* lex_hold = nullptr;
++bool hold_program_files = false;
++UnorderedSet<String> later_names;
++
++static void order_program_files(LexResult& out, ProgramFiles* pf) {
++    stable_sort(out.line_marks,
++                [](const LexResult::LineMark& a, const LexResult::LineMark& b) { return a.from < b.from; });
++    auto by_line = [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first < b.first; };
++    stable_sort(pf->order, by_line);
++    pf->order.erase(std::unique(pf->order.begin(), pf->order.end(),
++                                [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first == b.first; }),
++                    pf->order.end());
++}
++
++// Lexes the units added to `pf` since the last call into `toks` (which ends in Eof).
++void lex_more(LexResult& out, ProgramFiles* pf, bool last, Vec<Token>& toks) {
++    Preprocessor& pp = *lex_hold->pp;
++    LexOptions saved = lex_options;
++    lex_options.files = pf, lex_options.line_map = &pf->map, lex_options.spellings = true;
++    auto strings_from = u32(out.strings.size());
++    out.tokens.swap(toks);
++    out.tokens.clear();
++    auto targets = exchange(out.pragma_targets, {});
++    pp.run_more(last);
++    order_program_files(out, pf);
++    pp.order_unit_strings(0, strings_from);
++    finish_tokens(out.tokens, out, 0, true);
++    out.pragma_targets = std::move(targets);
++    out.tokens.swap(toks);
++    lex_options = saved;
++}
++
+ void lex(StringView src, LexResult& out, bool lazy_bodies,
+          void (*before_output)(void*, const Token*, usize, LexResult&), void* hook_arg) {
+     bool keep_raw = src.data() == diag_source_all().data()
+@@ -827,19 +865,16 @@
+     }
+     if (has_directives) {
+         auto lexed_strings = u32(out.strings.size());
+-        Preprocessor pp(in, out.tokens, out);
++        bool hold = hold_program_files && lex_options.files && !lazy_bodies;
++        auto owned = std::make_unique<Preprocessor>(in, out.tokens, out);
++        Preprocessor& pp = *owned;
++        pp.hold = hold;
+         if (lex_options.unit_langs && !lazy_bodies) pp.start_units(lex_options.unit_langs);
+         pp.strict_directives = !lazy_bodies;
+         if (lex_options.files && !lazy_bodies) pp.start_program_files(lex_options.files);
+         pp.run();
+         if (ProgramFiles* pf = pp.program_files) {
+-            stable_sort(out.line_marks,
+-                             [](const LexResult::LineMark& a, const LexResult::LineMark& b) { return a.from < b.from; });
+-            auto by_line = [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first < b.first; };
+-            stable_sort(pf->order, by_line);
+-            pf->order.erase(std::unique(pf->order.begin(), pf->order.end(),
+-                                        [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first == b.first; }),
+-                            pf->order.end());
++            order_program_files(out, pf);
+             pp.order_unit_strings(base, lexed_strings);
+             for (auto& [table, at] : out.collect_uses) {
+                 u32 from = *std::prev(std::ranges::upper_bound(pf->first_line, at.line));
+@@ -851,6 +886,7 @@
+             out.exc_coro_words = pp.exc_lib_body || out.exc_coro_words % 2 == 0 ? 2 : 3;
+         if (lazy_bodies) out.lazy_macros = pp.table;
+         if (out.preprocessed) out.final_macros = pp.table;
++        if (hold) lex_hold = new LexHold{std::move(raw), std::move(store), std::move(owned), {}};
+     } else {
+         out.tokens.insert(out.tokens.end(), in.p, in.p + in.size());
+     }
+--- a/src/front/lexer.h
++++ b/src/front/lexer.h
+@@ -347,6 +347,8 @@
+ };
+ extern LexOptions lex_options;
+ enum : u8 { ContractIgnore = 1, ContractObserve, ContractEnforce, ContractQuickEnforce };
++// FTLC_HDRMEMO=2: consecutive C files share their headers too
++inline const bool share_c_headers = [] { const char* e = std::getenv("FTLC_HDRMEMO"); return e && *e == '2'; }();
+ struct ProgramFiles {
+     enum : i32 { Builtin = -1, EmptyName = -2, Unseen = INT32_MIN };
+     Vec<u32> first_line;
+@@ -400,6 +402,9 @@
+ extern Vec<Pair<u32, String>> unit_base_files;
+ void lex(StringView src, LexResult& out, bool lazy_bodies = false,
+          void (*before_output)(void*, const Token*, usize, LexResult&) = nullptr, void* hook_arg = nullptr);
++extern bool hold_program_files;
++extern UnorderedSet<String> later_names;
++void lex_more(LexResult& out, ProgramFiles* pf, bool last, Vec<Token>& toks);
+ void lex_plugin_support(StringView text, Vec<Token>& toks, Vec<String>& strs);
+ void lex_code(const StringView& code, SrcLoc at, LexResult& out, Vec<Token>& toks);
+ void lex_source(const char* b, const char* e, SrcLoc at, LexResult& out, Vec<Token>& toks);
+--- a/src/front/libimage.cpp
++++ b/src/front/libimage.cpp
+@@ -2597,6 +2597,12 @@
+     Filter flt{f, lx};
+     if (!flt.init()) fatal("FTLC's standard library is damaged: reinstall FTLC");
+     flt.mark(unit, n);
++    // Files read later may name any library declaration that is not loaded on demand.
++    for (const String& n : later_names) flt.want_name(n);
++    static const bool only_seen = std::getenv("FTLC_LATE_EXACT") != nullptr;
++    if (hold_program_files && !only_seen)
++        for (u32 s = 0; s < f.nsym; ++s)
++            if (f.head[s] && (f.is_demand.empty() || !f.is_demand[s])) flt.want(s);
+     flt.load_to_fixpoint();
+ #ifdef FTL_CHECKED
+     if (debug_env().image_records)
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -1915,7 +1915,7 @@
+         if (owner) owner->add_nested(name, enum_ty);
+     }
+     bool defined = is(Tok::LBrace);
+-    if (defined && name && !cxx() && name < table_.size() && !in_runtime())
++    if (defined && name && !cxx() && !share_c_headers && name < table_.size() && !in_runtime())
+         for (const Entry& e : table_[name])
+             if (e.kind == EntryKind::Type && e.value == 1 && e.depth == depth())
+                 fatal(name_at, "redefinition of 'enum {}'", interner().name(name));
+@@ -5108,7 +5108,7 @@
+         Var* g = nullptr;
+         u32 sym = visible(name) ? interner().intern(name) : 0;
+         if (sym && !unit_hidden_vars_.empty() && !lookup(sym))
+-            if (Var* h = unhide_var(sym)) declare(sym, EntryKind::Var, h, 0, loc);
++            if (Var* h = unhide_var(sym, nullptr)) declare(sym, EntryKind::Var, h, 0, loc);
+         const Entry* e = sym ? lookup(sym) : nullptr;
+         if (e && e->kind == EntryKind::Var) {
+             if (after_blob)
+@@ -7194,7 +7194,7 @@
+             && !unit_hidden_vars_.contains(u64{cur_ns_} << 32 | name)) {
+             u32 ns = fresh ? 0 : it->second;
+             const Entry* te = lookup_in(ns, name, false);
+-            if (Var* v = !te                                        ? unhide_var(name, ns)
++            if (Var* v = !te                                        ? unhide_var(name, ty, ns)
+                          : te->kind == EntryKind::Var && te->depth == 0 ? static_cast<Var*>(te->p)
+                                                                         : nullptr)
+                 declare(name, EntryKind::Var, v, 0, loc);
+@@ -7246,7 +7246,10 @@
+         if (!unit_hidden_vars_.empty() && !decl_internal_
+             && unit_hidden_vars_.contains(u64{cxx() ? cur_ns_ : 0} << 32 | name))
+             if (const Entry* o = lookup(name); !(o && o->depth == 0 && o->kind == EntryKind::Var && o->ns == cur_ns_))
+-                if (Var* h = unhide_var(name)) declare(name, EntryKind::Var, h, 0, loc);
++                if (Var* h = unhide_var(name, ty)) declare(name, EntryKind::Var, h, 0, loc);
++        if (cxx() && !c_typed_vars_.empty())
++            if (const Entry* o = lookup(name); o && o->depth == 0 && o->kind == EntryKind::Var && o->ns == cur_ns_)
++                cxx_type_of(static_cast<Var*>(o->p), ty);
+         check_global_redecl(name, ty, ds, loc);
+     }
+     bool dynamic = cxx()
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -18,7 +18,7 @@
+     } stats{this};
+     if (has_exc_) init_exceptions();
+     install_diag_context();
+-    while (peek().kind != Tok::Eof) {
++    while (peek().kind != Tok::Eof || more_files()) {
+         if (tu_main_lines_) {
+             if (peek().kind == Tok::Ident && peek().sym == sym_tu_end_) {
+                 next();
+@@ -52,6 +52,7 @@
+         for (auto [af, tf] : alias_to_) use(tf);
+         settle_bodies();
+         settling_ = true;
++        write_learned();
+     }
+     finish_noproto_calls(true);
+     auto link_to = [&](Func* af, Func* tf, bool symbol = false) {
+@@ -1500,7 +1501,7 @@
+     return false;
+ }
+ bool Parser::view_hides(const void* p, bool enums) const {
+-    if (pos_ < tu_start_ || inst_view_ || class_inst_depth_ || (fn_ && fn_->inst_depth) || in_runtime() || !cxx()
++    if (pos_ < tu_start_ || inst_view_ || class_inst_depth_ || (fn_ && fn_->inst_depth) || in_runtime() || (!cxx() && !share_c_headers)
+         || tu_count_ >= parse_setup.unit_reads->size())
+         return false;
+     const auto& views = enums ? tu_view_enums_ : tu_view_decls_;
+@@ -1528,7 +1529,8 @@
+ 
+ void Parser::end_translation_unit() {
+     // A run of C files builds its function pointer dispatchers once, with the last file: nothing in C needs them earlier.
+-    Override defer(defer_dispatchers_, !cxx() && peek().kind != Tok::Eof && !(unit_langs_ && lang_at(pos_)));
++    static const bool late = fast_on("FTLC_LATE_DISPATCH");
++    Override defer(defer_dispatchers_, late ? peek().kind != Tok::Eof : !cxx() && peek().kind != Tok::Eof && !(unit_langs_ && lang_at(pos_)));
+     auto constructed = [](Type* c) {
+         bool any = false, used = false;
+         for (Func* k : c->sd->methods)
+@@ -1558,7 +1560,7 @@
+     define_decl_only_instances();
+     if (!contracts_.empty()) check_undefined_contracts();
+     finish_noproto_calls(false);
+-    bool group_end = unit_langs_ ? lang_at(pos_ - 1) != lang_at(pos_) || !lang_at(pos_ - 1) : !cxx();
++    bool group_end = unit_langs_ ? lang_at(pos_ - 1) != lang_at(pos_) || (!lang_at(pos_ - 1) && (!share_c_headers || (peek().kind == Tok::Eof && !files_left()))) : !cxx();
+     if (lazy_all_) {
+         unit_views_.resize(tu_count_ + 1);
+         unit_views_[tu_count_].start = tu_start_, unit_views_[tu_count_].end = pos_;
+@@ -1591,6 +1593,9 @@
+         if (!group_tags_.empty()) tu_tag_pos_.erase(t);
+     }
+     if (group_tags_.empty()) tu_tag_pos_.clear();
++    // `cxx()` may already speak of the next file here.
++    if (const bool was_cxx = unit_langs_ ? lang_at(pos_ - 1) : cxx(); was_cxx) cxx_unit_seen_ = true;
++    else if (unit_langs_ && !cxx_unit_seen_ && lang_at(pos_)) forget_c_types();
+     tu_local_.clear();
+     tu_funcs_.clear();
+     tu_tags_.clear();
+@@ -1616,6 +1621,33 @@
+     forget_all_lookups();
+ }
+ 
++// C files came first, and now the C++ files begin. C++ must not take over a type that C made: C's `const char*` is a `char*` to
++// C++, so overload resolution would pick the wrong function. Functions have a declaration for each language already.
++void Parser::forget_c_types() {
++    Vec<u32> gone;
++    for (auto& [key, t] : tags_)
++        if (t && (t->sd && t->sd->complete ? t->sd->def_pos >= user_start_ : tu_prev_tags_.contains(key))) gone.push_back(key);
++    for (u32 key : gone) tags_.erase(key);
++    for (auto& [key, t] : runtime_tags_)
++        if (Type*& slot = tags_[key]; !slot) slot = t;
++    for (auto& [key, t] : cxx_lib_tags_)
++        if (Type*& slot = tags_[key]; !slot) slot = t;
++    runtime_tags_.clear();
++    tu_prev_tags_.clear();
++    for (auto& [key, v] : unit_hidden_vars_) c_typed_vars_.insert(v);
++    for (auto& st : table_)
++        for (const Entry& e : st)
++            if (e.kind == EntryKind::Var && e.depth == 0 && !e.rt) c_typed_vars_.insert(static_cast<Var*>(e.p));
++}
++
++void Parser::cxx_type_of(Var* v, Type* ty) {
++    if (!ty || !c_typed_vars_.erase(v)) return;
++    if (ty->kind == TypeKind::Array && v->ty->kind == TypeKind::Array && ty->size != v->ty->size && ty->base->size == v->ty->base->size)
++        ty = declared_array(ty->base, v->ty->count);  // `extern T a[];`
++    if (ty->size == v->ty->size && (ty->kind == v->ty->kind || (ty->is_integer() && v->ty->is_integer()) || (ty->is_enum && v->ty->is_integer())))
++        v->ty = ty;
++}
++
+ void Parser::unit_needs() {
+     for (bool more = true; more;) {
+         more = false;
+@@ -2244,7 +2276,7 @@
+             if (auto it = copies.find(r.target); it != copies.end()) r.target = it->second;
+ }
+ 
+-void Parser::c_names() {
++void Parser::c_names(usize from, usize to) {
+     auto included = [&](const char* h) { return contains(lx_.includes, h); };
+     bool c17 = c_before_c23, stdbool = included("stdbool.h");
+     bool complex_kw = included("complex.h") || included("tgmath.h");
+@@ -2256,11 +2288,11 @@
+         name[u8(k)] = 1;
+     name[u8(Tok::KwNullptr)] = name[u8(Tok::KwConstexpr)] = c17;
+     for (Tok k : {Tok::KwBool, Tok::KwTrue, Tok::KwFalse}) name[u8(k)] = c17 && !stdbool;
+-    for (usize i = user_start_; i < prog_end_; ++i) {
++    for (usize i = from; i < to; ++i) {
+         Token& t = toks_[i];
+         if (t.kind == Tok::Ident) {
+-            u32 to = t.sym == sym_complex && complex_kw ? sym_complex_kw : t.sym == sym_tls && tls_kw ? sym_tls_kw : 0;
+-            if (to && !(unit_langs_ && lang_at(i))) t.sym = to;
++            u32 as = t.sym == sym_complex && complex_kw ? sym_complex_kw : t.sym == sym_tls && tls_kw ? sym_tls_kw : 0;
++            if (as && !(unit_langs_ && lang_at(i))) t.sym = as;
+             continue;
+         }
+         if (!name[u8(t.kind)] || (unit_langs_ && lang_at(i))) continue;
+@@ -2305,6 +2337,73 @@
+ }
+ 
+ 
++void Parser::write_learned() {
++    if (parse_setup.learned.empty()) return;
++    FILE* o = std::fopen(parse_setup.learned.c_str(), "wb");
++    if (!o) return;
++    for (auto& [i, f] : not_yet_)
++        if (f->body) std::fwrite(&i, 4, 1, o);
++    std::fclose(o);
++    // Nothing but the list was asked for: leave before the back end, whose memory comes on top of two copies of the bodies.
++    if (std::getenv("FTLC_LEARN_ONLY")) std::fflush(nullptr), _exit(77);
++}
++
++// In the waiting process, between two files: analyse the bodies that the last build needed, so that the next one finds them done.
++void Parser::warm_bodies() {
++    if (!lazy_all_) return;
++    Vec<u32> want;
++    if (FILE* in = std::fopen(parse_setup.learned.c_str(), "rb")) {
++        for (u32 i; std::fread(&i, 4, 1, in) == 1;) want.push_back(i);
++        std::fclose(in);
++    }
++    usize n = 0;
++    for (u32 i : want)
++        if (Func* f = i < prog_.funcs.size() ? prog_.funcs[i] : nullptr; f && f->lazy && !f->body) use(f), ++n;
++    if (n) settle_bodies(), peek_lim_ = 0;
++    std::fprintf(stderr, "SERVER analysed %zu bodies ahead\n", n);
++}
++
++bool Parser::more_files() {
++    if (!parse_setup.more) return false;
++    Vec<Token> t;
++    parse_setup.warm = [](void* p) { static_cast<Parser*>(p)->warm_bodies(); }, parse_setup.warm_arg = this;
++    bool got = parse_setup.more(parse_setup.more_arg, t);
++    if (lazy_all_ && !forked_ && !parse_setup.learned.empty())
++        for (usize i = 0; i < prog_.funcs.size(); ++i)
++            if (Func* f = prog_.funcs[i]; f->lazy && !f->body && !f->runtime && !in_template(f)) not_yet_.push_back({u32(i), f});
++    forked_ = true;
++    if (!got) {
++        parse_setup.more = nullptr;
++        stamp("tail files analysed");
++        return false;
++    }
++    auto attrs = exchange(lx_.attrs, {});
++    auto hosts = exchange(lx_.host_attrs, {});
++    lx_.tokens.swap(t);
++    strip_attributes(lx_, 0, true);
++    lx_.tokens.swap(t);
++    if (pos_ + t.size() >= prog_end_) fatal("internal: the last files need more token room (%zu)", t.size());
++    for (LexResult::AttrRec& r : lx_.attrs) r.at += u32(pos_);
++    for (LexResult::HostAttr& h : lx_.host_attrs) h.at += u32(pos_);
++    attrs.insert(std::ranges::lower_bound(attrs, u32(pos_), {}, &LexResult::AttrRec::at), lx_.attrs.begin(), lx_.attrs.end());
++    hosts.insert(hosts.end(), lx_.host_attrs.begin(), lx_.host_attrs.end());
++    lx_.attrs = std::move(attrs), lx_.host_attrs = std::move(hosts);
++    for (Token& k : t) {
++        if (k.kind != Tok::Ident) continue;
++        if (!has_exc_ && (k.sym == S_throw || k.sym == S_try)) fatal(k.loc(), "restart the compile server: first use of exceptions");
++        if (!has_coro_ && interner().name(k.sym).starts_with("co_")) fatal(k.loc(), "restart the compile server: first use of a coroutine");
++        if (library_left_out(lx_.lib_load, k.sym) && !pending(k.sym) && std::getenv("FTLC_MEMLOG"))
++            std::fprintf(stderr, "LEFTOUT %s\n", String(interner().name(k.sym)).c_str());
++    }
++    std::ranges::copy(t, toks_.begin() + pos_);
++    if (unit_langs_)
++        for (usize i = 0; i < t.size(); ++i)
++            if (t[i].kind == Tok::Ident && t[i].sym == sym_tu_end_) unit_starts_.push_back(pos_ + i + 1);
++    if (!cxx() || unit_langs_) c_names(pos_, pos_ + t.size());
++    peek_lim_ = 0;
++    return peek().kind != Tok::Eof;
++}
++
+ Program parse(LexResult& lx, usize user_start, bool cxx) {
+     Types::init();
+     strip_attributes(lx, user_start, cxx);
+--- a/src/front/parser.h
++++ b/src/front/parser.h
+@@ -20,6 +20,15 @@
+     const Vec<u8>* unit_langs = nullptr;
+     usize c_lib_begin = 0, c_lib_end = 0;
+     bool main_optional = false;
++    // The program's last files come later: called at the end of the tokens, it returns the next file's (ending in Eof).
++    bool (*more)(void*, Vec<Token>&) = nullptr;
++    void* more_arg = nullptr;
++    usize more_room = 0;
++    bool (*more_left)(void*) = nullptr;  // are there files after the one whose tokens were returned last?
++    // Compile server with delayed bodies: a build lists the bodies it needed in `learned`; `warm` analyses them in the waiting process.
++    String learned;
++    void (*warm)(void*) = nullptr;
++    void* warm_arg = nullptr;
+ };
+ extern ParseSetup parse_setup;
+ 
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -507,6 +507,10 @@
+         // Template instances of the program's own code append too (glaze needs millions of tokens): scale with it.
+         token_room_ += max<usize>(usize{1} << 22, 4 * (toks_.size() - user_start));
+         toks_.reserve(toks_.size() + token_room_ + min<usize>(lx.plugin_attrs.size() * 16384, usize{1} << 22));
++        if (parse_setup.more) {
++            Token eof = toks_.back();
++            toks_.resize(toks_.size() + parse_setup.more_room, eof);
++        }
+         prog_end_ = toks_.size();
+         if (unit_langs_) {
+             lib_cxx_ = cxx;
+@@ -517,7 +521,7 @@
+             for (usize i = user_start_; i < toks_.size(); ++i)
+                 if (toks_[i].kind == Tok::Ident && toks_[i].sym == sym_tu_end_) unit_starts_.push_back(i + 1);
+         }
+-        if (!cxx || unit_langs_) c_names();
++        if (!cxx || unit_langs_) c_names(user_start_, prog_end_);
+         for (i32& o : hook_off_) o = -1;
+         auto_ret_ = arena().make<Type>();
+         auto_ret_->kind = TypeKind::Void;
+@@ -530,6 +534,12 @@
+     Program run();
+ 
+    private:
++    bool more_files();
++    bool files_left() const { return parse_setup.more && parse_setup.more_left(parse_setup.more_arg); }
++    Vec<Pair<u32, Func*>> not_yet_;  // delayed bodies at the time of the fork: place in prog_.funcs
++    bool forked_ = false;
++    void warm_bodies();
++    void write_learned();
+     LexResult& lx_;
+     Vec<Token>& toks_;
+     usize user_start_;
+@@ -788,14 +798,19 @@
+     const AdlSet& adl_set(const Vec<Expr*>& args);
+     struct OpFilter {
+         const AdlSet* as;
++        const Vec<Expr*>* operands;
+         u8 reject[2];     // operand can never convert to an enumeration
+         Type* en[2];      // operand's own enumeration
+         Type* cls[2];     // operand's class, if it has no conversion functions
+         bool scalar[2];   // operand is a number or enumeration
++        u64 bits[2];      // value category and the like; 0: do not memoize conversions of this operand
+     };
++    struct ConvBad { const Type *to, *from; u64 bits; bool bad; };
++    UnorderedMap<u64, ConvBad> conv_bad_;
+     u64 operand_bits(Expr* a);
++    bool conv_never(Func* f, Type* p, Expr* a, u64 bits);
+     // Compact copy of one overload chain (or deleted-function list) of an operator, so that a lookup does not walk every Func.
+-    struct OpRow { Func* f; Type* en[2]; Type* cls[2]; u32 at; bool closed[2]; };
++    struct OpRow { Func* f; Type* en[2]; Type* cls[2]; Type* param[2]; u32 at; bool closed[2]; };
+     struct OpChain {
+         Func* tail = nullptr;
+         u64 gen = 0;
+@@ -2899,7 +2914,7 @@
+     const Vec<u8>* tu_foreign_lines_ = parse_setup.foreign_lines;
+     const Vec<u8>* unit_langs_ = parse_setup.unit_langs;
+     Vec<usize> unit_starts_;
+-    void c_names();
++    void c_names(usize from, usize to);
+     usize user_end_ = 0;
+     bool lib_cxx_ = false, units_started_ = false;
+     usize c_lib_begin_ = 0, c_lib_end_ = 0;
+@@ -2965,11 +2980,16 @@
+     UnorderedMap<u32, Vec<Func*>> unit_hidden_funcs_;
+     UnorderedMap<u64, Var*> unit_hidden_vars_;
+     bool bringing_ = false;
+-    Var* unhide_var(u32 name, u32 ns = UINT32_MAX) {
++    UnorderedSet<Var*> c_typed_vars_;  // declared by C files that came before all C++ files, not yet by C++
++    bool cxx_unit_seen_ = false;
++    void forget_c_types();
++    void cxx_type_of(Var* v, Type* ty);
++    Var* unhide_var(u32 name, Type* ty, u32 ns = UINT32_MAX) {
+         auto it = unit_hidden_vars_.find(u64{ns != UINT32_MAX ? ns : cxx() ? cur_ns_ : 0} << 32 | name);
+         if (it == unit_hidden_vars_.end()) return nullptr;
+         Var* v = it->second;
+         unit_hidden_vars_.erase(it);
++        if (cxx() && !c_typed_vars_.empty()) cxx_type_of(v, ty);
+         return v;
+     }
+     struct HdrExtern {
+--- a/src/front/parse_stmts.cpp
++++ b/src/front/parse_stmts.cpp
+@@ -1725,7 +1725,7 @@
+ }
+ 
+ Var* Parser::outer_var(u32 sym, u32 ns, Type* ty, bool tls, bool is_const, SrcLoc loc, bool undef, bool hide) {
+-    Var* g = unit_hidden_vars_.empty() ? nullptr : unhide_var(sym, ns);
++    Var* g = unit_hidden_vars_.empty() ? nullptr : unhide_var(sym, ty, ns);
+     if (!g) {
+         g = arena().make<Var>();
+         g->name = sym;
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -3756,8 +3756,12 @@
+         for (u32& t : to)
+             if (t == ~0u) t = next++;
+         Vec<String> moved(n);
+-        for (usize j = 0; j < n; ++j) moved[to[j] - strings_from] = std::move(lx.strings[strings_from + j]);
+-        for (usize j = 0; j < n; ++j) lx.strings[strings_from + j] = std::move(moved[j]);
++        // Kept macros and later units still name the strings by their old numbers: leave those, order a copy.
++        if (hold) for (u32& t : to) t += u32(n);
++        u32 to_base = strings_from + (hold ? u32(n) : 0);
++        for (usize j = 0; j < n; ++j) moved[to[j] - to_base] = hold ? lx.strings[strings_from + j] : std::move(lx.strings[strings_from + j]);
++        if (hold) lx.strings.resize(lx.strings.size() + n);
++        for (usize j = 0; j < n; ++j) lx.strings[to_base + j] = std::move(moved[j]);
+         for (usize k = base; k < dst->size(); ++k) {
+             Token& t = (*dst)[k];
+             if ((t.kind == Tok::StrLit || t.kind == Tok::PPNumber || t.kind == Tok::EmbedLit) && t.str >= strings_from) t.str = to[t.str - strings_from];
+@@ -3776,6 +3780,25 @@
+         next_rank(0);
+     }
+     usize unit_at = 0;
++    bool hold = false;
++    usize rank_next = 0;
++    void push_tu_end() {
++        static const u32 sym_tu_end = interner().intern("__ftl_tu_end");
++        Token end = in[i];
++        end.kind = Tok::Ident, end.sym = sym_tu_end, end.line_start = true, end.space = false;
++        dst->push_back(end);
++    }
++    // The units before unit_at are done; program_files->units has grown: go on with the new ones.
++    void run_more(bool last) {
++        copied_strings.clear();
++        program_files->out_at.clear();
++        once.resize(max(once.size(), program_files->id_file.size())), guards.resize(max(guards.size(), program_files->id.size()), ~u32{0});
++        if (unit_langs && (*unit_langs)[unit] != (*unit_langs)[unit + 1]) end_sharing();
++        if (unit_langs) lex_options.cxx = lib_cxx, switch_language((*unit_langs)[++unit]);
++        begin_unit();
++        hold = !last;
++        run();
++    }
+     u32 cur_target = ~0u;
+     bool saving_target = false;
+     void begin_unit() {
+@@ -3823,7 +3846,8 @@
+     }
+ 
+     void next_rank(u32 line) const {
+-        program_files->order.push_back({line, u32(program_files->order.size())});
++        const_cast<Preprocessor*>(this)->rank_next = max(rank_next, program_files->order.size());
++        program_files->order.push_back({line, u32(const_cast<Preprocessor*>(this)->rank_next++)});
+         program_files->out_at.push_back(u32(dst->size()));
+     }
+     u32 guard_of(u32 f) {
+@@ -4001,6 +4025,7 @@
+         } while (next_unit());
+         hs_print();
+         if (!open_ifs.empty()) end_of_input_in_group(open_ifs.back());
++        if (hold) push_tu_end();
+         dst->push_back(in[i]);
+         if (unit_langs) switch_language(lib_cxx);
+     }
+@@ -4826,7 +4851,7 @@
+             if (t->ctx == ctx && t->kw == r.kw && t->ev.size() == r.ev.size() && std::equal(t->ev.begin(), t->ev.end(), r.ev.begin(), same)) return;
+         if (all.size() < 32) all.insert(all.begin(), std::make_shared<Trace>(Trace{std::move(r.ev), ctx, r.n, r.kw, kw_env()}));
+     }
+-    bool sharing() const { return share && (!unit_langs || (*unit_langs)[unit]); }
++    bool sharing() const { return share && (!unit_langs || (*unit_langs)[unit] || (exact && share_c_headers)); }
+     void end_sharing() {
+         file_reads.clear(), read_deps.clear(), read_nested.clear(), reads_inside.clear(), read_guards.clear();
+         traces.clear();
+--- a/src/front/sema_exceptions.cpp
++++ b/src/front/sema_exceptions.cpp
+@@ -648,7 +648,7 @@
+     if (has_coro_) {
+         u32 co_destroy = interner().intern("__ftl_co_destroy");
+         for (Func* f : prog_.funcs) {
+-            f->strict_noexcept = false;
++            if (f->strict_noexcept) f->strict_noexcept = false;  // a compile server shares these pages: no write without need
+             if (f->name == co_destroy && !f->body) f->exc_checks = true;
+         }
+     }
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -3529,7 +3529,7 @@
+ }
+ 
+ Parser::OpRow Parser::op_row(Func* f, u32 at) {
+-    OpRow r{f, {nullptr, nullptr}, {nullptr, nullptr}, at, {false, false}};
++    OpRow r{f, {nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}, at, {false, false}};
+     if (f->runtime || has_this(f)) return r;
+     const Type* rt = f->ty->base;
+     if (rt == auto_ret_ || rt == auto_ref_ret_ || rt == decltype_auto_ret_) return r;
+@@ -3537,7 +3537,9 @@
+     for (usize i = 0; i < 2 && first + i < f->ty->params.size(); ++i) {
+         Type* p = f->ty->params[first + i];
+         bool ref = p->kind == TypeKind::Ref;
++        Type* whole = p;
+         if (ref) p = p->base;
++        if (p->is_struct() && p->is_class() && p->sd) r.param[i] = whole;
+         if (p->is_enum) r.en[i] = Types::unqual(p);
+         else if (ref && p->is_struct() && p->is_class() && p->sd && !is_rt_scalar(p) && !is_function_wrapper(p) && !is_init_list(p)) r.cls[i] = p;
+     }
+@@ -3546,10 +3548,11 @@
+ 
+ // Only the same enumeration, or a class with a conversion, converts to an enumeration parameter.
+ Parser::OpFilter Parser::op_filter(const AdlSet* as, const Vec<Expr*>& operands) {
+-    OpFilter r{as, {0, 0}, {nullptr, nullptr}, {nullptr, nullptr}, {false, false}};
++    OpFilter r{as, &operands, {0, 0}, {nullptr, nullptr}, {nullptr, nullptr}, {false, false}, {0, 0}};
+     for (usize i = 0; i < 2 && i < operands.size(); ++i) {
+         Type* o = operands[i]->ty;
+         if (operands[i]->kind == ExprKind::InitList || operands[i]->kind == ExprKind::Desig) continue;
++        r.bits[i] = operand_bits(operands[i]);
+         if (o->kind == TypeKind::Ref) o = o->base;
+         r.scalar[i] = o->is_enum || o->is_arith();
+         if (o->is_struct() && o->is_class() && o->sd && o->sd->complete && !o->sd->lazy && !is_rt_scalar(o)
+@@ -3578,6 +3581,20 @@
+         | u64{last->kind == ExprKind::Str} << 26 | u64{last->kind == ExprKind::Int} << 27 | u64{lvalue_like(a)} << 28 | u64{1} << 32;
+ }
+ 
++// Whether no conversion takes this operand to a class parameter, remembered per parameter type and kind of operand.
++bool Parser::conv_never(Func* f, Type* p, Expr* a, u64 bits) {
++    const Type* c = unref(p);
++    if (c->sd->lazy || !c->sd->complete) return false;
++    bits |= u64{in_runtime()} << 33 | u64{decltype_depth_ != 0} << 34;
++    u64 key = ((reinterpret_cast<uptr>(p) * 0x9E3779B97F4A7C15ull) ^ reinterpret_cast<uptr>(a->ty)) * 0x9E3779B97F4A7C15ull ^ bits * 0x100000001B3ull;
++    key ^= key >> 29;
++    if (auto it = conv_bad_.find(key); it != conv_bad_.end() && it->second.to == p && it->second.from == a->ty && it->second.bits == bits)
++        return it->second.bad;
++    bool bad = conv_seq(f, p, a, false).kind == ConvSeq::Bad;
++    conv_bad_[key] = {p, a->ty, bits, bad};
++    return bad;
++}
++
+ bool Parser::op_never(OpRow& r, const OpFilter& flt) {
+     for (int i = 0; i < 2; ++i) {
+         if (r.en[i] && (flt.reject[i] || (flt.en[i] && flt.en[i] != r.en[i] && !same_type(flt.en[i], r.en[i])))) return true;
+@@ -3594,6 +3611,10 @@
+         }
+         if (flt.scalar[i] || flt.cls[i]->sd->bases.empty() || !is_base_of(r.cls[i], flt.cls[i], nullptr)) return true;
+     }
++    static const bool conv = fast_on("FTLC_FAST_CONV");
++    if (conv)
++        for (int i = 0; i < 2; ++i)
++            if (r.param[i] && flt.bits[i] && conv_never(r.f, r.param[i], (*flt.operands)[i], flt.bits[i])) return true;
+     return false;
+ }
+ 
+--- a/src/support/parallel.h
++++ b/src/support/parallel.h
+@@ -54,6 +54,8 @@
+ }
+ void front_end_cache_group(bool on);
+ 
++// Fork a copy that can go on compiling: the pool's threads do not exist in the child, so it gets a new pool.
++int fork_compiler(bool restart_clock = true);
+ f64 since_fork();
+ void stamp(const char* what);
+ void run_on_workers(usize extra, const Function<void()>& job);
+--- a/src/support/support.cpp
++++ b/src/support/support.cpp
+@@ -60,10 +60,11 @@
+     Mutex mu;
+     bool started = false;
+ };
+-ChunkPrefetch& chunk_prefetch() {
++ChunkPrefetch*& chunk_prefetch_slot() {
+     static ChunkPrefetch* c = new ChunkPrefetch;
+-    return *c;
++    return c;
+ }
++ChunkPrefetch& chunk_prefetch() { return *chunk_prefetch_slot(); }
+ int job_request = 0, job_count = 0;
+ thread_local bool prefetching = false;
+ void* chunk_prefetcher(void*) {
+@@ -119,10 +120,11 @@
+     Mutex mu;
+     u32 placed = 0;
+ };
+-Pool& pool() {
++Pool*& pool_slot() {
+     static Pool* p = new Pool;
+-    return *p;
++    return p;
+ }
++Pool& pool() { return *pool_slot(); }
+ thread_local u32 worker_placed = 0;
+ void pin_thread(const CpuMask& m) {
+ #if defined(__linux__)
+@@ -208,6 +210,25 @@
+     static const bool on = std::getenv("FTLC_MEMLOG") != nullptr;
+     if (on) std::fprintf(stderr, "AT %s %.3f s\n", what, since_fork());
+ }
++int fork_compiler(bool restart_clock) {
++    Pool& p = pool();
++    ChunkPrefetch& c = chunk_prefetch();
++    p.mu.lock();
++    c.mu.lock();
++    std::fflush(nullptr);
++    if (restart_clock) fork_clock = loop_clock();
++    int pid = fork();
++    c.mu.unlock();
++    p.mu.unlock();
++    if (pid) return pid;
++    Pool* np = new Pool;
++    np->place = p.place, np->placed = p.placed;
++    pool_slot() = np;
++    auto* nc = new ChunkPrefetch;
++    nc->ready = c.ready;
++    chunk_prefetch_slot() = nc;
++    return 0;
++}
+ bool in_parallel_job() { return in_job; }
+ thread_local jmp_buf* worker_fatal_jmp = nullptr;
+ template <class F>
+@@ -376,7 +397,7 @@
+     }
+ }
+ 
+-void set_jobs(int n) { job_request = std::clamp(n, 1, 256); }
++void set_jobs(int n) { job_request = std::clamp(n, 1, 256), job_count = 0; }
+ static int address_space_jobs() {
+     rlimit rl{};
+     if (getrlimit(RLIMIT_AS, &rl) != 0 || rl.rlim_cur == RLIM_INFINITY) return 256;

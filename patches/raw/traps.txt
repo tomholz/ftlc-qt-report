@@ -1,0 +1,23 @@
+t [a.cpp b.cpp m.cpp] off:same-lines-other-order delayed:same-lines-other-order delayed+friends:same-lines-other-order all:same-lines-other-order released+14:same-lines-other-order
+t [m.cpp a.cpp b.cpp] off:same-lines-other-order delayed:same-lines-other-order delayed+friends:same-lines-other-order all:same-lines-other-order released+14:same-lines-other-order
+t [b.cpp m.cpp a.cpp] off:same-lines-other-order delayed:same-lines-other-order delayed+friends:same-lines-other-order all:same-lines-other-order released+14:same-lines-other-order
+t2 [a.cpp b.cpp c.c m.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t2 [m.cpp c.c b.cpp a.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t3 [a.cpp b.cpp m.cpp z.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t3 [z.cpp m.cpp b.cpp a.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [pl.cpp u.cpp c.c m.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [m.cpp u.cpp pl.cpp c.c] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [pl.cpp m.cpp c.c u.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [pl.o u.o c.o m.o] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [m.cpp c.o pl.o u.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [c.o pl.o u.cpp m.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [pl.o c.o m.cpp u.o] off:same delayed:same delayed+friends:same all:same released+14:same
+t4 [u.o m.cpp c.o pl.o] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [r.cpp s1.cpp s2.cpp s3.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [s1.cpp r.cpp s2.cpp s3.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [s1.cpp s2.cpp s3.cpp r.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [r.o s1.o s2.o s3.o] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [s1.cpp r.cpp s2.cpp s3.o] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [v1.cpp v2.cpp v3.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [v1.cpp v3.cpp v2.cpp] off:same delayed:same delayed+friends:same all:same released+14:same
+t5 [v3.cpp v1.cpp v2.cpp] off:same delayed:same delayed+friends:same all:same released+14:same

@@ -1,0 +1,20 @@
+# compiler c-all; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3
+rc 0 load before 3.98 after 6.32
+MEM lexed 872 MB, at 629078.80 s
+MEM tokens 16090049
+MEM parsed 4353 MB, at 629091.51 s
+MEM rebuilt: virtual dispatch 12 MB, function pointers 29 MB
+MEM tokens freed 3972 MB, at 629091.53 s
+MEM lowered 4893 MB, at 629091.92 s
+MEM trees freed 2225 MB, at 629092.04 s
+MEM optimized 4255 MB, at 629097.93 s
+  lex + preprocess   1915550.5 us    9.0%  
+  parse + sema       12730997.9 us   59.9%  
+  lower to IR         503932.6 us    2.4%  
+  optimize + codegen 5896271.8 us   27.7%  
+  write object        212876.6 us    1.0%  
+  total              21259629.4 us
+cpu_core/instructions/u 157977616678
+cpu_core/cycles/u 153256287516
+WALL 21.53 s USER 28.36 SYS 13.07 PEAK 5010688 KB
+sha256 b83b8dd86e3b960f size 31934144

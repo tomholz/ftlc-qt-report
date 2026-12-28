@@ -1,0 +1,5 @@
+<qt>/qtbase/src/corelib/serialization/qjsonvalue.cpp:263:58: error: no declaration of 'QJsonValue' in 'QJsonValue' matches this definition
+ 263 │ QJsonValue::QJsonValue(const QJsonValue &other) noexcept = default;
+     │                                                          ^
+
+1 error

@@ -1,0 +1,19 @@
+# compiler a-ARMS; switches: FTLC_X_ARMS=1
+rc 0 load before 2.26 after 1.82
+MEM lexed 1451 MB
+MEM parsed 5629 MB
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4874 MB
+MEM lowered 5816 MB
+MEM trees freed 2522 MB
+MEM optimized 4648 MB
+  lex + preprocess   5215267.4 us   16.9%  
+  parse + sema       21987784.4 us   71.0%  
+  lower to IR         292104.7 us    0.9%  
+  optimize + codegen 3311081.3 us   10.7%  
+  write object        143983.0 us    0.5%  
+  total              30950220.9 us
+cpu_core/instructions/u 361756570882
+cpu_core/cycles/u 227994041716
+WALL 31.08 s USER 42.20 SYS 5.40 PEAK 5955608 KB
+sha256 fecb40b3d8675c97 size 33009920

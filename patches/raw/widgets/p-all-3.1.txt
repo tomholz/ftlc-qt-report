@@ -1,0 +1,20 @@
+# compiler c-all; switches: FTLC_LAZYALL=3
+rc 0 load before 1.66 after 2.20
+MEM lexed 1458 MB, at 629284.47 s
+MEM tokens 32760762
+MEM parsed 5016 MB, at 629300.44 s
+MEM rebuilt: virtual dispatch 25 MB, function pointers 32 MB
+MEM tokens freed 4262 MB, at 629300.44 s
+MEM lowered 5170 MB, at 629300.63 s
+MEM trees freed 2366 MB, at 629300.68 s
+MEM optimized 4396 MB, at 629304.14 s
+  lex + preprocess   5225760.6 us   20.9%  
+  parse + sema       15972623.2 us   63.8%  
+  lower to IR         237308.4 us    0.9%  
+  optimize + codegen 3457696.1 us   13.8%  
+  write object        150813.9 us    0.6%  
+  total              25044202.2 us
+cpu_core/instructions/u 264931899357
+cpu_core/cycles/u 188488494135
+WALL 25.16 s USER 34.94 SYS 6.65 PEAK 5292992 KB
+sha256 66d4248d7da15498 size 31934144

@@ -1,0 +1,15 @@
+Switch: FTLC_LAZYALL=1 (bit 1); we measure FTLC_LAZYALL=3, which adds patch 11.
+THIS CHANGES WHICH PROGRAMS ARE ACCEPTED: an error in a function that nothing uses is not reported. See README.md.
+
+What: the body of a function at namespace scope, or of a member defined outside its class, is skipped where it is defined (delay_body) and analysed when something uses it, as ftlc already does for members defined
+inside their class. Because the names that only one file sees are removed from the tables when the file ends, they are kept in a UnitView; at the end of the program each file that still has wanted bodies is opened again
+(open_unit, close_unit, settle_bodies), and its bodies are analysed with that file's names.
+
+Why it is faster: most functions of a library are not used by one program. It also saves the memory of their trees.
+
+What could go wrong: a body must be analysed as if at its own place. Every piece of parser state that belongs to a file has to be in UnitView or be restored; a missing piece means wrong lookup, usually an error message, possibly another overload.
+We found and fixed seven mistakes of this kind, most of them only when a new, larger program was tried. Most were compile errors, but one was a silent wrong result: a delayed body picked an
+overload declared after it. More may remain. This is the largest and most delicate patch of the series.
+Side effect: a static object whose constructor is delayed in an earlier file is initialised at program start, where ftlc would otherwise compute it at compile time.
+Not delayed: C files, a command with one file only, -c, main, templates (ftlc delays them already), functions with a deduced return type, function-try-blocks, naked functions.
+A constexpr function whose delayed body belongs to another file is treated as "not a constant" when it is evaluated before that file is opened.

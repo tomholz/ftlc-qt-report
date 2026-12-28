@@ -1,0 +1,21 @@
+Element of a type pack through a base class. No switch: it is library source. On top of everything-on-baseline.patch.
+Lines: +7 -2
+---
+--- a/src/rt/prelude/array_optional.hpp
++++ b/src/rt/prelude/array_optional.hpp
+@@ -649,8 +649,13 @@
+     return c < 0 ? -1 : c == 0 ? 0 : 1;
+   }
+ }
+-template <unsigned long N, class T, class... R> struct __ftl_nth { using type = typename __ftl_nth<N - 1, R...>::type; };
+-template <class T, class... R> struct __ftl_nth<0, T, R...> { using type = T; };
++template <unsigned long I, class T> struct __ftl_nth_leaf { using type = T; };
++template <class S, class... Ts> struct __ftl_nth_all;
++template <unsigned long... I, class... Ts> struct __ftl_nth_all<index_sequence<I...>, Ts...> : __ftl_nth_leaf<I, Ts>... {};
++template <unsigned long N, class T> __ftl_nth_leaf<N, T> __ftl_nth_pick(__ftl_nth_leaf<N, T>*);
++template <unsigned long N, class... Ts> struct __ftl_nth {
++  using type = typename decltype(__ftl_nth_pick<N>(static_cast<__ftl_nth_all<index_sequence_for<Ts...>, Ts...>*>(nullptr)))::type;
++};
+ template <unsigned long N, class... Ts> using __type_pack_element = typename __ftl_nth<N, Ts...>::type;
+ template <class L, class... Us> struct __ftl_tup_const_assignable;
+ template <class... Ts, class... Us> struct __ftl_tup_const_assignable<tuple<Ts...>, Us...> {

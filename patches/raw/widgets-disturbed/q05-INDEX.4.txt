@@ -1,0 +1,19 @@
+# compiler q05-INDEX; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1
+rc 0 load before 3.79 after 3.88
+MEM lexed 847 MB
+MEM parsed 5507 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5125 MB
+MEM lowered 6092 MB
+MEM trees freed 2569 MB
+MEM optimized 4708 MB
+  lex + preprocess   1262282.7 us    5.7%  
+  parse + sema       16749372.1 us   75.5%  
+  lower to IR         399947.7 us    1.8%  
+  optimize + codegen 3627562.5 us   16.3%  
+  write object        149275.8 us    0.7%  
+  total              22188440.8 us
+cpu_core/instructions/u 239311676775
+cpu_core/cycles/u 175019947852
+WALL 22.34 s USER 32.95 SYS 7.54 PEAK 6239460 KB
+sha256 8921d0543eaf241b size 33005888

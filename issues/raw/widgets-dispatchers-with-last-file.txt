@@ -1,0 +1,14 @@
+rc 1
+MEM lexed 1437 MB
+<qt>/qtbase/src/widgets/itemviews/qtableview_p.h:70:9: error: use of undeclared identifier 'qDeleteAll'
+ 70 │         qDeleteAll(spans);
+    │         ^^^^^^^^^^
+
+<qt>/qtbase/src/3rdparty/libpng/pngwutil.c:2781:1: error: no matching member function for call to 'operator()(const QFutureInterfaceBase)'
+      note: candidate 'template <class F, auto __tparam_1> operator()(const QFutureInterfaceBase&)': cannot deduce template parameter '__tparam_1'
+      note: candidate 'template <class F, auto __tparam_1> operator()()': expects 0 arguments, 1 given
+
+2 errors
+Command exited with non-zero status 1
+WALL 34.98 s CPU 30.66 sys 7.02 PEAK 5664980 KB minflt 1302003 majflt 1
+

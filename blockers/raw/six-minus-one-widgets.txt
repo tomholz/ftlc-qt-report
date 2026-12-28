@@ -1,0 +1,27 @@
+six-no-183 rc 1 errors 1 WALL 44.82 s CPU 35.63 sys 14.77 PEAK 7844652 KB
+      1     note: 1 follow-on error suppressed
+      1 invalid conversion from 'char' to 'const QMetaObject*'
+      1 1 error
+six-no-119 rc 1 errors 14 WALL 50.21 s CPU 38.13 sys 18.30 PEAK 7869676 KB
+      7 call to 'operator==' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+      1 invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+      1 invalid operands 'QList<QShaderDescription::InOutVariable>' and 'QList<QShaderDescription::InOutVariable>' to binary 'operator=='
+      1 14 errors
+six-no-116 rc 1 errors 226 WALL 43.68 s CPU 36.03 sys 12.77 PEAK 7834340 KB
+    113 call to 'operator|=' is ambiguous
+     89 call to 'operator~' is ambiguous
+     28     note: 1 follow-on error suppressed
+     24 call to 'interpolate_rgba32f' is ambiguous
+      1 226 errors
+six-no-116c rc 1 errors 229 WALL 41.55 s CPU 34.48 sys 12.49 PEAK 7822504 KB
+    128 call to 'operator~' is ambiguous
+     99 call to 'operator|=' is ambiguous
+      4     note: 1 follow-on error suppressed
+      2     note: 2 follow-on errors suppressed
+      2 call to 'operator|' is ambiguous
+      1 229 errors
+six-no-125 rc 1 errors 1 WALL 33.33 s CPU 28.76 sys 7.49 PEAK 7853520 KB
+      1     note: 1 follow-on error suppressed
+      1 call to deleted copy constructor of 'hb::unique_ptr<hb_set_t>'
+      1 1 error

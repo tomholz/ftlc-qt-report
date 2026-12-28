@@ -1,0 +1,113 @@
+tools/stock.sh: line 13: cd: too many arguments
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-released | 0.22 s | 0.08 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<class': No such file or directory
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-released | 0.05 s | 0.08 Ginstr | 52 MB | exit of program none |  ftlc: error: cannot open '<class': No such file or directory
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-off | 0.04 s | 0.08 Ginstr | 53 MB | exit of program none |  ftlc: error: cannot open '<class': No such file or directory
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-off | 0.08 s | 0.08 Ginstr | 52 MB | exit of program none |  ftlc: error: cannot open '<class': No such file or directory
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-on | 0.04 s | 0.08 Ginstr | 53 MB | exit of program none |  ftlc: error: cannot open '<class': No such file or directory
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-on | 0.05 s | 0.08 Ginstr | 53 MB | exit of program none |  ftlc: error: cannot open '<class': No such file or directory
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-released | 1.38 s | 14.71 Ginstr | 80 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-released | 1.40 s | 14.71 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-off | 2.23 s | 14.72 Ginstr | 71 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-off | 1.19 s | 14.69 Ginstr | 77 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-on | 0.03 s | 0.22 Ginstr | 77 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-on | 0.03 s | 0.22 Ginstr | 77 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 15: cd: template: No such file or directory
+-- operators not deleted
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-released | 1.80 s | 15.10 Ginstr | 77 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-released | 1.93 s | 15.10 Ginstr | 76 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-off | 2.08 s | 15.10 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-off | 2.20 s | 15.10 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-on | 1.19 s | 9.17 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+INDEX-on | 1.15 s | 9.17 Ginstr | 69 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-released | 2.34 s | 15.10 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-released | 2.36 s | 15.10 Ginstr | 66 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-off | 2.46 s | 15.10 Ginstr | 64 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-off | 2.35 s | 15.10 Ginstr | 64 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-on | 1.02 s | 4.49 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 8: cd: template: No such file or directory
+MEMO-on | 1.02 s | 4.49 Ginstr | 65 MB | exit of program 0 | 3d4719744ef0 
+SIG-released | 0.31 s | 2.62 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+SIG-released | 0.28 s | 2.62 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+SIG-off | 0.33 s | 2.71 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+SIG-off | 0.33 s | 2.71 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+SIG-on | 0.09 s | 0.30 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+SIG-on | 0.13 s | 0.30 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+ACC-released | 0.46 s | 11.84 Ginstr | 57 MB | exit of program 0 | f7415395aa84 
+ACC-released | 0.47 s | 11.84 Ginstr | 57 MB | exit of program 0 | f7415395aa84 
+ACC-off | 0.57 s | 11.85 Ginstr | 57 MB | exit of program 0 | f7415395aa84 
+ACC-off | 0.62 s | 11.84 Ginstr | 57 MB | exit of program 0 | f7415395aa84 
+ACC-on | 0.20 s | 0.57 Ginstr | 59 MB | exit of program 0 | f7415395aa84 
+ACC-on | 0.44 s | 0.57 Ginstr | 56 MB | exit of program 0 | f7415395aa84 
+LINK-released | 0.36 s | 0.53 Ginstr | 71 MB | exit of program 0 | 3d4719744ef0 
+LINK-released | 0.31 s | 0.53 Ginstr | 71 MB | exit of program 0 | 3d4719744ef0 
+LINK-off | 0.32 s | 0.53 Ginstr | 71 MB | exit of program 0 | 3d4719744ef0 
+LINK-off | 0.30 s | 0.53 Ginstr | 70 MB | exit of program 0 | 3d4719744ef0 
+LINK-on | 0.27 s | 0.37 Ginstr | 71 MB | exit of program 0 | 3d4719744ef0 
+LINK-on | 0.28 s | 0.37 Ginstr | 71 MB | exit of program 0 | 3d4719744ef0 
+WIDE-released | 0.65 s | 3.06 Ginstr | 477 MB | exit of program 0 | 1f9de7309545 
+WIDE-released | 0.55 s | 3.05 Ginstr | 479 MB | exit of program 0 | 1f9de7309545 
+WIDE-off | 0.64 s | 3.06 Ginstr | 478 MB | exit of program 0 | 1f9de7309545 
+WIDE-off | 0.60 s | 3.06 Ginstr | 478 MB | exit of program 0 | 1f9de7309545 
+WIDE-on | 0.40 s | 1.46 Ginstr | 319 MB | exit of program 0 | 1f9de7309545 
+WIDE-on | 0.39 s | 1.45 Ginstr | 319 MB | exit of program 0 | 1f9de7309545 
+ARMS-released | 0.83 s | 2.35 Ginstr | 933 MB | exit of program 0 | ec6c2a29dadd 
+ARMS-released | 0.80 s | 2.35 Ginstr | 933 MB | exit of program 0 | ec6c2a29dadd 
+ARMS-off | 0.77 s | 2.36 Ginstr | 932 MB | exit of program 0 | ec6c2a29dadd 
+ARMS-off | 0.91 s | 2.36 Ginstr | 934 MB | exit of program 0 | ec6c2a29dadd 
+ARMS-on | 0.17 s | 1.32 Ginstr | 96 MB | exit of program 0 | ec6c2a29dadd 
+ARMS-on | 0.19 s | 1.32 Ginstr | 95 MB | exit of program 0 | ec6c2a29dadd 
+HDR-released | 0.09 s | 0.55 Ginstr | 55 MB | exit of program 0 | adb4c8323e25 
+HDR-released | 0.09 s | 0.55 Ginstr | 56 MB | exit of program 0 | adb4c8323e25 
+HDR-off | 0.10 s | 0.55 Ginstr | 56 MB | exit of program 0 | adb4c8323e25 
+HDR-off | 0.09 s | 0.55 Ginstr | 54 MB | exit of program 0 | adb4c8323e25 
+HDR-on | 0.07 s | 0.39 Ginstr | 56 MB | exit of program 0 | adb4c8323e25 
+HDR-on | 0.08 s | 0.39 Ginstr | 55 MB | exit of program 0 | adb4c8323e25 
+-- macro dependencies (issue 393)
+HDR-released | 0.09 s | 0.33 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HDR-released | 0.09 s | 0.33 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HDR-off | 0.10 s | 0.33 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HDR-off | 0.09 s | 0.33 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HDR-on | 0.04 s | 0.03 Ginstr | 50 MB | exit of program 0 | 3d4719744ef0 
+HDR-on | 0.02 s | 0.03 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HFR-released | 0.11 s | 0.57 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HFR-released | 0.11 s | 0.57 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HFR-off | 0.10 s | 0.57 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HFR-off | 0.09 s | 0.57 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HFR-on | 0.10 s | 0.57 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+HFR-on | 0.13 s | 0.57 Ginstr | 51 MB | exit of program 0 | 3d4719744ef0 
+tools/stock.sh: line 24: cd: too many arguments
+tools/stock.sh: line 8: cd: #include: No such file or directory
+LAZY-released | 0.02 s | 0.00 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<algorithm>': No such file or directory
+tools/stock.sh: line 8: cd: #include: No such file or directory
+LAZY-released | 0.01 s | 0.00 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<algorithm>': No such file or directory
+tools/stock.sh: line 8: cd: #include: No such file or directory
+LAZY-off | 0.03 s | 0.00 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<algorithm>': No such file or directory
+tools/stock.sh: line 8: cd: #include: No such file or directory
+LAZY-off | 0.01 s | 0.00 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<algorithm>': No such file or directory
+tools/stock.sh: line 8: cd: #include: No such file or directory
+LAZY-on | 0.01 s | 0.00 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<algorithm>': No such file or directory
+tools/stock.sh: line 8: cd: #include: No such file or directory
+LAZY-on | 0.01 s | 0.00 Ginstr | 51 MB | exit of program none |  ftlc: error: cannot open '<algorithm>': No such file or directory

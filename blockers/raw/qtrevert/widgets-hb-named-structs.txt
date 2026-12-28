@@ -1,0 +1,148 @@
+144 files Counter({'.c': 81, '.cc': 63}) fail 0
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:502:24: error: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>' to the return type 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+ 502 │   auto values () const HB_AUTO_RETURN
+     │                        ^^^^^^^^^^^^^^ a 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::values'
+ 418 │   hb_copy (map->values() , *values);
+     │                 ------ required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:492:22: error: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>' to the return type 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+ 492 │   auto keys () const HB_AUTO_RETURN
+     │                      ^^^^^^^^^^^^^^ a 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int,unsigned int,1>::keys'
+ 402 │   hb_copy (map->keys() , *keys);
+     │                 ---- required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>'
+ 472 │   auto iter_items () const HB_AUTO_RETURN
+     │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>::item_t::*)() const, const __anon_struct&, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::iter_items'
+ 482 │   auto iter () const HB_AUTO_RETURN
+     │                      -------------- required from here
+     note: in instantiation of 'hb_hashmap_t<unsigned int,unsigned int,1>::iter'
+ 160 │   { return hb_deref (std::forward<T> (c)).iter (); }
+     │                                           ---- required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t::*)() const, const __anon_struct&, 0>'
+ 472 │   auto iter_items () const HB_AUTO_RETURN
+     │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t::*)() const, const __anon_struct&, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::iter_items'
+ 497 │   auto values_ref () const HB_AUTO_RETURN
+     │                            -------------- required from here
+     note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::values_ref'
+  78 │     for (const auto &m : multiples.values_ref ())
+     │                                                 - required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:492:22: error: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>' to the return type 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+ 492 │   auto keys () const HB_AUTO_RETURN
+     │                      ^^^^^^^^^^^^^^ a 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int,hb_set_t,0>::keys'
+ 173 │     for (unsigned klass : estimator.glyphs_per_class.keys ())
+     │                                                             - required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:502:24: error: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)() const, const __anon_struct&, 0>, hb_set_t& (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>' to the return type 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)() const, const __anon_struct&, 0>, hb_set_t& (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+ 502 │   auto values () const HB_AUTO_RETURN
+     │                        ^^^^^^^^^^^^^^ a 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)() const, const __anon_struct&, 0>, hb_set_t& (hb_hashmap_t<unsigned int, hb_set_t, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int,hb_set_t,0>::values'
+ 254 │     for (const hb_set_t& s : glyphs_per_class.values ())
+     │                                                        - required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:492:22: error: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, Triple, false>::item_t>, bool (hb_hashmap_t<unsigned int, Triple, false>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, Triple, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>' to the return type 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, Triple, false>::item_t>, bool (hb_hashmap_t<unsigned int, Triple, false>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, Triple, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+  492 │   auto keys () const HB_AUTO_RETURN
+      │                      ^^^^^^^^^^^^^^ a 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, Triple, false>::item_t>, bool (hb_hashmap_t<unsigned int, Triple, false>::item_t::*)() const, const __anon_struct&, 0>, unsigned int& (hb_hashmap_t<unsigned int, Triple, false>::item_t::*)(), hb_function_sortedness_t::NOT_SORTED, 0>, const __anon_struct&, hb_function_sortedness_t::NOT_SORTED, 0>'
+      note: in instantiation of 'hb_hashmap_t<unsigned int,Triple,0>::keys'
+      note: in expansion of macro 'HB_AUTO_RETURN', defined here
+   76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+      │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t>, bool (hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t>, bool (hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t::*)() const, const __anon_struct&, 0>'
+  472 │   auto iter_items () const HB_AUTO_RETURN
+      │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t>, bool (hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t::*)() const, const __anon_struct&, 0>'
+      note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::iter_items'
+  482 │   auto iter () const HB_AUTO_RETURN
+      │                      -------------- required from here
+      note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::iter'
+      note: in expansion of macro 'HB_AUTO_RETURN', defined here
+   76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+      │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t::*)() const, const __anon_struct&, 0>'
+  472 │   auto iter_items () const HB_AUTO_RETURN
+      │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t::*)() const, const __anon_struct&, 0>'
+      note: in instantiation of 'hb_hashmap_t<unsigned long, ...>::iter_items'
+  482 │   auto iter () const HB_AUTO_RETURN
+      │                      -------------- required from here
+      note: in instantiation of 'hb_hashmap_t<unsigned long, ...>::iter'
+      note: in expansion of macro 'HB_AUTO_RETURN', defined here
+   76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+      │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t::*)() const, const __anon_struct&, 0>'
+ 472 │   auto iter_items () const HB_AUTO_RETURN
+     │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t::*)() const, const __anon_struct&, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::iter_items'
+ 477 │   auto iter_ref () const HB_AUTO_RETURN
+     │                          -------------- required from here
+     note: in instantiation of 'hb_hashmap_t<unsigned int, ...>::iter_ref'
+ 790 │     for (auto _ : c->plan->base_variation_idx_map.iter_ref ())
+     │                                                              - required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t>, bool (hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t>, bool (hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t::*)() const, const __anon_struct&, 0>'
+  472 │   auto iter_items () const HB_AUTO_RETURN
+      │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t>, bool (hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t::*)() const, const __anon_struct&, 0>'
+      note: in instantiation of 'hb_hashmap_t<hb_vector_t<bool,0>~k*, ...>::iter_items'
+  477 │   auto iter_ref () const HB_AUTO_RETURN
+      │                          -------------- required from here
+      note: in instantiation of 'hb_hashmap_t<hb_vector_t<bool,0>~k*, ...>::iter_ref'
+      note: in expansion of macro 'HB_AUTO_RETURN', defined here
+   76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+      │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::item_t>, bool (hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::item_t>, bool (hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::item_t::*)() const, const __anon_struct&, 0>'
+ 472 │   auto iter_items () const HB_AUTO_RETURN
+     │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::item_t>, bool (hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::item_t::*)() const, const __anon_struct&, 0>'
+     note: in instantiation of 'hb_hashmap_t<hb_vector_t<OT::HBFixed<OT::NumType<1,short,2>,14>,0>~k*, ...>::iter_items'
+ 482 │   auto iter () const HB_AUTO_RETURN
+     │                      -------------- required from here
+     note: in instantiation of 'hb_hashmap_t<hb_vector_t<OT::HBFixed<OT::NumType<1,short,2>,14>,0>~k*, ...>::iter'
+ 160 │   { return hb_deref (std::forward<T> (c)).iter (); }
+     │                                           ---- required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:472:28: error: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, double, false>::item_t>, bool (hb_hashmap_t<unsigned int, double, false>::item_t::*)() const, const __anon_struct&, 0>' to the return type 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, double, false>::item_t>, bool (hb_hashmap_t<unsigned int, double, false>::item_t::*)() const, const __anon_struct&, 0>'
+ 472 │   auto iter_items () const HB_AUTO_RETURN
+     │                            ^^^^^^^^^^^^^^ a 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, double, false>::item_t>, bool (hb_hashmap_t<unsigned int, double, false>::item_t::*)() const, const __anon_struct&, 0>'
+     note: in instantiation of 'hb_hashmap_t<unsigned int,double,0>::iter_items'
+ 482 │   auto iter () const HB_AUTO_RETURN
+     │                      -------------- required from here
+     note: in instantiation of 'hb_hashmap_t<unsigned int,double,0>::iter'
+ 160 │   { return hb_deref (std::forward<T> (c)).iter (); }
+     │                                           ---- required from here
+     note: in expansion of macro 'HB_AUTO_RETURN', defined here
+  76 │ #define HB_AUTO_RETURN(E) -> decltype ((E)) { return (E); }
+     │         --------------
+
+13 errors

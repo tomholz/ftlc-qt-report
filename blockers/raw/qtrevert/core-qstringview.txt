@@ -1,0 +1,9 @@
+<qt>/qtbase/src/corelib/text/qstringview.h:533:11: error: multiple definition of 'QtPrivate::findString(QStringView&, long long, QChar&, Qt::CaseSensitivity)'
+ 533 │ qsizetype QtPrivate::findString(QStringView str, qsizetype from, QChar ch, Qt::CaseSensitivity cs) noexcept
+     │           ^^^^^^^^^
+     note: first defined in <qt>/qtbase/src/corelib/text/qstringview.h:533
+ 533 │ qsizetype QtPrivate::findString(QStringView str, qsizetype from, QChar ch, Qt::CaseSensitivity cs) noexcept
+     │           ---------
+    note: 2 follow-on errors suppressed
+
+1 error

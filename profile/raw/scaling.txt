@@ -1,0 +1,52 @@
+stock 0.4.28, taskset -c 5
+# dispatch 200 400 800
+n=200  read 13.3 ms  analysis 47.4 ms
+n=200  read 3.6 ms  analysis 46.1 ms
+n=400  read 6.8 ms  analysis 340.6 ms
+n=400  read 6.1 ms  analysis 262.0 ms
+n=800  read 12.7 ms  analysis 1350.1 ms
+n=800  read 76.7 ms  analysis 1598.6 ms
+# depth 10 40 160
+n=10  read 148.9 ms  analysis 0.9 ms
+n=10  read 36.3 ms  analysis 0.8 ms
+n=40  read 178.6 ms  analysis 0.9 ms
+n=40  read 163.6 ms  analysis 0.9 ms
+n=160  read 1331.2 ms  analysis 1.1 ms
+n=160  read 1892.8 ms  analysis 1.1 ms
+# enums 500 1000 2000 4000
+n=500  read 2.2 ms  analysis 13.0 ms
+n=500  read 2.1 ms  analysis 13.0 ms
+n=1000  read 3.7 ms  analysis 47.6 ms
+n=1000  read 3.1 ms  analysis 47.6 ms
+n=2000  read 6.2 ms  analysis 211.4 ms
+n=2000  read 13.8 ms  analysis 221.9 ms
+n=4000  read 51.3 ms  analysis 877.0 ms
+n=4000  read 10.6 ms  analysis 784.1 ms
+# plain 50 200 800
+n=50  read 88.8 ms  analysis 294.7 ms
+n=50  read 122.2 ms  analysis 154.3 ms
+n=200  read 62.3 ms  analysis 176.5 ms
+n=200  read 82.0 ms  analysis 220.8 ms
+n=800  read 164.3 ms  analysis 289.4 ms
+n=800  read 162.0 ms  analysis 266.5 ms
+# coawait 50 200 800
+n=50  read 161.3 ms  analysis 780.6 ms
+n=50  read 148.2 ms  analysis 692.1 ms
+n=200  read 130.0 ms  analysis 2406.4 ms
+n=200  read 88.7 ms  analysis 2382.4 ms
+n=800  read 141.3 ms  analysis 7916.3 ms
+n=800  read 95.3 ms  analysis 7863.4 ms
+# compiler fixed.sym, coawait
+n=50  read 27.1 ms  analysis 530.0 ms
+n=50  read 19.9 ms  analysis 527.9 ms
+n=200  read 19.0 ms  analysis 1948.6 ms
+n=200  read 17.3 ms  analysis 2033.5 ms
+n=800  read 90.8 ms  analysis 8846.8 ms
+n=800  read 17.6 ms  analysis 7678.9 ms
+# compiler fixed.coaw, coawait
+n=50  read 20.2 ms  analysis 64.0 ms
+n=50  read 18.9 ms  analysis 59.0 ms
+n=200  read 17.8 ms  analysis 55.8 ms
+n=200  read 18.2 ms  analysis 55.3 ms
+n=800  read 18.3 ms  analysis 56.8 ms
+n=800  read 18.3 ms  analysis 57.5 ms

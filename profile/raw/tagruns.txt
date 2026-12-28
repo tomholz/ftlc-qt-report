@@ -1,0 +1,17 @@
+  lex + preprocess   9042961.0 us   17.7%  ████
+  parse + sema       36003485.6 us   70.5%  █████████████████
+WALL 52.00 s CPU 55.06 sys 16.78 PEAK 6493028 KB minflt 2425128 majflt 80
+54935 samples; 41102 on the main thread; deep stacks completed 3029 not completed 1322
+  lex + preprocess   2505681.0 us   12.3%  ███
+  parse + sema       12451581.6 us   61.3%  ███████████████
+WALL 20.84 s CPU 27.94 sys 12.09 PEAK 5006852 KB minflt 1475041 majflt 137
+27863 samples; 14311 on the main thread; deep stacks completed 934 not completed 827
+  lex + preprocess   13275915.7 us   23.6%  ██████
+  parse + sema       37480299.3 us   66.6%  ████████████████
+WALL 57.02 s CPU 57.79 sys 18.56 PEAK 6484168 KB minflt 2418605 majflt 170
+57699 samples; 43692 on the main thread; deep stacks completed 3245 not completed 1251
+  lex + preprocess   2276168.0 us   13.4%  ███
+  parse + sema       10401512.9 us   61.3%  ███████████████
+WALL 17.45 s CPU 26.48 sys 7.50 PEAK 5010196 KB minflt 1047867 majflt 19
+26416 samples; 13495 on the main thread; deep stacks completed 788 not completed 814
+same

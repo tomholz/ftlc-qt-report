@@ -1,0 +1,20 @@
+Switch: FTLC_HDRMEMO=1. Also fixes four wrong-result bugs: #386, #388, #389, #390.
+
+What: when a second C++ file includes a header, ftlc may skip it if it would give the same tokens as before. Today a read is kept with an unordered set
+of macro dependencies (note_dep, deps_hold, nested_hold, plain_hold). Here a read is kept as the ordered list of what the header asked the macro table
+(value of X, is X defined), what it changed (#define, #undef, #pragma once, __COUNTER__) and which guarded headers it included. Including it again replays
+that list against the current macros. If every answer is the same, the changes are applied and nothing is emitted; at the first different answer the changes
+are undone and the header is read.
+
+Why it is faster: more reads can be skipped, because a nested header is looked up on its own instead of being part of the outer header's key, and
+because a macro that the header itself sets first is no dependency. Dependencies are no longer copied into every open header (#393). Fewer tokens also mean
+less work and memory in the parser.
+
+Why it fixes the four bugs: the order of questions and changes is kept, so `#ifndef X / #define X` is a question followed by a change.
+
+What could go wrong: anything that makes a header's tokens depend on something that is not in the list. Known and handled: macros that replace keywords (kw_env),
+names that were plain identifiers and are macros now (plain_ok), the enclosing namespace (ctx), __COUNTER__, assert/NDEBUG, macro arguments that never reach the output.
+Not shared at all (read every time): headers without a guard or #pragma once, headers with #line, GCC poison, #pragma weak, unbalanced push_macro, or a mutable `static`
+variable (as before), and all headers of C files. At most 32 reads per header are kept.
+
+The old code path stays for the switch-off case. If you adopt this, note_dep, deps_hold, nested_hold, reuse and what only they use can go.

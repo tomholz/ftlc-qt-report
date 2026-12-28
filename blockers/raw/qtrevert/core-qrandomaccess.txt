@@ -1,0 +1,27 @@
+<qt>/qtbase/src/corelib/io/qrandomaccessasyncfile_threadpool.cpp:223:52: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QSpan<std::byte, 18446744073709551615>, 18446744073709551615>(QSpan<std::byte, 18446744073709551615>)'
+ 223 │             new QtPrivate::QIOOperationDataStorage(QSpan<const QSpan<std::byte>>{buffer});
+     │                                                    ^^^^^
+     note: the types differ here:
+       from: QSpan<std::byte, 18446744073709551615>
+         to: QSpanPrivate::QSpanBase<const QSpan<std::byte, 18446744073709551615>, 18446744073709551615>
+             ^
+     note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QSpan<std::byte, 18446744073709551615>, 18446744073709551615>(std::initializer_list<QSpan<std::byte, 18446744073709551615>>)': no conversion from 'QSpan<std::byte, 18446744073709551615>' to 'std::initializer_list<QSpan<std::byte, 18446744073709551615>>' for argument 1
+     note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QSpan<std::byte, 18446744073709551615>, 18446744073709551615>(const QSpan<std::byte, 18446744073709551615>[]&)': argument 1 of type 'const QSpan<std::byte, 18446744073709551615>' does not match 'const QSpan<std::byte, 18446744073709551615>[]&'
+     note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QSpan<std::byte, 18446744073709551615>, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QSpan<std::byte, 18446744073709551615>' does not match 'array<S, void>&'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 6 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/io/qrandomaccessasyncfile_threadpool.cpp:239:52: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(QSpan<const std::byte, 18446744073709551615>)'
+ 239 │             new QtPrivate::QIOOperationDataStorage(QSpan<const QSpan<const std::byte>>{buffer});
+     │                                                    ^^^^^
+     note: the types differ here:
+       from: QSpan<const std::byte, 18446744073709551615>
+         to: QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>
+             ^
+     note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(std::initializer_list<QSpan<const std::byte, 18446744073709551615>>)': no conversion from 'QSpan<const std::byte, 18446744073709551615>' to 'std::initializer_list<QSpan<const std::byte, 18446744073709551615>>' for argument 1
+     note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(const QSpan<const std::byte, 18446744073709551615>[]&)': argument 1 of type 'const QSpan<const std::byte, 18446744073709551615>' does not match 'const QSpan<const std::byte, 18446744073709551615>[]&'
+     note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QSpan<const std::byte, 18446744073709551615>' does not match 'array<S, void>&'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 6 follow-on errors suppressed
+
+2 errors

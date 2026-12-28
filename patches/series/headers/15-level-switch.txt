@@ -1,0 +1,1 @@
+Switch: FTLC_X_LEVEL=<0..3>. For measuring only: overrides the back end's optimisation level when several files are built, because the highest level of any precompiled input wins over -O0 on the command line.

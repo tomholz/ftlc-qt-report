@@ -1,0 +1,222 @@
+<qt>/qtbase/src/widgets/widgets/qmenu.h:26:24: error: redefinition of 'class QMenu'
+ 26 │ class Q_WIDGETS_EXPORT QMenu : public QWidget
+    │                        ^^^^^
+    note: previous definition here
+ 26 │ class Q_WIDGETS_EXPORT QMenu : public QWidget
+    │                        -----
+
+<qt>/qtbase/src/widgets/compat/removed_api.cpp:17:1: error: no declaration of 'addAction' in 'QMenu' matches this definition
+ 17 │ {
+    │ ^
+    note: 9 follow-on errors suppressed
+
+<qt>/qtbase/src/widgets/compat/removed_api.cpp:91:1: error: no declaration of 'getOpenFileContent' in 'QFileDialog' matches this definition
+ 91 │ {
+    │ ^
+
+<qt>/qtbase/src/widgets/compat/removed_api.cpp:96:1: error: no declaration of 'saveFileContent' in 'QFileDialog' matches this definition
+ 96 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/kernel/qevent.h:628:20: error: redefinition of 'class QInputMethodEvent'
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    ^^^^^^^^^^^^^^^^^
+     note: previous definition here
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    -----------------
+
+<qt>/qtbase/src/gui/kernel/qevent.h:628:20: error: redefinition of 'class QInputMethodEvent'
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    ^^^^^^^^^^^^^^^^^
+     note: previous definition here
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    -----------------
+
+<qt>/qtbase/src/widgets/kernel/qwidget.cpp:12965:9: error: no matching constructor for initialization of 'QSpanPrivate::QSpanBase<const QFlags<QPaintEngine::DirtyFlag>, 18446744073709551615>' (none takes 3 arguments)
+ 12965 │         QPaintEngine::DirtyPen,
+       │         ^^^^^^^^^^^^ called with (QPaintEngine::DirtyFlag, QPaintEngine::DirtyFlag, QPaintEngine::DirtyFlag)
+       note: the 10 candidates take 0, 1 or 2:
+       │ QSpanPrivate::QSpanBase<const QFlags<QPaintEngine::DirtyFlag>, 18446744073709551615>()
+       │ template <class It, auto __tparam_1> QSpanPrivate::QSpanBase<const QFlags<QPaintEngine::DirtyFlag>, 18446744073709551615>(It, long long)
+       │ template <class It, class End, auto __tparam_2> QSpanPrivate::QSpanBase<const QFlags<QPaintEngine::DirtyFlag>, 18446744073709551615>(It, End)
+       note: and 7 other candidates (--all-candidates)
+
+<qt>/qtbase/src/widgets/styles/qcommonstyle.cpp:674:40: error: operands to '?:' convert to each other's types 'bool' and 'QFlags<QStyle::StateFlag>'
+ 674 │             QPalette::ColorGroup cg = (widget ? widget->isEnabled() : (vopt->state & QStyle::State_Enabled))
+     │                                        ^^^^^^
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:74:6: error: redefinition of 'Button'
+ 74 │ enum Button { Old_Ok = 1, Old_Cancel = 2, Old_Yes = 3, Old_No = 4, Old_Abort = 5, Old_Retry = 6,
+    │      ^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:434:16: error: use of undeclared identifier 'Old_Ok'
+ 434 │         return Old_Ok;
+     │                ^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:436:16: error: use of undeclared identifier 'Old_Cancel'
+ 436 │         return Old_Cancel;
+     │                ^^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:438:16: error: use of undeclared identifier 'Old_Yes'
+ 438 │         return Old_Yes;
+     │                ^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:440:16: error: use of undeclared identifier 'Old_No'
+ 440 │         return Old_No;
+     │                ^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:442:16: error: use of undeclared identifier 'Old_Abort'
+ 442 │         return Old_Abort;
+     │                ^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:444:16: error: use of undeclared identifier 'Old_Retry'
+ 444 │         return Old_Retry;
+     │                ^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:446:16: error: use of undeclared identifier 'Old_Ignore'
+ 446 │         return Old_Ignore;
+     │                ^^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:448:16: error: use of undeclared identifier 'Old_YesAll'
+ 448 │         return Old_YesAll;
+     │                ^^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:450:16: error: use of undeclared identifier 'Old_NoAll'
+ 450 │         return Old_NoAll;
+     │                ^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:2061:54: error: use of undeclared identifier 'NewButtonMask'
+ 2061 │     if (button == QMessageBox::NoButton || (button & NewButtonMask))
+      │                                                      ^^^^^^^^^^^^^
+
+<qt>/qtbase/src/widgets/dialogs/qmessagebox.cpp:2069:37: error: use of undeclared identifier 'NewButtonMask'
+ 2069 │     if (button0 != 0 && !(button0 & NewButtonMask))
+      │                                     ^^^^^^^^^^^^^
+    note: 2 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/kernel/qevent.h:628:20: error: redefinition of 'class QInputMethodEvent'
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    ^^^^^^^^^^^^^^^^^
+     note: previous definition here
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    -----------------
+
+<qt>/qtbase/src/gui/painting/qpagesize.h:23:20: error: redefinition of 'class QPageSize'
+ 23 │ class Q_GUI_EXPORT QPageSize
+    │                    ^^^^^^^^^
+    note: previous definition here
+ 23 │ class Q_GUI_EXPORT QPageSize
+    │                    ---------
+
+<qt>/qtbase/src/gui/compat/removed_api.cpp:51:1: error: no declaration of 'setMargins' in 'QPageLayout' matches this definition
+ 51 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/compat/removed_api.cpp:56:1: error: no declaration of 'setLeftMargin' in 'QPageLayout' matches this definition
+ 56 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/compat/removed_api.cpp:61:1: error: no declaration of 'setRightMargin' in 'QPageLayout' matches this definition
+ 61 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/compat/removed_api.cpp:66:1: error: no declaration of 'setTopMargin' in 'QPageLayout' matches this definition
+ 66 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/compat/removed_api.cpp:71:1: error: no declaration of 'setBottomMargin' in 'QPageLayout' matches this definition
+ 71 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/compat/removed_api.cpp:80:1: error: no declaration of 'handleContextMenuEvent' in 'QWindowSystemInterface' matches this definition
+ 80 │ {
+    │ ^
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:33:7: error: redefinition of 'class QVector2D'
+ 33 │ class QVector2D
+    │       ^^^^^^^^^
+    note: previous definition here
+ 33 │ class QVector2D
+    │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:177:7: error: redefinition of 'class QVector3D'
+ 177 │ class QVector3D
+     │       ^^^^^^^^^
+     note: previous definition here
+ 177 │ class QVector3D
+     │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:340:7: error: redefinition of 'class QVector4D'
+ 340 │ class QVector4D
+     │       ^^^^^^^^^
+     note: previous definition here
+ 340 │ class QVector4D
+     │       ---------
+
+<qt>/qtbase/src/gui/kernel/qevent.h:628:20: error: redefinition of 'class QInputMethodEvent'
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    ^^^^^^^^^^^^^^^^^
+     note: previous definition here
+ 628 │ class Q_GUI_EXPORT QInputMethodEvent : public QEvent
+     │                    -----------------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:33:7: error: redefinition of 'class QVector2D'
+ 33 │ class QVector2D
+    │       ^^^^^^^^^
+    note: previous definition here
+ 33 │ class QVector2D
+    │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:177:7: error: redefinition of 'class QVector3D'
+ 177 │ class QVector3D
+     │       ^^^^^^^^^
+     note: previous definition here
+ 177 │ class QVector3D
+     │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:340:7: error: redefinition of 'class QVector4D'
+ 340 │ class QVector4D
+     │       ^^^^^^^^^
+     note: previous definition here
+ 340 │ class QVector4D
+     │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:33:7: error: redefinition of 'class QVector2D'
+ 33 │ class QVector2D
+    │       ^^^^^^^^^
+    note: previous definition here
+ 33 │ class QVector2D
+    │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:177:7: error: redefinition of 'class QVector3D'
+ 177 │ class QVector3D
+     │       ^^^^^^^^^
+     note: previous definition here
+ 177 │ class QVector3D
+     │       ---------
+
+<qt>/qtbase/src/gui/math3d/qvectornd.h:340:7: error: redefinition of 'class QVector4D'
+ 340 │ class QVector4D
+     │       ^^^^^^^^^
+     note: previous definition here
+ 340 │ class QVector4D
+     │       ---------
+
+<qt>/qtbase/src/gui/painting/qpainterpath.cpp:1908:26: error: redefinition of 'Left'
+ 1908 │ enum PainterDirections { Left, Right, Top, Bottom };
+      │                          ^^^^
+
+<qt>/qtbase/src/gui/kernel/qsimpledrag.cpp:183:56: error: call to 'operator<<' is ambiguous
+ 183 │     qCDebug(lcDnd) << "entering drag event loop; drag" << m_drag
+     │                                                        ^^
+     note: candidate 'operator<<(bool t)': argument 1 'QPointer<QDrag>' to 'bool' is a user-defined conversion
+ 134 │     inline QDebug &operator<<(bool t) { stream->ts << (t ? "true" : "false"); return maybeSpace(); }
+     │                    --------
+     note: candidate 'operator<<(const void * t)': argument 1 'QPointer<QDrag>' to 'const void*' is a user-defined conversion
+ 157 │     inline QDebug &operator<<(const void * t) { stream->ts << t; return maybeSpace(); }
+     │                    --------
+     note: neither candidate is better for any argument
+     help: convert the argument to the parameter type you mean, e.g. 'static_cast<bool>(...)' for argument 1
+
+40 errors

@@ -1,0 +1,6 @@
+off: sha 39d0ec60e3a3ffad
+lazy: sha 57b9126c0eca4cc2
+all: sha 57b9126c0eca4cc2
+self-off: 19 SAME, 0 DIFF, programs byte-identical to the baseline: 19 of 19
+self-lazy: 19 SAME, 0 DIFF, programs byte-identical to the baseline: 19 of 19
+self-all: 19 SAME, 0 DIFF, programs byte-identical to the baseline: 19 of 19

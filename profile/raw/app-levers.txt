@@ -1,0 +1,74 @@
+ 21:45:27 up 7 days,  6:09,  2 users,  load average: 3.87, 5.16, 6.46
+               total        used        free      shared  buff/cache   available
+Mem:           31433        9533       16473        1751        7635       21900
+rc 0
+MEM lexed 2458 MB, at 626946.26 s
+MEM tokens 65186402
+TAG namespace/extern block   Qt           first  decls     1550 tokens       5436
+TAG namespace/extern block   Qt           repeat decls      144 tokens        582
+TAG namespace/extern block   std+system   first  decls      220 tokens        934
+TAG namespace/extern block   other        first  decls     1268 tokens       4248
+TAG namespace/extern block   other        repeat decls      447 tokens       1792
+TAG namespace/extern block   ftlc library first  decls       15 tokens         60
+TAG template                 Qt           first  decls     4176 tokens     623693
+TAG template                 Qt           repeat decls     2316 tokens     270556
+TAG template                 std+system   first  decls     1754 tokens     302331
+TAG template                 other        first  decls     1650 tokens     366459
+TAG template                 other        repeat decls      867 tokens     369249
+TAG template                 ftlc library first  decls     2849 tokens     259507
+TAG class                    Qt           first  decls     6344 tokens     998091
+TAG class                    Qt           repeat decls      417 tokens      75458
+TAG class                    std+system   first  decls       80 tokens       9082
+TAG class                    other        first  decls     3749 tokens     714027
+TAG class                    other        repeat decls    59648 tokens    2536550
+TAG class                    ftlc library first  decls      437 tokens      39418
+TAG enum                     Qt           first  decls      434 tokens      25675
+TAG enum                     Qt           repeat decls       48 tokens        467
+TAG enum                     std+system   first  decls       18 tokens        609
+TAG enum                     other        first  decls      280 tokens      10243
+TAG enum                     other        repeat decls     3239 tokens     109662
+TAG enum                     ftlc library first  decls       30 tokens        902
+TAG using/typedef            Qt           first  decls      898 tokens       6531
+TAG using/typedef            Qt           repeat decls     8853 tokens     176488
+TAG using/typedef            std+system   first  decls       33 tokens        275
+TAG using/typedef            other        first  decls     5400 tokens     132859
+TAG using/typedef            other        repeat decls   381038 tokens    5603669
+TAG using/typedef            ftlc library first  decls      275 tokens      -4563
+TAG empty                    Qt           first  decls      134 tokens        134
+TAG empty                    Qt           repeat decls        1 tokens          1
+TAG empty                    std+system   first  decls        4 tokens          4
+TAG empty                    other        first  decls        3 tokens          3
+TAG empty                    other        repeat decls        5 tokens          5
+TAG empty                    ftlc library first  decls        1 tokens          1
+TAG function/variable/other  Qt           first  decls    46013 tokens    9437188
+TAG function/variable/other  Qt           repeat decls     6418 tokens     224770
+TAG function/variable/other  std+system   first  decls      606 tokens      38033
+TAG function/variable/other  other        first  decls    57776 tokens    8655948
+TAG function/variable/other  other        repeat decls  1905587 tokens   30928992
+TAG function/variable/other  ftlc library first  decls     2541 tokens      48232
+AT   parser: end of program done 626973.152 s
+MEM parsed 13315 MB, at 626973.23 s
+MEM rebuilt: virtual dispatch 17 MB, function pointers 854 MB
+MEM tokens freed 11819 MB, at 626973.24 s
+MEM lowered 16407 MB, at 626974.09 s
+MEM trees freed 8193 MB, at 626974.26 s
+AT   opt: first clean-up 626975.198 s
+AT   opt: inlined 626979.101 s
+AT   opt: before code lookup 626980.748 s
+AT   opt: code looked up 626980.748 s
+AT   opt: functions done 626984.403 s
+MEM optimized 13940 MB, at 626984.41 s
+  lex + preprocess   5509221.9 us   12.3%  ███
+    9 parallel loops, 9 threaded: work 947812.1 us, took 97860.4 us
+  parse + sema       26973320.3 us   60.1%  ██████████████
+  lower to IR        1025715.6 us    2.3%  █
+    2 parallel loops, 1 threaded: work 42691.8 us, took 749065.3 us
+  optimize + codegen 10150679.2 us   22.6%  █████
+    163 parallel loops, 133 threaded: work 40913548.4 us, took 6384407.5 us
+  write object       1221021.4 us    2.7%  █
+    1 parallel loops, 1 threaded: work 67615.3 us, took 29410.6 us
+  total              44879958.4 us
+WALL 46.14 s CPU 89.76 sys 27.11 PEAK 16829640 KB minflt 5371571 majflt 168
+ 21:46:13 up 7 days,  6:09,  2 users,  load average: 3.52, 4.83, 6.28
+               total        used        free      shared  buff/cache   available
+Mem:           31433        9379       17547        1751        6728       22053

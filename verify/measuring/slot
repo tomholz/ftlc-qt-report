@@ -1,0 +1,12 @@
+#!/bin/bash
+# Local script: it needs our build folders and does not run from this repository alone; QT_ROOT = root of the working folder (layout: verify/README.md).
+# slot <cmd...>: run <cmd> holding one of two big-run slots (big.lock or big2.lock), whichever frees first.
+# Plain `flock big.lock <cmd>` still works and uses slot 1. Keep MemoryMax at 8G or less when you use this.
+B=${QT_ROOT:?}/scratch/bc
+while :; do
+  for l in big.lock big2.lock; do
+    exec 9>"$B/$l"
+    if flock -n 9; then "$@"; exit $?; fi
+  done
+  sleep 1
+done

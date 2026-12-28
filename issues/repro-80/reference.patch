@@ -1,0 +1,26 @@
+--- src/front/parse_decls.cpp
++++ src/front/parse_decls.cpp
+@@ -1924,6 +1924,7 @@
+         bool vhuge = false, huge_any = false;
+         bool wrapped = false;
+         Vec<u32> consts;
++        const usize first_shadow = member_shadows_.size(), first_tu = tu_local_.size(), first_group = group_local_.size();
+         usize owner_from = owner ? owner->enumerators.size() : 0;
+         Vec<i64> c_enum_values;
+         EnumDef& def = enums_[enum_ty];
+@@ -2016,10 +2017,11 @@
+             };
+             bool many = consts.size() > 8;
+             if (many) sort(consts);
+-            for (auto* l : {&member_shadows_, &tu_local_, &group_local_})
+-                for (auto& [s, p] : *l)
+-                    if ((many ? std::ranges::binary_search(consts, s) : contains(consts, s)) && own(s)
+-                        && p == table_[s].back().p)
++            // Only entries that this enum has added can name its constants.
++            for (auto [l, from] : {Pair{&member_shadows_, first_shadow}, Pair{&tu_local_, first_tu}, Pair{&group_local_, first_group}})
++                for (usize i = from; i < l->size(); ++i)
++                    if (auto& [s, p] = (*l)[i]; (many ? std::ranges::binary_search(consts, s) : contains(consts, s)) && own(s)
++                                                && p == table_[s].back().p)
+                         p = enum_ty;
+             for (u32 sym : consts)
+                 if (own(sym)) table_[sym].back().p = enum_ty, forget_lookup(sym);

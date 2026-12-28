@@ -1,0 +1,19 @@
+# compiler q13-LINK; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_LAZYALL=2 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1
+rc 0 load before 2.89 after 2.47
+MEM lexed 854 MB
+MEM parsed 4998 MB
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4616 MB
+MEM lowered 5574 MB
+MEM trees freed 2389 MB
+MEM optimized 4544 MB
+  lex + preprocess   1196500.6 us    8.6%  
+  parse + sema       9275540.0 us   66.6%  
+  lower to IR         320070.6 us    2.3%  
+  optimize + codegen 2962017.6 us   21.3%  
+  write object        163609.8 us    1.2%  
+  total              13917738.6 us
+cpu_core/instructions/u 177068152300
+cpu_core/cycles/u 137228981260
+WALL 14.02 s USER 25.59 SYS 3.26 PEAK 5708404 KB
+sha256 8921d0543eaf241b size 33005888

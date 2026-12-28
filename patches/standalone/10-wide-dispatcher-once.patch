@@ -1,0 +1,29 @@
+10-wide-dispatcher-once, for the released 0.4.28 source (no other patch needed). Description: ../series/10-wide-dispatcher-once.patch
+
+---
+--- a/src/front/sema_funcptr.cpp
++++ b/src/xWIDE/front/sema_funcptr.cpp	2026-12-27 21:02:43.421840630 -0600
+@@ -1654,7 +1654,9 @@
+         for (auto& [k, fs] : addr_taken_)
+             if (auto f = find_if(fs, [](Func* f) { return !f->cls || f->is_static; }); f != fs.end())
+                 by_bare[bare(visible_func_type(*f))].push_back(k);
+-    changed |= build_fp_wide();
++    // The dispatcher for casted function types covers the whole program: build it with the last file.
++    static const bool late_wide = fast_on("FTLC_LATE_WIDE");
++    if (!late_wide || peek().kind == Tok::Eof) changed |= build_fp_wide();
+     bool cands_checked = false;
+     auto data_sigs = fp_to_data_ ? fp_cast_from_.find(String()) : fp_cast_from_.end();
+     for (auto& [key, info] : fp_dispatchers_) {
+--- a/src/support/common.h
++++ b/src/xWIDE/support/common.h	2026-12-27 21:02:43.422254922 -0600
+@@ -281,6 +281,10 @@
+         return v && *v && *v != '0';
+     }();
+ };
++inline bool fast_on(const char* name) {
++    static const char* all = std::getenv("FTLC_FAST_ALL");
++    return all || std::getenv(name);
++}
+ inline const DebugEnv& debug_env() {
+     static const DebugEnv e;
+     return e;

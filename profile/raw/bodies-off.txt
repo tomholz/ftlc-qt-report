@@ -1,0 +1,38 @@
+rc 0
+MEM lexed 1425 MB, at 625982.27 s
+MEM tokens 32760762
+AT   parser: end of program done 626015.622 s
+MEM parsed 6139 MB, at 626015.67 s
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5385 MB, at 626015.69 s
+MEM lowered 6342 MB, at 626016.05 s
+REACH runtime              used   12651   0.48 s   unused    7186   2.53 s
+REACH instance             used   80257   5.17 s   unused   61161   6.58 s
+REACH in-class             used    7531   0.70 s   unused    2205   0.84 s
+REACH member out of class  used   18582   4.39 s   unused    5974   0.71 s
+REACH inline free          used    1621   0.20 s   unused    8710   0.36 s
+REACH static free          used    3687   0.83 s   unused     358   0.17 s
+REACH free                 used    3168   0.71 s   unused    2349   0.42 s
+REACH made                 used    1524   0.02 s   unused     259   0.00 s
+REACH lambda               used      36   0.00 s   unused      14   0.00 s
+REACH gone 0 0.00 s; functions with a body: used 154982 unused 94981; odd 0
+MEM trees freed 2713 MB, at 626016.25 s
+AT   opt: first clean-up 626016.408 s
+AT   opt: inlined 626018.125 s
+AT   opt: before code lookup 626018.624 s
+AT   opt: code looked up 626018.624 s
+AT   opt: functions done 626020.454 s
+MEM optimized 4836 MB, at 626020.46 s
+ftlc --time  <qt>/scratch/cache/prog/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   12204663.1 us   24.1%  ██████
+    9 parallel loops, 9 threaded: work 599482.2 us, took 399087.9 us
+  parse + sema       33422804.3 us   66.1%  ████████████████
+  lower to IR         560552.7 us    1.1%  
+    2 parallel loops, 1 threaded: work 33081.6 us, took 305078.0 us
+  optimize + codegen 4207769.9 us    8.3%  ██
+    141 parallel loops, 101 threaded: work 12433093.9 us, took 3600030.9 us
+  write object        182051.7 us    0.4%  
+    1 parallel loops, 1 threaded: work 16485.6 us, took 8751.8 us
+  total              50577841.7 us
+WALL 51.07 s CPU 54.98 sys 15.23 PEAK 6526892 KB minflt 2505979 majflt 41
+

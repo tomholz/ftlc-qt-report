@@ -1,0 +1,69 @@
+<qt>/qtbase/src/corelib/animation/qvariantanimation_p.h:98:12: error: call to '_q_interpolate' is ambiguous
+  98 │     return _q_interpolate(from, to, progress);
+     │            ^^^^^^^^^^^^^^
+     note: candidate '_q_interpolate<QRectF>(const QRectF&, const QRectF&, double)'
+ 133 │ template<> Q_INLINE_TEMPLATE QRectF _q_interpolate(const QRectF &f, const QRectF &t, qreal progress)
+     │                                     --------------
+     note: candidate '_q_interpolate<QRectF>(const QRectF&, const QRectF&, double)'
+  90 │ typename std::enable_if<!std::is_unsigned<T>::value, T>::type
+     │ --------
+     note: neither candidate is better for any argument
+     note: in instantiation of '_q_interpolateVariant<T>' with T = QRectF
+ 431 │         return _q_interpolateVariant<T>(*static_cast<const T *>(from), *static_cast<const T *>(to), progress);
+     │                --------------------- required from here
+     note: in instantiation of 'castToInterpolator<T>' with T = QRectF
+ 472 │         return castToInterpolator(_q_interpolateVariant<QRectF>);
+     │                ------------------ required from here
+
+<qt>/qtbase/src/corelib/animation/qvariantanimation_p.h:98:12: error: call to '_q_interpolate' is ambiguous
+  98 │     return _q_interpolate(from, to, progress);
+     │            ^^^^^^^^^^^^^^
+     note: candidate '_q_interpolate<QRect>(const QRect&, const QRect&, double)'
+ 123 │ template<> Q_INLINE_TEMPLATE QRect _q_interpolate(const QRect &f, const QRect &t, qreal progress)
+     │                                    --------------
+     note: candidate '_q_interpolate<QRect>(const QRect&, const QRect&, double)'
+  90 │ typename std::enable_if<!std::is_unsigned<T>::value, T>::type
+     │ --------
+     note: neither candidate is better for any argument
+     note: in instantiation of '_q_interpolateVariant<T>' with T = QRect
+ 431 │         return _q_interpolateVariant<T>(*static_cast<const T *>(from), *static_cast<const T *>(to), progress);
+     │                --------------------- required from here
+     note: in instantiation of 'castToInterpolator<T>' with T = QRect
+ 470 │         return castToInterpolator(_q_interpolateVariant<QRect>);
+     │                ------------------ required from here
+
+<qt>/qtbase/src/corelib/animation/qvariantanimation_p.h:98:12: error: call to '_q_interpolate' is ambiguous
+  98 │     return _q_interpolate(from, to, progress);
+     │            ^^^^^^^^^^^^^^
+     note: candidate '_q_interpolate<QLineF>(const QLineF&, const QLineF&, double)'
+ 148 │ template<> Q_INLINE_TEMPLATE QLineF _q_interpolate(const QLineF &f, const QLineF &t, qreal progress)
+     │                                     --------------
+     note: candidate '_q_interpolate<QLineF>(const QLineF&, const QLineF&, double)'
+  90 │ typename std::enable_if<!std::is_unsigned<T>::value, T>::type
+     │ --------
+     note: neither candidate is better for any argument
+     note: in instantiation of '_q_interpolateVariant<T>' with T = QLineF
+ 431 │         return _q_interpolateVariant<T>(*static_cast<const T *>(from), *static_cast<const T *>(to), progress);
+     │                --------------------- required from here
+     note: in instantiation of 'castToInterpolator<T>' with T = QLineF
+ 460 │         return castToInterpolator(_q_interpolateVariant<QLineF>);
+     │                ------------------ required from here
+
+<qt>/qtbase/src/corelib/animation/qvariantanimation_p.h:98:12: error: call to '_q_interpolate' is ambiguous
+  98 │     return _q_interpolate(from, to, progress);
+     │            ^^^^^^^^^^^^^^
+     note: candidate '_q_interpolate<QLine>(const QLine&, const QLine&, double)'
+ 143 │ template<> Q_INLINE_TEMPLATE QLine _q_interpolate(const QLine &f, const QLine &t, qreal progress)
+     │                                    --------------
+     note: candidate '_q_interpolate<QLine>(const QLine&, const QLine&, double)'
+  90 │ typename std::enable_if<!std::is_unsigned<T>::value, T>::type
+     │ --------
+     note: neither candidate is better for any argument
+     note: in instantiation of '_q_interpolateVariant<T>' with T = QLine
+ 431 │         return _q_interpolateVariant<T>(*static_cast<const T *>(from), *static_cast<const T *>(to), progress);
+     │                --------------------- required from here
+     note: in instantiation of 'castToInterpolator<T>' with T = QLine
+ 458 │         return castToInterpolator(_q_interpolateVariant<QLine>);
+     │                ------------------ required from here
+
+4 errors

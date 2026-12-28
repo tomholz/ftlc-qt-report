@@ -1,0 +1,6 @@
+<qt>/qtbase/src/corelib/global/qfloat16.cpp:216:19: error: use of undeclared identifier '_mm256_maskz_cvtps_ph'
+ 216 │     __m128i f16 = _mm256_maskz_cvtps_ph(mask, f32, _MM_FROUND_TO_NEAREST_INT);
+     │                   ^^^^^^^^^^^^^^^^^^^^^ did you mean '_mm256_maskz_cvtps_pd'?
+    note: 1 follow-on error suppressed
+
+1 error

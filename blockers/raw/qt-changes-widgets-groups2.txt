@@ -1,0 +1,53 @@
+removed_api-gui+widgets,qevent,qguiapplication_p,qpointer-data(),qvectornd,qicc,qpainterpa | 18 files | FAILS | 40 errors
+       4 qevent.h:628: redefinition of 'class QInputMethodEvent'
+       3 qvectornd.h:33: redefinition of 'class QVector2D'
+       3 qvectornd.h:177: redefinition of 'class QVector3D'
+       3 qvectornd.h:340: redefinition of 'class QVector4D'
+       1 qmenu.h:26: redefinition of 'class QMenu'
+       1 removed_api.cpp:17: no declaration of 'addAction' in 'QMenu' matches this definition
+       1 removed_api.cpp:91: no declaration of 'getOpenFileContent' in 'QFileDialog' matches this definition
+       1 removed_api.cpp:96: no declaration of 'saveFileContent' in 'QFileDialog' matches this definition
+       1 qwidget.cpp:12965: no matching constructor for initialization of 'QSpanPrivate::QSpanBase<const QFlags<QPaintEngine::DirtyFlag>, 18446744073709551615>' (none takes 3 arguments)
+       1 qcommonstyle.cpp:674: operands to '?:' convert to each other's types 'bool' and 'QFlags<QStyle::StateFlag>'
+       1 qmessagebox.cpp:74: redefinition of 'Button'
+       1 qmessagebox.cpp:434: use of undeclared identifier 'Old_Ok'
+       1 qmessagebox.cpp:436: use of undeclared identifier 'Old_Cancel'
+       1 qmessagebox.cpp:438: use of undeclared identifier 'Old_Yes'
+       1 qmessagebox.cpp:440: use of undeclared identifier 'Old_No'
+       1 qmessagebox.cpp:442: use of undeclared identifier 'Old_Abort'
+       1 qmessagebox.cpp:444: use of undeclared identifier 'Old_Retry'
+       1 qmessagebox.cpp:446: use of undeclared identifier 'Old_Ignore'
+       1 qmessagebox.cpp:448: use of undeclared identifier 'Old_YesAll'
+       1 qmessagebox.cpp:450: use of undeclared identifier 'Old_NoAll'
+       1 qmessagebox.cpp:2061: use of undeclared identifier 'NewButtonMask'
+       1 qmessagebox.cpp:2069: use of undeclared identifier 'NewButtonMask'
+       1 qpagesize.h:23: redefinition of 'class QPageSize'
+       1 removed_api.cpp:51: no declaration of 'setMargins' in 'QPageLayout' matches this definition
+       1 removed_api.cpp:56: no declaration of 'setLeftMargin' in 'QPageLayout' matches this definition
+       1 removed_api.cpp:61: no declaration of 'setRightMargin' in 'QPageLayout' matches this definition
+       1 removed_api.cpp:66: no declaration of 'setTopMargin' in 'QPageLayout' matches this definition
+       1 removed_api.cpp:71: no declaration of 'setBottomMargin' in 'QPageLayout' matches this definition
+       1 removed_api.cpp:80: no declaration of 'handleContextMenuEvent' in 'QWindowSystemInterface' matches this definition
+       1 qpainterpath.cpp:1908: redefinition of 'Left'
+       1 qsimpledrag.cpp:183: call to 'operator<<' is ambiguous
+animation-cast,removed_api-core,qcompare,qcomparehelpers,qnativeinterface_p,qttypetraits,q | 33 files | FAILS | 10 errors
+       6 qtestsupport_core.h:70: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+       2 qset.h:295: expected ';' but found '.'
+       1 qabstractspinbox.cpp:2030: call to 'qBound' is ambiguous
+       1 qttypetraits.h:103: invalid operands 'EdgeData' and 'EdgeData' to binary 'operator+'
+hb-elaborated,hb-B0 | 2 files | FAILS | 1 errors
+       1 hb-ot-shaper-thai.cc:196: expected 'identifier' but found 'integer literal'
+hb-named-structs | 5 files | FAILS | 13 errors
+       1 hb-map.hh:502: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsig
+       1 hb-map.hh:492: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsig
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, unsigned int, true>::item_t>, bool (hb_hashmap_t<unsigned int, unsigned int, true>
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_vector_t<unsigned int, false>, false>::item_t>, bool (hb_hashmap_t<unsigned int
+       1 hb-map.hh:492: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned
+       1 hb-map.hh:502: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_set_t, false>::item_t>, bool (hb_hashmap_t<unsigned
+       1 hb-map.hh:492: cannot convert 'HB_AUTO_RETURN' from 'hb_map_iter_t<hb_map_iter_t<hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, Triple, false>::item_t>, bool (hb_hashmap_t<unsigned i
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, const hb_vector_t<int, false>*, false>::item_t>, bool (hb_hashmap_t<unsigned int, 
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned long, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned long, 
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, hb_pair_t<unsigned int, int>, false>::item_t>, bool (hb_hashmap_t<unsigned int, hb
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<bool, false>*, hb_vector_t<unsigned char, false>, false>::item_t>, bool (hb_ha
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<const hb_vector_t<OT::HBFixed<OT::NumType<true, short, 2>, 14>, false>*, unsigned int, false>::i
+       1 hb-map.hh:472: cannot convert 'HB_AUTO_RETURN' from 'hb_filter_iter_t<hb_array_t<hb_hashmap_t<unsigned int, double, false>::item_t>, bool (hb_hashmap_t<unsigned int, double, false>::item_t::

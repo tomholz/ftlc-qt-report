@@ -1,0 +1,16 @@
+Subject: [15/17] level-switch
+
+Switch: FTLC_X_LEVEL=<0..3>. For measuring only: overrides the back end's optimisation level when several files are built, because the highest level of any precompiled input wins over -O0 on the command line.
+
+Lines: +1 -0
+---
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -2876,6 +2876,7 @@
+             unit_langs.push_back(u.cxx), unit_common.push_back(u.link.common), unit_contracts.push_back(u.contracts);
+             cxx |= u.cxx;
+             opt.opt_level = max(opt.opt_level, u.opt_level);
++            if (const char* x = std::getenv("FTLC_X_LEVEL")) opt.opt_level = std::atoi(x);
+             opt.isa |= pragma_program_isa(u.src, u.isa);
+             if (u.strict_std) Ftl::lex_options.strict_std = true, opt.strict_std = true;
+             if (u.cxx26) Ftl::lex_options.cxx26 = true;

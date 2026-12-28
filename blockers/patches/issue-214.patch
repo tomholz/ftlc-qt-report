@@ -1,0 +1,30 @@
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3951,7 +3951,16 @@
+     [[gnu::always_inline]] const Entry* lookup_table(u32 sym) const;
+     bool hidden_locally(u32 sym) const;
+     mutable bool type_lookup_ = false;
++    // A body of an earlier unit, compiled late, uses that unit's `static` functions, not a later unit's copies of them.
++    bool later_units_copy(const Entry& e) const {
++        if (!view_filter_ || e.kind != EntryKind::Func || e.depth || e.rt || !e.seq || pos_ >= tu_start_
++            || !static_cast<const Func*>(e.p)->own_entry)
++            return false;
++        u32 at = seq_at(pos_);
++        return at != UINT32_MAX && e.seq > at;
++    }
+     bool type_lookup_hides(const Entry& e) const {
++        if (later_units_copy(e)) [[unlikely]] return true;
+         return type_lookup_ && (e.kind == EntryKind::Var || e.kind == EntryKind::Func || e.kind == EntryKind::EnumConst);
+     }
+     [[gnu::noinline]] const Entry* lookup_global(const Vec<Entry>& st, u32 sym) const;
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -3466,7 +3466,7 @@
+         const auto& st = table_[sym];
+         bool latest = true;
+         for (usize i = st.size(); i-- > 0;) {
+-            if (st[i].depth != 0) continue;
++            if (st[i].depth != 0 || later_units_copy(st[i])) continue;
+             u32 n = st[i].ns;
+             while (n != ns && n && nss_[n].inl) n = nss_[n].parent;
+             if (n != ns) continue;

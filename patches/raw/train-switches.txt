@@ -1,0 +1,17 @@
+INDEX vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+MEMO vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+SIG vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+SCR vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+ACC vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+LINK vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+WIDE vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+ARMS vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+HDR vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+HFR vs off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+LAZY vs off: of 102 programs 94 byte-identical, 8 differ in bytes but print the same, other: none
+LVL vs off: of 102 programs 51 byte-identical, 42 differ in bytes but print the same, other: args.cpp.2 cfiles.cpp.2 classes.cpp.2 printf.c.2 print_threads.cpp.2 simd.c.2 stdlib.c.2 strings.cpp.2 usage.cpp.2
+ALL vs off: of 102 programs 94 byte-identical, 8 differ in bytes but print the same, other: none
+
+real	0m17.045s
+user	0m56.297s
+sys	1m3.302s

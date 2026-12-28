@@ -1,0 +1,112 @@
+samples: unreached 15587 kept 9016
+100.0%  MemStat::ast_note
+ 99.8%  Parser::mk
+ 73.8%  Parser::run
+ 73.5%  parse
+ 73.1%  compile
+ 72.7%  compile_main
+ 72.3%  main_on_large_stack
+ 71.9%  large_stack_entry
+ 71.5%  __ftl_thread_main
+ 71.1%  __ftl_clone
+ 46.5%  Parser::top_level
+ 46.3%  Parser::guarded_top_level
+ 40.4%  Parser::global_var_init
+ 40.3%  Parser::global_var
+ 37.4%  Parser::binary_expr
+ 36.7%  Parser::unary
+ 35.3%  Parser::conditional
+ 30.2%  Parser::unary_operand
+ 29.0%  Parser::primary_full
+ 28.7%  Parser::initializer
+ 28.3%  Parser::drain_lazy
+ 28.0%  Parser::end_translation_unit
+ 26.4%  Parser::expression
+ 21.5%  Parser::number_literal
+ 21.1%  Parser::finish_polymorphism
+ 19.8%  Parser::cast_full
+ 19.8%  Parser::build_dispatcher
+ 19.6%  Parser::check_init
+ 19.6%  __lambda1221::operator()
+ 19.4%  Parser::scalar_cast
+ 19.3%  Parser::fill_aggregate
+ 18.7%  Parser::complete_array
+ 18.7%  Parser::init_count
+ 17.9%  Parser::decl_spec
+ 17.5%  Parser::unary_full
+ 17.4%  Parser::statement_inner
+ 17.3%  Parser::statement_scoped
+ 16.9%  Parser::block
+ 15.7%  Parser::function_block
+ 15.7%  Parser::guarded_statement
+ 14.5%  Parser::type_name
+ 14.2%  Parser::decl_spec_impl
+ 12.1%  Parser::call_func
+ 11.7%  Parser::class_body
+ 11.7%  Parser::method_body
+ 11.5%  Parser::parse_lazy_body
+ 11.3%  Parser::parse_lazy
+ 11.1%  Parser::instance_body
+ 10.7%  Parser::build_instance
+ 10.7%  Parser::parse_template_arg_list
+ 10.7%  Parser::softly
+ 10.2%  Parser::instantiate_class
+ 10.1%  __lambda1219::operator()
+ 10.0%  __lambda545::operator()
+  9.6%  __lambda1220::operator()
+  9.4%  Parser::parse_args
+  9.2%  Parser::paren_primary
+  9.1%  Parser::call_func_args
+  8.5%  Parser::instantiate_class_new
+  8.2%  Parser::postfix_full
+  7.3%  Parser::class_instance_body
+  7.2%  Parser::primary_cxx_local
+  6.8%  Parser::instance_now
+  6.5%  Parser::binary
+  6.3%  Parser::instantiate_partial
+  6.2%  Parser::bin
+  5.7%  Parser::call
+  5.7%  Parser::scoped_statement
+  5.7%  Parser::call_overload_set_impl
+  5.6%  Parser::alias_type
+--- innermost callers
+ 18.4%  mk < scalar_cast < cast_full < check_init < fill_aggregate
+ 13.6%  mk < number_literal < initializer < global_var_init < global_var
+ 10.0%  mk < __lambda1219::operator() < __lambda1221::operator() < build_dispatcher < finish_polymorphism
+  9.6%  mk < __lambda1220::operator() < __lambda1221::operator() < build_dispatcher < finish_polymorphism
+  4.6%  mk < number_literal < initializer < initializer < global_var_init
+  2.9%  mk < number_literal < unary_operand < unary < binary_expr
+  2.4%  mk < ref_var_use < use_var < var_value < primary_cxx_local
+  1.3%  mk < bin < binary < binary_expr < conditional
+  1.1%  mk < primary_full < unary_full < unary < binary_expr
+  1.1%  mk < type_trait < primary_full < unary_operand < unary
+  1.1%  mk < finish_polymorphism < drain_lazy < end_translation_unit < run
+  0.9%  mk < exc_destroys < call < call_func_args < call_func
+  0.8%  mk < check_init < fill_aggregate < init_count < complete_array
+  0.8%  mk < aggregate_init < aggregate_init < aggregate_init < aggregate_init
+  0.7%  mk < initializer < initializer < global_var_init < global_var
+  0.7%  mk < call < call_func_args < call_func < call_overload_set_impl
+  0.7%  mk < member < aggregate_init < aggregate_init < aggregate_init
+  0.7%  mk < finish_unary < unary_full < unary < binary_expr
+  0.6%  mk < fold < binary < binary_expr < conditional
+  0.6%  mk < var_ref < use_var < primary_cxx_method_call < primary_cxx_local
+  0.6%  mk < var_ref < finish_class_cast < primary_full < unary_operand
+  0.6%  mk < bin < ptr_offset < binary < index
+  0.5%  mk < call_func_args < call_func < call_overload_set_impl < primary_full
+  0.5%  mk < bin < finish_unary < unary_full < unary
+  0.5%  mk < deref < finish_arrow < postfix_full < unary
+  0.5%  mk < named_fn_ref < primary_full < unary_operand < unary
+  0.5%  mk < primary_cxx_method_call < primary_cxx_local < unary_operand < unary
+  0.4%  mk < enum_const_lit < primary_cxx_local < unary_operand < unary
+  0.4%  mk < var_ref < call_func_args < call_func < qualified_member
+  0.4%  mk < var_ref < use_var < var_value < primary_cxx_local
+  0.4%  mk < bin < finish_class_cast < primary_full < unary_operand
+  0.4%  mk < fold < finish_unary < unary_full < unary
+  0.4%  mk < requires_expr < primary_full < unary_operand < unary
+  0.4%  mk < concept_id_expr < primary_full < unary_operand < unary
+  0.4%  mk < enum_const_lit < static_member < qualified_member < primary_full
+  0.4%  mk < finish_return < return_stmt < statement_inner < statement_scoped
+  0.3%  mk < var_template_ref < primary_full < unary_operand < unary
+  0.3%  mk < call < call_func_args < call_func < method_call_impl
+  0.3%  mk < call < call_func_args < call_func < qualified_member
+  0.3%  mk < scalar_cast < cast_full < binary < binary_expr

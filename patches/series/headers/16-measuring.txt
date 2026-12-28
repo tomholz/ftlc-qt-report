@@ -1,0 +1,2 @@
+Not proposed for adoption. Counters, timing marks and self checks used for our numbers:
+FTLC_FAST_CHECK=1 (recompute what 05, 06 and 12 answer from their tables, and report differences), FTLC_FAST_STATS=1, FTLC_HDRSTAT=1 (why a header was read again), FTLC_REACH=1 or 2 (time of each function body, used or not), more FTLC_MEMLOG lines.

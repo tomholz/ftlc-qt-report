@@ -1,0 +1,5 @@
+<qt>/qtbase/src/corelib/serialization/qjsondocument.cpp:129:5: error: no declaration of 'QJsonDocument' in 'QJsonDocument' matches this definition
+ 129 │     : d(other.d ? new QJsonDocumentPrivate(other.d->value) : nullptr)
+     │     ^
+
+1 error

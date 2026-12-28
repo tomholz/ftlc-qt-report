@@ -1,0 +1,12 @@
+<qt>/qtbase/src/corelib/plugin/quuid.cpp:129:49: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(QByteArrayView, QByteArrayView)'
+ 129 │         = QCryptographicHash::hashInto(buffer, {QByteArrayView{ns.toBytes()}, baseData}, algorithm);
+     │                                                 ^^^^^^^^^^^^^^
+     note: candidate 'QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>()': expects 0 arguments, 2 given
+ 268 │     Q_IMPLICIT constexpr QSpanBase() noexcept : m_data{nullptr}, m_size{0} {}
+     │                                               -
+     note: candidate 'template <class It, auto __tparam_1> QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(It, long long)': cannot deduce template parameter '__tparam_1'
+     note: candidate 'template <class It, class End, auto __tparam_2> QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(It, End)': cannot deduce template parameter '__tparam_2'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 8 follow-on errors suppressed
+
+1 error

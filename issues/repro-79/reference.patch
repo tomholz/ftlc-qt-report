@@ -1,0 +1,12 @@
+--- src/front/sema_classes.cpp
++++ src/front/sema_classes.cpp
+@@ -1450,7 +1450,8 @@
+         auto it = befrienders_.find(plain_name(name));
+         if (it != befrienders_.end())
+             for (StructDef* d : it->second)
+-                if (!cls || friend_spec_ok(d, cls)) add(d);
++                if (!cls) out.push_back(d);  // a repeat does no harm: the callers only ask whether a class is there
++                else if (friend_spec_ok(d, cls)) add(d);
+     };
+     bool own = !default_arg_fn_;
+     Type *cur = cur_class_, *body = body_class_, *fr = friend_class_;

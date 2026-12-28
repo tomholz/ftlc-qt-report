@@ -1,0 +1,19 @@
+# compiler q06-MEMO; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1
+rc 0 load before 8.14 after 8.25
+MEM lexed 868 MB
+MEM parsed 5512 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5130 MB
+MEM lowered 6076 MB
+MEM trees freed 2563 MB
+MEM optimized 4721 MB
+  lex + preprocess   1872022.8 us    8.2%  
+  parse + sema       16550036.5 us   72.1%  
+  lower to IR         429709.7 us    1.9%  
+  optimize + codegen 3984030.7 us   17.4%  
+  write object        110863.0 us    0.5%  
+  total              22946662.7 us
+cpu_core/instructions/u 228229845563
+cpu_core/cycles/u 174439332345
+WALL 23.33 s USER 32.69 SYS 10.05 PEAK 6222912 KB
+sha256 8921d0543eaf241b size 33005888

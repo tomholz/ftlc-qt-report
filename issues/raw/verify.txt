@@ -1,0 +1,112 @@
+===== 73-co-await-token-erase.md
+$ python3 gen.py 200 > a.cpp -> 0 
+$ python3 gen.py 200 plain > b.cpp -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only a.cpp -> 0 [2.32 s, 212420 KB]
+$ FTLC_NOCACHE=1 ftlc -std=c++20 -w -fsyntax-only b.cpp -> 0 [0.21 s, 211872 KB]
+patch 0 checking file src/front/parser_impl.h; 
+===== 74-auto-variable-template.md
+$ python3 count.py 80 int > ok.cpp -> 0 
+$ ftlc -std=c++20 ok.cpp -o ok && ./ok; echo "exit $?" -> 0 [0.00 s, 18740 KB]
+exit 0
+$ python3 count.py 80 auto > fails.cpp -> 0 
+$ ftlc -std=c++20 fails.cpp -o fails && ./fails; echo "exit $?" -> 0 [0.23 s, 215348 KB]
+exit 4
+ftlc: internal compiler error: token stream capacity exceeded
+This is a bug in FTLC. Report it: https://rysana.com/ftlc/issues
+quoted: True
+$ python3 chain.py 400 auto > chain.cpp -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 chain.cpp -o chain && ./chain -> 0 [1.35 s, 832136 KB]
+patch 0 checking file src/front/parser_impl.h; checking file src/front/sema_classes.cpp; 
+===== 75-type-pack-element.md
+$ python3 gen.py 400 builtin > a.cpp -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 a.cpp -o a && ./a; echo "exit $?" -> 0 [2.59 s, 1030076 KB]
+exit 0
+$ python3 gen.py 400 std > b.cpp -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 b.cpp -o b && ./b; echo "exit $?" -> 0 [1.68 s, 1043348 KB]
+exit 0
+patch 0 checking file src/rt/prelude/array_optional.hpp; 
+===== 76-function-pointer-dispatchers-time.md
+$ python3 gen.py 800 800 -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 -w f*.cpp -o a && ./a; echo "exit $?" -> 0 [0.89 s, 172804 KB]
+exit 0
+patch 0 checking file src/front/sema_funcptr.cpp; 
+===== 77-comment-391-virtual-dispatchers.md
+$ python3 gen.py 400 400 -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 u*.cpp -o a && ./a; echo "exit $?" -> 0 [0.15 s, 978824 KB]
+exit 0
+===== 78-header-with-static.md
+$ python3 gen.py 400 -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 *.cpp -o a && ./a; echo "exit $?" -> 0 [0.01 s, 69792 KB]
+exit 0
+$ python3 gen.py 400 "static int helper(int);" -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 *.cpp -o a && ./a; echo "exit $?" -> 0 [0.30 s, 532516 KB]
+exit 0
+===== 79-friend-access-time.md
+$ python3 gen.py 3000 > a.cpp -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 -fsyntax-only a.cpp -> 0 [1.31 s, 67052 KB]
+patch 0 checking file src/front/sema_classes.cpp; 
+===== 80-enum-scan-time.md
+$ python3 gen.py 4000 > a.cpp -> 0 
+$ FTLC_NOCACHE=1 ftlc -std=c++20 a.cpp -o a && ./a; echo "exit $?" -> 0 [0.64 s, 86256 KB]
+exit 0
+patch 0 checking file src/front/parse_decls.cpp; 
+===== 81-comment-386-if-0-before-guard.md
+$ ftlc a.cpp b.cpp -o a && ./a; echo $? -> 0 [0.00 s, 17460 KB]
+1
+b.cpp:3:21: error: use of undeclared identifier 'ZERO'
+  3 │ int main() { return ZERO; }
+    │                     ^^^^
+
+1 error
+quoted: True
+===== 82-pack-indexing.md
+$ ftlc -std=c++26 a.cpp -o a && ./a; echo "exit $?" -> 0 [0.00 s, 18740 KB]
+exit 1
+$ ftlc -std=c++26 b.cpp -o b -> 1 [0.00 s, 17208 KB]
+b.cpp:4:36: error: expected '(' but found '::'
+  4 │ int main() { return nth<0, A>::type::v; }
+    │                                    ^^
+
+1 error
+quoted: True
+$ ftlc -std=c++26 c.cpp -o c -> 1 [0.00 s, 17972 KB]
+c.cpp:2:41: error: expected ';' but found 'identifier'
+  2 │ template <class... T> int f() { T...[0] x = 0; return x; }
+    │                                         ^
+    note: in instantiation of 'f<int>'
+  3 │ int main() { return f<int>(); }
+    │                     - required from here
+
+c.cpp:2:55: error: use of undeclared identifier 'x'
+  2 │ template <class... T> int f() { T...[0] x = 0; return x; }
+    │                                                       ^
+    note: in instantiation of 'f<int>'
+  3 │ int main() { return f<int>(); }
+    │                     - required from here
+
+2 errors
+quoted: True
+===== 83-comment-92-wrong-result.md
+$ ftlc -std=c++23 a.cpp -o a && ./a; echo $? -> 0 [0.00 s, 18740 KB]
+1
+$ ftlc -std=c++23 b.cpp -o b && ./b; echo $? -> 0 [0.00 s, 18740 KB]
+1
+===== 84-member-pointer-of-qualified-template.md
+$ ftlc -std=c++23 a.cpp -o a && ./a; echo $? -> 0 [0.00 s, 19644 KB]
+1
+a.cpp:3:28: error: expected '(' but found '::'
+  3 │ int main() { int (n::B<int>::*p)() = &n::B<int>::f; n::B<int> b; return (b.*p)(); }
+    │                            ^^
+    note: 1 follow-on error suppressed
+
+1 error
+quoted: True
+patch 0 checking file src/front/parse_stmts.cpp; 
+===== 85-comment-393-depth.md
+$ python3 gen.py 20000 160 -> 0 
+$ FTLC_NOCACHE=1 ftlc a.cpp -o a -> 0 [0.00 s, 41084 KB]
+$ FTLC_NOCACHE=1 ftlc a.cpp b.cpp -o a -> 0 [0.57 s, 907824 KB]
+===== 86-comment-132-c-headers.md
+$ sh gen.sh -> 0 
+$ FTLC_NOCACHE=1 ftlc u*.cpp -o a -> 0 [0.01 s, 38716 KB]
+$ FTLC_NOCACHE=1 ftlc u*.c -o a -> 0 [0.19 s, 367156 KB]

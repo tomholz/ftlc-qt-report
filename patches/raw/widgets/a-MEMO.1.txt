@@ -1,0 +1,19 @@
+# compiler a-MEMO; switches: FTLC_FAST_OPMEMO=1
+rc 0 load before 6.34 after 10.19
+MEM lexed 1455 MB
+MEM parsed 6125 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5369 MB
+MEM lowered 6318 MB
+MEM trees freed 2697 MB
+MEM optimized 4792 MB
+  lex + preprocess   10082547.8 us   20.4%  
+  parse + sema       33638837.2 us   68.1%  
+  lower to IR         733991.4 us    1.5%  
+  optimize + codegen 4725652.7 us    9.6%  
+  write object        225001.6 us    0.5%  
+  total              49406030.6 us
+cpu_core/instructions/u 322271218618
+cpu_core/cycles/u 281672588565
+WALL 49.99 s USER 52.43 SYS 17.54 PEAK 6469036 KB
+sha256 fecb40b3d8675c97 size 33009920

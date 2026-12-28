@@ -1,0 +1,3 @@
+ftlc: error: '<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-meta.hh' changed after '<qt>/scratch/onecmd-cache/a8cca3de60ec/src/3rdparty/harfbuzz-ng/CMakeFiles/BundledHarfbuzz.dir/hb-dummy.cc.o' was compiled: compile it again
+
+1 error

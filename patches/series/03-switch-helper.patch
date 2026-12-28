@@ -1,0 +1,20 @@
+Subject: [03/17] switch-helper
+
+fast_on(name): is this experiment's environment variable set (or FTLC_FAST_ALL)? Used by the patches below, so that one binary gives before and after.
+If you adopt a patch for good, drop its switch and this helper.
+
+Lines: +4 -0
+---
+--- a/src/support/common.h
++++ b/src/support/common.h
+@@ -295,6 +295,10 @@
+         return v && *v && *v != '0';
+     }();
+ };
++inline bool fast_on(const char* name) {
++    static const char* all = std::getenv("FTLC_FAST_ALL");
++    return all || std::getenv(name);
++}
+ inline const DebugEnv& debug_env() {
+     static const DebugEnv e;
+     return e;

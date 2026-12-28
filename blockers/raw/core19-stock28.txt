@@ -1,0 +1,38 @@
+DIFF p_base64 <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2051760 KB, 4.52 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_cbor <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2021140 KB, 6.11 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_date <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2041500 KB, 6.27 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_eventloop <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2021580 KB, 6.94 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_easing <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2054336 KB, 7.02 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_file <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2007656 KB, 6.37 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_hash <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 1989332 KB, 6.82 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_json <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2012564 KB, 6.52 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_list <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2029020 KB, 6.49 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_map <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2048228 KB, 5.75 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_number <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2048368 KB, 5.76 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_process <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2065040 KB, 5.54 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_regex <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2065956 KB, 5.48 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_sha256 <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2065264 KB, 5.94 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_split <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2055084 KB, 5.99 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_string <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2063512 KB, 5.21 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_thread <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2058180 KB, 5.47 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_uuid <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2066016 KB, 5.69 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+DIFF p_variant <qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const Qrc 1, 1 errors, peak 2058464 KB, 6.56 s
+qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'

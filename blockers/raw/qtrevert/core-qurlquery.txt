@@ -1,0 +1,5 @@
+<qt>/qtbase/src/corelib/io/qurlquery.cpp:367:5: error: no declaration of 'QUrlQuery' in 'QUrlQuery' matches this definition
+ 367 │     : d(other.d)
+     │     ^
+
+1 error

@@ -1,0 +1,8 @@
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  
+ftlc.minimal           wrong 0 (0 rejected)  
+ftlc.only-190          wrong 58 (58 rejected) work/fz/tmpeze8tg8w ERR no matching function for call to 'm0(S0,
+ftlc.only-190+386      wrong 3 (3 rejected) work/fz/tmpw5t4rcui ERR no matching function for call to 'm0(S0,
+ftlc.all               wrong 58 (58 rejected) work/fz/tmpeze8tg8w ERR no matching function for call to 'm0(S0,
+ftlc.no-190            wrong 0 (0 rejected)  
+ftlc.all+386           wrong 3 (3 rejected) work/fz/tmpw5t4rcui ERR no matching function for call to 'm0(S0,

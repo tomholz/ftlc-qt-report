@@ -1,0 +1,690 @@
+Subject: [16/17] measuring
+
+Not proposed for adoption. Counters, timing marks and self checks used for our numbers:
+FTLC_FAST_CHECK=1 (recompute what 05, 06 and 12 answer from their tables, and report differences), FTLC_FAST_STATS=1, FTLC_HDRSTAT=1 (why a header was read again), FTLC_REACH=1 or 2 (time of each function body, used or not), more FTLC_MEMLOG lines.
+
+Lines: +267 -30
+---
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -3144,9 +3144,10 @@
+         if (!memlog) return;
+         long a = 0, b = 0;
+         if (FILE* f = std::fopen("/proc/self/statm", "r")) std::fscanf(f, "%ld %ld", &a, &b), std::fclose(f);
+-        std::fprintf(stderr, "MEM %s %ld MB\n", what, b / 256);
++        std::fprintf(stderr, "MEM %s %ld MB, at %.2f s\n", what, b / 256, Ftl::since_fork());
+     };
+     mem("lexed");
++    if (memlog) std::fprintf(stderr, "MEM tokens %zu\n", lx.tokens.size() - user_start);
+     Ftl::free_parser = (units && units->size() > 64) || std::getenv("FTLC_TEARDOWN");
+     Program prog = parse(lx, user_start, cxx);
+     mem("parsed");
+@@ -3240,13 +3241,41 @@
+         lo.units = &unit_names;
+     }
+     UnorderedSet<const Func*> reached;
+-    if (warn_on(Warn::UnusedFunction)) lo.reached = &reached;
++    if (warn_on(Warn::UnusedFunction) || Ftl::BodyClock::on) lo.reached = &reached;
+     Vec<IR::UndefinedUse> undefined_uses;
+     lo.undefined = &undefined_uses;
+     lo.link = !opt.assembly;
+     usize front_end = arena().mark();
+     IR::Module mod = IR::lower(prog, lo);
+     mem("lowered");
++    if (Ftl::BodyClock::on) {
++        static const char* names[] = {"runtime", "instance", "in-class", "member out of class", "inline free", "static free", "free", "made", "lambda"};
++        long long t[9][2] = {}; usize n[9][2] = {}, nb[2] = {};
++        auto kind = [](const Func* f) {
++            if (f->runtime) return 0;
++            if (f->cls && f->cls->sd && f->cls->sd->is_closure) return 8;
++            bool inst = f->tmpl_inst || f->inst_of;
++            for (const Type* c = f->cls; c && c->sd && !inst; c = c->sd->outer) inst = c->sd->tmpl != nullptr;
++            if (inst) return 1;
++            if (!f->def_loc.line && !f->in_class) return 7;
++            if (f->cls) return f->in_class ? 2 : 3;
++            return f->declared_inline || f->constexpr_kind >= 2 ? 4 : f->attrs & FnAttr::Internal ? 5 : 6;
++        };
++        long long gone = 0; usize ngone = 0;
++        UnorderedSet<const Func*> known; for (Func* f : prog.funcs) known.insert(f);
++        const bool dump = std::getenv("FTLC_REACH")[0] == '2';
++        for (auto& [f, ns] : Ftl::BodyClock::spent) {
++            if (!known.contains(f) && !reached.contains(f)) { gone += ns, ++ngone; continue; }
++            int k = kind(f); bool r = reached.contains(f); t[k][r] += ns, ++n[k][r];
++            if (dump && (ns > 200000 || !r))
++                std::fprintf(stderr, "BODY %d %s %.3f ms constexpr %d %s <- %d %s\n", int(r), names[k], ns / 1e6, int(f->constexpr_kind), Types::signature(f).c_str(),
++                             f->queued_by ? int(reached.contains(f->queued_by)) : -1, f->queued_by ? Types::signature(f->queued_by).c_str() : "?");
++        }
++        for (Func* f : prog.funcs) if (f->body) ++nb[reached.contains(f)];
++        for (int k = 0; k < 9; ++k)
++            std::fprintf(stderr, "REACH %-20s used %7zu %6.2f s   unused %7zu %6.2f s\n", names[k], n[k][1], t[k][1] / 1e9, n[k][0], t[k][0] / 1e9);
++        std::fprintf(stderr, "REACH gone %zu %.2f s; functions with a body: used %zu unused %zu; odd %lld\n", ngone, gone / 1e9, nb[1], nb[0], Ftl::BodyClock::odd);
++    }
+     if (memlog) {
+         for (const IR::UndefinedUse& u : undefined_uses)
+             std::fprintf(stderr, "UNDEF %s in %s\n", Types::signature(u.fn).c_str(), u.user ? Types::signature(u.user).c_str() : "?");
+@@ -3271,7 +3300,7 @@
+                                                               "ignored; record it again with -fprofile-generate"));
+         }
+     }
+-    if (lo.reached) report_unused_functions(prog, reached);
++    if (warn_on(Warn::UnusedFunction)) report_unused_functions(prog, reached);
+     if (undefined_uses.empty()) release_ast();
+     if (undefined_uses.empty() && Ftl::free_parser && !opt.link.debug && opt.facts.empty() && !opt.emit_ir) {
+         prog = Program();
+--- a/src/front/ast.h
++++ b/src/front/ast.h
+@@ -2,6 +2,9 @@
+ // Copyright (c) 2026 Rysana, Inc.
+ 
+ #pragma once
++#include <unordered_map>
++#include <ctime>
++#include <cstdlib>
+ #include "plugin/plugin.h"
+ #include "support/common.h"
+ #include "targets.h"
+@@ -619,6 +622,25 @@
+ inline i64 Stmt::case_hi() const { return kind == StmtKind::Case && expr ? expr->ival : case_value; }
+ static_assert(sizeof(Stmt) == (sizeof(void*) == 8 ? 56 : 40));
+ 
++struct Func;
++// measuring: time spent in each function's body, without the bodies parsed inside it
++struct BodyClock {
++    static inline std::unordered_map<const Func*, long long> spent;
++    static inline BodyClock* top = nullptr;
++    static long long now() { timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000000000LL + t.tv_nsec; }
++    // Stack addresses fall as calls nest: entries at or below a new clock were abandoned (longjmp).
++    static inline long long odd = 0;
++    const Func* f; BodyClock* up; long long since;
++    static void add(const Func* f, long long d) { if (d < 0 || d > 3000000000LL) ++odd; else spent[f] += d; }
++    static inline bool on = std::getenv("FTLC_REACH") != nullptr;
++    BodyClock(const Func* f) : f(f), up(nullptr), since(0) {
++        if (!on) return;
++        since = now();
++        while (top && reinterpret_cast<unsigned long>(top) <= reinterpret_cast<unsigned long>(this)) top = top->up;
++        up = top; if (up) add(up->f, since - up->since); top = this;
++    }
++    ~BodyClock() { if (!on) return; long long n = now(); add(f, n - since); top = up; if (up) up->since = n; }
++};
+ struct LazyBody;
+ 
+ using ParamCv = SmallVec<u8, 8>;
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -6750,15 +6750,17 @@
+     if (!f->cls && interner().name(f->name) == "main") return false;
+     // 4, 8, 16 (for measuring): analyse at once the inline and static functions, the other free functions, the members
+     if (int k = f->cls ? 16 : f->declared_inline || f->constexpr_kind >= 2 || (f->attrs & FnAttr::Internal) ? 4 : 8; lazy_all_set_ & k) return false;
++    ++lazy_skipped_;
+     f->lazy = arena().make<LazyBody>(pos_, params);
+     f->lazy->plain = true;
+     f->queued = false;
+     skip_method_body();
+-    if (f->referenced) f->queued = true, f->queued_by = nullptr, lazy_queue_.push_back(f);
++    if (f->referenced) f->queued = true, f->queued_by = nullptr, lazy_queue_.push_back(f), ++lazy_at_once_;
+     return true;
+ }
+ 
+ void Parser::function_body(Func* f, Vec<Var*>& params) {
++    BodyClock body_clock(f);
+     if (!f->def_loc.line) f->def_loc = peek().loc();
+     if (f->runtime && !in_runtime()) f->user_def = true;
+     if (!f->cls && !in_runtime() && interner().name(f->name) == "malloc") user_malloc_ = true;
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -7,6 +7,15 @@
+ 
+ Program Parser::run() {
+     if (tu_main_lines_ && !parse_setup.main_optional) lazy_all_ = lazy_all_set_ & 1;  // an object file needs all its functions
++    struct Stats {
++        Parser* p;
++        ~Stats() {
++            const auto& s = p->op_stats_;
++            if (std::getenv("FTLC_FAST_STATS"))
++                std::fprintf(stderr, "OPMEMO asked %zu no-key %zu hit %zu fresh %zu stale: sym %zu any %zu view %zu; stored %zu; checked %zu of %zu\n",
++                             usize(s.asked), usize(s.no_key), usize(s.hit), usize(s.fresh), usize(s.by_sym), usize(s.by_any), usize(s.by_view), usize(s.stored), usize(s.checked_to), usize(s.checked_from));
++        }
++    } stats{this};
+     if (has_exc_) init_exceptions();
+     install_diag_context();
+     while (peek().kind != Tok::Eof) {
+@@ -98,6 +107,7 @@
+     for (Var* g : explicit_vtmpls_)
+         if (auto it = find(prog_.globals, g); it != prog_.globals.end())
+             prog_.globals.erase(it), prog_.globals.push_back(g);
++    if (lazy_all_ && BodyClock::on) std::fprintf(stderr, "LAZY skipped %zu, of these already needed %zu; files opened again %zu\n", lazy_skipped_, lazy_at_once_, unit_opens_);
+     if (diag_errors()) diag_finish();
+     prog_.roots.push_back(rt(HookId::rt_exit));
+     if (!target_start_hook.empty() && runtime_func(target_start_hook))
+@@ -254,6 +264,7 @@
+     if (!prog_.main && !tu_main_lines_ && !parse_setup.main_optional) fatal("no definition of 'main'");
+     if constexpr (target_has_host_names)
+         if (!prog_.main && global_init_ && !global_init_->body->list().empty()) prog_.roots.push_back(global_init_);
++    stamp("  parser: end of program done");
+     std::erase(prog_.globals, nullptr);
+     prog_.vec_layout = hook(HookId::vec_layout);
+     prog_.str_layout = hook(HookId::str_layout);
+@@ -1677,6 +1688,7 @@
+                 if (own(nss_[n].using_pos[i])) v.usings.push_back({n, nss_[n].usings[i], nss_[n].using_pos[i]});
+         }
+     }
++    if (BodyClock::on && group_end && keep) std::fprintf(stderr, "GROUP locals %zu tags %zu undo %zu, unit %zu\n", group_local_.size(), group_tags_.size(), group_undo_.size(), tu_count_);
+     if (!settling_) {
+         if (group_end) header_statics_.clear();
+         else unit_header_statics();
+@@ -1843,11 +1855,13 @@
+ 
+ void Parser::open_unit(usize k) {
+     open_views_.clear();
++    if (BodyClock::on && open_group_ != unit_views_[k].group) std::fprintf(stderr, "OPEN unit %zu of %zu, group %zu of %zu names %zu\n", k, unit_views_.size(), unit_views_[k].group, group_views_.size(), unit_views_[k].names.size());
+     if (usize g = unit_views_[k].group; g != open_group_) {
+         close_group();
+         if (g < group_views_.size()) header_statics_ = group_views_[g].header_statics, open_view(group_views_[g]);
+         open_group_ = g;
+     }
++    ++unit_opens_;
+     UnitView& v = unit_views_[k];
+     closed_at_ = {pos_, tu_start_, tu_count_};
+     open_unit_ = k;
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3958,6 +3958,8 @@
+     };
+     UnorderedMap<u64, OpMemo> op_memo_;
+     Vec<u32> op_gen_;
++    u64 any_gen_ = 0;
++    struct { u64 asked, no_key, hit, fresh, by_sym, by_any, by_view, stored, checked_from, checked_to; } op_stats_ = {};
+     u64 op_memo_key(u32 sym, const Vec<Expr*>& operands, bool exact, OpMemo& m);
+     u64 op_sym_gen(u32 sym) const { return sym < op_gen_.size() ? op_gen_[sym] : 0; }
+     UnorderedMap<u64, Pair<NoUserOp, i8>> cmp_memo_;
+@@ -5772,6 +5774,7 @@
+     int lazy_all_ = 0;  // FTLC_LAZYALL: 1 delayed bodies, 2 friends of unrelated classes are no candidates, 4.. see delay_body
+     static inline const int lazy_all_set_ = [] { const char* e = std::getenv("FTLC_LAZYALL"); return e ? std::atoi(e) : 0; }();
+     const bool adl_filter_ = lazy_all_set_ & 2;
++    usize lazy_skipped_ = 0, lazy_at_once_ = 0;
+     bool delay_body(Func* f, const Vec<Var*>& params);
+     // The names only one file sees leave the tables when the file ends. They are kept here, so that the file can be
+     // opened again for a body that is needed later.
+@@ -5793,7 +5796,7 @@
+     struct UnitNames { u32 sym; Vec<Pair<Entry, void*>> names; };
+     Vec<UnitView> unit_views_;
+     mutable UnorderedMap<u64, u8> open_views_;  // what view_hides and unseen_exact found for the open file
+-    usize open_unit_ = SIZE_MAX;
++    usize open_unit_ = SIZE_MAX, unit_opens_ = 0;
+     bool settling_ = false;
+     bool inst_view_ = false;  // in a member of a class template, analysed after its file: no file's view applies
+     void settle_bodies();
+--- a/src/front/parser_state.cpp
++++ b/src/front/parser_state.cpp
+@@ -746,7 +746,7 @@
+     while (!local_labels_.empty() && local_labels_.back().depth >= depth()) local_labels_.pop_back();
+     for (u32 sym : scopes_.back()) table_[sym].pop_back(), forget_lookup(sym);
+     if (lookup_gen_depth_ >= depth() && depth() > 0) [[unlikely]] {
+-        ++lookup_gen_;
++        ++lookup_gen_, ++any_gen_;
+         lookup_gen_depth_ = depth() - 1;
+     }
+     while (!block_tags_.empty() && block_tags_.back().depth >= depth()) {
+@@ -781,7 +781,7 @@
+ }
+ 
+ void Parser::note_lookup_change() {
+-    ++lookup_gen_;
++    ++lookup_gen_, ++any_gen_;
+     lookup_gen_depth_ = max(lookup_gen_depth_, depth());
+ }
+ 
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -3801,12 +3801,14 @@
+                 saving_target = true;
+             }
+         }
++        if (hs) { hs->last = dst->size(), hs->at.clear(); if (!frames.empty()) hs->at.push_back({{}, {}, 0, sharing()}); hs->at.push_back({{}, {}, 0, sharing()}); }
+         next_rank(in[0].line);
+     }
+     bool next_unit() {
+         if (!program_files || program_files->units.empty()) return false;
+         if (!open_ifs.empty()) end_of_input_in_group(open_ifs.back());
+         restore(unit_saved);
++        if (hs) hs_flush(), hs->at.clear();
+         next_counter = 0, pushed_macros.clear(), user_macros.clear(), poisoned.clear();
+         if (share) note_unit_reads();
+         if (++unit_at == program_files->units.size()) return false;
+@@ -3851,6 +3853,83 @@
+         if (k < s.size() && s[k].kind == Tok::Eof) guards[f] = s[2].sym;
+         return guards[f];
+     }
++    // ---- FTLC_HDRSTAT: which reads of a header repeat an earlier one, and why the earlier read was not reused
++    struct HdrStat {
++        static constexpr usize no = ~usize{0};
++        struct Cell { u64 toks = 0; u32 reads = 0; };
++        UnorderedMap<String, Cell> why;          // reason -> repeated tokens
++        UnorderedMap<String, Cell> file_why;     // header + reason
++        UnorderedMap<u64, u32> times;            // (lang, file id) -> reads
++        u64 main_toks[2] = {}, first_toks[2] = {}, again_toks[2] = {};
++        u32 hits = 0, first = 0, again = 0;
++        usize last = 0;
++        struct At { String why; String file; u8 kind; bool cxx; };
++        Vec<At> at;
++        String reason;
++        UnorderedMap<u32, String> lost;
++    };
++    HdrStat* hs = std::getenv("FTLC_HDRSTAT") ? new HdrStat : nullptr;
++    void hs_flush() {
++        if (!hs || hs->at.empty()) return;
++        u64 n = dst->size() - hs->last;
++        hs->last = dst->size();
++        auto& a = hs->at.back();
++        if (a.kind == 0) hs->main_toks[a.cxx] += n;
++        else if (a.kind == 1) hs->first_toks[a.cxx] += n;
++        else hs->again_toks[a.cxx] += n, hs->why[a.why].toks += n, hs->file_why[a.file + "  <" + a.why + ">"].toks += n;
++    }
++    String hs_name(u32 file) {
++        const LineMapEntry* m = line_map_find(&program_files->map, first_line_of(file));
++        return m ? String(m->file) : String("?");
++    }
++    void hs_push(u32 file) {
++        if (!hs) return;
++        hs_flush();
++        bool cx = sharing();
++        u32 id = program_files->id[file];
++        u32 t = hs->times[u64{cx} << 32 | id]++;
++        String w = cx ? hs->reason : String("C file");
++        if (t) ++hs->again, ++hs->why[w].reads;
++        else ++hs->first;
++        String nm = hs_name(file);
++        if (t) ++hs->file_why[nm + "  <" + w + ">"].reads;
++        hs->at.push_back({w, nm, u8(t ? 2 : 1), cx});
++    }
++    void hs_print() {
++        if (!program_files || program_files->units.empty()) return;
++        if (!hs) return;
++        hs_flush();
++        for (int c = 1; c >= 0; --c)
++            std::fprintf(stderr, "HDR %s: main files %llu, headers first read %llu, headers again %llu tokens\n", c ? "C++" : "C",
++                         (unsigned long long)hs->main_toks[c], (unsigned long long)hs->first_toks[c], (unsigned long long)hs->again_toks[c]);
++        std::fprintf(stderr, "HDR memo hits %u, first reads %u, repeated reads %u\n", hs->hits, hs->first, hs->again);
++        auto show = [](const char* what, auto& m, usize top) {
++            Vec<Pair<u64, String>> v;
++            for (auto& [k, c] : m) v.push_back({c.toks, std::to_string(c.reads) + " reads  " + k});
++            std::sort(v.begin(), v.end(), [](auto& a, auto& b) { return a.first > b.first; });
++            for (usize k = 0; k < v.size() && k < top; ++k) std::fprintf(stderr, "HDR %s %llu %s\n", what, (unsigned long long)v[k].first, v[k].second.c_str());
++        };
++        show("why", hs->why, 70);
++        show("file", hs->file_why, 80);
++        std::fprintf(stderr, "HDR replayed events %llu, traced macros %zu\n", (unsigned long long)replayed, traced.size());
++        if (std::getenv("FTLC_HDRSTOP")) std::_Exit(0);
++    }
++    String hs_show(StringView v) {
++        String o;
++        for (char c : v.substr(0, 60)) if (u8(c) < 32) o += "\\" + std::to_string(int(c)); else o += c;
++        return o;
++    }
++    void hs_reason(const auto& r) {
++        if (r.ctx != include_ctx) { hs->reason = "namespace context"; return; }
++        for (const Dep& d : r.deps)
++            if (Vec<Dep> one{d}; !deps_hold(one, r.n)) {
++                hs->reason = "macro " + String(interner().name(d.sym)) + " was [" + hs_show(d.value) + "] now [" + hs_show(value_of(d.sym)) + "]" + (d.via ? " via" : "");
++                return;
++            }
++        if (!nested_hold(r.n)) { hs->reason = "nested_hold"; return; }
++        if (!plain_hold(r.n)) { hs->reason = "plain_hold"; return; }
++        hs->reason = "holds but not a hit";
++    }
+     void include_program_file(SrcLoc loc) {
+         auto f = i32(in[i].ival);
+         bool angle = in[i].suffix & 1, next = in[i].suffix & 2;
+@@ -3873,6 +3952,7 @@
+         rl.line = loc.line;
+         rl.run();
+         lex_options.files = was;
++        if (hs && !hs->at.empty()) hs_flush(), hs->at.push_back(HdrStat::At(hs->at.back()));
+         frames.push_back({in, i, cur_file, open_ifs.size(), std::move(own)});
+         in = TokenSpan(v), i = 0;
+     }
+@@ -3890,6 +3970,7 @@
+         if (sharing()) open_read(file);
+         frames.push_back({in, i, cur_file, open_ifs.size(), std::move(own)});
+         program_files->pushed.push_back(file);
++        hs_push(file);
+         in = reading(file);
+         i = 0;
+         cur_file = file;
+@@ -3902,6 +3983,7 @@
+         if (frames.empty()) return false;
+         if (open_ifs.size() > frames.back().ifs) end_of_input_in_group(open_ifs.back());
+         if (!open_reads.empty() && open_reads.back().frame == frames.size()) close_read();
++        if (hs && !hs->at.empty()) hs_flush(), hs->at.pop_back();
+         in = frames.back().in, i = frames.back().i, cur_file = frames.back().file;
+         own = std::move(frames.back().own);
+         erase_if(line_states, [&](const LineState& s) { return s.file == frames.back().line_file; });
+@@ -3917,6 +3999,7 @@
+                 if (kw_macros || !run_tokens<false>()) run_tokens<true>();
+             } while (pop_file());
+         } while (next_unit());
++        hs_print();
+         if (!open_ifs.empty()) end_of_input_in_group(open_ifs.back());
+         dst->push_back(in[i]);
+         if (unit_langs) switch_language(lib_cxx);
+@@ -4396,7 +4479,9 @@
+         no_new_read = false;
+         for (const Frame& f : frames)
+             if (program_files->id[f.file] == id) {
+-                for (usize k = open_reads.size(); k-- > 0 && read_file[open_reads[k].n] != id;) open_reads[k].kept = false;
++
++                if (hs) hs->reason = "includes itself";
++                for (usize k = open_reads.size(); k-- > 0 && read_file[open_reads[k].n] != id;) { open_reads[k].kept = false; if (hs) hs->lost[read_file[open_reads[k].n]] = "cycle to " + hs_name(file); }
+                 return true;
+             }
+         if (program_files->id[cur_file] == id) return true;
+@@ -4417,6 +4502,15 @@
+                         break;
+                     }
+         u32 hit = g || po ? same : 0;
++        if (hs) {
++            hs->hits += hit && !skip;
++            hs->reason = skip ? "skip" : !(g || po || bg) ? "no guard" : "";
++            if (hs->reason.empty()) {
++                auto it = file_reads.find(id);
++                if (it == file_reads.end() || it->second.empty()) { auto l = hs->lost.find(id); hs->reason = "not kept: " + (l == hs->lost.end() ? String(file_reads.contains(id) ? "?" : "never opened") : l->second); }
++                else hs_reason(it->second.back());
++            }
++        }
+         u32 n = hit;
+         if (auto u = unit_read_of.find(id); !n && u != unit_read_of.end() && !reread) n = u->second;
+         u32 guard = g ? g : po ? ~0u : bg ? bg : ~0u;
+@@ -4459,7 +4553,7 @@
+         open_reads.push_back({{}, {}, {}, {}, {}, n, u32(read_log.size()), frames.size() + 1, c, include_ctx, true, next_counter});
+         if (file_state_of(file) == 2
+             && none_of(open_reads, [&](const OpenRead& r) { return file_state[read_file[r.n]] == 3; }))
+-            for (OpenRead& r : open_reads) r.kept = false;
++            for (OpenRead& r : open_reads) { r.kept = false; if (hs) hs->lost[read_file[r.n]] = "static state in " + hs_name(file); }
+         u32 guard = g ? g : po ? 0 : bg;
+         if (guard)
+             for (OpenRead& r : open_reads) r.defined.insert(guard);
+@@ -4511,6 +4605,8 @@
+     };
+     Vec<Undo> undo;
+     u32 replay_depth = 0;
++    String miss;
++    u64 replayed = 0;
+     Vec<u32> kw_names;
+     u32 kw_env() {  // the macros that now replace keywords, with their values: 0 if none
+         Vec<u32> env;
+@@ -4606,15 +4702,22 @@
+         auto it = shadowed.find(n);
+         return it == shadowed.end() || none_of(it->second, [&](u32 sym) { return macros.contains(sym); });
+     }
++    bool no_replay(auto&& why) {
++        if (hs && miss.empty()) miss = why();
++        return false;
++    }
+     bool replay(const Trace& t) {
+-        if (!plain_ok(t.n) || kw_env() != t.kw) return false;
++        auto shadow = [&] { return "name became a macro: " + String(interner().name(*std::ranges::find_if(shadowed[t.n], [&](u32 s) { return macros.contains(s); }))); };
++        if (!plain_ok(t.n)) return no_replay(shadow);
++        if (kw_env() != t.kw) return no_replay([] { return String("keyword macros"); });
+         for (const Ev& e : t.ev) {
++            ++replayed;
+             switch (e.k) {
+             case EvValue:
+-                if (value_id(e.a) != e.b) return false;
++                if (value_id(e.a) != e.b) return no_replay([&] { return "value of " + String(interner().name(e.a)) + " now [" + hs_show(value_of(e.a)) + "]"; });
+                 break;
+             case EvDefined:
+-                if (is_defined(e.a) != (e.b != 0)) return false;
++                if (is_defined(e.a) != (e.b != 0)) return no_replay([&] { return String(interner().name(e.a)) + (e.b ? " no longer defined" : " now defined"); });
+                 break;
+             case EvDefine:
+                 save_macro(e.a);
+@@ -4627,18 +4730,19 @@
+                 macros.erase(e.a);
+                 break;
+             case EvInclude:
+-                if (!replay_include(e.a, e.b) || !plain_ok(t.n)) return false;
++                if (!replay_include(e.a, e.b)) return false;
++                if (!plain_ok(t.n)) return no_replay(shadow);
+                 break;
+             case EvOnce:
+                 if (!once[e.a]) undo.push_back({1, e.a, false, {}, 0}), once[e.a] = 1;
+                 break;
+             case EvCounter:
+-                if (next_counter != i64(e.b)) return false;
++                if (next_counter != i64(e.b)) return no_replay([&] { return String("__COUNTER__"); });
+                 undo.push_back({3, 0, false, {}, next_counter}), ++next_counter;
+                 break;
+             }
+         }
+-        if (kw_env() != t.kw_end) return false;
++        if (kw_env() != t.kw_end) return no_replay([] { return String("keyword macros"); });
+         if (unit_reads_all.insert(t.n).second) undo.push_back({2, t.n, false, {}, 0});
+         return true;
+     }
+@@ -4651,7 +4755,8 @@
+     bool replay_include(u32 file, u32 ctx) {
+         if (skipped(file)) return true;
+         auto it = traces.find(program_files->id[file]);
+-        if (it == traces.end() || replay_depth >= 200) return false;
++        if (it == traces.end()) return no_replay([&] { auto l = hs->lost.find(program_files->id[file]); return l == hs->lost.end() ? "no trace of " + hs_name(file) : l->second; });
++        if (replay_depth >= 200) return false;
+         usize mark = undo.size();
+         ++replay_depth;
+         bool ok = false;
+@@ -4674,10 +4779,20 @@
+             if (!open_reads.empty()) open_reads.back().ev.push_back({EvInclude, file, ctx}), ++open_reads.back().epoch;
+         }
+         if (skipped(file)) return false;
+-        if (!memoize) return true;
++        if (!memoize) {
++            if (hs) hs->reason = "no guard";
++            return true;
++        }
++        miss.clear();
+         bool hit = replay_include(file, ctx);
++        if (hit) {
++            undo.clear();
++            if (hs) ++hs->hits;
++            return false;
++        }
+         undo.clear();
+-        return !hit;
++        if (hs) hs->reason = miss;
++        return true;
+     }
+     void exact_open(u32 file) {
+         if (!memoizable(file)) return;
+@@ -4689,8 +4804,11 @@
+         open_reads.back().kw = kw_env();
+         open_reads.back().pushes = pushed_macros.size();
+         if (file_state_of(file) == 2
+-            && none_of(open_reads, [&](const OpenRead& r) { return file_state[read_file[r.n]] == 3; }))
++            && none_of(open_reads, [&](const OpenRead& r) { return file_state[read_file[r.n]] == 3; })) {
+             unshareable_now();
++            if (hs)
++                for (OpenRead& r : open_reads) hs->lost[read_file[r.n]] = "static state in " + hs_name(file);
++        }
+         unit_reads_all.insert(n);
+     }
+     void exact_close() {
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -6938,6 +6938,7 @@
+ }
+ 
+ void Parser::method_body(Func* f, Vec<Var*>& params, Type* cls) {
++    BodyClock body_clock(f);
+     Type* saved_class = cur_class_;
+     cur_class_ = cls;
+     struct NsRestore {
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -727,12 +727,15 @@
+                && !(cxx() && static_cast<TemplateDef*>(e->p)->runtime && !in_runtime() && !std_open() && !in_user_std_
+                     && !static_cast<TemplateDef*>(e->p)->plain && !interner().name(name).starts_with("operator"))) {
+         TemplateDef* td = static_cast<TemplateDef*>(e->p);
+-        static const bool fast = fast_on("FTLC_FAST_SIG");
++        static const bool fast = fast_on("FTLC_FAST_SIG"), check = std::getenv("FTLC_FAST_CHECK") != nullptr;
+         u64 h = fast ? sig_hash(ty) : 0;
+         for (Func* f = td->plain; f; plain_last = f, f = f->next_overload) {
+             if (fast) {
+                 if (f->sig_ty != f->ty) f->sig_ty = f->ty, f->sig_hash = sig_hash(f->ty);
+-                if (f->sig_hash != h) continue;
++                if (f->sig_hash != h) {
++                    if (check && same_signature(f->ty, ty)) [[unlikely]] fatal(loc, "internal: signature hash");
++                    continue;
++                }
+             }
+             if (same_signature(f->ty, ty) && !cv_differs(f)) {
+                 set_defaults(f, params);
+@@ -3616,6 +3619,20 @@
+                 for (OpRow& r : it->second)
+                     if (!op_never(r, flt)) got.push_back({r.at, r.f});
+     if (got.size() > plain) sort(got);
++    static const bool check = std::getenv("FTLC_FAST_CHECK") != nullptr;
++    if (check) [[unlikely]] {
++        usize k = 0;
++        u32 at = 0;
++        for (Func* f = head; f; f = f->next_overload) {
++            if (f->hidden_in && f->hidden_in->is_class() && !contains(flt.as->classes, f->hidden_in->sd, &Type::sd)) { ++at; continue; }
++            OpRow row = op_row(f, at++);
++            if (op_never(row, flt)) continue;
++            // The walk may drop more than the index did: testing a conversion can complete a class.
++            while (k < got.size() && got[k].second != f) ++k;
++            if (k >= got.size()) fatal(f->loc, "internal: stale operator index ({})", Types::signature(f));
++            ++k;
++        }
++    }
+     for (auto& [at, f] : got) out.push_back(f);
+ }
+ 
+@@ -4495,7 +4512,7 @@
+ }
+ 
+ Expr* Parser::user_operator_found(u32 sym, Vec<Expr*> operands, SrcLoc loc, bool exact) {
+-    static const bool memo_on = fast_on("FTLC_FAST_OPMEMO");
++    static const bool memo_on = fast_on("FTLC_FAST_OPMEMO"), memo_check = std::getenv("FTLC_FAST_CHECK") != nullptr;
+     OpMemo mk;
+     u64 mkey = memo_on && !verify_memos() ? op_memo_key(sym, operands, exact, mk) : 0;
+     u32 access_before = access_asked_;
+@@ -4509,23 +4526,40 @@
+         if (f->is_virtual) return virtual_call(f, operands, loc);
+         return call_func(f, std::move(operands), loc, f->cls && f->is_static);
+     };
+-    if (mkey)
+-        if (auto it = op_memo_.find(mkey); it != op_memo_.end())
+-            // `unit` UINT64_MAX - 1: no candidate was hidden from any file, so the file that asks does not matter.
+-            if (const OpMemo& m = it->second; m.k.same(mk.k) && m.kind[0] == mk.kind[0] && m.kind[1] == mk.kind[1] && m.scope == mk.scope
+-                && m.view == mk.view && (m.unit == UINT64_MAX - 1 || m.unit == mk.unit) && (m.f || m.ns == mk.ns) && m.sym_gen == mk.sym_gen) {
+-                Func* f = m.f;
++    Func* expect = nullptr;
++    bool expecting = false;
++    if (memo_on) {
++        ++op_stats_.asked;
++        if (!mkey) ++op_stats_.no_key;
++        else if (auto it = op_memo_.find(mkey); it == op_memo_.end()) ++op_stats_.fresh;
++        else if (const OpMemo& m = it->second; !m.k.same(mk.k) || m.kind[0] != mk.kind[0] || m.kind[1] != mk.kind[1] || m.scope != mk.scope) ++op_stats_.fresh;
++        else if (m.view != mk.view || (m.unit != UINT64_MAX - 1 && m.unit != mk.unit)) ++op_stats_.by_view;
++        else if (!m.f && m.ns != mk.ns) ++op_stats_.by_any;
++        else if (m.sym_gen != mk.sym_gen) ++op_stats_.by_sym;
++        else {
++            ++op_stats_.hit;
++            expect = m.f;
++            if (!memo_check) {
+                 no_lean_ = false;
+                 bool pick_only = exchange(pick_only_, false);
+-                return f ? finish(f, pick_only) : nullptr;
++                return expect ? finish(expect, pick_only) : nullptr;
+             }
++            expecting = true, ++op_stats_.checked_from;
++        }
++    }
+     auto settled = [&](Func* f, const Vec<Func*>& cands) {
++        if (expecting) {
++            ++op_stats_.checked_to;
++            if (f != expect)
++                std::fprintf(stderr, "OPMEMO STALE %s: cached %s, now %s\n", String(interner().name(sym)).c_str(),
++                             expect ? Types::signature(expect).c_str() : "none", f ? Types::signature(f).c_str() : "none");
++        }
+         if (!mkey || soft_failed || sfinae_fail_ || access_asked_ != access_before || diag_errors() + diag_warnings() != diags_before) return;
+         OpMemo now;
+         if (op_memo_key(sym, operands, exact, now) != mkey || now.sym_gen != mk.sym_gen) return;
+         now.f = f, now.k.gen = 0;
+         if (none_of(cands, [](Func* c) { return c->view_kept; })) now.unit = UINT64_MAX - 1;
+-        op_memo_[mkey] = now;
++        op_memo_[mkey] = now, ++op_stats_.stored;
+     };
+     bool pick_only = exchange(pick_only_, false);
+     auto plain_none = [&] {
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -9365,6 +9365,7 @@
+ }
+ 
+ void Parser::parse_lazy(Func* f) {
++    BodyClock body_clock(f);
+     struct KeepCount {
+         u32& c;
+         u32 v;
+--- a/src/ir/pipeline.cpp
++++ b/src/ir/pipeline.cpp
+@@ -1056,6 +1056,7 @@
+         if (level >= 2 && eliminate_tail_recursion(f)) cleanup_function(m, f);
+         if (combine_sincos(f, sincos)) eliminate_dead_code(f);
+     });
++    stamp("  opt: first clean-up");
+     if (level >= 2) {
+         Vec<Function*> candidates;
+         compute_write_summaries(m, &candidates);
+@@ -1072,6 +1073,7 @@
+         mark_allocators();
+         fold_unwritten_globals(m);
+     }
++    stamp("  opt: inlined");
+     if (level >= 2) propagate_constant_arguments(m);
+     pass_in_registers(m);
+     if constexpr (target_has_two_word_return) return_in_registers(m);
+@@ -1088,7 +1090,9 @@
+                 if (f->name == "memmove") memmove_fn = f;
+             }
+     if (sink) sink->begin(m);
++    stamp("  opt: before code lookup");
+     memo_lookup(m, sink, level);
++    stamp("  opt: code looked up");
+     Vec<i32> rep_of = sink && sink->copies && !Facts::on ? identical_functions(m) : Vec<i32>(m.funcs.size(), -1);
+     bool verify = verify_memos();
+     auto phase = [&](Function& f) {
+@@ -1114,6 +1118,7 @@
+                 release_body(f);
+             } else phase(f);
+         }
++    stamp("  opt: functions done");
+     resolve_local_constants(m);
+ }
+ 
+--- a/src/support/parallel.h
++++ b/src/support/parallel.h
+@@ -54,6 +54,8 @@
+ }
+ void front_end_cache_group(bool on);
+ 
++f64 since_fork();
++void stamp(const char* what);
+ void run_on_workers(usize extra, const Function<void()>& job);
+ [[nodiscard]] bool in_parallel_job();
+ 
+--- a/src/support/support.cpp
++++ b/src/support/support.cpp
+@@ -202,6 +202,12 @@
+         front_group = 0;
+     }
+ }
++static u64 fork_clock = 0;
++f64 since_fork() { return f64(loop_clock() - fork_clock) / 1e9; }
++void stamp(const char* what) {
++    static const bool on = std::getenv("FTLC_MEMLOG") != nullptr;
++    if (on) std::fprintf(stderr, "AT %s %.3f s\n", what, since_fork());
++}
+ bool in_parallel_job() { return in_job; }
+ thread_local jmp_buf* worker_fatal_jmp = nullptr;
+ template <class F>

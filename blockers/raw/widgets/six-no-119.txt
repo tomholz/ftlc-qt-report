@@ -1,0 +1,120 @@
+rc 1
+<qt>/qtbase/src/corelib/tools/qhashfunctions.h:317:14: error: call to 'operator==' is ambiguous
+  317 │     return a == b;
+      │              ^^
+      note: in instantiation of 'qHashEquals<T>' with T = QFontEngine::FaceId
+  713 │                 if (qHashEquals(n.key, key))
+      │                                            - required from here
+      note: in instantiation of 'QHashPrivate::Data<QHashPrivate::Node<QFontEngine::FaceId, QFontSubset*>>::findBucketWithHash<K>' with K = QFontEngine::FaceId
+  696 │         return findBucketWithHash(key, hash);
+      │                ------------------ required from here
+      note: ... 7 more instantiations ...
+      note: in instantiation of 'QHash<QFontEngine::FaceId,QFontSubset*>::insert'
+ 3472 │     fonts.insert(face_id, font);
+      │           ------ required from here
+
+<qt>/qtbase/src/gui/rhi/qrhi.cpp:6664:16: error: call to 'operator==' is ambiguous
+ 6664 │     return !(a == b);
+      │                ^^
+
+<qt>/qtbase/src/gui/rhi/qshader.cpp:412:36: error: call to 'operator==' is ambiguous
+ 412 │     if (d && d->shaders.value(key) == shader)
+     │                                    ^^
+
+<qt>/qtbase/src/gui/rhi/qshader.cpp:835:31: error: invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+ 835 │             && lhs.d->shaders == rhs.d->shaders
+     │                               ^^
+     note: the 3 closest of the 281 candidates (--all-candidates shows all):
+ 183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+     │                                  -------- no conversion from 'QMap<QShaderKey, QShaderCode>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+ 187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+     │                                  -------- no conversion from 'QMap<QShaderKey, QShaderCode>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+ 191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+     │                                  -------- no conversion from 'QMap<QShaderKey, QShaderCode>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/rhi/qshader.cpp:922:64: error: call to 'operator==' is ambiguous
+ 922 │     return lhs.source() == rhs.source() && lhs.sourceVersion() == rhs.sourceVersion()
+     │                                                                ^^
+
+<qt>/qtbase/src/gui/rhi/qshader.cpp:941:33: error: call to 'operator==' is ambiguous
+ 941 │         if (lhs.sourceVersion() == rhs.sourceVersion()) {
+     │                                 ^^
+
+<qt>/qtbase/src/gui/rhi/qshaderdescription.cpp:2016:26: error: invalid operands 'QList<QShaderDescription::InOutVariable>' and 'QList<QShaderDescription::InOutVariable>' to binary 'operator=='
+ 2016 │     return lhs.d->inVars == rhs.d->inVars
+      │                          ^^
+      note: the 3 closest of the 294 candidates (--all-candidates shows all):
+  183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'QList<QShaderDescription::InOutVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+      │                                  -------- no conversion from 'QList<QShaderDescription::InOutVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'QList<QShaderDescription::InOutVariable>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/rhi/qshaderdescription.cpp:2051:34: error: invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+ 2051 │             && lhs.structMembers == rhs.structMembers;
+      │                                  ^^
+      note: the 3 closest of the 294 candidates (--all-candidates shows all):
+  183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/rhi/qshaderdescription.cpp:2070:34: error: invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+ 2070 │             && lhs.structMembers == rhs.structMembers;
+      │                                  ^^
+      note: the 3 closest of the 294 candidates (--all-candidates shows all):
+  183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/rhi/qshaderdescription.cpp:2086:28: error: invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+ 2086 │             && lhs.members == rhs.members;
+      │                            ^^
+      note: the 3 closest of the 294 candidates (--all-candidates shows all):
+  183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/rhi/qshaderdescription.cpp:2099:28: error: invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+ 2099 │             && lhs.members == rhs.members;
+      │                            ^^
+      note: the 3 closest of the 294 candidates (--all-candidates shows all):
+  183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/rhi/qshaderdescription.cpp:2117:28: error: invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+ 2117 │             && lhs.members == rhs.members;
+      │                            ^^
+      note: the 3 closest of the 294 candidates (--all-candidates shows all):
+  183 │     friend constexpr inline bool operator==(QFlags lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  187 │     friend constexpr inline bool operator==(QFlags lhs, Enum rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QFlags<QHighDpiScaling::DpiAdjustmentPolicy>' for argument 1
+  191 │     friend constexpr inline bool operator==(Enum lhs, QFlags rhs) noexcept
+      │                                  -------- no conversion from 'const QList<QShaderDescription::BlockVariable>' to 'QHighDpiScaling::DpiAdjustmentPolicy' for argument 1
+
+<qt>/qtbase/src/gui/util/qgridlayoutengine.cpp:1347:45: error: call to 'operator==' is ambiguous
+ 1347 │                 && rowInfo.boxes.value(row) == QGridLayoutBox())
+      │                                             ^^
+
+<qt>/qtbase/src/corelib/serialization/qjsoncbor.cpp:52:18: error: call to 'operator==' is ambiguous
+ 52 │     if (encoding == QCborKnownTags::ExpectedBase16)
+    │                  ^^
+
+14 errors
+Command exited with non-zero status 1
+WALL 50.21 s CPU 38.13 sys 18.30 PEAK 7869676 KB minflt 2146105 majflt 40
+

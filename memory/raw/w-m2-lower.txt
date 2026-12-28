@@ -1,0 +1,28 @@
+rc 0
+MEM lexed 1435 MB, at 625829.23 s
+MEM tokens 32760762
+AT   parser: end of program done 625867.390 s
+MEM parsed 6144 MB, at 625867.45 s
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5388 MB, at 625867.46 s
+MEM lowered 4456 MB, at 625868.36 s
+MEM trees freed 2648 MB, at 625868.46 s
+AT   opt: first clean-up 625868.744 s
+AT   opt: inlined 625870.696 s
+AT   opt: before code lookup 625871.285 s
+AT   opt: code looked up 625871.285 s
+AT   opt: functions done 625873.189 s
+MEM optimized 4721 MB, at 625873.19 s
+ftlc --time  <qt>/scratch/cache/prog/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   12450147.5 us   22.0%  █████
+    9 parallel loops, 9 threaded: work 599482.2 us, took 486598.2 us
+  parse + sema       38232810.7 us   67.6%  ████████████████
+  lower to IR         996361.4 us    1.8%  
+    1 parallel loops, 1 threaded: work 330595.5 us, took 427006.5 us
+  optimize + codegen 4734063.1 us    8.4%  ██
+    141 parallel loops, 101 threaded: work 12433093.9 us, took 4067475.2 us
+  write object        177855.3 us    0.3%  
+    1 parallel loops, 1 threaded: work 16485.6 us, took 21884.5 us
+  total              56591238.0 us
+WALL 57.62 s CPU 56.98 sys 17.64 PEAK 6371060 KB minflt 2124395 majflt 30
+

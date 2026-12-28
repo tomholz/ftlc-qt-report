@@ -1,0 +1,17 @@
+reproducer | stock | fixed | six fixes | g++
+23-move-ctor-outside-class | compile error: no declaration of 'U' in 'U' matches this definition | compile error: no declaration of 'U' in 'U' matches this definition | compile error: no declaration of 'U' in 'U' matches this definition | ran:0()
+29-inherited-nested-type | compile error: expected ')' but found '::' | compile error: expected ')' but found '::' | compile error: expected ')' but found '::' | compile error: ld returned 1 exit status
+30-destructor-specialization | compile error: no declaration of '~' in 'D<Pr>' matches this definition | compile error: no declaration of '~' in 'D<Pr>' matches this definition | compile error: no declaration of '~' in 'D<Pr>' matches this definition | ran:0()
+31-forward-declared-specialization | compile error: 'one(const L<S>*)' is declared but never defined | compile error: 'one(const L<S>*)' is declared but never defined | compile error: 'one(const L<S>*)' is declared but never defined | ran:0()
+47-header-with-different-macros | ran:0() | ran:0() | ran:0() | ran:0()
+48-constexpr-before-friend | ran:0() | ran:0() | ran:0() | ran:0()
+51-static-overload-mixed-c | ran:0() | ran:0() | ran:0() | ran:0()
+52-static-operator-in-header | compile error: multiple definition of 'operator==(const E&, const E&)' | compile error: multiple definition of 'operator==(const E&, const E&)' | compile error: multiple definition of 'operator==(const E&, const E&)' | ran:0()
+53-static-operator-mixed-c | ran:0() | ran:0() | ran:0() | ran:0()
+54-c-vector-size-with-cpp | compile error: '__ftl_gvec' does not name a type | compile error: '__ftl_gvec' does not name a type | compile error: '__ftl_gvec' does not name a type | ran:0()
+55-using-operator-two-files | compile error: call to 'operator==' is ambiguous | ran:0() | ran:0() | ran:0()
+56-static-operator-two-files | compile error: multiple definition of 'operator==(S&, S&)' | compile error: multiple definition of 'operator==(S&, S&)' | compile error: multiple definition of 'operator==(S&, S&)' | ran:0()
+60-c-struct-tag-in-parameter-list | compile error: incompatible function pointer types: 'struct S* (*)(struct C*)' to 'struct S* (* | compile error: incompatible function pointer types: 'struct S* (*)(struct C*)' to 'struct S* (* | compile error: incompatible function pointer types: 'struct S* (*)(struct C*)' to 'struct S* (* | ran:0()
+61-termios-macros-in-other-files | compile error: expected ';' but found 'integer literal' | compile error: expected ';' but found 'integer literal' | compile error: expected ';' but found 'integer literal' | ran:0()
+70-second-file-earlier-lookup | ran:1() | ran:0() | ran:1() | ran:0()
+80-concept-named-like-std-class | compile error: called object is not a function | ran:0() | compile error: called object is not a function | ran:0()

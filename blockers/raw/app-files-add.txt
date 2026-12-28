@@ -1,0 +1,23 @@
+p-122 rc 0 on: 122
+
+p-122: 14 files, 14 fail; largest peak 244 MB
+  app/src/src/ui/mainwindowhelpers.cpp rc 1 2 errors, 174 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/legacy/legacydatastore.cpp rc 1 2 errors, 205 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/buyoutmanager.cpp rc 1 2 errors, 234 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/currencymanager.cpp rc 1 2 errors, 244 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/gamedata.cpp rc 1 2 errors, 228 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/legacyreference.cpp rc 1 2 errors, 173 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/searchjson.cpp rc 1 2 errors, 229 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/tradelink.cpp rc 1 2 errors, 196 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/json_readers.cpp rc 1 2 errors, 217 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/json_writers.cpp rc 1 2 errors, 216 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/oauthmanager.cpp rc 1 2 errors, 233 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  app/src/src/util/updatechecker.cpp rc 1 2 errors, 225 MB: app-libs/glaze/include/glaze/api/type_support.hpp:33:18: error: static assertion failed
+  qtnetworkauth/src/oauth/qabstractoauth2.cpp rc 1 1 errors, 203 MB: :1719:30: error: no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initializer list>)'
+  qtnetworkauth/src/oauth/qoauth1signature.cpp rc 1 3 errors, 166 MB: qtbase/src/corelib/tools/qmap.h:1766:34: error: no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+3 distinct messages
+     24 static assertion failed
+     2 no matching member function for call to 'insert(__ftl_map_iter<QString, QVariant, __ftl_tree<QString, QVariant, std::less<QString>, false>, false>, <brace-enclosed initia
+     2 no matching member function for call to 'insert(<brace-enclosed initializer list>)'
+p-122-121 rc 0 on: 121 122
+

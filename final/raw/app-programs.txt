@@ -1,0 +1,19 @@
+app-old.1 against app-base.1: same size, 4 bytes differ
+app-base.2 against app-base.1: same size, 2 bytes differ
+app-base.v against app-base.1: same size, 4 bytes differ
+app-off.1 against app-base.1: same size, 4 bytes differ
+app-coaw.1 against app-base.1: same size, 4 bytes differ
+app-memo.1 against app-base.1: same size, 69523 bytes differ
+app-offp.1 against app-base.1: same size, 4 bytes differ
+app-glaze.1 against app-base.1: same size, 69522 bytes differ
+app-lower.1 against app-base.1: same size, 3 bytes differ
+app-init.1 against app-base.1: same size, 3 bytes differ
+app-arms.1 against app-base.1: size 129996928 against 140863616
+app-l4.v against app-l4.1: same size, 4 bytes differ
+app-l4.2 against app-l4.1: same size, 2 bytes differ
+app-l1.1 140671232
+app-l2.1 135601152
+app-l3.1 135601152
+app-l4.1 126057536
+app-l5.1 155437440
+app-l4s.1 129812736

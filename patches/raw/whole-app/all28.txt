@@ -1,0 +1,3 @@
+# all28: extracted lines (the full log names the application)
+rc 0
+WALL 47.75 s CPU 88.52 sys 33.32 PEAK 16817576 KB minflt 5369598 majflt 90

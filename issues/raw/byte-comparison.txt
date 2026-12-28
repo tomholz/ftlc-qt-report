@@ -1,0 +1,11 @@
+coaw: 205 files compared, 0 differ
+auto: 205 files compared, 0 differ
+pack: 205 files compared, 0 differ
+wide: 205 files compared, 0 differ
+friend: 205 files compared, 0 differ
+enum: 205 files compared, 0 differ
+memptr: 205 files compared, 0 differ
+virt: 205 files compared, 0 differ
+late2: tool.cpp.2 differs
+late2: 205 files compared, 1 differ
+r386: 205 files compared, 0 differ

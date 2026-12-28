@@ -1,0 +1,19 @@
+# compiler q08-ACC; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1
+rc 0 load before 3.25 after 3.15
+MEM lexed 885 MB
+MEM parsed 5530 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5148 MB
+MEM lowered 6094 MB
+MEM trees freed 2576 MB
+MEM optimized 4726 MB
+  lex + preprocess   1190994.0 us    7.7%  
+  parse + sema       10752578.6 us   69.7%  
+  lower to IR         321825.7 us    2.1%  
+  optimize + codegen 3025346.0 us   19.6%  
+  write object        146572.4 us    0.9%  
+  total              15437316.7 us
+cpu_core/instructions/u 184053900205
+cpu_core/cycles/u 144142911018
+WALL 15.55 s USER 26.95 SYS 3.86 PEAK 6238880 KB
+sha256 8921d0543eaf241b size 33005888

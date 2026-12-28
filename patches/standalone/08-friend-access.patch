@@ -1,0 +1,30 @@
+08-friend-access, for the released 0.4.28 source (no other patch needed). Description: ../series/08-friend-access.patch
+
+---
+--- a/src/front/sema_classes.cpp
++++ b/src/xACC/front/sema_classes.cpp	2026-12-27 21:02:37.118950094 -0600
+@@ -1448,7 +1448,10 @@
+     };
+     auto befriended = [&](u32 name, Type* cls = nullptr) {
+         auto it = befrienders_.find(plain_name(name));
+-        if (it != befrienders_.end())
++        static const bool fast = fast_on("FTLC_FAST_ACCESS");
++        // Only membership is asked of the result: no need to weed out repeats among thousands of classes.
++        if (it != befrienders_.end() && !cls && fast) for (StructDef* d : it->second) out.push_back(d);
++        else if (it != befrienders_.end())
+             for (StructDef* d : it->second)
+                 if (!cls || friend_spec_ok(d, cls)) add(d);
+     };
+--- a/src/support/common.h
++++ b/src/xACC/support/common.h	2026-12-27 21:02:37.121150773 -0600
+@@ -281,6 +281,10 @@
+         return v && *v && *v != '0';
+     }();
+ };
++inline bool fast_on(const char* name) {
++    static const char* all = std::getenv("FTLC_FAST_ALL");
++    return all || std::getenv(name);
++}
+ inline const DebugEnv& debug_env() {
+     static const DebugEnv e;
+     return e;

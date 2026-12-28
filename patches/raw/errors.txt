@@ -1,0 +1,14 @@
+messages with switches off: 72 in 78 programs
+INDEX: same text
+MEMO: same text
+SIG: same text
+SCR: same text
+ACC: same text
+LINK: same text
+WIDE: same text
+ARMS: same text
+HDR: same text
+HFR: same text
+LAZY: same text
+NOLAZY: same text
+ALL: same text

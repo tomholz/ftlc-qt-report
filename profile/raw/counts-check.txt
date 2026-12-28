@@ -1,0 +1,78 @@
+programs identical to the uninstrumented compilers'
+grep: <qt>/scratch/report/prof/raw/counts-check.txt: input file is also the output
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         233795  user_operator_found: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT       46007306  conv_seq: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         246147  keep_operand_matches: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT       28839778  keep_operand_matches: candidates tested
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          22776  deleted_operator_check: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT       24779552  deleted_operator_check: deleted functions tested
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          48466  declare_func_impl: searches of an overload chain
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT        1383831  declare_func_impl: chain entries passed over
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          29513  declare_func_impl: searches of functions beside a library template
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT       15399334  declare_func_impl: functions beside a library template passed over
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         428985  append_chain: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT      251191643  append_chain: chain entries walked
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          37930  scratch_release: releases
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT     1137778630  scratch_release: pending calls (exc_calls_) scanned
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          35665  access_classes: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT        3999964  access_classes: befriending classes tested
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         245129  class_body: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          12016  class_body: calls for a class that is not a template instance
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT           2382  build_fn_dispatchers: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         731391  build_fn_dispatchers: dispatchers visited
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          16913  build_fp_wide: cast functions hashed
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT        6840404  build_fp_wide: address-taken functions hashed
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          14194  enum_spec: unscoped enums
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT      137043308  enum_spec: shadowed-name entries scanned
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         240818  instantiate_class_new: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         240818  instantiate_class_new: distinct template and arguments
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         458968  instantiate_func: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT         103439  instantiate_func: not found in the tables, signature made
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          27680  link_earlier_unit_instance: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT        7139690  link_earlier_unit_instance: instances scanned
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT          33314  share_read: shared headers whose tests are replayed
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT      123677043  share_read: tests replayed through note_dep
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT      123949669  note_dep: calls
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT      102431475  note_dep: open headers visited
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT       67505915  note_dep: include parents walked
+<qt>/scratch/report/prof/raw/counts-fixed.txt:COUNT       86383860  note_dep: earlier values compared
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT         199401  user_operator_found: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        6331042  conv_seq: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          75709  keep_operand_matches: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        2588518  keep_operand_matches: candidates tested
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  deleted_operator_check: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  deleted_operator_check: deleted functions tested
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          33371  declare_func_impl: searches of an overload chain
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        1236918  declare_func_impl: chain entries passed over
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          12868  declare_func_impl: searches of functions beside a library template
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT       10753864  declare_func_impl: functions beside a library template passed over
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT           8749  append_chain: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        2699381  append_chain: chain entries walked
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT         169182  op_candidates: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT           5415  op_candidates: index thrown away and rebuilt
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        1381594  op_candidates: index rows made
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        8556223  op_candidates: index rows tested
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  scratch_release: releases
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  scratch_release: pending calls (exc_calls_) scanned
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          29225  access_classes: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT        1887469  access_classes: befriending classes tested
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT         223656  class_body: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          11635  class_body: calls for a class that is not a template instance
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT             12  build_fn_dispatchers: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT           7765  build_fn_dispatchers: dispatchers visited
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT            180  build_fp_wide: cast functions hashed
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          23235  build_fp_wide: address-taken functions hashed
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          13667  enum_spec: unscoped enums
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT      120308773  enum_spec: shadowed-name entries scanned
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT         219214  instantiate_class_new: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT         219214  instantiate_class_new: distinct template and arguments
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT         317206  instantiate_func: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          72889  instantiate_func: not found in the tables, signature made
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT          20295  link_earlier_unit_instance: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT             24  link_earlier_unit_instance: instances scanned
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  share_read: shared headers whose tests are replayed
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  share_read: tests replayed through note_dep
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  note_dep: calls
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  note_dep: open headers visited
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  note_dep: include parents walked
+<qt>/scratch/report/prof/raw/counts-levers.txt:COUNT              0  note_dep: earlier values compared

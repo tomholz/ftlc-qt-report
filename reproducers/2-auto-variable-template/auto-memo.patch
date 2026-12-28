@@ -1,0 +1,41 @@
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -417,6 +417,20 @@
+         }
+         return done(g);
+     }
++    // An `auto` constexpr variable template: its value was found by an earlier use with the same arguments.
++    static const int auto_memo = [] { const char* e = std::getenv("FTLC_AUTO_MEMO"); return e ? std::atoi(e) : 0; }();
++    const bool memo_auto = auto_memo && deduced && !ref_decl && cxx() && !any_dep && !lib && !in_pattern_
++        && (declared_constexpr || vds.is_constexpr);
++    if (memo_auto) {
++        const String key = tkey("");
++        if (auto it = var_tmpl_autos_.find(key); it != var_tmpl_autos_.end() && (auto_memo & 1)) {
++            pop_scope();
++            restore(st);
++            vtmpl_const_key_ = key;
++            return vtmpl_const_expr_ = int_lit(it->second.second, it->second.first, loc);
++        }
++        if (auto it = var_tmpl_objects_.find(key); it != var_tmpl_objects_.end() && (auto_memo & 2)) return done(it->second);
++    }
+ parse_init:
+     Expr* init;
+     if (toks_[pos_ - 1].kind == Tok::LBrace || is(Tok::LBrace) || no_init) {
+@@ -525,6 +539,7 @@
+         && const_eval(r, &v);
+     if (memo_hit && (!known || v != memo_was)) fatal(loc, "internal: variable template memo disagrees");
+     if (known && memo) var_tmpl_values_[memo_key] = v;
++    else if (known && memo_auto) var_tmpl_autos_[tkey("")] = {r->ty, v};
+     else if (memo && !lib && !unevaluated()) constexpr_failed(primary->name, loc);
+     if (known && is_const && r->ty->is_integer() && r->kind != ExprKind::Int) r = int_lit(v, r->ty, loc);
+     if (is_const) {
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -2301,6 +2301,7 @@
+         return false;
+     }
+     UnorderedMap<String, i64> var_tmpl_values_;
++    UnorderedMap<String, Pair<Type*, i64>> var_tmpl_autos_;
+     UnorderedMap<String, Var*> var_tmpl_objects_;
+     struct PendingVarTmpl {
+         TemplateDef* td;

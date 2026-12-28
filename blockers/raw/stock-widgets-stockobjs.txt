@@ -1,0 +1,14 @@
+stock-stockobjs rc 1 errors 283 WALL 41.23 s CPU 34.01 sys 11.65 PEAK 7891748 KB
+    128 call to 'operator~' is ambiguous
+    113 call to 'operator|=' is ambiguous
+     30     note: 1 follow-on error suppressed
+     24 call to 'interpolate_rgba32f' is ambiguous
+      7 call to 'operator==' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+      2     note: 2 follow-on errors suppressed
+      2 call to 'operator|' is ambiguous
+      1 invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+      1 invalid operands 'QList<QShaderDescription::InOutVariable>' and 'QList<QShaderDescription::InOutVariable>' to binary 'operator=='
+      1 invalid conversion from 'char' to 'const QMetaObject*'
+      1 call to deleted copy constructor of 'hb::unique_ptr<hb_set_t>'
+      1 283 errors

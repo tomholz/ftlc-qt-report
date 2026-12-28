@@ -1,0 +1,2 @@
+animation-cast,removed_api-core,qcompare,qcomparehelpers,qflags,qnativeinterface_p,qttypet | 35 files | FAILS | 1 errors
+       1 qeasingcurve.cpp:1471: call to 'qBound' is ambiguous

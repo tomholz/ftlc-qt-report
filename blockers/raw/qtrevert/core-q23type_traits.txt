@@ -1,0 +1,80 @@
+<qt>/qtbase/src/corelib/kernel/qcoreapplication.cpp:2283:27: error: no matching member function for call to 'arg(int)'
+ 2283 │                 fmt = fmt.arg(n);
+      │                           ^^^
+      note: the 3 closest of the 4 candidates (--all-candidates shows all):
+      note: candidate 'template <class T, auto __tparam_1> arg(T, int, int, QChar)': cannot deduce template parameter '__tparam_1'
+  360 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, int base = 10,
+      │                           ---
+      note: candidate 'template <class T, auto __tparam_1> arg(T, int, char, int, QChar)': cannot deduce template parameter '__tparam_1'
+  375 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, char format = 'g', int precision = -1,
+      │                           ---
+  400 │     arg(Args &&...args) const
+      │     --- substituting the deduced types into its signature failed
+
+<qt>/qtbase/src/corelib/serialization/qcbordiagnostic.cpp:77:41: error: no matching member function for call to 'arg(unsigned long long)'
+  77 │         s = QString::fromLatin1("%1.0").arg(v);
+     │                                         ^^^
+     note: the 3 closest of the 4 candidates (--all-candidates shows all):
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 360 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, int base = 10,
+     │                           ---
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, char, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 375 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, char format = 'g', int precision = -1,
+     │                           ---
+ 400 │     arg(Args &&...args) const
+     │     --- substituting the deduced types into its signature failed
+
+<qt>/qtbase/src/corelib/serialization/qcbordiagnostic.cpp:282:53: error: no matching member function for call to 'arg(unsigned char)'
+ 282 │         result += QString::fromLatin1("simple(%1)").arg(quint8(v.toSimpleType()));
+     │                                                     ^^^
+     note: the 3 closest of the 4 candidates (--all-candidates shows all):
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 360 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, int base = 10,
+     │                           ---
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, char, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 375 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, char format = 'g', int precision = -1,
+     │                           ---
+ 400 │     arg(Args &&...args) const
+     │     --- substituting the deduced types into its signature failed
+
+<qt>/qtbase/src/corelib/serialization/qjsoncbor.cpp:37:50: error: no matching member function for call to 'arg(int)'
+  37 │         return QString::fromLatin1("simple(%1)").arg(simpleType);
+     │                                                  ^^^
+     note: the 3 closest of the 4 candidates (--all-candidates shows all):
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 360 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, int base = 10,
+     │                           ---
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, char, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 375 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, char format = 'g', int precision = -1,
+     │                           ---
+ 400 │     arg(Args &&...args) const
+     │     --- substituting the deduced types into its signature failed
+
+<qt>/qtbase/src/corelib/plugin/qelfparser_p.cpp:571:27: error: no matching member function for call to 'arg(const unsigned long, int, int, QChar)'
+ 571 │                          .arg(phdr->p_offset, 6, 16, QChar(u'0'))
+     │                           ^^^
+     note: the 3 closest of the 4 candidates (--all-candidates shows all):
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 360 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, int base = 10,
+     │                           ---
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, char, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 375 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, char format = 'g', int precision = -1,
+     │                           ---
+ 400 │     arg(Args &&...args) const
+     │     --- substituting the deduced types into its signature failed
+
+<qt>/qtbase/src/corelib/plugin/qelfparser_p.cpp:759:27: error: no matching member function for call to 'arg(const unsigned short)'
+ 759 │                          .arg(header->e_phentsize));
+     │                           ^^^
+     note: the 3 closest of the 4 candidates (--all-candidates shows all):
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 360 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, int base = 10,
+     │                           ---
+     note: candidate 'template <class T, auto __tparam_1> arg(T, int, char, int, QChar)': cannot deduce template parameter '__tparam_1'
+ 375 │     [[nodiscard]] QString arg(T a, int fieldWidth = 0, char format = 'g', int precision = -1,
+     │                           ---
+ 400 │     arg(Args &&...args) const
+     │     --- substituting the deduced types into its signature failed
+    note: 2 follow-on errors suppressed
+
+6 errors

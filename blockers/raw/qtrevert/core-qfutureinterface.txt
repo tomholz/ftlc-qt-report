@@ -1,0 +1,6 @@
+<qt>/qtbase/src/corelib/tools/qlist.h:243:52: error: dereferencing 'void*'
+ 243 │         inline const T &operator*() const { return *i; }
+     │                                                    ^
+    note: 1 follow-on error suppressed
+
+1 error

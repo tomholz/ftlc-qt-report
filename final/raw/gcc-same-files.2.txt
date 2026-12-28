@@ -1,0 +1,3 @@
+991 files, 0 failed, wall 85.3 s, job seconds 2044.8, CPU user 1858.1 s sys 148.2 s, longest file 43.4 s
+non-empty lines after preprocessing, all files together: 124743457
+whole script: 93.69 s, largest process 1952624 KB

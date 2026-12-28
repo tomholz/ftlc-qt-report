@@ -1,0 +1,5 @@
+Correctness and memory fixes that Qt 6.12.1 needs. No speed change is intended here; this is the base that all Qt numbers are measured on.
+Without it the released 0.4.28 stops on the Qt Widgets program with 283 errors. The single fixes belong to separate issues, already filed.
+Switch: none, always on.
+Known regression: the #190 part rejects some valid programs that released 0.4.28 accepts. Correction: blockers/patches/issue-190-correction.patch, to be applied after this patch.
+It also adds the slow clean-up scratch_release (#203), which patch 07 repairs.

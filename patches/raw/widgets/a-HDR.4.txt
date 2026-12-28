@@ -1,0 +1,19 @@
+# compiler a-HDR; switches: FTLC_HDRMEMO=1
+rc 0 load before 1.81 after 1.64
+MEM lexed 876 MB
+MEM parsed 5540 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5158 MB
+MEM lowered 6103 MB
+MEM trees freed 2580 MB
+MEM optimized 4727 MB
+  lex + preprocess   1194585.2 us    5.5%  
+  parse + sema       17192736.7 us   78.5%  
+  lower to IR         307546.1 us    1.4%  
+  optimize + codegen 3029137.8 us   13.8%  
+  write object        166466.8 us    0.8%  
+  total              21890472.6 us
+cpu_core/instructions/u 273682787671
+cpu_core/cycles/u 179580046256
+WALL 21.99 s USER 33.49 SYS 3.94 PEAK 6249132 KB
+sha256 8921d0543eaf241b size 33005888

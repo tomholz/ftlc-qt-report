@@ -1,0 +1,2 @@
+Not proposed for adoption. What is left of our experimental compiler, so that the series ends in exactly the source that was measured: a compile server that keeps the analysed state and forks (FTLC_SERVE, FTLC_TAIL), changes to
+the --cache keys (FTLC_X_CACHEFIX), C files first (FTLC_C_FIRST), all dispatchers with the last file (FTLC_LATE_DISPATCH), shared C headers (FTLC_HDRMEMO=2), a memo for conversions that did not help (FTLC_FAST_CONV).

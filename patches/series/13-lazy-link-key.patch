@@ -1,0 +1,29 @@
+Subject: [13/17] lazy-link-key
+
+Switch: FTLC_FAST_LINK=1.
+
+What: link_earlier_unit_instance computed the key of the new instance by a search through all instances of its template, before knowing whether any earlier function could match. It is now computed at the first candidate that
+passes all other tests.
+
+What could go wrong: nothing we can think of; the value and the comparison are the same.
+
+Lines: +5 -2
+---
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1903,10 +1903,13 @@
+         named.push_back(prog_.funcs[i]);
+     if (named.empty()) return false;
+     reverse(named);
+-    String sig = Types::signature(f), fk = key(f);
++    static const bool fast = fast_on("FTLC_FAST_LINK");
++    String sig = Types::signature(f), fk = fast ? String() : key(f);
++    bool have_fk = !fast;
++    auto fkey = [&]() -> const String& { if (!have_fk) fk = key(f), have_fk = true; return fk; };
+     for (Func* g : named)
+         if (g != f && g->name == f->name && g->inst_of && g->inst_of != f->inst_of && g->body && !g->runtime
+-            && same_type(g->ty, f->ty) && Types::signature(g) == sig && key(g) == fk) {
++            && same_type(g->ty, f->ty) && Types::signature(g) == sig && key(g) == fkey()) {
+             f->link = g;
+             f->lazy = nullptr;
+             use(g);

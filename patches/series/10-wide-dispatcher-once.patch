@@ -1,0 +1,23 @@
+Subject: [10/17] wide-dispatcher-once
+
+Switch: FTLC_LATE_WIDE=1. Related: #139.
+
+What: build_fp_wide makes the dispatcher for function pointers that were cast to another function type. It covers the whole program and was brought up to date after each file. Now it is built only with the last file.
+
+What could go wrong: something that needs this dispatcher's body before the last file. We found nothing that does.
+
+Lines: +3 -1
+---
+--- a/src/front/sema_funcptr.cpp
++++ b/src/front/sema_funcptr.cpp
+@@ -1676,7 +1676,9 @@
+         for (auto& [k, fs] : addr_taken_)
+             if (auto f = find_if(fs, [](Func* f) { return !f->cls || f->is_static; }); f != fs.end())
+                 by_bare[bare(visible_func_type(*f))].push_back(k);
+-    changed |= build_fp_wide();
++    // The dispatcher for casted function types covers the whole program: build it with the last file.
++    static const bool late_wide = fast_on("FTLC_LATE_WIDE");
++    if (!late_wide || peek().kind == Tok::Eof) changed |= build_fp_wide();
+     bool cands_checked = false;
+     auto data_sigs = fp_to_data_ ? fp_cast_from_.find(String()) : fp_cast_from_.end();
+     for (auto& [key, info] : fp_dispatchers_) {

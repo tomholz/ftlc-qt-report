@@ -1,0 +1,110 @@
+
+## Analysis time by place
+ 49.8%  (49.8)  inside function bodies
+ 11.6%  (11.6)  parser set-up and other
+ 11.5%  (11.5)  declarations, seen for the first time
+  7.7%  (7.7)  declarations, repeated from an earlier file
+  7.5%  (7.5)  dispatchers: function pointers
+  5.1%  (5.1)  stack cut off (deep nesting: function bodies or instances)
+  3.2%  (3.2)  end of program: can this function throw
+  2.3%  (2.3)  end of program and top loop (other)
+  0.6%  (0.6)  before parsing: attributes
+  0.5%  (0.5)  end of each file (other)
+  0.2%  (0.2)  dispatchers: virtual calls
+100.0%  sum
+
+## Declarations outside bodies: kind, owner, first or repeat
+  6.2%  (6.2)  function/variable/other  other        repeat
+  5.6%  (5.6)  class                    Qt           first
+  3.1%  (3.1)  function/variable/other  Qt           first
+  1.4%  (1.4)  class                    other        first
+  1.2%  (1.2)  using/typedef            other        repeat
+  0.8%  (0.8)  function/variable/other  other        first
+  0.2%  (0.2)  template                 Qt           first
+  0.2%  (0.2)  class                    other        repeat
+ 19.2%  sum
+
+## Declarations outside bodies: owner and first/repeat
+  8.9%  (8.9)  Qt           first
+  7.6%  (7.6)  other        repeat
+  2.5%  (2.5)  other        first
+ 19.2%  sum
+
+## Declarations outside bodies: is it inside a class template instantiation
+ 11.2%  (11.2)  the declaration itself
+  4.0%  (4.0)  instantiating a class template of ftlc library
+  3.1%  (3.1)  instantiating a class template of Qt
+  0.9%  (0.9)  instantiating a class template of other
+ 19.2%  sum
+
+## Declarations outside bodies, first time: activity
+  2.3%  (2.3)  declaration parsing
+  1.9%  (1.9)  declaring functions: finding the earlier declaration
+  1.3%  (1.3)  operator lookup and overload resolution
+  1.2%  (1.2)  statements and expressions
+  0.8%  (0.8)  class body (not a template instance)
+  0.8%  (0.8)  class template instantiation (rest)
+  0.6%  (0.6)  template arguments and instance names
+  0.6%  (0.6)  name lookup
+  0.4%  (0.4)  call overload resolution
+  0.4%  (0.4)  constant evaluation
+  0.2%  (0.2)  enums
+  0.2%  (0.2)  constraints and concepts
+  0.2%  (0.2)  template argument deduction
+  0.2%  (0.2)  implicit conversions
+ 11.5%  sum
+
+## Declarations outside bodies, repeated: activity
+  4.5%  (4.5)  declaration parsing
+  2.0%  (2.0)  declaring functions: finding the earlier declaration
+  0.6%  (0.6)  name lookup
+  0.5%  (0.5)  class body (not a template instance)
+  7.7%  sum
+
+## Function bodies: owner of the innermost body
+ 18.0%  (18.0)  Qt           template instance
+ 11.4%  (11.4)  Qt           ordinary function
+ 11.3%  (11.3)  glaze        template instance
+  4.6%  (4.6)  other        ordinary function
+  2.3%  (2.3)  other        template instance
+  1.6%  (1.6)  ftlc library template instance
+ 49.4%  sum
+
+## Function bodies: activity
+ 11.7%  (11.7)  statements and expressions
+  7.6%  (7.6)  operator lookup and overload resolution
+  5.0%  (5.0)  call overload resolution
+  4.9%  (4.9)  implicit conversions
+  3.0%  (3.0)  template arguments and instance names
+  2.8%  (2.8)  name lookup
+  2.7%  (2.7)  declaration parsing
+  2.5%  (2.5)  class template instantiation (rest)
+  2.0%  (2.0)  template argument deduction
+  1.6%  (1.6)  friends and access checks
+  1.3%  (1.3)  class body (not a template instance)
+  1.2%  (1.2)  declaring functions: finding the earlier declaration
+  1.1%  (1.1)  enums
+  0.9%  (0.9)  constant evaluation
+  0.7%  (0.7)  constraints and concepts
+  0.5%  (0.5)  function template instantiation (signature)
+  0.4%  (0.4)  file views: what this file may see
+ 49.8%  sum
+
+## Function bodies: class template instantiation started inside a body
+ 32.6%  (32.6)  no
+ 16.8%  (16.8)  yes
+ 49.5%  sum
+
+## Outside bodies, whole: class template instances against the rest
+ 11.6%  (11.6)  parser set-up and other
+ 11.2%  (11.2)  the declaration itself
+  7.5%  (7.5)  dispatchers: function pointers
+  4.0%  (4.0)  class template instance for a declaration: ftlc library
+  3.2%  (3.2)  end of program: can this function throw
+  3.1%  (3.1)  class template instance for a declaration: Qt
+  2.3%  (2.3)  end of program and top loop (other)
+  0.9%  (0.9)  class template instance for a declaration: other
+  0.6%  (0.6)  before parsing: attributes
+  0.5%  (0.5)  end of each file (other)
+  0.2%  (0.2)  dispatchers: virtual calls
+ 45.1%  sum

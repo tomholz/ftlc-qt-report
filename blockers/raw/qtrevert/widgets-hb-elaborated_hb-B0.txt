@@ -1,0 +1,7 @@
+144 files Counter({'.c': 81, '.cc': 63}) fail 0
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-thai.cc:196:3: error: expected 'identifier' but found 'integer literal'
+ 196 │   B0, /* No descender */
+     │   ^^
+    note: 6 follow-on errors suppressed
+
+1 error

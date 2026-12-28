@@ -1,0 +1,19 @@
+# compiler q15-LVL; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_X_LEVEL=0
+rc 0 load before 1.79 after 1.73
+MEM lexed 850 MB
+MEM parsed 4324 MB
+MEM rebuilt: virtual dispatch 12 MB, function pointers 29 MB
+MEM tokens freed 3944 MB
+MEM lowered 4873 MB
+MEM trees freed 2210 MB
+MEM optimized 2584 MB
+  lex + preprocess   1184470.5 us   12.8%  
+  parse + sema       7235398.0 us   78.0%  
+  lower to IR         311796.2 us    3.4%  
+  optimize + codegen  451737.9 us    4.9%  
+  write object         95242.7 us    1.0%  
+  total              9278645.2 us
+cpu_core/instructions/u 87525086479
+cpu_core/cycles/u 57720989303
+WALL 9.36 s USER 10.81 SYS 2.25 PEAK 4991888 KB
+sha256 b8816ea377a8a758 size 37738752

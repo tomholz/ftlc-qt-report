@@ -1,0 +1,6 @@
+out/fixed-1.pkl read                   6.9 s wall,    6.1 s user CPU in all threads, 0.9 threads
+out/fixed-1.pkl parse + analyse       28.9 s wall,   26.5 s user CPU in all threads, 0.9 threads
+out/fixed-1.pkl optimise + generate    4.1 s wall,   16.4 s user CPU in all threads, 4.0 threads
+out/levers-1.pkl read                   0.7 s wall,    0.7 s user CPU in all threads, 1.0 threads
+out/levers-1.pkl parse + analyse       10.6 s wall,    9.3 s user CPU in all threads, 0.9 threads
+out/levers-1.pkl optimise + generate    3.3 s wall,   14.8 s user CPU in all threads, 4.5 threads

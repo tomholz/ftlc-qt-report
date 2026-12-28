@@ -1,0 +1,16 @@
+Switch: FTLC_FAST_OPS=1. Issue #493.
+
+What: user_operator_found walks every overload of the operator's name (append_chain, adl_cands), and deleted_overload_check / deleted_operator_check walk and rank
+every deleted one. This patch keeps a compact row per overload (OpRow): the enumeration or class each of the first two parameters needs. op_never compares
+rows with the operands and drops overloads that cannot be viable, before any Func is touched or ranked:
+  - an enumeration parameter takes only that enumeration, or a class that has a conversion function;
+  - a class-reference parameter whose class has no converting constructor (conversion_bits()->closed) takes only that class, a class derived from it, or a class with conversions.
+Friends defined inside a class are filed under that class (OpChain::hidden) and only looked at if the class takes part in the call.
+
+Why it is faster: Qt declares ten deleted operators for each flag type, so one `a + b` on strings walked and ranked thousands of functions.
+
+What could go wrong: the index is extended when functions are added at the end of an overload chain, and rebuilt when chain_cut() says that a chain was edited in any other way.
+An edit without chain_cut would leave a stale index and could silently pick another overload. The measuring patch has a self check for this (FTLC_FAST_CHECK=1).
+chain_cut empties the index of all operators, not of one: simple, not optimal.
+Not handled: named functions, operators with more than two operands (operator()), templates (they are still tried one by one), nor is the list itself skipped: the cost is still
+proportional to the number of overloads, with a much smaller factor.

@@ -1,0 +1,23 @@
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -706,6 +706,20 @@
+         chain = &td->plain;
+         lib_set = cxx() && td->runtime && !in_runtime() && !cur_ns_ && !in_user_std_;
+     }
++    if (cxx() && tu_main_lines_ && e && !in_runtime() && !decl_internal_ && depth() == 0 && !force_global_ && !cur_class_
++        && !block_fn_decl_ && name < table_.size())
++        for (const Entry& o : table_[name]) {
++            if (&o == e || o.depth != 0 || (o.kind != EntryKind::Func && o.kind != EntryKind::Template)) continue;
++            Func* g = o.kind == EntryKind::Func ? static_cast<Func*>(o.p) : static_cast<TemplateDef*>(o.p)->plain;
++            for (; g; g = g->next_overload)
++                if (g->ns == cur_ns_ && !g->runtime && !g->own_entry && !g->is_static && !g->hidden_in
++                    && same_redecl_signature(g) && !cv_differs(g) && same_type(g->ty->base, ty->base)) {
++                    set_defaults(g, params), tu_funcs_.insert(g);
++                    if (!in_tu_main(loc)) tu_hdr_redeclared_.insert(g);
++                    note_fn_view(g, name, loc);
++                    return g;
++                }
++        }
+     Func* f = !decl_internal_ && !unit_hidden_funcs_.empty() ? unhide_func(name, ty, pcv) : nullptr;
+     if (f && block_fn_decl_) {
+         unit_hidden_funcs_[name].push_back(f);

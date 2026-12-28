@@ -1,0 +1,79 @@
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -2903,6 +2903,7 @@
+             parse_setup.line_reads = &plan.line_reads;
+             parse_setup.unit_reads = &plan.unit_read_sets;
+             parse_setup.exact_reads = &plan.unit_exact_reads;
++            parse_setup.reads_partial = &plan.unit_reads_partial;
+             spliced = scan_text(src), spliced_known = true;
+             u32 line = 1;
+             usize at = 0;
+--- a/src/front/lexer.h
++++ b/src/front/lexer.h
+@@ -382,6 +382,7 @@
+     Vec<Pair<u32, u32>> line_reads;
+     Vec<Vec<u32>> unit_read_sets;
+     Vec<Vec<u32>> unit_exact_reads;
++    Vec<u8> unit_reads_partial;
+     i32 target(u32 line) const {
+         auto it = std::lower_bound(includes.begin(), includes.end(), line,
+                                    [](const Pair<u32, i32>& a, u32 l) { return a.first < l; });
+--- a/src/front/parser.h
++++ b/src/front/parser.h
+@@ -17,6 +17,7 @@
+     const Vec<Pair<u32, u32>>* foreign_reads = nullptr;
+     const Vec<Vec<u32>>* unit_reads = nullptr;
+     const Vec<Vec<u32>>* exact_reads = nullptr;
++    const Vec<u8>* reads_partial = nullptr;
+     const Vec<u8>* unit_langs = nullptr;
+     usize c_lib_begin = 0, c_lib_end = 0;
+     bool main_optional = false;
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -4045,6 +4045,10 @@
+     UnorderedMap<u64, bool> same_value;
+     UnorderedMap<u32, u32> unit_read_of;
+     UnorderedSet<u32> unit_files, unit_reads_all;
++    // Reads that began with their guard defined, so they hold no declarations, and that guard. A file that reuses one
++    // without having the guard defined has an incomplete list of reads.
++    UnorderedMap<u32, u32> empty_reads;
++    bool reads_partial = false;
+     Vec<u8> pragma_once;
+     Vec<u32> ns_open;
+     u32 ns_pending = 0, ns_line = 0;
+@@ -4277,6 +4281,7 @@
+         Vec<u32> work{n};
+         while (!work.empty()) {
+             u32 m = take_back(work);
++            if (auto e = empty_reads.find(m); e != empty_reads.end() && !is_defined(e->second)) reads_partial = true;
+             if (auto u = unit_read_of.find(read_file[m]); m != n && u != unit_read_of.end() && u->second != m) continue;
+             if (!unit_reads_all.insert(m).second) continue;
+             if (auto it = reads_inside.find(m); it != reads_inside.end()) work.insert(work.end(), it->second.begin(), it->second.end());
+@@ -4402,6 +4407,7 @@
+         u32 guard = g ? g : po ? 0 : bg;
+         if (guard)
+             for (OpenRead& r : open_reads) r.defined.insert(guard);
++        if (bg && is_defined(bg)) empty_reads[n] = bg;
+         if (bg && is_defined(bg)) unit_read_of.try_emplace(id, n);
+         else unit_read_of[id] = n;
+         if (open_reads.size() > 1) reads_inside[open_reads[open_reads.size() - 2].n].push_back(n);
+@@ -4438,6 +4444,7 @@
+             if (files.contains(read_file[r])) s.push_back(r);
+         Vec<u32>& x = program_files->unit_exact_reads.emplace_back(unit_reads_all.begin(), unit_reads_all.end());
+         sort(x);
++        program_files->unit_reads_partial.push_back(exchange(reads_partial, false));
+         unit_reads_all.clear(), unit_files.clear(), unit_read_of.clear(), shadows.clear(), shadowed.clear();
+         open_reads.clear(), unit_reads.clear();
+     }
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -6722,7 +6722,8 @@
+ }
+ 
+ bool Parser::deduce(TemplateDef* td, Vec<Expr*>& args, Vec<TArg>& out) {
+-    if (!td->owner && view_filter_ && !td->runtime && !class_inst_depth_ && !(fn_ && fn_->inst_depth) && unseen_exact(td)) return false;
++    if (!td->owner && view_filter_ && !td->runtime && !class_inst_depth_ && !(fn_ && fn_->inst_depth) && unseen_exact(td)
++        && !(*parse_setup.reads_partial)[tu_count_]) return false;
+     for (usize i = 0; i < out.size() && i < td->params.size(); ++i)
+         if (const TArg& a = out[i]; !a.ty && !a.obj && !a.fn && !a.tt && !a.vph && !td->params[i].is_type
+             && !td->params[i].is_template && !td->params[i].is_pack) {

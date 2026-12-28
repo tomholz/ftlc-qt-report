@@ -1,0 +1,7 @@
+st-LAZY vs st-off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+st-ALL vs st-off: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+st-off vs off: of 0 programs 0 byte-identical, 0 differ in bytes but print the same, other: *.[12]
+
+real	0m4.357s
+user	0m12.285s
+sys	0m17.804s

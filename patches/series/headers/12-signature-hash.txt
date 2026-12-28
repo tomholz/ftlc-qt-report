@@ -1,0 +1,7 @@
+Switch: FTLC_FAST_SIG=1.
+
+What: when a function is declared and its name also names a template, each earlier overload was compared with same_signature. A hash of the parameter types (sig_hash, kept in Func) now rules most of them out,
+and the end of the chain found by that walk is reused for the insertion.
+
+What could go wrong: sig_hash must be equal for any two types that same_signature accepts. If same_signature becomes more tolerant, sig_hash has to follow; otherwise a redeclaration becomes a second function.
+The measuring patch checks this (FTLC_FAST_CHECK=1). Func grows by 16 bytes.

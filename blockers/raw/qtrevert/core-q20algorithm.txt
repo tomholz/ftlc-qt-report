@@ -1,0 +1,5 @@
+<qt>/qtbase/src/corelib/plugin/qlibrary.cpp:674:20: error: use of undeclared identifier 'all_of'
+ 674 │             return q20::ranges::all_of(it, end, isNumeric);
+     │                    ^^^
+
+1 error

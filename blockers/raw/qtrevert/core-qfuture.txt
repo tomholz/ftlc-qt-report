@@ -1,0 +1,7 @@
+<qt>/qtbase/src/corelib/thread/qfuture.h:171:23: error: static assertion failed: It isn't possible to define QFuture<void>::const_iterator
+ 171 │         static_assert(!std::is_void_v<T>,
+     │                       ^^^^^^^^^^^^^^^^^^ false
+     note: in instantiation of 'QFuture<void>'
+    note: 1 follow-on error suppressed
+
+1 error

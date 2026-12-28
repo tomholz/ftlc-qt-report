@@ -1,0 +1,101 @@
+Subject: [12/17] signature-hash
+
+Switch: FTLC_FAST_SIG=1.
+
+What: when a function is declared and its name also names a template, each earlier overload was compared with same_signature. A hash of the parameter types (sig_hash, kept in Func) now rules most of them out,
+and the end of the chain found by that walk is reused for the insertion.
+
+What could go wrong: sig_hash must be equal for any two types that same_signature accepts. If same_signature becomes more tolerant, sig_hash has to follow; otherwise a redeclaration becomes a second function.
+The measuring patch checks this (FTLC_FAST_CHECK=1). Func grows by 16 bytes.
+
+Lines: +35 -1
+---
+--- a/src/front/ast.h
++++ b/src/front/ast.h
+@@ -623,6 +623,8 @@
+ 
+ using ParamCv = SmallVec<u8, 8>;
+ struct Func {
++    Type* sig_ty = nullptr;  // the type sig_hash was taken from
++    u64 sig_hash = 0;
+     u32 name;
+     u32 ns = 0;
+     u32 method = 0;
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -895,6 +895,7 @@
+     };
+     void add_sret_param(Type*& fty, Vec<Var*>& params, const Type* shared = nullptr);
+     void add_hidden_params(Vec<Var*>& params, Type* self_cls, Type* ret);
++    static u64 sig_hash(const Type* t);
+     static bool same_signature(Type* a, Type* b) { return same_signature_from(a, 0, b, 0); }
+     static bool same_signature_from(Type* a, usize ai, Type* b, usize bi);
+     void set_defaults(Func* f, Vec<Var*>& params);
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -347,6 +347,27 @@
+     return guarded(t, bin(ExprKind::Add, ptr(to_base), var_ref(t, loc), int_lit(off, long_type)));
+ }
+ 
++// Equal for any two function types that same_signature() accepts.
++u64 Parser::sig_hash(const Type* t) {
++    u64 h = t->params.size() * 2 + t->variadic;
++    auto mix = [&](u64 v) { h = (h ^ v) * 0x9E3779B97F4A7C15ull, h ^= h >> 31; };
++    for (const Type* p : t->params) {
++        if (p->kind == TypeKind::Ref) mix(97), p = p->base;
++        for (int d = 0; p && d < 8; ++d) {
++            const Type* u = p->cv ? p->unq : p;
++            mix(u64(u->kind));
++            if (u->is_enum) {
++                mix(reinterpret_cast<uptr>(u));
++                break;
++            }
++            if (u->kind == TypeKind::Struct) mix(u->is_vector() || u->is_string() ? 1 : reinterpret_cast<uptr>(u->sd));
++            if (u->kind != TypeKind::Ptr || u->mem_of) break;
++            p = u->base;
++        }
++    }
++    return h;
++}
++
+ bool Parser::same_signature_from(Type* a, usize ai, Type* b, usize bi) {
+     if (a->params.size() - ai != b->params.size() - bi || a->variadic != b->variadic) return false;
+     for (usize i = 0; i + ai < a->params.size(); ++i) {
+@@ -509,6 +530,7 @@
+     u8 hidden = ty->base->is_aggregate() ? 1 : 0;
+     ParamCv pcv = param_cv(ty, params);
+     auto cv_differs = [&](const Func* f) { return f->param_cv.size() == pcv.size() && f->param_cv != pcv; };
++    Func* plain_last = nullptr;
+     auto same_redecl_signature = [&](const Func* f) {
+         if (same_signature(f->ty, ty)) return true;
+         bool placeholder = ty->base == auto_ret_ || ty->base == auto_ref_ret_ || ty->base == decltype_auto_ret_;
+@@ -705,12 +727,20 @@
+                && !(cxx() && static_cast<TemplateDef*>(e->p)->runtime && !in_runtime() && !std_open() && !in_user_std_
+                     && !static_cast<TemplateDef*>(e->p)->plain && !interner().name(name).starts_with("operator"))) {
+         TemplateDef* td = static_cast<TemplateDef*>(e->p);
+-        for (Func* f = td->plain; f; f = f->next_overload)
++        static const bool fast = fast_on("FTLC_FAST_SIG");
++        u64 h = fast ? sig_hash(ty) : 0;
++        for (Func* f = td->plain; f; plain_last = f, f = f->next_overload) {
++            if (fast) {
++                if (f->sig_ty != f->ty) f->sig_ty = f->ty, f->sig_hash = sig_hash(f->ty);
++                if (f->sig_hash != h) continue;
++            }
+             if (same_signature(f->ty, ty) && !cv_differs(f)) {
+                 set_defaults(f, params);
+                 if (tu_main_lines_) note_fn_view(f, name, loc);
+                 return f;
+             }
++        }
++        if (!fast) plain_last = nullptr;
+         chain = &td->plain;
+         lib_set = cxx() && td->runtime && !in_runtime() && !cur_ns_ && !in_user_std_;
+     }
+@@ -762,6 +792,7 @@
+             f->next_overload = *chain, *chain = f, chain_cut(name);
+         } else {
+             bool used = used_decl_funcs_.contains(static_cast<Func*>(e->p)), any = !used_decl_funcs_.empty();
++            if (!any && plain_last) chain = &plain_last->next_overload;
+             while (*chain) used |= any && used_decl_funcs_.contains(*chain), chain = &(*chain)->next_overload;
+             if (used) f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
+             else *chain = f;

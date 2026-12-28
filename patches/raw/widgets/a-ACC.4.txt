@@ -1,0 +1,19 @@
+# compiler a-ACC; switches: FTLC_FAST_ACCESS=1
+rc 0 load before 1.55 after 1.79
+MEM lexed 1455 MB
+MEM parsed 6144 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5390 MB
+MEM lowered 6342 MB
+MEM trees freed 2713 MB
+MEM optimized 4823 MB
+  lex + preprocess   5185283.7 us   16.3%  
+  parse + sema       22684825.4 us   71.3%  
+  lower to IR         265683.5 us    0.8%  
+  optimize + codegen 3472141.1 us   10.9%  
+  write object        192594.3 us    0.6%  
+  total              31800528.0 us
+cpu_core/instructions/u 352227861422
+cpu_core/cycles/u 227728821403
+WALL 31.92 s USER 42.21 SYS 6.99 PEAK 6494752 KB
+sha256 fecb40b3d8675c97 size 33009920

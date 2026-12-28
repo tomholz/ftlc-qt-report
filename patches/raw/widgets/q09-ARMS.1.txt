@@ -1,0 +1,19 @@
+# compiler q09-ARMS; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1
+rc 0 load before 8.36 after 7.16
+MEM lexed 872 MB
+MEM parsed 5010 MB
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4628 MB
+MEM lowered 5569 MB
+MEM trees freed 2391 MB
+MEM optimized 4519 MB
+  lex + preprocess   1423667.9 us    7.4%  
+  parse + sema       13646209.4 us   71.0%  
+  lower to IR         355528.8 us    1.9%  
+  optimize + codegen 3613081.3 us   18.8%  
+  write object        174635.3 us    0.9%  
+  total              19213122.7 us
+cpu_core/instructions/u 183329025397
+cpu_core/cycles/u 156762318553
+WALL 19.63 s USER 29.34 SYS 8.78 PEAK 5702820 KB
+sha256 8921d0543eaf241b size 33005888

@@ -1,0 +1,1 @@
+int mocmade() { Sq s; return s.side() + secret(0); } int spy() { return hid++; }

@@ -1,0 +1,28 @@
+--- src/front/parse_stmts.cpp
++++ src/front/parse_stmts.cpp
+@@ -3068,15 +3068,18 @@
+     }
+     if (peek(k).kind == Tok::LParen) {
+         usize m = k + 1 + (peek(k + 1).kind == Tok::ColonColon);
+-        while (peek(m).kind == Tok::Ident && peek(m + 1).kind == Tok::ColonColon) m += 2;
++        while (peek(m).kind == Tok::Ident) {
++            usize j = m + 1;
++            if (peek(j).kind == Tok::Lt && cxx()) {
++                ++j;
++                for (int d = 1; d > 0 && peek(j).kind != Tok::Eof && peek(j).kind != Tok::Semi && peek(j).kind != Tok::LBrace; ++j)
++                    d += peek(j).kind == Tok::Lt ? 1 : peek(j).kind == Tok::Gt ? -1 : peek(j).kind == Tok::Shr ? -2 : 0;
++            }
++            if (peek(j).kind != Tok::ColonColon) break;
++            m = j + 1;
++        }
+         if (m > k + 2 && peek(m - 1).kind == Tok::ColonColon && peek(m).kind == Tok::Star) return true;
+     }
+-    if (peek(k).kind == Tok::LParen && peek(k + 1).kind == Tok::Ident && peek(k + 2).kind == Tok::Lt && cxx()) {
+-        usize j = k + 3;
+-        for (int d = 1; d > 0 && peek(j).kind != Tok::Eof && peek(j).kind != Tok::Semi && peek(j).kind != Tok::LBrace; ++j)
+-            d += peek(j).kind == Tok::Lt ? 1 : peek(j).kind == Tok::Gt ? -1 : peek(j).kind == Tok::Shr ? -2 : 0;
+-        if (peek(j).kind == Tok::ColonColon && peek(j + 1).kind == Tok::Star) return true;
+-    }
+     if (peek(k).kind == Tok::LParen && cxx() && is_ident(S_decltype, k + 1) && peek(k + 2).kind == Tok::LParen) {
+         usize j = closer(pos_ + k + 2) + 1;
+         if (toks_[j].kind == Tok::ColonColon && toks_[j + 1].kind == Tok::Star) return true;

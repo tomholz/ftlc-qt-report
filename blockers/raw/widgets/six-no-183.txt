@@ -1,0 +1,16 @@
+rc 1
+<qt>/qtbase/src/corelib/io/qdebug.h:654:34: error: invalid conversion from 'char' to 'const QMetaObject*'
+  654 │         const QMetaObject *obj = qt_getEnumMetaObject(T());
+      │                                  ^^^^^^^^^^^^^^^^^^^^
+      note: in instantiation of 'operator<<<QFlags<QItemSelectionModel::SelectionFlag>,1>'
+ 2387 │     { dbg << *reinterpret_cast<const T *>(a); }
+      │               ---------------- required from here
+      note: in instantiation of 'QtPrivate::QDebugStreamOperatorForType<QFlags<QItemSelectionModel::SelectionFlag>, ...>::debugStream'
+   81 │ static inline int waitid(int type, int id, siginfo_t *info, int options)
+      │ ------ required from here
+    note: 1 follow-on error suppressed
+
+1 error
+Command exited with non-zero status 1
+WALL 44.82 s CPU 35.63 sys 14.77 PEAK 7844652 KB minflt 2349444 majflt 22
+

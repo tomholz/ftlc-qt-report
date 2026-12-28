@@ -1,0 +1,28 @@
+rc 0
+MEM lexed 585 MB, at 625979.69 s
+MEM tokens 12256227
+AT   parser: end of program done 625983.280 s
+MEM parsed 1802 MB, at 625983.29 s
+MEM rebuilt: virtual dispatch 14 MB, function pointers 6 MB
+MEM tokens freed 1510 MB, at 625983.29 s
+MEM lowered 1707 MB, at 625983.34 s
+MEM trees freed 689 MB, at 625983.37 s
+AT   opt: first clean-up 625983.398 s
+AT   opt: inlined 625983.767 s
+AT   opt: before code lookup 625983.863 s
+AT   opt: code looked up 625983.863 s
+AT   opt: functions done 625984.232 s
+MEM optimized 1243 MB, at 625984.23 s
+ftlc --time  <qt>/ftlc-shim/tests/p_json.cpp, -O3, library from image (embedded)
+  lex + preprocess   2684736.9 us   37.0%  █████████
+    8 parallel loops, 8 threaded: work 349477.3 us, took 259367.0 us
+  parse + sema       3606019.7 us   49.8%  ████████████
+  lower to IR          76688.9 us    1.1%  
+    2 parallel loops, 1 threaded: work 1487.0 us, took 36197.5 us
+  optimize + codegen  861861.7 us   11.9%  ███
+    85 parallel loops, 84 threaded: work 2338917.0 us, took 763195.8 us
+  write object         18447.4 us    0.3%  
+    1 parallel loops, 1 threaded: work 3186.1 us, took 23.3 us
+  total              7247754.6 us
+WALL 7.28 s CPU 8.08 sys 3.95 PEAK 1867156 KB minflt 582731 majflt 0
+

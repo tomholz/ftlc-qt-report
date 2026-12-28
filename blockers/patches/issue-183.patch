@@ -1,0 +1,51 @@
+--- a/src/front/parser_state.cpp
++++ b/src/front/parser_state.cpp
+@@ -612,10 +612,7 @@
+         if (auto it = using_views_.find(at); it != using_views_.end() && it->second.first != tu_count_
+             && !(it->second.second && reads_have((*parse_setup.unit_reads)[tu_count_], it->second.second)))
+             return false;
+-    if (at <= pos_ || class_inst_depth_ || (fn_ && fn_->inst_depth)) return true;
+-    for (Type* c = cur_class_; c; c = c->sd->outer)
+-        if (c->sd->tmpl) return true;
+-    return false;
++    return at <= pos_;
+ }
+ 
+ const Entry* Parser::lookup_in(u32 ns, u32 sym, bool via_using, const NsSeen* seen) const {
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -3672,9 +3672,15 @@
+             if (!a) return 0u;
+         }
+     };
++    auto seen_usings = [&](u32 n) {
++        Vec<u32> us;
++        for (usize i = 0; i < nss_[n].usings.size(); ++i)
++            if (using_visible(nss_[n].using_pos[i])) us.push_back(nss_[n].usings[i]);
++        return us;
++    };
+     auto close = [&](Vec<u32> us) {
+         for (usize i = 0; i < us.size(); ++i)
+-            for (u32 u : nss_[us[i]].usings)
++            for (u32 u : seen_usings(us[i]))
+                 if (!contains(us, u)) us.push_back(u);
+         return us;
+     };
+@@ -3691,7 +3697,7 @@
+                 if (common(cur_ns_, u) == ens) nominated.push_back(u);
+             break;
+         }
+-        if (Vec<u32> us = close(nss_[k].usings); contains(us, ens)) {
++        if (Vec<u32> us = close(seen_usings(k)); contains(us, ens)) {
+             nominated.insert(nominated.end(), us.begin(), us.end());
+             nominated.push_back(common(k, ens));
+         }
+@@ -4213,7 +4219,7 @@
+     for (auto [d, u] : block_usings_) nom.push_back(u);
+     for (usize i = 0; i < nom.size(); ++i)
+         for (usize j = 0; j < nss_[nom[i]].usings.size(); ++j)
+-            if (u32 u = nss_[nom[i]].usings[j]; !contains(nom, u)) nom.push_back(u);
++            if (u32 u = nss_[nom[i]].usings[j]; !contains(nom, u) && using_visible(nss_[nom[i]].using_pos[j])) nom.push_back(u);
+     auto nominated = [&](u32 n) { return contains(nom, n) || contains(nom, ns_effective(n)); };
+     bool via = nominated(e->ns);
+     u32 at = via ? ns_effective(e->ns) : 0;

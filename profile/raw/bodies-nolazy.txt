@@ -1,0 +1,38 @@
+rc 0
+MEM lexed 866 MB, at 626024.62 s
+MEM tokens 16090049
+AT   parser: end of program done 626038.611 s
+MEM parsed 5040 MB, at 626038.65 s
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4659 MB, at 626038.66 s
+MEM lowered 5625 MB, at 626039.03 s
+REACH runtime              used   12651   0.19 s   unused    7186   0.43 s
+REACH instance             used   80258   2.23 s   unused   61209   3.04 s
+REACH in-class             used    7531   0.18 s   unused    2204   0.23 s
+REACH member out of class  used   18582   1.64 s   unused    5974   0.30 s
+REACH inline free          used    1420   0.06 s   unused    5588   0.15 s
+REACH static free          used    3687   0.25 s   unused     385   0.08 s
+REACH free                 used    3168   0.23 s   unused    2349   0.15 s
+REACH made                 used    1524   0.01 s   unused     259   0.00 s
+REACH lambda               used      36   0.00 s   unused      14   0.00 s
+REACH gone 0 0.00 s; functions with a body: used 154709 unused 91948; odd 0
+MEM trees freed 2448 MB, at 626039.20 s
+AT   opt: first clean-up 626039.372 s
+AT   opt: inlined 626041.108 s
+AT   opt: before code lookup 626041.626 s
+AT   opt: code looked up 626041.626 s
+AT   opt: functions done 626043.499 s
+MEM optimized 4566 MB, at 626043.50 s
+ftlc --time  <qt>/scratch/cache/prog/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   3188184.5 us   14.4%  ███
+    9 parallel loops, 9 threaded: work 599482.2 us, took 363182.6 us
+  parse + sema       14041246.4 us   63.4%  ███████████████
+  lower to IR         548288.5 us    2.5%  █
+    2 parallel loops, 1 threaded: work 33054.7 us, took 328695.3 us
+  optimize + codegen 4295947.1 us   19.4%  █████
+    141 parallel loops, 101 threaded: work 12429555.8 us, took 3715517.5 us
+  write object         78036.6 us    0.4%  
+    1 parallel loops, 1 threaded: work 16482.8 us, took 993.9 us
+  total              22151703.1 us
+WALL 22.90 s CPU 30.61 sys 11.77 PEAK 5789248 KB minflt 1892517 majflt 20
+

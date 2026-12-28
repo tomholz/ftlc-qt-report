@@ -1,0 +1,20 @@
+# row l4, switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1
+SAME p_base64
+SAME p_cbor
+SAME p_date
+SAME p_easing
+SAME p_eventloop
+SAME p_file
+SAME p_hash
+SAME p_json
+SAME p_list
+SAME p_map
+SAME p_number
+SAME p_process
+SAME p_regex
+SAME p_sha256
+SAME p_split
+SAME p_string
+SAME p_thread
+SAME p_uuid
+SAME p_variant

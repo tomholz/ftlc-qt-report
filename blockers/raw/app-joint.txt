@@ -1,0 +1,17 @@
+nine 196 files, rc 1 PEAK 1005580 KB 2.75 s | 2 errors, 0 of them undefined functions
+    1 modsfilterform.cpp:515 error: invalid operands 'std::unique_ptr<ModsFilterForm::Group>' and 'ModsFilterForm::Group' to binary 'operator=='
+    1 1 error
+fixed 196 files, rc 1 PEAK 3006348 KB 14.57 s | 2 errors, 1 of them undefined functions
+    1 1 error
+stock 196 files, rc 1 PEAK 994996 KB 2.86 s | 12 errors, 0 of them undefined functions
+    2 read.hpp:321 error: no matching function for call to 'comparitor<KeyWithEndQuote>(const char*)'
+    1 type_support.hpp:33 error: static assertion failed
+    1 type_support.hpp:42 error: static assertion failed
+    1 string_literal.hpp:78 error: expression is not an integer constant
+    1 reflect.hpp:2427 error: inconsistent deduction for auto return type: 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 0>' and then 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 2>'
+    1 reflect.hpp:2451 error: inconsistent deduction for auto return type: 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 0>' and then 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 256>'
+    1 reflect.hpp:2469 error: inconsistent deduction for auto return type: 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 0>' and then 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 2>'
+    1 reflect.hpp:2482 error: inconsistent deduction for auto return type: 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 0>' and then 'glz::hash_info_t<mainwindowhelpers_detail::ImgurStatus, 2>'
+    1 read.hpp:451 error: template argument is not a constant expression
+    1 modsfilterform.cpp:515 error: invalid operands 'std::unique_ptr<ModsFilterForm::Group>' and 'ModsFilterForm::Group' to binary 'operator=='
+    1 11 errors

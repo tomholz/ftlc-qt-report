@@ -1,0 +1,5 @@
+nine-json: 2 files, 2 fail; largest peak 2547 MB
+  app/src/src/util/json_readers.cpp rc 4 1 errors, 2536 MB: ftlc: internal compiler error: token stream capacity exceeded
+  app/src/src/util/json_writers.cpp rc 4 1 errors, 2547 MB: ftlc: internal compiler error: token stream capacity exceeded
+1 distinct messages
+     2 token stream capacity exceeded

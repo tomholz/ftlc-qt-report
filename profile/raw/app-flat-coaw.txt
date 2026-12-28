@@ -1,0 +1,173 @@
+phases (share of user CPU samples): parse 46.5%, other threads 39.3%, rest 7.5%, lex 6.7%
+
+## self, whole build, all threads
+10.83%  src/front/sema_exprs.cpp:Parser::scratch_release
+ 3.74%  src/front/sema_overload.cpp:Parser::adl_cands
+ 3.47%  library:__ftl_function_call<void()>
+ 2.09%  src/front/sema_overload.cpp:append_chain<lambda>
+ 2.07%  src/front/preprocess.cpp:Preprocessor::note_dep
+ 1.92%  src/front/sema_overload.cpp:Parser::conversion_functions
+ 1.49%  src/ir/alias.cpp:lambda in compute_no_capture (ir/alias.cpp:440)
+ 1.47%  library:memcpy
+ 1.05%  src/support/support.cpp:Ftl::catch_worker_fatal<Ftl::__lambda10>
+ 1.01%  src/ir/simplify.cpp:Ftl::IR::dead_code<bool:0>
+ 0.92%  src/front/sema_funcptr.cpp:Parser::build_fn_dispatchers
+ 0.89%  src/front/sema_overload.cpp:Parser::user_operator_found
+ 0.83%  library:__ftl_vec_reserve
+ 0.78%  library:__ftl_remote_block
+ 0.76%  src/ir/constants.cpp:Ftl::IR::scan_global_uses
+ 0.75%  library:__ftl_alloc
+ 0.74%  src/ir/inline.cpp:lambda in inline_calls (ir/inline.cpp:2578)
+ 0.74%  src/front/sema_overload.cpp:Parser::conv_seq
+ 0.72%  src/ir/alias.cpp:lambda in compute_write_summaries (ir/alias.cpp:509)
+ 0.72%  src/front/sema_overload.cpp:lambda in Parser::keep_operand_matches (front/sema_overload.cpp:4755)
+ 0.72%  src/front/sema_overload.cpp:lambda in Parser::deleted_operator_check (front/sema_overload.cpp:2675)
+ 0.66%  src/ir/util.h:Ftl::IR::(anonymous20)::Replacer::apply
+ 0.64%  src/front/sema_overload.cpp:Parser::pick_ranked
+ 0.64%  src/ir/register_args.cpp:lambda in pass_in_registers (ir/register_args.cpp:183)
+ 0.63%  library:free
+ 0.63%  src/ir/mem2reg.cpp:Ftl::IR::promote_allocas_impl
+ 0.62%  src/ir/inline.cpp:lambda in inline_calls (ir/inline.cpp:1759)
+ 0.62%  src/front/parser.cpp:lambda in Parser::link_earlier_unit_instance (front/parser.cpp:1888)
+ 0.61%  src/ir/jumpthread.cpp:Ftl::IR::end_noreturn_blocks
+ 0.59%  src/ir/lvn.cpp:lambda in local_value_numbering (ir/lvn.cpp:923)
+ 0.58%  src/ir/inline.cpp:Ftl::IR::(anonymous20)::Inliner::inline_call
+ 0.57%  src/front/sema_overload.cpp:Parser::deleted_overload_check
+ 0.57%  src/front/sema_classes.cpp:Parser::access_classes
+ 0.57%  library:__ftl_assoc<Ftl::Func*,__ftl_none,__ftl_otable<Ftl::Func*,__ftl_none,hash<Ftl::Func*>,equal_to<Ftl::Func*>,boo
+ 0.56%  library:__ftl_free_remote
+ 0.56%  library:__thunk<Ftl::__lambda3513|void(void*,unsigned int)>.fnptr.26
+ 0.56%  src/support/support.cpp:Ftl::TaskQueue::take
+ 0.55%  src/ir/register_args.cpp:lambda in return_in_registers (ir/register_args.cpp:368)
+ 0.55%  src/front/sema_overload.cpp:Parser::same_signature_from
+ 0.52%  src/ir/cfg.cpp:Ftl::IR::count_operand_uses
+(sum of the above 48.9%, functions in all: 2334)
+
+## self, parse+analyse
+23.31%  src/front/sema_exprs.cpp:Parser::scratch_release
+ 8.05%  src/front/sema_overload.cpp:Parser::adl_cands
+ 4.50%  src/front/sema_overload.cpp:append_chain<lambda>
+ 4.14%  src/front/sema_overload.cpp:Parser::conversion_functions
+ 1.97%  src/front/sema_funcptr.cpp:Parser::build_fn_dispatchers
+ 1.92%  src/front/sema_overload.cpp:Parser::user_operator_found
+ 1.60%  src/front/sema_overload.cpp:Parser::conv_seq
+ 1.54%  src/front/sema_overload.cpp:lambda in Parser::keep_operand_matches (front/sema_overload.cpp:4755)
+ 1.54%  src/front/sema_overload.cpp:lambda in Parser::deleted_operator_check (front/sema_overload.cpp:2675)
+ 1.39%  src/front/sema_overload.cpp:Parser::pick_ranked
+ 1.34%  src/front/parser.cpp:lambda in Parser::link_earlier_unit_instance (front/parser.cpp:1888)
+ 1.24%  src/front/sema_overload.cpp:Parser::deleted_overload_check
+ 1.23%  src/front/sema_classes.cpp:Parser::access_classes
+ 1.22%  library:__ftl_assoc<Ftl::Func*,__ftl_none,__ftl_otable<Ftl::Func*,__ftl_none,hash<Ftl::Func*>,equal_to<Ftl::Func*>,boo
+ 1.18%  src/front/sema_overload.cpp:Parser::same_signature_from
+ 0.96%  library:__ftl_alloc
+ 0.94%  src/front/sema_templates.cpp:Parser::type_key_to
+ 0.82%  src/support/common.h:Ftl::Interner::find_in_layers
+ 0.81%  src/front/sema_overload.cpp:Parser::best_conversion
+ 0.76%  src/front/sema_exprs.cpp:Parser::same_type
+ 0.76%  library:memcpy
+ 0.73%  src/front/lint.cpp:Parser::declarator
+ 0.72%  src/front/sema_funcptr.cpp:Parser::build_fp_wide
+ 0.68%  src/front/parser_impl.h:Parser::Parser
+ 0.67%  library:__ftl_otable<Ftl::Func*,long,hash<Ftl::Func*>,equal_to<Ftl::Func*>,bool:0,bool:1>::insert
+ 0.62%  src/front/sema_exceptions.cpp:collect_calls
+ 0.53%  src/front/sema_overload.cpp:Parser::declare_func_impl
+ 0.51%  library:__ranges_obj_contains_t::operator()
+ 0.49%  library:free
+ 0.49%  src/front/parser_state.cpp:Parser::declare
+ 0.49%  src/front/parser.cpp:Parser::reads_have
+ 0.47%  src/front/parse_decls.cpp:Parser::decl_spec_impl
+ 0.40%  src/front/parser_state.cpp:Parser::add_elem_cleanup
+ 0.40%  library:__ftl_node_free
+ 0.40%  src/front/sema_overload.cpp:Parser::deleted_operator_check
+ 0.39%  src/front/parser_state.cpp:Parser::lookup_scopes
+ 0.37%  src/front/parser_impl.h:Parser::packs_of
+ 0.36%  src/front/parser_impl.h:Parser::fn_hidden
+ 0.35%  library:__ftl_hash_long
+ 0.35%  src/front/sema_classes.cpp:Parser::attrs_in
+(sum of the above 70.6%, functions in all: 1238)
+
+## self incl. library helpers called directly, parse+analyse
+23.32%  src/front/sema_exprs.cpp:Parser::scratch_release
+ 9.31%  src/front/sema_overload.cpp:Parser::adl_cands
+ 5.31%  src/front/sema_overload.cpp:append_chain<lambda>
+ 4.32%  src/front/sema_overload.cpp:Parser::conversion_functions
+ 3.28%  src/front/sema_funcptr.cpp:Parser::build_fn_dispatchers
+ 2.13%  src/front/sema_overload.cpp:Parser::user_operator_found
+ 1.63%  src/front/sema_overload.cpp:Parser::conv_seq
+ 1.54%  src/front/sema_overload.cpp:lambda in Parser::keep_operand_matches (front/sema_overload.cpp:4755)
+ 1.54%  src/front/sema_overload.cpp:lambda in Parser::deleted_operator_check (front/sema_overload.cpp:2675)
+ 1.52%  src/front/sema_funcptr.cpp:Parser::build_fp_wide
+ 1.44%  src/front/sema_overload.cpp:Parser::pick_ranked
+ 1.34%  src/front/parser.cpp:lambda in Parser::link_earlier_unit_instance (front/parser.cpp:1888)
+ 1.26%  src/front/sema_templates.cpp:Parser::type_key_to
+ 1.24%  src/front/sema_overload.cpp:Parser::deleted_overload_check
+ 1.23%  src/front/sema_classes.cpp:Parser::access_classes
+ 1.18%  src/front/sema_overload.cpp:Parser::same_signature_from
+ 0.96%  src/front/sema_overload.cpp:Parser::best_conversion
+ 0.86%  src/front/sema_overload.cpp:Parser::declare_func_impl
+ 0.84%  src/front/lint.cpp:Parser::declarator
+ 0.78%  src/front/parser_impl.h:Parser::Parser
+ 0.76%  src/front/sema_exprs.cpp:Parser::same_type
+ 0.68%  src/front/parser_state.cpp:Parser::add_elem_cleanup
+ 0.63%  src/front/sema_exceptions.cpp:collect_calls
+ 0.60%  src/front/parse_decls.cpp:Parser::enum_spec
+ 0.54%  src/front/sema_overload.cpp:Parser::instantiate_conversion
+ 0.53%  src/front/parse_decls.cpp:Parser::decl_spec_impl
+ 0.52%  src/front/parse_decls.cpp:Parser::top_level
+ 0.49%  src/front/parser_state.cpp:Parser::declare
+ 0.49%  src/front/parser.cpp:Parser::reads_have
+ 0.44%  src/front/parse_decls.cpp:Parser::top_level_impl
+ 0.44%  src/front/sema_funcptr.cpp:lambda in Parser::build_fn_dispatchers (front/sema_funcptr.cpp:1978)
+ 0.42%  src/front/sema_classes.cpp:Parser::class_body
+ 0.41%  src/front/sema_overload.cpp:Parser::deleted_operator_check
+ 0.39%  src/front/parse_exprs.cpp:Parser::primary_full
+ 0.39%  src/front/parser_state.cpp:Parser::lookup_scopes
+ 0.38%  src/front/sema_classes.cpp:Parser::construct_impl
+ 0.37%  src/front/parser_impl.h:Parser::packs_of
+ 0.36%  src/front/parser_impl.h:Parser::fn_hidden
+ 0.35%  src/front/sema_classes.cpp:Parser::attrs_in
+ 0.33%  src/front/sema_templates.cpp:Parser::parse_template_arg_list
+(sum of the above 74.5%, functions in all: 1081)
+
+## inclusive, parse+analyse
+94.51%  src/front/parser.cpp:Ftl::parse
+94.50%  src/driver/main.cpp:compile
+94.49%  src/driver/main.cpp:compile_main
+94.48%  src/driver/main.cpp:main_on_large_stack
+94.48%  src/support/support.cpp:large_stack_entry
+94.48%  library:__ftl_thread_main
+94.48%  library:__ftl_clone
+92.98%  src/front/parser.cpp:Parser::run
+76.55%  src/front/parse_exprs.cpp:Parser::binary_expr
+74.47%  src/front/parse_exprs.cpp:Parser::conditional
+65.61%  src/front/parse_exprs.cpp:Parser::unary
+63.40%  src/front/parse_stmts.cpp:Parser::block
+63.37%  src/front/parse_stmts.cpp:Parser::statement_scoped
+63.35%  src/front/parse_stmts.cpp:Parser::statement_inner
+63.19%  src/front/parse_decls.cpp:Parser::function_block
+59.93%  src/front/parse_exprs.cpp:Parser::expression
+58.34%  src/front/parse_exprs.cpp:Parser::primary_full
+58.33%  src/front/recover.cpp:Parser::guarded_statement
+55.84%  src/front/parse_exprs.cpp:Parser::unary_operand
+51.56%  src/front/parser_impl.h:Parser::softly
+48.57%  src/front/sema_templates.cpp:Parser::drain_lazy
+47.84%  src/front/sema_templates.cpp:Parser::parse_lazy_body
+47.82%  src/front/sema_templates.cpp:Parser::parse_lazy
+47.63%  src/front/parse_decls.cpp:Parser::decl_spec
+45.91%  src/front/sema_classes.cpp:Parser::method_body_impl
+45.90%  src/front/parser.cpp:Parser::end_translation_unit
+44.20%  src/front/sema_templates.cpp:Parser::instantiate_class
+43.42%  src/front/sema_templates.cpp:Parser::instantiate_class_new
+42.87%  src/front/recover.cpp:Parser::guarded_top_level
+42.86%  src/front/parse_decls.cpp:Parser::top_level
+42.80%  src/front/parse_decls.cpp:lambda in Parser::decl_spec (front/parse_decls.cpp:510)
+42.19%  src/front/parse_decls.cpp:Parser::top_level_impl
+40.30%  src/front/sema_templates.cpp:Parser::requires_expr
+40.17%  src/front/parse_decls.cpp:Parser::decl_spec_impl
+39.55%  src/front/sema_templates.cpp:Parser::constraint_value
+39.54%  src/front/sema_templates.cpp:lambda in Parser::constraint_value (front/sema_templates.cpp:8128)
+39.53%  src/front/sema_templates.cpp:lambda in Parser::constraint_value (front/sema_templates.cpp:8143)
+38.83%  src/front/parse_decls.cpp:Parser::type_name
+37.69%  src/front/sema_overload.cpp:Parser::user_operator
+37.69%  src/front/sema_overload.cpp:Parser::user_operator_impl
+(sum of the above 2363.7%, functions in all: 1630)

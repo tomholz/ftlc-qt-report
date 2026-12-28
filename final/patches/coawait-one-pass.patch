@@ -1,0 +1,39 @@
+The repair of <qt>/scratch/report/prof/repro/coawait.diff behind a switch: FTLC_FAST_COAWAIT=1.
+---
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -472,6 +472,9 @@
+             u32 sym_aw = interner().intern("co_await"), sym_y = interner().intern("co_yield"),
+                 sym_r = interner().intern("co_return");
+             usize co_words = 0;
++            // One pass at the end instead of one move of all later tokens for each `operator co_await`.
++            static const bool co_pass = fast_on("FTLC_FAST_COAWAIT");
++            Vec<usize> co_drop;
+             bool lib_words = lx.exc_coro_words != 3;
+             for (usize i = lx.exc_coro_words == 1 ? toks_.size() : user_start; i < toks_.size(); ++i) {
+                 if (toks_[i].kind != Tok::Ident) continue;
+@@ -486,6 +489,7 @@
+                         && toks_[i - 1].sym == S_operator) {
+                         toks_[i - 1].sym = interner().intern("__ftl_op_co_await");
+                         has_op_co_await_ = true;
++                        if (co_pass) { co_drop.push_back(i); continue; }
+                         toks_.erase(toks_.begin() + i);
+                         shift_token_tables(i, -1);
+                         peek_lim_ = 0;
+@@ -493,6 +497,16 @@
+                     }
+                 }
+             }
++            if (!co_drop.empty()) {
++                usize to = co_drop[0], k = 0;
++                for (usize i = to; i < toks_.size(); ++i) {
++                    if (k < co_drop.size() && co_drop[k] == i) { ++k; continue; }
++                    toks_[to++] = toks_[i];
++                }
++                toks_.resize(to, toks_[0]);
++                for (usize j = co_drop.size(); j-- > 0;) shift_token_tables(co_drop[j], -1);
++                peek_lim_ = 0;
++            }
+             if (has_coro_) has_exc_ = true, prog_.has_handlers = true;
+             if (has_coro_) coro_room = 2 * (toks_.size() - user_start) + 512 * co_words;
+             sym_co_await_ = sym_aw;

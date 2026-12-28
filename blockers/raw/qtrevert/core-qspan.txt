@@ -1,0 +1,256 @@
+<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:803:12: error: no matching function for call to 'indexOfConstructor(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 803 │     return QMetaObjectPrivate::indexOfConstructor(mo, name, types);
+     │            ^^^^^^^^^^^^^^^^^^
+     note: candidate 'indexOfConstructor(const QMetaObject*, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for argument 3
+ 154 │                                   QSpan<const QArgumentType> types);
+     │                                                                    -
+
+<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:830:12: error: no matching function for call to 'indexOfMethod(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 830 │     return QMetaObjectPrivate::indexOfMethod(m, name, types);
+     │            ^^^^^^^^^^^^^^^^^^
+     note: candidate 'indexOfMethod(const QMetaObject*, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for argument 3
+ 152 │                              QSpan<const QArgumentType> types);
+     │                                                               -
+
+<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:877:12: error: no matching function for call to 'indexOfSignal(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 877 │     return QMetaObjectPrivate::indexOfSignal(m, name, types);
+     │            ^^^^^^^^^^^^^^^^^^
+     note: candidate 'indexOfSignal(const QMetaObject*, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for argument 3
+ 148 │                              QSpan<const QArgumentType> types);
+     │                                                               -
+
+<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:929:12: error: no matching function for call to 'indexOfSlot(const QMetaObject*, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 929 │     return QMetaObjectPrivate::indexOfSlot(m, name, types);
+     │            ^^^^^^^^^^^^^^^^^^
+     note: candidate 'indexOfSlot(const QMetaObject*, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for argument 3
+ 150 │                            QSpan<const QArgumentType> types);
+     │                                                             -
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3148:24: error: no matching function for call to 'indexOfSignalRelative(const QMetaObject**, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 3148 │     int signal_index = QMetaObjectPrivate::indexOfSignalRelative(&smeta, signalName, signalTypes);
+      │                        ^^^^^^^^^^^^^^^^^^
+      note: candidate 'indexOfSignalRelative(const QMetaObject**, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'types'
+  143 │                                      QSpan<const QArgumentType> types);
+      │                                                                       -
+    note: 2 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3179:33: error: no matching function for call to 'indexOfSlotRelative(const QMetaObject**, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 3179 │         method_index_relative = QMetaObjectPrivate::indexOfSlotRelative(
+      │                                 ^^^^^^^^^^^^^^^^^^
+      note: candidate 'indexOfSlotRelative(const QMetaObject**, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'types'
+  146 │                                    QSpan<const QArgumentType> types);
+      │                                                                     -
+    note: 2 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3215:10: error: no matching function for call to 'checkConnectArgs(QVarLengthArray<QArgumentType, 10>, QVarLengthArray<QArgumentType, 10>)'
+ 3215 │     if (!QMetaObjectPrivate::checkConnectArgs(signalTypes, methodTypes)) {
+      │          ^^^^^^^^^^^^^^^^^^
+      note: candidate 'checkConnectArgs(QSpan<const QArgumentType, 18446744073709551615>, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'signalTypes'
+  172 │                                  QSpan<const QArgumentType> methodTypes);
+      │                                                                         -
+      note: candidate 'checkConnectArgs(const QMetaMethodPrivate*, const QMetaMethodPrivate*)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'const QMetaMethodPrivate*' for 'signal'
+  174 │                                  const QMetaMethodPrivate *method);
+      │                                                                   -
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3227:51: error: no matching function for call to 'queuedConnectionTypes(QVarLengthArray<QArgumentType, 10>)'
+ 3227 │     if (type == Qt::QueuedConnection && !(types = queuedConnectionTypes(signalTypes))) {
+      │                                                   ^^^^^^^^^^^^^^^^^^^^^
+      note: the 2 candidates:
+   87 │ static int *queuedConnectionTypes(const QMetaMethod &method)
+      │            - no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'const QMetaMethod&' for 'method'
+  116 │ static int *queuedConnectionTypes(QSpan<const QArgumentType> argumentTypes)
+      │            - no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'argumentTypes'
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3439:24: error: no matching function for call to 'indexOfSignalRelative(const QMetaObject**, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 3439 │         signal_index = QMetaObjectPrivate::indexOfSignalRelative(&smeta, signalName, signalTypes);
+      │                        ^^^^^^^^^^^^^^^^^^
+      note: candidate 'indexOfSignalRelative(const QMetaObject**, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'types'
+  143 │                                      QSpan<const QArgumentType> types);
+      │                                                                       -
+    note: 2 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3459:20: error: no matching function for call to 'indexOfSlot(const QMetaObject*, QByteArrayView, const QVarLengthArray<QArgumentType, 10>)'
+ 3459 │             return QMetaObjectPrivate::indexOfSlot(mo, name, types);
+      │                    ^^^^^^^^^^^^^^^^^^
+      note: candidate 'indexOfSlot(const QMetaObject*, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'const QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'types'
+  150 │                            QSpan<const QArgumentType> types);
+      │                                                             -
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:3461:20: error: no matching function for call to 'indexOfSignal(const QMetaObject*, QByteArrayView, const QVarLengthArray<QArgumentType, 10>)'
+ 3461 │             return QMetaObjectPrivate::indexOfSignal(mo, name, types);
+      │                    ^^^^^^^^^^^^^^^^^^
+      note: candidate 'indexOfSignal(const QMetaObject*, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'const QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'types'
+  148 │                              QSpan<const QArgumentType> types);
+      │                                                               -
+
+<qt>/qtbase/src/corelib/kernel/qobject.cpp:4541:26: error: no matching function for call to 'indexOfSignalRelative(const QMetaObject**, QByteArrayView, QVarLengthArray<QArgumentType, 10>)'
+ 4541 │     int relative_index = QMetaObjectPrivate::indexOfSignalRelative(&base, name, types);
+      │                          ^^^^^^^^^^^^^^^^^^
+      note: candidate 'indexOfSignalRelative(const QMetaObject**, QByteArrayView, QSpan<const QArgumentType, 18446744073709551615>)': no conversion from 'QVarLengthArray<QArgumentType, 10>' to 'QSpan<const QArgumentType, 18446744073709551615>' for 'types'
+  143 │                                      QSpan<const QArgumentType> types);
+      │                                                                       -
+
+<qt>/qtbase/src/corelib/plugin/quuid.cpp:132:48: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(const QByteArrayView[2], int)'
+ 132 │         = QCryptographicHash::hashInto(buffer, QSpan<const QByteArrayView>(parts, 2), algorithm);
+     │                                                ^^^^^
+     note: candidate 'QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>()': expects 0 arguments, 2 given
+ 264 │     Q_IMPLICIT constexpr QSpanBase() noexcept : m_data{nullptr}, m_size{0} {}
+     │                                               -
+     note: candidate 'template <class It, auto __tparam_1> QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(It, long long)': cannot deduce template parameter '__tparam_1'
+     note: candidate 'template <class It, class End, auto __tparam_2> QSpanPrivate::QSpanBase<const QByteArrayView, 18446744073709551615>(It, End)': cannot deduce template parameter '__tparam_2'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 8 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/text/qbytearray.cpp:2496:60: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(long long*, int)'
+ 2496 │     const qsizetype newlen = A::newSize(*this, len, after, QSpan<const qsizetype>(&pos, 1));
+      │                                                            ^^^^^
+      note: candidate 'QSpanPrivate::QSpanBase<const long long, 18446744073709551615>()': expects 0 arguments, 2 given
+  264 │     Q_IMPLICIT constexpr QSpanBase() noexcept : m_data{nullptr}, m_size{0} {}
+      │                                               -
+      note: candidate 'template <class It, auto __tparam_1> QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(It, long long)': cannot deduce template parameter '__tparam_1'
+      note: candidate 'template <class It, class End, auto __tparam_2> QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(It, End)': cannot deduce template parameter '__tparam_2'
+      note: 7 other candidates not viable (--all-candidates)
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/text/qbytearray.cpp:2613:5: error: no matching function for call to 'replace_helper(QByteArray, long long, QByteArrayView, QVarLengthArray<long long, 256>)'
+ 2613 │     QStringAlgorithms<QByteArray>::replace_helper(*this, bsize, after, indices);
+      │     ^^^^^^^^^^^^^^^^^
+      note: candidate 'replace_helper(QByteArray&, long long, QByteArrayView, QSpan<const long long, 18446744073709551615>)': no conversion from 'QVarLengthArray<long long, 256>' to 'QSpan<const long long, 18446744073709551615>' for argument 4
+  291 │     {
+      │     -
+
+<qt>/qtbase/src/corelib/text/qbytearray.cpp:4775:59: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<char, 18446744073709551615>(QByteArray)'
+ 4775 │     qsizetype len = q_fromPercentEncoding(input, percent, out);
+      │                                                           ^^^
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<char, 18446744073709551615>(char[]&)': argument 1 of type 'QByteArray' does not match 'char[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<char, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QByteArray' does not match 'array<S, void>&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<char, 18446744073709551615>(const array<S, void>&)': argument 1 of type 'const QByteArray' does not match 'const array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+
+<qt>/qtbase/src/corelib/text/qbytearray.cpp:4792:59: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<char, 18446744073709551615>(QByteArray)'
+ 4792 │     qsizetype len = q_fromPercentEncoding(input, percent, input);
+      │                                                           ^^^^^
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<char, 18446744073709551615>(char[]&)': argument 1 of type 'QByteArray' does not match 'char[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<char, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QByteArray' does not match 'array<S, void>&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<char, 18446744073709551615>(const array<S, void>&)': argument 1 of type 'const QByteArray' does not match 'const array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+
+<qt>/qtbase/src/corelib/text/qstring.cpp:3843:27: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<long long, 18446744073709551615>(QVarLengthArray<long long, 256>)'
+ 3843 │     replace_helper(*this, indices, blen, QStringView{after, alen});
+      │                           ^^^^^^^
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<long long, 18446744073709551615>(long long[]&)': argument 1 of type 'QVarLengthArray<long long, 256>' does not match 'long long[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<long long, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QVarLengthArray<long long, 256>' does not match 'array<S, void>&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<long long, 18446744073709551615>(const array<S, void>&)': argument 1 of type 'const QVarLengthArray<long long, 256>' does not match 'const array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+
+<qt>/qtbase/src/corelib/text/qstring.cpp:3885:27: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<long long, 18446744073709551615>(QVarLengthArray<long long, 256>)'
+ 3885 │     replace_helper(*this, indices, 1, after);
+      │                           ^^^^^^^
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<long long, 18446744073709551615>(long long[]&)': argument 1 of type 'QVarLengthArray<long long, 256>' does not match 'long long[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<long long, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QVarLengthArray<long long, 256>' does not match 'array<S, void>&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<long long, 18446744073709551615>(const array<S, void>&)': argument 1 of type 'const QVarLengthArray<long long, 256>' does not match 'const array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+
+<qt>/qtbase/src/corelib/text/qstring.cpp:5188:28: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<qt_section_chunk, 18446744073709551615>(QVarLengthArray<qt_section_chunk, 256>)'
+ 5188 │     return extractSections(sections, start, end, flags);
+      │                            ^^^^^^^^
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<qt_section_chunk, 18446744073709551615>(qt_section_chunk[]&)': argument 1 of type 'QVarLengthArray<qt_section_chunk, 256>' does not match 'qt_section_chunk[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<qt_section_chunk, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QVarLengthArray<qt_section_chunk, 256>' does not match 'array<S, void>&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<qt_section_chunk, 18446744073709551615>(const array<S, void>&)': argument 1 of type 'const QVarLengthArray<qt_section_chunk, 256>' does not match 'const array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+
+<qt>/qtbase/src/corelib/tools/qcryptographichash.cpp:1019:11: error: no matching member function for call to 'finalizeUnchecked(const QCryptographicHash::Algorithm, QSmallByteArray<64>)'
+ 1019 │     state.finalizeUnchecked(method, result);
+      │           ^^^^^^^^^^^^^^^^^
+      note: the candidate:
+  326 │         void finalizeUnchecked(QCryptographicHash::Algorithm method, QSpan<uchar> buffer) noexcept;
+      │              ----------------- no conversion from 'QSmallByteArray<64>' to 'QSpan<unsigned char, 18446744073709551615>' for argument 2
+
+<qt>/qtbase/src/corelib/tools/qcryptographichash.cpp:1188:37: error: no overload of 'QByteArray::hashInto' takes 2 arguments
+ 1188 │     [[maybe_unused]] const auto r = hashInto(ba, data, method);
+      │                                     ^^^^^^^^ called with (QByteArrayView, QCryptographicHash::Algorithm)
+      note: the 6 candidates take 3:
+   94 │     { return hashInto(as_writable_bytes(buffer), {&data, 1}, method); }
+   96 │     { return hashInto(as_writable_bytes(buffer), {&data, 1}, method); }
+   98 │     { return hashInto(buffer, {&data, 1}, method); }
+      note: and 3 other candidates (--all-candidates)
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/tools/qcryptographichash.cpp:1222:17: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<unsigned char, 18446744073709551615>(unsigned char*, long long)'
+ 1222 │     auto span = QSpan{reinterpret_cast<uchar *>(buffer.data()), buffer.size()};
+      │                 ^^^^^
+      note: candidate 'QSpanPrivate::QSpanBase<unsigned char, 18446744073709551615>()': expects 0 arguments, 2 given
+  264 │     Q_IMPLICIT constexpr QSpanBase() noexcept : m_data{nullptr}, m_size{0} {}
+      │                                               -
+      note: candidate 'template <class It, auto __tparam_1> QSpanPrivate::QSpanBase<unsigned char, 18446744073709551615>(It, long long)': cannot deduce template parameter '__tparam_1'
+      note: candidate 'template <class It, class End, auto __tparam_2> QSpanPrivate::QSpanBase<unsigned char, 18446744073709551615>(It, End)': cannot deduce template parameter '__tparam_2'
+      note: 7 other candidates not viable (--all-candidates)
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/tools/qcryptographichash.cpp:1737:37: error: no overload of 'QByteArray::hashInto' takes 3 arguments
+ 1737 │     [[maybe_unused]] const auto r = hashInto(ba, message, key, method);
+      │                                     ^^^^^^^^ called with (QByteArrayView, QByteArrayView, QCryptographicHash::Algorithm)
+      note: the 6 candidates take 4:
+   62 │     { return hashInto(as_writable_bytes(buffer), {&message, 1}, key, method); }
+   66 │     { return hashInto(as_writable_bytes(buffer), {&message, 1}, key, method); }
+   70 │     { return hashInto(buffer, {&message, 1}, key, method); }
+      note: and 3 other candidates (--all-candidates)
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/tools/qversionnumber.cpp:471:12: error: no matching constructor for call to 'QVersionNumber(QVarLengthArray<int, 32>)'
+ 471 │     return QVersionNumber(seg);
+     │            ^^^^^^^^^^^^^^
+     note: the 3 closest of the 8 candidates (--all-candidates shows all):
+ 297 │         : m_segments(QSpan{args})
+     │         - no conversion from 'QVarLengthArray<int, 32>' to 'std::initializer_list<int>' for argument 1
+ 301 │         : m_segments(args)
+     │         - no conversion from 'QVarLengthArray<int, 32>' to 'QSpan<const int, 18446744073709551615>' for argument 1
+ 305 │     { m_segments.setSegments(1, maj); }
+     │     - no conversion from 'QVarLengthArray<int, 32>' to 'int' for argument 1
+
+<qt>/qtbase/src/corelib/serialization/qxmlstream.cpp:680:44: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QChar, 18446744073709551615>(QStringView)'
+ 680 │         d->appendViewWithEncoding(as_bytes(QSpan(data)), encodingFor<decltype(data)>);
+     │                                            ^^^^^
+     note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QChar, 18446744073709551615>(std::initializer_list<QChar>)': no conversion from 'QStringView' to 'std::initializer_list<QChar>' for argument 1
+     note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QChar, 18446744073709551615>(const QChar[]&)': argument 1 of type 'const QStringView' does not match 'const QChar[]&'
+     note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QChar, 18446744073709551615>(array<S, void>&)': argument 1 of type 'QStringView' does not match 'array<S, void>&'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 2 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/io/qiooperation_p_p.h:134:16: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(const QVarLengthArray<QSpan<const std::byte, 18446744073709551615>, 10>)'
+ 134 │         return QSpan(*val);
+     │                ^^^^^
+     note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(std::initializer_list<QSpan<const std::byte, 18446744073709551615>>)': no conversion from 'const QVarLengthArray<QSpan<const std::byte, 18446744073709551615>, 10>' to 'std::initializer_list<QSpan<const std::byte, 18446744073709551615>>' for argument 1
+     note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(const QSpan<const std::byte, 18446744073709551615>[]&)': argument 1 of type 'const QVarLengthArray<QSpan<const std::byte, 18446744073709551615>, 10>' does not match 'const QSpan<const std::byte, 18446744073709551615>[]&'
+     note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QSpan<const std::byte, 18446744073709551615>, 18446744073709551615>(array<S, void>&)': argument 1 of type 'const QVarLengthArray<QSpan<const std::byte, 18446744073709551615>, 10>' does not match 'array<S, void>&'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 16 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/time/qttemporalpattern.cpp:957:53: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(const QList<QtTemporalPattern::TemporalField>)'
+ 957 │     const auto seen = QtParseTemporal::prefix(text, m_fields, m_locale, m_calendar, m_baseYear);
+     │                                                     ^^^^^^^^
+     note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(std::initializer_list<QtTemporalPattern::TemporalField>)': no conversion from 'const QList<QtTemporalPattern::TemporalField>' to 'std::initializer_list<QtTemporalPattern::TemporalField>' for argument 1
+     note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(const QtTemporalPattern::TemporalField[]&)': argument 1 of type 'const QList<QtTemporalPattern::TemporalField>' does not match 'const QtTemporalPattern::TemporalField[]&'
+     note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(array<S, void>&)': argument 1 of type 'const QList<QtTemporalPattern::TemporalField>' does not match 'array<S, void>&'
+     note: 7 other candidates not viable (--all-candidates)
+    note: 6 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/time/qttemporalpattern.cpp:1060:53: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(const QList<QtTemporalPattern::TemporalField>)'
+ 1060 │     const auto seen = QtParseTemporal::prefix(text, m_fields, m_locale, QCalendar());
+      │                                                     ^^^^^^^^
+      note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(std::initializer_list<QtTemporalPattern::TemporalField>)': no conversion from 'const QList<QtTemporalPattern::TemporalField>' to 'std::initializer_list<QtTemporalPattern::TemporalField>' for argument 1
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(const QtTemporalPattern::TemporalField[]&)': argument 1 of type 'const QList<QtTemporalPattern::TemporalField>' does not match 'const QtTemporalPattern::TemporalField[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(array<S, void>&)': argument 1 of type 'const QList<QtTemporalPattern::TemporalField>' does not match 'array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+    note: 2 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/time/qttemporalpattern.cpp:1245:53: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(const QList<QtTemporalPattern::TemporalField>)'
+ 1245 │     const auto seen = QtParseTemporal::prefix(text, m_fields, m_locale, m_calendar, m_baseYear);
+      │                                                     ^^^^^^^^
+      note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(std::initializer_list<QtTemporalPattern::TemporalField>)': no conversion from 'const QList<QtTemporalPattern::TemporalField>' to 'std::initializer_list<QtTemporalPattern::TemporalField>' for argument 1
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(const QtTemporalPattern::TemporalField[]&)': argument 1 of type 'const QList<QtTemporalPattern::TemporalField>' does not match 'const QtTemporalPattern::TemporalField[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const QtTemporalPattern::TemporalField, 18446744073709551615>(array<S, void>&)': argument 1 of type 'const QList<QtTemporalPattern::TemporalField>' does not match 'array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+    note: 2 follow-on errors suppressed
+
+30 errors

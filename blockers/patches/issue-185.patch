@@ -1,0 +1,138 @@
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -7413,7 +7413,7 @@
+         if (paren) {
+             c = construct(ty, var_ref(g, loc), args, loc);
+             if (!c) {
+-                Expr* list = paren_list(args, loc);
++                Expr* list = aggregate_paren_list(ty, args, loc);
+                 c = aggregate_init(var_ref(g, loc), list);
+             }
+         } else if (init)
+@@ -9300,7 +9300,7 @@
+         if (init && by_ctor) *by_ctor = true;
+         if (!init) {
+             if (!list) {
+-                list = paren_list(args, loc);
++                list = aggregate_paren_list(t, args, loc);
+             }
+             init = aggregate_init(obj, list);
+         }
+--- a/src/front/parse_exprs.cpp
++++ b/src/front/parse_exprs.cpp
+@@ -4087,7 +4087,7 @@
+                     Expr* c = list ? list_init(ty, var_ref(tmp, loc), list, loc)
+                                    : construct(ty, var_ref(tmp, loc), args, loc);
+                     temp_ctor_access(ty, loc);
+-                    if (!c) c = aggregate_init(var_ref(tmp, loc), list ? list : paren_list(args, loc));
++                    if (!c) c = aggregate_init(var_ref(tmp, loc), list ? list : aggregate_paren_list(ty, args, loc));
+                     temp_dtor(tmp);
+                     return comma(c, var_ref(tmp, loc));
+                 }
+@@ -5465,7 +5465,7 @@
+         && (any_of(ty->sd->bases, [&](const BaseSpec& b) { return has_user_ctor(b.ty); })
+             || any_of(ty->sd->fields, [&](const Field& f) { return has_user_ctor(f.ty->elem()); })))
+         c = comma(bin(ExprKind::Assign, ty, var_ref(tmp, loc), mk(ExprKind::InitList, ty, loc)), c);
+-    if (!c) c = aggregate_init(var_ref(tmp, loc), list ? list : paren_list(args, loc));
++    if (!c) c = aggregate_init(var_ref(tmp, loc), list ? list : aggregate_paren_list(ty, args, loc));
+     temp_dtor(tmp);
+     Expr* r = comma(c, var_ref(tmp, loc));
+     if (is_const && cxx()) {
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -4014,6 +4014,7 @@
+ 
+     Expr* mk(ExprKind k, Type* ty, SrcLoc loc);
+     Expr* paren_list(Vec<Expr*> args, SrcLoc loc);
++    Expr* aggregate_paren_list(Type* t, const Vec<Expr*>& args, SrcLoc loc);
+     Expr* paren_args(Vec<Expr*> args, SrcLoc loc);
+     Expr* select(Type* t, Expr* c, Expr* a, Expr* b, SrcLoc loc);
+     struct CondParts {
+--- a/src/front/parse_stmts.cpp
++++ b/src/front/parse_stmts.cpp
+@@ -2501,7 +2501,7 @@
+             if (!d->expr && has_user_ctor(ty) && cxx() && !in_runtime() && ty->sd->user_class)
+                 fatal(dloc, "no matching constructor for initialization of '{}'", Types::display(ty));
+             if (!d->expr) {
+-                Expr* list = paren_list(args, dloc);
++                Expr* list = aggregate_paren_list(ty, args, dloc);
+                 d->expr = aggregate_init(var_ref(v, dloc), list);
+             }
+         } else if (init) {
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -5701,8 +5701,11 @@
+             if (!others.empty() && others.size() < ctors.size()) c = pick_overload(others, full, loc, nullptr, cls->sd->name);
+         }
+         if (!c && cxx() && !in_runtime() && ik == InitKind::Direct && args.size() == 1 && args[0]->kind == ExprKind::InitList
+-            && !pick_overload(ctors, full, loc, nullptr, cls->sd->name))
++            && !pick_overload(ctors, full, loc, nullptr, cls->sd->name)) {
++            // S({a, b}) where {a, b} is no S: C++20 initializes the first member with it.
++            if (!has_user_ctor(cls) && aggregate_class(cls->sd) && !list_converts(cls, args[0])) return nullptr;
+             return list_init(cls, obj, args[0], loc, InitKind::CopyList);
++        }
+         if (!c)
+             c = pick_overload(ctors, full, loc, copy || cls->sd->inherit_ctors ? nullptr : "constructor", cls->sd->name,
+                               false, implicit);
+@@ -7384,7 +7387,8 @@
+                         init =
+                             fd.ty->is_class() ? list_init(fd.ty, target, list, loc) : init_member(target, list, loc);
+                     } else if (fd.ty->is_class() && args->size() == 1 && (*args)[0]->kind == ExprKind::InitList) {
+-                        init = list_init(fd.ty, target, (*args)[0], loc);
++                        Expr* l = aggregate_paren_list(fd.ty, *args, loc);
++                        init = l == (*args)[0] ? list_init(fd.ty, target, l, loc) : aggregate_init(target, l);
+                     } else if (fd.ty->is_class()) {
+                         init = args->size() == 1 ? elide_into(target, (*args)[0]) : nullptr;
+                         if (!init) init = construct(fd.ty, target, *args, loc);
+--- a/src/front/sema_exprs.cpp
++++ b/src/front/sema_exprs.cpp
+@@ -29,6 +29,27 @@
+     return paren_args(std::move(args), loc);
+ }
+ 
++// S({a, b}) where {a, b} is no S: C++20 initializes the first member with it.
++Expr* Parser::aggregate_paren_list(Type* t, const Vec<Expr*>& args, SrcLoc loc) {
++    if (cxx() && args.size() == 1 && args[0]->kind == ExprKind::InitList && !args[0]->lv_comma && !args[0]->args().empty()
++        && t->is_struct() && t->sd && !has_user_ctor(t) && aggregate_class(t->sd)) {
++        auto misfit = [&](Expr* x, Type* f) {
++            if (f->is_vector()) return x->ty && x->kind != ExprKind::InitList && x->kind != ExprKind::Desig && !unref(x->ty)->is_vector()
++                && !has_conversion_to(x, f);
++            return f->is_class() && !elision_aggregate(f) && x->ty && x->kind != ExprKind::InitList && x->kind != ExprKind::Desig
++                && !converts(x, f);
++        };
++        const Vec<Expr*>& el = args[0]->args();
++        if (Type* x = el.size() == 1 && el[0]->ty ? unref(el[0]->ty) : nullptr;
++            x && x->is_struct() && x->sd && (x->sd == t->sd || is_base_of(t, x, nullptr) || has_conversion_to(el[0], t)))
++            return args[0];
++        if (!list_converts(t, args[0])
++            || (t->sd->bases.empty() && !t->sd->fields.empty() && misfit(args[0]->args()[0], t->sd->fields[0].ty)))
++            return paren_args(args, loc);
++    }
++    return paren_list(args, loc);
++}
++
+ Expr* Parser::select(Type* t, Expr* c, Expr* a, Expr* b, SrcLoc loc) {
+     Expr* e = mk(ExprKind::Cond, t, loc);
+     e->a = c, e->b = a, e->c = b;
+--- a/src/front/sema_library.cpp
++++ b/src/front/sema_library.cpp
+@@ -1930,7 +1930,7 @@
+             [&](Expr* obj) {
+                 Expr* c = construct(et, obj, args, loc);
+                 if (!c) {
+-                    Expr* list = paren_list(args, loc);
++                    Expr* list = aggregate_paren_list(et, args, loc);
+                     c = aggregate_init(obj, list);
+                 }
+                 if (!args.empty()) return c;
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -9914,7 +9914,7 @@
+         Expr* r = construct(t, obj, es, SrcLoc{});
+         if (last_ctor_ && last_ctor_->cls && last_ctor_->cls->sd == t->sd) check_func_access(t, last_ctor_, SrcLoc{});
+         if (!r && !es.empty() && !t->sd->is_closure && !has_user_ctor(t) && !deleted_ctor_classes_.contains(t->sd))
+-            r = aggregate_init(obj, paren_list(es, SrcLoc{}));
++            r = aggregate_init(obj, aggregate_paren_list(t, es, SrcLoc{}));
+         return r;
+     }
+     if (es.empty()) return int_lit(0, int_type);

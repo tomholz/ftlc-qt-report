@@ -1,0 +1,27 @@
+Subject: [08/17] friend-access
+
+Switch: FTLC_FAST_ACCESS=1.
+
+What: access_classes collects the classes that befriend the current function and searched the whole result for a repeat before adding each one. All callers only ask whether a class is in the
+result, so repeats are harmless: for a function name the list is now appended as it is.
+
+Why it is faster: thousands of classes befriend a function called operator== (or qHash, swap). Each access check inside such a function did n*n/2 comparisons.
+
+What could go wrong: a future caller that counts the classes. The list can hold a class twice.
+
+Lines: +4 -1
+---
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -1448,7 +1448,10 @@
+     };
+     auto befriended = [&](u32 name, Type* cls = nullptr) {
+         auto it = befrienders_.find(plain_name(name));
+-        if (it != befrienders_.end())
++        static const bool fast = fast_on("FTLC_FAST_ACCESS");
++        // Only membership is asked of the result: no need to weed out repeats among thousands of classes.
++        if (it != befrienders_.end() && !cls && fast) for (StructDef* d : it->second) out.push_back(d);
++        else if (it != befrienders_.end())
+             for (StructDef* d : it->second)
+                 if (!cls || friend_spec_ok(d, cls)) add(d);
+     };

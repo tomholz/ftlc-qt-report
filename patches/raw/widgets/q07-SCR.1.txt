@@ -1,0 +1,19 @@
+# compiler q07-SCR; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1
+rc 0 load before 5.78 after 7.29
+MEM lexed 876 MB
+MEM parsed 5518 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5137 MB
+MEM lowered 6083 MB
+MEM trees freed 2572 MB
+MEM optimized 4697 MB
+  lex + preprocess   2513391.9 us    9.5%  
+  parse + sema       18808047.2 us   71.0%  
+  lower to IR         511710.5 us    1.9%  
+  optimize + codegen 4438637.8 us   16.7%  
+  write object        232713.9 us    0.9%  
+  total              26504501.4 us
+cpu_core/instructions/u 194162781395
+cpu_core/cycles/u 183799021399
+WALL 26.99 s USER 34.32 SYS 16.47 PEAK 6228612 KB
+sha256 8921d0543eaf241b size 33005888

@@ -1,0 +1,71 @@
+Subject: optional: delayed-bodies-token-check (on top of 14-delayed-bodies)
+
+Switch: FTLC_LAZYCHECK=1, with FTLC_LAZYALL=1 or 3. Not part of the series and not in the measured "levers" compiler; measured separately (README.md, section on delayed bodies).
+
+What: extends check_template_names, which already does this for templates that are never instantiated, to delayed bodies that nothing needed. It reports brackets that do not pair, and a name that is used as a
+value but occurs nowhere else in the whole program. It looks at tokens only: no types, no lookup.
+
+---
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -6753,6 +6753,7 @@
+     f->lazy->plain = true;
+     f->queued = false;
+     skip_method_body();
++    if (check_delayed_) delayed_.push_back({f, f->lazy->pos, pos_});
+     if (f->referenced) f->queued = true, f->queued_by = nullptr, lazy_queue_.push_back(f);
+     return true;
+ }
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -5719,6 +5719,9 @@
+     static inline const int lazy_all_set_ = [] { const char* e = std::getenv("FTLC_LAZYALL"); return e ? std::atoi(e) : 0; }();
+     const bool adl_filter_ = lazy_all_set_ & 2;
+     bool delay_body(Func* f, const Vec<Var*>& params);
++    struct Delayed { Func* f; usize from, end; };
++    Vec<Delayed> delayed_;  // FTLC_LAZYCHECK: the tokens of every delayed body
++    static inline const bool check_delayed_ = std::getenv("FTLC_LAZYCHECK") != nullptr;
+     // The names only one file sees leave the tables when the file ends. They are kept here, so that the file can be
+     // opened again for a body that is needed later.
+     struct UnitView {
+--- a/src/front/warnings.cpp
++++ b/src/front/warnings.cpp
+@@ -1365,6 +1365,38 @@
+         for (usize k : dropped)
+             if (!declared(toks_[k].sym)) fatal("internal: check_template_names dropped a name declared no longer");
+     }
++    // Delayed bodies that nothing needed: brackets that do not pair, and names that occur nowhere else in the program.
++    Vec<usize> open;
++    for (const Delayed& d : delayed_) {
++        if (d.f->body) continue;
++        open.clear();
++        for (usize k = d.from; k < d.end; ++k) {
++            Tok t = toks_[k].kind;
++            if (t == Tok::LParen || t == Tok::LBrack || t == Tok::LBrace) open.push_back(k);
++            else if (t == Tok::RParen || t == Tok::RBrack || t == Tok::RBrace) {
++                Tok want = t == Tok::RParen ? Tok::LParen : t == Tok::RBrack ? Tok::LBrack : Tok::LBrace;
++                if (open.empty() || toks_[open.back()].kind != want) {
++                    error(toks_[open.empty() ? k : open.back()].loc(), "this bracket has no partner in the body of '{}'", interner().name(d.f->name));
++                    break;
++                }
++                open.pop_back();
++            }
++        }
++        if (d.f->cls && d.f->cls->sd && d.f->cls->sd->lib_derived()) continue;
++        ops.clear();
++        for (usize k = d.from + 1; k + 1 < d.end; ++k) {
++            const Token& t = toks_[k];
++            if (t.kind != Tok::Ident || !expr_before(toks_[k - 1].kind) || !expr_after(toks_[k + 1].kind)) continue;
++            // `f(T &&name)`, `for (auto &&name = ...`: a declaration
++            if (toks_[k - 1].kind == Tok::AmpAmp && (toks_[k + 1].kind == Tok::Comma || toks_[k + 1].kind == Tok::RParen || toks_[k + 1].kind == Tok::Assign)) continue;
++            if ((t.sym < table_.size() && !table_[t.sym].empty()) || pending(t.sym)) continue;
++            if (count.size() <= t.sym) count.resize(t.sym + 1, 0);
++            StringView n = interner().name(t.sym);
++            bool lower = std::ranges::any_of(n, [](char c) { return c >= 'a' && c <= 'z'; });
++            if (n.empty() || n[0] == '_' || !lower || (d.f->cls && class_names(d.f->cls, t.sym))) continue;
++            cands.push_back({t.sym, k});
++        }
++    }
+     if (cands.empty()) return;
+     usize left = 0;
+     for (auto& [sym, at] : cands)

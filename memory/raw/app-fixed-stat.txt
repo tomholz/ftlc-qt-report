@@ -1,0 +1,174 @@
+rc 0
+MEM lexed 3278 MB
+LEX tokens 91576961 (capacity 92227717) x 24 = 2096.0 MB (capacity 2110.9 MB); strings 5320686 = 122.1 MB + text 172.0 MB; macro_at 16.0 MB; line_marks 0.1 MB; raw tokens 0; spliced text 0.0 MB; interner names 236730
+STAGE lexed: process 3279 MB; arena asked 81.3 MB (instructions 0.0, blocks 0.0, name text 81.3); tree arena 0.0 MB in chunks: expressions 0 = 0.0, statements 0 = 0.0, list headers 0 = 0.0, other 0.0
+STAGE analysis end (parser alive): process 16573 MB; arena asked 5609.5 MB (instructions 0.0, blocks 0.0, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+MEM parsed 16334 MB
+STAGE parsed (parser destroyed): process 16335 MB; arena asked 5609.5 MB (instructions 0.0, blocks 0.0, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+MEM rebuilt: virtual dispatch 633 MB, function pointers 936 MB
+MEM tokens freed 14257 MB
+STAGE tokens freed: process 14258 MB; arena asked 5609.5 MB (instructions 0.0, blocks 0.0, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+MEM lowered 19026 MB
+STAGE lowered: process 19027 MB; arena asked 9139.8 MB (instructions 2019.7, blocks 883.8, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::IR::Function                           902893 x   712 =    613.1 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     902018 x    16 =     13.8 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+TREE lowered, ordinary                functions   213262  expressions  10923069 statements   2170397 =    782.6 MB  lists    186.2 MB (heap   142.0)  variables  1052086 =   176.6 MB (heap    0.9)
+TREE lowered, generated dispatch      functions   688756  expressions   8839704 statements   3427891 =    722.6 MB  lists    345.4 MB (heap   295.5)  variables  2235892 =   375.3 MB (heap    0.0)
+TREE not lowered, template instance   functions    79250  expressions   2303047 statements    564188 =    170.7 MB  lists     49.6 MB (heap    39.2)  variables   285122 =    47.9 MB (heap    0.8)
+TREE not lowered, ordinary            functions   357572  expressions   3188476 statements   1079905 =    252.3 MB  lists     90.3 MB (heap    73.8)  variables   590260 =    99.1 MB (heap    0.4)
+TREE not lowered, ftlc library        functions    10754  expressions    132451 statements     38082 =     10.1 MB  lists      3.2 MB (heap     2.6)  variables    17885 =     3.0 MB (heap    0.0)
+TREE not lowered, dispatch            functions    98783  expressions   1153895 statements    463415 =     95.2 MB  lists     47.7 MB (heap    40.8)  variables   301871 =    50.7 MB (heap    0.0)
+TREE field initialisers               functions        0  expressions      9930 statements         0 =      0.6 MB  lists      0.0 MB (heap     0.0)  variables        0 =     0.0 MB (heap    0.0)
+TREE reached from no function or field: expressions 24980109 statements 4501806 list headers 6297812 = 1909.2 MB (heap of their lists not measured)
+TREE nodes met again (shared) 1747091; argument slots 7303596 used of 35118547
+EXPR of the 5 words (value, a, b, c, var) in use: 0:2399676 1:16932266 2:5118078 3:2091268 4:9284 5:0; without children 12284192
+EXPR by kind: Int 3113940 Var 9057449 Deref 1163612 AddrOf 1269123 Add 310030 Eq 159607 Assign 893683 Call 3233127 Cast 4211371 Comma 1248556 Member 1044961
+OBJ Func       lowered                                                 902018     371.6 MB  + vectors   218.4 MB
+OBJ Func       body analysed, not lowered: template instance            89708      37.0 MB  + vectors    11.1 MB
+OBJ Func       body analysed, not lowered: other                       456651     188.1 MB  + vectors    76.4 MB
+OBJ Func       body never analysed: member of template instance        355044     146.3 MB  + vectors     0.1 MB
+OBJ Func       body never analysed: other                               58658      24.2 MB  + vectors     0.0 MB
+OBJ Func       declaration only: member of template instance            20635       8.5 MB  + vectors     0.0 MB
+OBJ Func       declaration only: other                                1105077     455.3 MB  + vectors    30.9 MB
+OBJ Func implicit members 5512; in program list 2785901; IR functions kept 902018
+OBJ Var        locals and parameters of lowered functions             3276250     549.9 MB  + vectors     0.0 MB
+OBJ Var        locals and parameters of bodies not lowered            1183168     198.6 MB  + vectors     0.6 MB
+OBJ Var        globals                                                 110399      18.5 MB  + vectors     2.9 MB
+OBJ Var        elsewhere (parameters of functions without a body, dropped)   7537691    1265.2 MB  + vectors     0.0 MB
+OBJ StructDef  template instance, layout reached from lowered code      22772      18.6 MB  + vectors    17.4 MB
+OBJ StructDef  template instance, complete, not reached                380490     310.6 MB  + vectors   133.8 MB
+OBJ StructDef  template instance, named only (never completed)           5605       4.6 MB  + vectors     0.8 MB
+OBJ StructDef  ordinary class, reached                                  10516       8.6 MB  + vectors     7.1 MB
+OBJ StructDef  ordinary class, not reached                               8764       7.2 MB  + vectors     2.9 MB
+OBJ StructDef  closure, reached                                         32008      26.1 MB  + vectors     5.4 MB
+OBJ StructDef  closure, not reached                                      7483       6.1 MB  + vectors     2.0 MB
+OBJ (detail)   instance not complete, marked lazy                        4058       3.3 MB  + vectors     0.0 MB
+OBJ (detail)   instance not complete, not lazy                           2169       1.8 MB  + vectors     0.0 MB
+OBJ Type       reached from lowered code                               605382      92.4 MB  + vectors    13.3 MB
+OBJ Type       class                                                   421080      64.3 MB  + vectors     0.0 MB
+OBJ Type       pointer                                                 615994      94.0 MB  + vectors     0.0 MB
+OBJ Type       reference                                              1204418     183.8 MB  + vectors     0.0 MB
+OBJ Type       function                                               3490150     532.6 MB  + vectors   131.3 MB
+OBJ Type       array                                                   632155      96.5 MB  + vectors     0.0 MB
+OBJ Type       dependent or parameter                                 1893100     288.9 MB  + vectors   132.8 MB
+OBJ Type       scalar and enum                                          62859       9.6 MB  + vectors     0.0 MB
+OBJ LazyBody   delayed body records                                    672133      35.9 MB  + vectors    52.0 MB
+IR kept functions 902018, instructions in blocks 33091134 = 2019.7 MB, blocks 4826471 = 883.8 MB, block vectors 693.1 MB, other 974.2 MB; globals 99443 = 22.1 MB
+SIZES Func 432 StructDef 856 Type 160 Var 176 Field 64 TemplateDef 584 TArg 56 Block 192 IR::Function 712 Token 24 Entry 32
+STAGE walked: process 19324 MB; arena asked 9139.8 MB (instructions 2019.7, blocks 883.8, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::IR::Function                           902893 x   712 =    613.1 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     902018 x    16 =     13.8 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+MEM trees freed 9614 MB
+STAGE trees freed: process 9615 MB; arena asked 9139.8 MB (instructions 2019.7, blocks 883.8, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::IR::Function                           902893 x   712 =    613.1 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     902018 x    16 =     13.8 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+MEM optimized 15628 MB
+STAGE optimized: process 15628 MB; arena asked 12628.2 MB (instructions 4287.7, blocks 2104.1, name text 251.3); tree arena 4072.0 MB in chunks: expressions 51530681 = 3145.2, statements 12245684 = 654.0, list headers 11908945 = 272.6, other 0.0
+ARENA Ftl::Var                                  12107508 x   176 =   2032.2 MB
+ARENA Ftl::Type                                  8925138 x   160 =   1361.9 MB
+ARENA Ftl::Func                                  2987791 x   432 =   1230.9 MB
+ARENA Ftl::IR::Function                           902893 x   712 =    613.1 MB
+ARENA Ftl::StructDef                              467638 x   856 =    381.8 MB
+ARENA Ftl::TemplateDef                            273460 x   584 =    152.3 MB
+ARENA Ftl::MethodIndex                            283814 x   424 =    114.8 MB
+ARENA Ftl::LazyBody                               672133 x    56 =     35.9 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            293346 x   104 =     29.1 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     902018 x    16 =     13.8 MB
+ARENA Ftl::PartialPattern                         165994 x    40 =      6.3 MB
+ARENA Ftl::{anonymous}::Parser::LambdaCtx          39491 x   112 =      4.2 MB
+ARENA std::array<unsigned long, 64>                 7463 x   512 =      3.6 MB
+ARENA Ftl::TemplateDecl                             8785 x   424 =      3.6 MB
+ARENA Ftl::{anonymous}::Parser::GenericLambda       4422 x   280 =      1.2 MB
+ftlc --time  <qt>/app/src/src/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   23359531.2 us   16.0%  ████
+    9 parallel loops, 9 threaded: work 947812.1 us, took 117323.9 us
+  parse + sema       103981277.3 us   71.0%  █████████████████
+  lower to IR        5444627.7 us    3.7%  █
+    2 parallel loops, 1 threaded: work 44857.6 us, took 2423020.0 us
+  optimize + codegen 12282988.3 us    8.4%  ██
+    163 parallel loops, 132 threaded: work 42578984.1 us, took 7974373.7 us
+  write object       1283056.9 us    0.9%  
+    1 parallel loops, 1 threaded: work 70351.2 us, took 23862.8 us
+  total              146351481.3 us
+WALL 147.96 s CPU 196.42 sys 57.12 PEAK 19786880 KB minflt 7846904 majflt 32
+
+free -m before the run:
+Mem:           31433       14239       12427         885        6110       17194

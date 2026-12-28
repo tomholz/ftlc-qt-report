@@ -1,0 +1,13 @@
+<qt>/qtbase/src/corelib/tools/qeasingcurve.cpp:1471:16: error: call to 'qBound' is ambiguous
+ 1471 │     progress = qBound<qreal>(0, progress, 1);
+      │                ^^^^^^
+      note: candidate 'qBound<double,int>(const double&, const double&, const int&)': argument 1 'int' to 'const double&' is a conversion
+   52 │ constexpr inline QTypeTraits::Promoted<T, U> qBound(const T &min, const T &val, const U &max)
+      │ ---------
+      note: candidate 'qBound<double,int>(const int&, const double&, const double&)': argument 3 'int' to 'const double&' is a conversion
+   59 │ constexpr inline QTypeTraits::Promoted<T, U> qBound(const U &min, const T &val, const T &max)
+      │ ---------
+      note: each candidate is better for a different argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<const double&>(...)' for argument 1
+
+1 error

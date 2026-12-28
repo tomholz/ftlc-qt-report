@@ -1,0 +1,17 @@
+<qt>/qtbase/src/corelib/global/qfloat16.h:253:5: error: no matching function for call to 'comparesEqual(const qfloat16, const qfloat16)'
+ 253 │     QF16_PARTIALLY_ORDERED(qfloat16)
+     │     ^^^^^^^^^^^^^^^^^^^^^^
+     note: in expansion of macro 'QF16_PARTIALLY_ORDERED', defined here
+  63 │ #  define QF16_PARTIALLY_ORDERED Q_DECLARE_PARTIALLY_ORDERED
+     │           ----------------------
+    note: 10 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/global/qfloat16.h:263:5: error: no matching function for call to 'compareThreeWay(const qfloat16, const long double)'
+ 263 │     QF16_MAKE_ORDER_OP_FP(long double)
+     │     ^^^^^^^^^^^^^^^^^^^^^
+     note: in expansion of macro 'QF16_MAKE_ORDER_OP_FP', defined here
+ 255 │ #define QF16_MAKE_ORDER_OP_FP(FP) \
+     │         ---------------------
+    note: 186 follow-on errors suppressed
+
+2 errors

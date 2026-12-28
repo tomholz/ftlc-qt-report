@@ -1,0 +1,19 @@
+# compiler q10-WIDE; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1
+rc 0 load before 7.16 after 7.95
+MEM lexed 871 MB
+MEM parsed 5005 MB
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4623 MB
+MEM lowered 5564 MB
+MEM trees freed 2391 MB
+MEM optimized 4534 MB
+  lex + preprocess   1711681.2 us    8.8%  
+  parse + sema       12612863.1 us   65.0%  
+  lower to IR         544404.1 us    2.8%  
+  optimize + codegen 4343138.8 us   22.4%  
+  write object        195542.9 us    1.0%  
+  total              19407630.1 us
+cpu_core/instructions/u 179019829476
+cpu_core/cycles/u 157581298590
+WALL 19.77 s USER 29.40 SYS 9.64 PEAK 5697024 KB
+sha256 8921d0543eaf241b size 33005888

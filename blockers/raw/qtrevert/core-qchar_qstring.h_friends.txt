@@ -1,0 +1,21 @@
+<qt>/qtbase/src/corelib/text/qchar.h:672:5: error: no matching function for call to 'comparesEqual(const QChar, const QChar)'
+ 672 │     Q_DECLARE_STRONGLY_ORDERED_LITERAL_TYPE(QChar)
+     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    note: 10 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/text/qchar.h:679:5: error: no matching function for call to 'compareThreeWay(const QChar, const std::nullptr_t)'
+ 679 │     Q_DECLARE_STRONGLY_ORDERED_LITERAL_TYPE(QChar, std::nullptr_t)
+     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    note: 6 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/text/qstring.h:909:14: error: no matching function for call to 'comparesEqual(QStringView, QStringView)'
+ 909 │     { return comparesEqual(QStringView(s1), QStringView(s2)); }
+     │              ^^^^^^^^^^^^^
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/text/qstring.h:911:14: error: no matching function for call to 'compareThreeWay(QStringView, QStringView)'
+ 911 │     { return compareThreeWay(QStringView(s1), QStringView(s2)); }
+     │              ^^^^^^^^^^^^^^^
+    note: 109 follow-on errors suppressed
+
+4 errors

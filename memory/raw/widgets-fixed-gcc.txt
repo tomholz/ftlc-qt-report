@@ -1,0 +1,404 @@
+rc 0
+MEM lexed 2618 MB
+LEX tokens 33251801 (capacity 33905357) x 24 = 761.1 MB (capacity 776.0 MB); strings 2256214 = 93.8 MB + text 6.3 MB; macro_at 4.0 MB; line_marks 0.0 MB; raw tokens 0; spliced text 0.0 MB; interner names 146211
+STAGE lexed: process 2618 MB; arena asked 38.5 MB (instructions 0.0, blocks 0.0, name text 38.5); tree arena 0.0 MB in chunks: expressions 0 = 0.0, statements 0 = 0.0, list headers 0 = 0.0, other 0.0
+HEAP live in containers 1166.8 MB
+HEAP    776.0 MB  Ftl::Token
+HEAP    244.5 MB  char
+HEAP     96.7 MB  std::__cxx11::basic_string<char>
+HEAP     15.3 MB  unsigned char
+HEAP     13.8 MB  unsigned int
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.4 MB  long unsigned int
+HEAP      3.0 MB  std::pair<unsigned int, unsigned int>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+HEAP      2.0 MB  std::basic_string_view<char>
+STAGE analysis end (parser alive): process 6804 MB; arena asked 1781.2 MB (instructions 0.0, blocks 0.0, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+HEAP live in containers 4814.1 MB
+HEAP   3720.8 MB  Ftl::Token
+HEAP    370.7 MB  char
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.6 MB  Ftl::Type*
+HEAP     48.5 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     33.1 MB  long unsigned int
+HEAP     25.7 MB  std::vector<Ftl::{anonymous}::Entry, std::allocator<Ftl::{anonymous}::Entry> >
+HEAP     25.5 MB  Ftl::Var*
+HEAP     25.2 MB  unsigned int
+HEAP     24.9 MB  std::__detail::_Hash_node_base*
+HEAP     24.0 MB  unsigned char
+HEAP     20.2 MB  Ftl::Func*
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     18.0 MB  Ftl::TArg
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     13.4 MB  Ftl::{anonymous}::Parser::FnPlace
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     12.0 MB  Ftl::{anonymous}::Parser::ExcCall
+HEAP     10.4 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      7.3 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      6.0 MB  Ftl::{anonymous}::Parser::DeclRange
+HEAP      5.5 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, unsigned char>, true>
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.9 MB  std::pair<unsigned int, unsigned int>
+HEAP      4.1 MB  Ftl::{anonymous}::Entry
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.4 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.2 MB  std::__detail::_Hash_node<std::pair<const Ftl::StructDef* const, Ftl::{anonymous}::Parser::MethodPrefix>, false>
+HEAP      3.0 MB  std::__detail::_Hash_node<std::pair<const Ftl::Type* const, Ftl::{anonymous}::Parser::EnumDef>, false>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+HEAP      2.4 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, long int>, true>
+MEM parsed 6804 MB
+STAGE parsed (parser destroyed): process 6804 MB; arena asked 1781.2 MB (instructions 0.0, blocks 0.0, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+HEAP live in containers 4633.3 MB
+HEAP   3720.8 MB  Ftl::Token
+HEAP    329.5 MB  char
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.5 MB  Ftl::Type*
+HEAP     48.0 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     25.5 MB  Ftl::Var*
+HEAP     24.8 MB  long unsigned int
+HEAP     22.2 MB  unsigned char
+HEAP     19.5 MB  Ftl::Func*
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.4 MB  std::__detail::_Hash_node_base*
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     15.6 MB  unsigned int
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     11.3 MB  Ftl::TArg
+HEAP     10.3 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      6.1 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.2 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.0 MB  std::pair<unsigned int, unsigned int>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 6049 MB
+STAGE tokens freed: process 6050 MB; arena asked 1781.2 MB (instructions 0.0, blocks 0.0, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+HEAP live in containers 912.5 MB
+HEAP    329.5 MB  char
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.5 MB  Ftl::Type*
+HEAP     48.0 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     25.5 MB  Ftl::Var*
+HEAP     24.8 MB  long unsigned int
+HEAP     22.2 MB  unsigned char
+HEAP     19.5 MB  Ftl::Func*
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.4 MB  std::__detail::_Hash_node_base*
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     15.6 MB  unsigned int
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     11.3 MB  Ftl::TArg
+HEAP     10.3 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      6.1 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.2 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.0 MB  std::pair<unsigned int, unsigned int>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+MEM lowered 7030 MB
+STAGE lowered: process 7031 MB; arena asked 2544.7 MB (instructions 466.4, blocks 187.9, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::IR::Function                           155515 x   720 =    106.8 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     154982 x    16 =      2.4 MB
+HEAP live in containers 1102.7 MB
+HEAP    343.8 MB  char
+HEAP    147.0 MB  Ftl::IR::Inst*
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.5 MB  Ftl::Type*
+HEAP     48.0 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     25.5 MB  Ftl::Var*
+HEAP     25.1 MB  long unsigned int
+HEAP     22.2 MB  unsigned char
+HEAP     19.5 MB  Ftl::Func*
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.9 MB  unsigned int
+HEAP     16.4 MB  std::__detail::_Hash_node_base*
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     11.3 MB  Ftl::TArg
+HEAP     10.5 MB  Ftl::IR::Block*
+HEAP     10.3 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      6.1 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      5.6 MB  Ftl::IR::Global
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.5 MB  std::pair<Ftl::IR::Block*, Ftl::IR::Inst*>
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.4 MB  Ftl::IR::Function*
+HEAP      3.2 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.0 MB  std::pair<unsigned int, unsigned int>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+HEAP      2.2 MB  Ftl::IR::SwitchCase
+TREE lowered, ordinary                functions   136064  expressions   5505283 statements   1256812 =    403.1 MB  lists     45.7 MB (heap    21.7)  variables   661518 =   111.0 MB (heap    0.1)
+TREE lowered, generated dispatch      functions    18918  expressions    308221 statements    183079 =     28.6 MB  lists      6.0 MB (heap     3.6)  variables    65068 =    10.9 MB (heap    0.0)
+TREE not lowered, template instance   functions    59591  expressions   1799873 statements    422830 =    132.4 MB  lists     15.0 MB (heap     7.1)  variables   223982 =    37.6 MB (heap    0.2)
+TREE not lowered, ordinary            functions    27492  expressions   1254065 statements    219556 =     88.3 MB  lists      9.1 MB (heap     4.4)  variables   135981 =    22.8 MB (heap    0.0)
+TREE not lowered, ftlc library        functions     7194  expressions     81320 statements     24394 =      6.3 MB  lists      0.7 MB (heap     0.3)  variables    12143 =     2.0 MB (heap    0.0)
+TREE not lowered, dispatch            functions      704  expressions     15229 statements      9560 =      1.4 MB  lists      0.3 MB (heap     0.2)  variables     2024 =     0.3 MB (heap    0.0)
+TREE field initialisers               functions        0  expressions      7324 statements         0 =      0.4 MB  lists      0.0 MB (heap     0.0)  variables        0 =     0.0 MB (heap    0.0)
+TREE reached from no function or field: expressions 15558850 statements 2612801 list headers 2162600 = 1138.7 MB (heap of their lists not measured)
+TREE nodes met again (shared) 392188; argument slots 1681483 used of 1867464
+EXPR of the 5 words (value, a, b, c, var) in use: 0:745193 1:5292840 2:2375676 3:551458 4:6148 5:0; without children 3774517
+EXPR by kind: Int 1148974 Var 2579377 Deref 618263 AddrOf 763239 Add 180211 Mul 60053 Eq 91636 LogAnd 58771 Assign 522078 Call 909235 Cast 614649 Comma 494065 Member 558215
+OBJ Func       lowered                                                 154982      63.9 MB  + vectors    11.1 MB
+OBJ Func       body analysed, not lowered: template instance            66577      27.4 MB  + vectors     3.7 MB
+OBJ Func       body analysed, not lowered: other                        28404      11.7 MB  + vectors     2.1 MB
+OBJ Func       body never analysed: member of template instance        278470     114.7 MB  + vectors     0.1 MB
+OBJ Func       body never analysed: other                               45531      18.8 MB  + vectors     0.0 MB
+OBJ Func       declaration only: member of template instance            15944       6.6 MB  + vectors     0.0 MB
+OBJ Func       declaration only: other                                 131286      54.1 MB  + vectors     0.8 MB
+OBJ Func implicit members 3428; in program list 598736; IR functions kept 154982
+OBJ Var        locals and parameters of lowered functions              721371     121.1 MB  + vectors     0.0 MB
+OBJ Var        locals and parameters of bodies not lowered             368834      61.9 MB  + vectors     0.1 MB
+OBJ Var        globals                                                  60624      10.2 MB  + vectors     0.5 MB
+OBJ Var        elsewhere (parameters of functions without a body, dropped)   1187182     199.3 MB  + vectors     0.0 MB
+OBJ StructDef  template instance, layout reached from lowered code      15382      12.7 MB  + vectors     8.4 MB
+OBJ StructDef  template instance, complete, not reached                222184     183.1 MB  + vectors    46.5 MB
+OBJ StructDef  template instance, named only (never completed)           3833       3.2 MB  + vectors     0.5 MB
+OBJ StructDef  ordinary class, reached                                   6429       5.3 MB  + vectors     3.6 MB
+OBJ StructDef  ordinary class, not reached                               5760       4.7 MB  + vectors     1.1 MB
+OBJ StructDef  closure, reached                                          4272       3.5 MB  + vectors     0.4 MB
+OBJ StructDef  closure, not reached                                      2460       2.0 MB  + vectors     0.6 MB
+OBJ (detail)   instance not complete, marked lazy                        3073       2.5 MB  + vectors     0.0 MB
+OBJ (detail)   instance not complete, not lazy                           1382       1.1 MB  + vectors     0.0 MB
+OBJ Type       reached from lowered code                               333348      50.9 MB  + vectors     3.5 MB
+OBJ Type       class                                                   247740      37.8 MB  + vectors     0.0 MB
+OBJ Type       pointer                                                 116105      17.7 MB  + vectors     0.0 MB
+OBJ Type       reference                                               826925     126.2 MB  + vectors     0.0 MB
+OBJ Type       function                                                815557     124.4 MB  + vectors    17.6 MB
+OBJ Type       array                                                   305996      46.7 MB  + vectors     0.0 MB
+OBJ Type       dependent or parameter                                  790990     120.7 MB  + vectors    25.9 MB
+OBJ Type       scalar and enum                                          31582       4.8 MB  + vectors     0.0 MB
+OBJ LazyBody   delayed body records                                    510891      27.3 MB  + vectors    18.9 MB
+IR kept functions 154982, instructions in blocks 7641954 = 466.4 MB, blocks 1026152 = 187.9 MB, block vectors 147.0 MB, other 128.1 MB; globals 60624 = 14.1 MB
+SIZES Func 432 StructDef 864 Type 160 Var 176 Field 64 TemplateDef 608 TArg 56 Block 192 IR::Function 720 Token 24 Entry 32
+STAGE walked: process 7034 MB; arena asked 2544.7 MB (instructions 466.4, blocks 187.9, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::IR::Function                           155515 x   720 =    106.8 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     154982 x    16 =      2.4 MB
+HEAP live in containers 1102.7 MB
+HEAP    343.8 MB  char
+HEAP    147.0 MB  Ftl::IR::Inst*
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.5 MB  Ftl::Type*
+HEAP     48.0 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     25.5 MB  Ftl::Var*
+HEAP     25.1 MB  long unsigned int
+HEAP     22.2 MB  unsigned char
+HEAP     19.5 MB  Ftl::Func*
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.9 MB  unsigned int
+HEAP     16.4 MB  std::__detail::_Hash_node_base*
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     11.3 MB  Ftl::TArg
+HEAP     10.5 MB  Ftl::IR::Block*
+HEAP     10.3 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      6.1 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      5.6 MB  Ftl::IR::Global
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.5 MB  std::pair<Ftl::IR::Block*, Ftl::IR::Inst*>
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.4 MB  Ftl::IR::Function*
+HEAP      3.2 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.0 MB  std::pair<unsigned int, unsigned int>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+HEAP      2.2 MB  Ftl::IR::SwitchCase
+MEM trees freed 3408 MB
+STAGE trees freed: process 3408 MB; arena asked 2544.7 MB (instructions 466.4, blocks 187.9, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::IR::Function                           155515 x   720 =    106.8 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     154982 x    16 =      2.4 MB
+HEAP live in containers 1094.1 MB
+HEAP    343.8 MB  char
+HEAP    147.0 MB  Ftl::IR::Inst*
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.5 MB  Ftl::Type*
+HEAP     48.0 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     25.1 MB  long unsigned int
+HEAP     25.0 MB  Ftl::Var*
+HEAP     22.2 MB  unsigned char
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.9 MB  unsigned int
+HEAP     16.4 MB  std::__detail::_Hash_node_base*
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     11.5 MB  Ftl::Func*
+HEAP     11.3 MB  Ftl::TArg
+HEAP     10.5 MB  Ftl::IR::Block*
+HEAP     10.3 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      6.1 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      5.6 MB  Ftl::IR::Global
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.5 MB  std::pair<Ftl::IR::Block*, Ftl::IR::Inst*>
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.4 MB  Ftl::IR::Function*
+HEAP      3.2 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.0 MB  std::pair<unsigned int, unsigned int>
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+HEAP      2.2 MB  Ftl::IR::SwitchCase
+MEM optimized 5394 MB
+STAGE optimized: process 5394 MB; arena asked 4039.5 MB (instructions 1390.3, blocks 758.9, name text 127.0); tree arena 1840.0 MB in chunks: expressions 24530165 = 1497.2, statements 4729032 = 252.6, list headers 3885913 = 88.9, other 0.0
+ARENA Ftl::Type                                  3468243 x   160 =    529.2 MB
+ARENA Ftl::Var                                   2338011 x   176 =    392.4 MB
+ARENA Ftl::Func                                   721194 x   432 =    297.1 MB
+ARENA Ftl::StructDef                              260320 x   864 =    214.5 MB
+ARENA Ftl::TemplateDef                            186794 x   608 =    108.3 MB
+ARENA Ftl::IR::Function                           155515 x   720 =    106.8 MB
+ARENA Ftl::MethodIndex                            166751 x   360 =     57.2 MB
+ARENA Ftl::LazyBody                               510891 x    56 =     27.3 MB
+ARENA Ftl::{anonymous}::Parser::AdlSet            167288 x   104 =     16.6 MB
+ARENA Ftl::PartialPattern                         114429 x    40 =      4.4 MB
+ARENA Ftl::TemplateDecl                             6735 x   464 =      3.0 MB
+ARENA std::array<long unsigned int, 64>             5294 x   512 =      2.6 MB
+ARENA Ftl::IR::{anonymous}::LowerShared::Node     154982 x    16 =      2.4 MB
+HEAP live in containers 1389.6 MB
+HEAP    343.8 MB  char
+HEAP    203.2 MB  int
+HEAP    191.0 MB  Ftl::IR::Inst*
+HEAP     97.0 MB  std::__cxx11::basic_string<char>
+HEAP     85.5 MB  Ftl::Expr*
+HEAP     49.5 MB  Ftl::Type*
+HEAP     48.0 MB  Ftl::Stmt*
+HEAP     45.7 MB  std::pair<unsigned int, Ftl::TArg>
+HEAP     28.3 MB  long unsigned int
+HEAP     25.0 MB  unsigned char
+HEAP     25.0 MB  Ftl::Var*
+HEAP     19.5 MB  unsigned int
+HEAP     19.5 MB  Ftl::TParamDef
+HEAP     17.2 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Type*>, true>
+HEAP     16.4 MB  std::__detail::_Hash_node_base*
+HEAP     16.0 MB  std::basic_string_view<char>
+HEAP     14.0 MB  Ftl::Backend::{anonymous}::SymReloc
+HEAP     13.6 MB  Ftl::Backend::{anonymous}::CallFix
+HEAP     12.0 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SubstMemo>, true>
+HEAP     11.5 MB  Ftl::Func*
+HEAP     11.3 MB  Ftl::TArg
+HEAP     11.1 MB  Ftl::IR::Global
+HEAP     10.3 MB  std::__detail::_Hash_node<std::pair<const unsigned int, std::vector<Ftl::Func*, std::allocator<Ftl::Func*> > >, false>
+HEAP      6.1 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::Func*>, true>
+HEAP      5.1 MB  Ftl::Field
+HEAP      4.2 MB  Ftl::IR::SwitchCase
+HEAP      4.0 MB  Ftl::SrcLoc
+HEAP      3.9 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, Ftl::TemplateDef::SatMemo>, true>
+HEAP      3.8 MB  std::pair<unsigned int, unsigned int>
+HEAP      3.7 MB  Ftl::IR::{anonymous}::CheckRange
+HEAP      3.5 MB  Ftl::LexResult::AttrRec
+HEAP      3.4 MB  Ftl::IR::Function*
+HEAP      3.2 MB  std::pair<unsigned int, Ftl::Type*>
+HEAP      3.2 MB  long int
+HEAP      2.7 MB  std::__detail::_Hash_node<std::pair<const std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >, true>
+HEAP      2.5 MB  Ftl::LineMapEntry
+ftlc --time  <qt>/scratch/cache/prog/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   12468956.3 us   22.7%  █████
+    9 parallel loops, 9 threaded: work 599482.2 us, took 165857.8 us
+  parse + sema       36460940.2 us   66.4%  ████████████████
+  lower to IR        1390462.5 us    2.5%  █
+    2 parallel loops, 1 threaded: work 33081.6 us, took 629830.2 us
+  optimize + codegen 4475635.6 us    8.2%  ██
+    141 parallel loops, 101 threaded: work 12433093.9 us, took 3934757.0 us
+  write object        115264.2 us    0.2%  
+    1 parallel loops, 1 threaded: work 16485.6 us, took 975.8 us
+  total              54911258.9 us
+WALL 55.37 s CPU 66.79 sys 11.89 PEAK 7203492 KB minflt 2787178 majflt 60
+

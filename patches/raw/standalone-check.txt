@@ -1,0 +1,10 @@
+applies to the released source: 06-operator-result-memo.patch +124 -14
+applies to the released source: 09-virtual-dispatcher-cases.patch +26 -1
+applies to the released source: 08-friend-access.patch +8 -1
+applies to the released source: 14-delayed-bodies.patch +585 -57
+applies to the released source: 11-hidden-friends.patch +25 -3
+applies to the released source: 10-wide-dispatcher-once.patch +7 -1
+applies to the released source: 12-signature-hash.patch +39 -1
+applies to the released source: 05-operator-index.patch +182 -13
+applies to the released source: 13-lazy-link-key.patch +9 -2
+applies to the released source: 04-header-memo.patch +351 -15

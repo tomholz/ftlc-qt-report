@@ -1,0 +1,11 @@
+<qt>/qtbase/src/corelib/tools/qhash.h:1292:49: error: expected '(' but found ')'
+ 1292 │             return { key_value_iterator(iterator), inserted };
+      │                                                 ^
+      note: in instantiation of 'TryEmplaceResult::operator struct pair<QKeyValueIterator<int~k&,QByteArray&,QHash<int,QByteArray>::iterator,QtPrivate::QDefaultKeyValues<int~k&,QByteArray&,QHash<int,QByteArray>::iterator>>, ...>'
+ 1506 │         return insertOrAssign_impl(key, std::forward<Value>(value));
+      │                ------------------- required from here
+      note: in instantiation of 'QHash<int, QByteArray>::insert_or_assign<Value>' with Value = const QByteArray
+  544 │             d->m_roleNames.insert_or_assign(k, v);
+      │                            ---------------- required from here
+
+1 error

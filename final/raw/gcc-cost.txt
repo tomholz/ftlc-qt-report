@@ -1,0 +1,14 @@
+objects in build.ninja / with a log entry: {'build-gcc-full': (1518, 1518), 'build-gcc': (469, 469), 'na/gcc': (11, 11), 'app/gcc': (392, 376)}
+direct sources 993, matched 991, not matched 2, matched to more than one object 245
+not matched:
+  qtbase/src/network/kernel/qnetworkinterface_unix.cpp
+  qtbase/src/network/kernel/qdnslookup_dummy.cpp
+build-gcc-full   files  795  job seconds  1436.2  longest   8.7  options {'-O2': 317, '-O3': 478}
+na/gcc           files   11  job seconds    12.0  longest   1.9  options {'-O2': 11}
+app/gcc          files  185  job seconds   414.9  longest  29.7  options {'-O3': 185}
+all: job seconds 1863.1; / 24 = 77.6; packed on 24 CPUs 77.7 s; longest job 29.7 s
+lines in the matched files 989482, in all direct sources 968247 (without headers)
+build-gcc-full jobs in log 1518 job seconds 2166.5 log end of last job, s 196.4
+build-gcc jobs in log 469 job seconds 417.9 log end of last job, s 43.7
+na/gcc jobs in log 11 job seconds 12.0 log end of last job, s 2.4
+app/gcc jobs in log 376 job seconds 780.6 log end of last job, s 128.0

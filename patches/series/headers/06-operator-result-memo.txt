@@ -1,0 +1,12 @@
+Switch: FTLC_FAST_OPMEMO=1. Issue #493. Applies after 05 because both use chain_cut; works without 05 too (see standalone/).
+
+What: remembers which function a user-operator lookup chose, or that there is none. The key is the operator, the operands' types, their value category and similar
+properties (operand_bits), and what ordinary lookup finds in this scope. A counter per operator name (op_gen_) makes entries stale when an overload of that operator is declared,
+removed, or becomes visible in another file.
+
+Why it is faster: programs apply the same few operators to the same types many thousand times.
+
+What could go wrong: this is the riskiest of the lookup patches, because the result must depend on nothing outside the key. Not stored: lookups that asked about access, that failed softly, or that
+gave a message. No key at all: initializer lists, function names, nullptr, member pointers, incomplete classes, anything inside a converting constructor's own check.
+One thing we reasoned about but did not prove: the class of another overload's *parameter* may be completed after the result was stored.
+The measuring patch can recompute every hit and compare (FTLC_FAST_CHECK=1).

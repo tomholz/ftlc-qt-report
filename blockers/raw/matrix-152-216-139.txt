@@ -1,0 +1,17 @@
+24-member-pointer-void-cast.md
+      ftlc all no-152 no-216 no-139 no-125 no-fp => rc 0 out='' 
+25-member-pointer-too-few-arguments.md
+      ftlc all no-152 no-216 no-139 no-125 no-fp => rc 0 out='' 
+26-decltype-member-address-instantiates.md
+      ftlc no-125 => rc 1 out='' a.cpp:3:54: error: call to deleted copy constructor of 'M'
+      all no-152 no-216 no-139 no-fp => rc 0 out='' 
+31-fn-dispatchers-rebuilt.md
+      ftlc all no-152 no-216 no-139 no-125 no-fp => rc 0 out='' 
+33-link-runs-twice.md
+      ftlc no-152 => rc 0 out='0' 
+      all no-216 no-139 no-125 no-fp => rc 0 out='1' 
+34-static-member-loose-call.md
+      ftlc all no-152 no-216 no-139 no-125 no-fp => rc 0 out='' 
+53-reinterpret-cast-function.md
+      ftlc no-216 no-fp => rc 0 out='0' 
+      all no-152 no-139 no-125 => rc 0 out='5' 

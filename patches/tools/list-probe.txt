@@ -1,0 +1,5 @@
+p-oLAZY-off o-LAZY
+p-oLAZY-1 o-LAZY FTLC_LAZYALL=1
+p-oLAZY-2 o-LAZY FTLC_LAZYALL=2
+p-all-1 c-all FTLC_LAZYALL=1
+p-all-3 c-all FTLC_LAZYALL=3

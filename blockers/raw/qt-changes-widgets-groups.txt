@@ -1,0 +1,6 @@
+hb-elaborated,removed_api-gui+widgets,qevent,qguiapplication_p,qpointer-data(),qvectornd,q | 19 files | FAILS | 1 errors
+       1 ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/CursivePosFormat1.hh' changed after 'scratch/onecmd-cache/a8cca3de60ec/src/3rdparty/harfbuzz-ng/CMakeFiles/BundledHarfbuzz.di
+hb-named-structs,hb-B0 | 6 files | FAILS | 1 errors
+       1 ftlc: error: 'qtbase/src/3rdparty/harfbuzz-ng/src/hb-meta.hh' changed after 'scratch/onecmd-cache/a8cca3de60ec/src/3rdparty/harfbuzz-ng/CMakeFiles/BundledHarfbuzz.dir/hb-dummy.cc.o' was comp
+animation-cast,removed_api-core,qcompare,qcomparehelpers,qflags,qnativeinterface_p,qttypet | 34 files | FAILS | 1 errors
+       1 qflags.h:112: 'Int' is a protected member of 'QFlagsStorage<QDrawBorderPixmap::DrawingHint>'

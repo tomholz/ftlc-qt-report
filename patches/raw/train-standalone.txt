@@ -1,0 +1,10 @@
+rel-INDEX vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-MEMO vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-SIG vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-ACC vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-LINK vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-WIDE vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-ARMS vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-HDR vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-HFR vs rel: of 102 programs 102 byte-identical, 0 differ in bytes but print the same, other: none
+rel-LAZY vs rel: of 102 programs 94 byte-identical, 8 differ in bytes but print the same, other: none

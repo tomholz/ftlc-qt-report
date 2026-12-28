@@ -1,0 +1,6 @@
+<qt>/qtbase/src/corelib/kernel/qmetaobject.cpp:1082:1: error: no declaration of 'checkConnectArgs' in 'QMetaObjectPrivate' matches this definition
+ 1082 │ {
+      │ ^
+    note: 1 follow-on error suppressed
+
+1 error

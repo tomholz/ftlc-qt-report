@@ -1,0 +1,163 @@
+<qt>/qtbase/src/corelib/text/qchar.h:48:31: error: redefinition of 'class QChar'
+ 48 │ class QT6_ONLY(Q_CORE_EXPORT) QChar {
+    │                               ^^^^^
+    note: previous definition here
+ 48 │ class QT6_ONLY(Q_CORE_EXPORT) QChar {
+    │                               -----
+
+<qt>/qtbase/src/corelib/text/qbytearrayview.h:86:21: error: redefinition of 'class QByteArrayView'
+ 86 │ class Q_CORE_EXPORT QByteArrayView
+    │                     ^^^^^^^^^^^^^^
+    note: previous definition here
+ 86 │ class Q_CORE_EXPORT QByteArrayView
+    │                     --------------
+
+<qt>/qtbase/src/corelib/text/qbytearrayview.h:485:11: error: multiple definition of 'QtPrivate::findByteArray(QByteArrayView&, long long, char)'
+ 485 │ qsizetype QtPrivate::findByteArray(QByteArrayView haystack, qsizetype from, char needle) noexcept
+     │           ^^^^^^^^^
+     note: first defined in <qt>/qtbase/src/corelib/text/qbytearrayview.h:485
+ 485 │ qsizetype QtPrivate::findByteArray(QByteArrayView haystack, qsizetype from, char needle) noexcept
+     │           ---------
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/text/qbytearray.h:57:21: error: redefinition of 'class QByteArray'
+ 57 │ class Q_CORE_EXPORT QByteArray
+    │                     ^^^^^^^^^^
+    note: previous definition here
+ 57 │ class Q_CORE_EXPORT QByteArray
+    │                     ----------
+
+<qt>/qtbase/src/corelib/text/qstringview.h:76:7: error: redefinition of 'class QStringView'
+ 76 │ class QStringView
+    │       ^^^^^^^^^^^
+    note: previous definition here
+ 76 │ class QStringView
+    │       -----------
+
+<qt>/qtbase/src/corelib/text/qlatin1stringview.h:33:7: error: redefinition of 'class QLatin1String'
+ 33 │ class QLatin1String
+    │       ^^^^^^^^^^^^^
+    note: previous definition here
+ 33 │ class QLatin1String
+    │       -------------
+
+<qt>/qtbase/src/corelib/text/qstring.h:176:21: error: redefinition of 'class QString'
+ 176 │ class Q_CORE_EXPORT QString
+     │                     ^^^^^^^
+     note: previous definition here
+ 176 │ class Q_CORE_EXPORT QString
+     │                     -------
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:150:40: error: redefinition of 'struct QConcatenable<char>'
+ 150 │ template <> struct QConcatenable<char> : private QAbstractConcatenable
+     │                                        ^
+     note: previous definition here
+ 150 │ template <> struct QConcatenable<char> : private QAbstractConcatenable
+     │                                        -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:166:50: error: redefinition of 'struct QConcatenable<QByteArrayView>'
+ 166 │ template <> struct QConcatenable<QByteArrayView> : private QAbstractConcatenable
+     │                                                  ^
+     note: previous definition here
+ 166 │ template <> struct QConcatenable<QByteArrayView> : private QAbstractConcatenable
+     │                                                  -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:303:48: error: redefinition of 'struct QConcatenable<const char*>'
+ 303 │ template <> struct QConcatenable<const char *> : private QAbstractConcatenable
+     │                                                ^
+     note: previous definition here
+ 303 │ template <> struct QConcatenable<const char *> : private QAbstractConcatenable
+     │                                                -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:365:46: error: redefinition of 'struct QConcatenable<QByteArray>'
+ 365 │ template <> struct QConcatenable<QByteArray> : private QAbstractConcatenable
+     │                                              ^
+     note: previous definition here
+ 365 │ template <> struct QConcatenable<QByteArray> : private QAbstractConcatenable
+     │                                              -
+
+<qt>/qtbase/src/corelib/kernel/qvariant.h:70:21: error: redefinition of 'class QVariant'
+ 70 │ class Q_CORE_EXPORT QVariant
+    │                     ^^^^^^^^
+    note: previous definition here
+ 70 │ class Q_CORE_EXPORT QVariant
+    │                     --------
+
+<qt>/qtbase/src/corelib/text/qbytearray.h:57:21: error: redefinition of 'class QByteArray'
+ 57 │ class Q_CORE_EXPORT QByteArray
+    │                     ^^^^^^^^^^
+    note: previous definition here
+ 57 │ class Q_CORE_EXPORT QByteArray
+    │                     ----------
+
+<qt>/qtbase/src/corelib/text/qstring.h:176:21: error: redefinition of 'class QString'
+ 176 │ class Q_CORE_EXPORT QString
+     │                     ^^^^^^^
+     note: previous definition here
+ 176 │ class Q_CORE_EXPORT QString
+     │                     -------
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:150:40: error: redefinition of 'struct QConcatenable<char>'
+ 150 │ template <> struct QConcatenable<char> : private QAbstractConcatenable
+     │                                        ^
+     note: previous definition here
+ 150 │ template <> struct QConcatenable<char> : private QAbstractConcatenable
+     │                                        -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:166:50: error: redefinition of 'struct QConcatenable<QByteArrayView>'
+ 166 │ template <> struct QConcatenable<QByteArrayView> : private QAbstractConcatenable
+     │                                                  ^
+     note: previous definition here
+ 166 │ template <> struct QConcatenable<QByteArrayView> : private QAbstractConcatenable
+     │                                                  -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:303:48: error: redefinition of 'struct QConcatenable<const char*>'
+ 303 │ template <> struct QConcatenable<const char *> : private QAbstractConcatenable
+     │                                                ^
+     note: previous definition here
+ 303 │ template <> struct QConcatenable<const char *> : private QAbstractConcatenable
+     │                                                -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:365:46: error: redefinition of 'struct QConcatenable<QByteArray>'
+ 365 │ template <> struct QConcatenable<QByteArray> : private QAbstractConcatenable
+     │                                              ^
+     note: previous definition here
+ 365 │ template <> struct QConcatenable<QByteArray> : private QAbstractConcatenable
+     │                                              -
+
+<qt>/qtbase/src/corelib/text/qstring.h:176:21: error: redefinition of 'class QString'
+ 176 │ class Q_CORE_EXPORT QString
+     │                     ^^^^^^^
+     note: previous definition here
+ 176 │ class Q_CORE_EXPORT QString
+     │                     -------
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:150:40: error: redefinition of 'struct QConcatenable<char>'
+ 150 │ template <> struct QConcatenable<char> : private QAbstractConcatenable
+     │                                        ^
+     note: previous definition here
+ 150 │ template <> struct QConcatenable<char> : private QAbstractConcatenable
+     │                                        -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:166:50: error: redefinition of 'struct QConcatenable<QByteArrayView>'
+ 166 │ template <> struct QConcatenable<QByteArrayView> : private QAbstractConcatenable
+     │                                                  ^
+     note: previous definition here
+ 166 │ template <> struct QConcatenable<QByteArrayView> : private QAbstractConcatenable
+     │                                                  -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:303:48: error: redefinition of 'struct QConcatenable<const char*>'
+ 303 │ template <> struct QConcatenable<const char *> : private QAbstractConcatenable
+     │                                                ^
+     note: previous definition here
+ 303 │ template <> struct QConcatenable<const char *> : private QAbstractConcatenable
+     │                                                -
+
+<qt>/qtbase/src/corelib/text/qstringbuilder.h:365:46: error: redefinition of 'struct QConcatenable<QByteArray>'
+ 365 │ template <> struct QConcatenable<QByteArray> : private QAbstractConcatenable
+     │                                              ^
+     note: previous definition here
+ 365 │ template <> struct QConcatenable<QByteArray> : private QAbstractConcatenable
+     │                                              -
+
+23 errors

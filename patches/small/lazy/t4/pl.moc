@@ -1,0 +1,3 @@
+P *inst() { static P *p = nullptr; if (!p) p = new W::Plug; return p; }
+const char *meta() { return W::loc() == 40 ? "m40" : "bad"; }
+template<> int sw<4>(int x) { return W::loc() + x; }

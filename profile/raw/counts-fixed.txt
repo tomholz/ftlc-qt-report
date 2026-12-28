@@ -1,0 +1,191 @@
+rc 0
+MEM lexed 1431 MB
+COUNT         233795  user_operator_found: calls
+COUNT       46007306  conv_seq: calls
+COUNT         246147  keep_operand_matches: calls
+COUNT       28839778  keep_operand_matches: candidates tested
+COUNT          22776  deleted_operator_check: calls
+COUNT       24779552  deleted_operator_check: deleted functions tested
+COUNT          48466  declare_func_impl: searches of an overload chain
+COUNT        1383831  declare_func_impl: chain entries passed over
+COUNT          29513  declare_func_impl: searches of functions beside a library template
+COUNT       15399334  declare_func_impl: functions beside a library template passed over
+COUNT         428985  append_chain: calls
+COUNT      251191643  append_chain: chain entries walked
+COUNT          37930  scratch_release: releases
+COUNT     1137778630  scratch_release: pending calls (exc_calls_) scanned
+COUNT          35665  access_classes: calls
+COUNT        3999964  access_classes: befriending classes tested
+COUNT         245129  class_body: calls
+COUNT          12016  class_body: calls for a class that is not a template instance
+COUNT           2382  build_fn_dispatchers: calls
+COUNT         731391  build_fn_dispatchers: dispatchers visited
+COUNT          16913  build_fp_wide: cast functions hashed
+COUNT        6840404  build_fp_wide: address-taken functions hashed
+COUNT          14194  enum_spec: unscoped enums
+COUNT      137043308  enum_spec: shadowed-name entries scanned
+COUNT         240818  instantiate_class_new: calls
+COUNT         240818  instantiate_class_new: distinct template and arguments
+COUNT         458968  instantiate_func: calls
+COUNT         103439  instantiate_func: not found in the tables, signature made
+COUNT          27680  link_earlier_unit_instance: calls
+COUNT        7139690  link_earlier_unit_instance: instances scanned
+COUNT          33314  share_read: shared headers whose tests are replayed
+COUNT      123677043  share_read: tests replayed through note_dep
+COUNT      123949669  note_dep: calls
+COUNT      102431475  note_dep: open headers visited
+COUNT       67505915  note_dep: include parents walked
+COUNT       86383860  note_dep: earlier values compared
+TOPCLASS 639 __ftl_rev
+TOPCLASS 1474 initializer_list
+TOPCLASS 1513 pair
+TOPCLASS 1387 is_enum
+TOPCLASS 2690 conditional
+TOPCLASS 862 __ftl_is_view
+TOPCLASS 2347 is_error_code_enum
+TOPCLASS 2223 negation
+TOPCLASS 11555 is_same
+TOPCLASS 5509 conjunction
+TOPCLASS 20825 __ftl_junc
+TOPCLASS 24668 disjunction
+TOPCLASS 924 reverse_iterator
+TOPCLASS 1365 incrementable_traits
+TOPCLASS 934 indirectly_readable_traits
+TOPCLASS 934 __ftl_irt
+TOPCLASS 934 __ftl_ivt
+TOPCLASS 870 common_reference
+TOPCLASS 870 __ftl_cref1
+TOPCLASS 884 __ftl_cref
+TOPCLASS 932 __ftl_iter_concept
+TOPCLASS 1285 iterator_traits
+TOPCLASS 924 __ftl_rev_cat
+TOPCLASS 924 __ftl_rit_ref
+TOPCLASS 1368 IsCompatibleByteArrayPointer
+TOPCLASS 1360 IsCompatibleByteArrayPointerHelper
+TOPCLASS 1306 IsContainerCompatibleWithQByteArrayView
+TOPCLASS 1910 is_convertible
+TOPCLASS 2450 is_pointer
+TOPCLASS 1475 IsCompatiblePointer
+TOPCLASS 1472 IsCompatiblePointerHelper
+TOPCLASS 1382 IsContainerCompatibleWithQStringView
+TOPCLASS 1364 IsCompatiblePointer8Helper
+TOPCLASS 1318 IsContainerCompatibleWithQUtf8StringView
+TOPCLASS 1716 QConcatenable
+TOPCLASS 758 __ftl_iter_traits
+TOPCLASS 753 __ftl_iter_ptr_m
+TOPCLASS 953 BuiltinMetaType
+TOPCLASS 1057 MetatypeDecay
+TOPCLASS 1444 is_complete
+TOPCLASS 1444 is_complete_ftlc
+TOPCLASS 920 IsPointerDeclaredOpaque
+TOPCLASS 2321 is_member_pointer
+TOPCLASS 954 is_function
+TOPCLASS 1093 IsQFlags
+TOPCLASS 1093 EnumHasQFlag
+TOPCLASS 1093 EnumHasQEnum
+TOPCLASS 1093 is_qt_ordering_type
+TOPCLASS 1093 is_std_ordering_type
+TOPCLASS 1337 IsQEnumHelper
+TOPCLASS 1335 is_base_of
+TOPCLASS 2142 has_operator_equal
+TOPCLASS 1080 is_container
+TOPCLASS 1080 expand_operator_equal_container
+TOPCLASS 1080 expand_operator_equal_tuple
+TOPCLASS 1218 QTypeInfo
+TOPCLASS 567 __ftl_itd
+TOPCLASS 952 QMetaTypeInterfaceWrapper
+TOPCLASS 873 QMetaTypeId2
+TOPCLASS 828 QMetaTypeId
+TOPCLASS 958 IsPointerToGadgetHelper
+TOPCLASS 815 QMetaTypeIdQObject
+TOPCLASS 952 QMetaTypeForType
+TOPCLASS 952 is_std_pair
+TOPCLASS 956 MetaObjectForType
+TOPCLASS 958 IsGadgetHelper
+TOPCLASS 952 QEqualityOperatorForType
+TOPCLASS 1896 has_operator_less_than
+TOPCLASS 957 expand_operator_less_than_container
+TOPCLASS 957 expand_operator_less_than_tuple
+TOPCLASS 952 QLessThanOperatorForType
+TOPCLASS 1931 has_ostream_operator
+TOPCLASS 952 QDebugStreamOperatorForType
+TOPCLASS 960 has_istream_operator
+TOPCLASS 952 QDataStreamOperatorForType
+TOPCLASS 952 IsPointerToTypeDerivedFromQObject
+TOPCLASS 952 IsSharedPointerToTypeDerivedFromQObject
+TOPCLASS 952 IsWeakPointerToTypeDerivedFromQObject
+TOPCLASS 952 IsTrackingPointerToTypeDerivedFromQObject
+TOPCLASS 952 IsEnumOrFlags
+TOPCLASS 1446 UintDataEntry
+TOPCLASS 633 MetaTypeList
+TOPCLASS 702 EnumData
+TOPCLASS 702 RealEnum
+TOPCLASS 1966 QuickSortData
+TOPCLASS 16966 QuickSortFilter
+TOPCLASS 8013 LessThan
+TOPCLASS 8013 MoreThan
+TOPCLASS 631 hb_array_t
+TOPCLASS 780 hb_iter_with_fallback_t
+TOPCLASS 1344 hb_iter_t
+TOPCLASS 780 hb_iter_fallback_mixin_t
+TOPCLASS 571 hb_sorted_array_t
+TOPCLASS 584 hb_match_reference
+TOPCLASS 866 hb_type_identity_t
+TOPCLASS 878 hb_is_iterable
+TOPCLASS 670 hb_is_iterator_of
+TOPCLASS 523 NullHelper
+TOPCLASS 523 hb_match_const
+TOPFUNC 862 __ftl_owned_view_f
+TOPFUNC 4200 begin
+TOPFUNC 7036 declval
+TOPFUNC 1557 __ftl_tup_imp
+TOPFUNC 922 __ftl_imove
+TOPFUNC 922 __ftl_imove_nx
+TOPFUNC 923 __ftl_deref_move
+TOPFUNC 3731 data
+TOPFUNC 3606 end
+TOPFUNC 1194 operator>>
+TOPFUNC 3468 operator<<
+TOPFUNC 992 checkTypeIsSuitableForMetaType
+TOPFUNC 1337 qt_getEnumMetaObject
+TOPFUNC 983 fromType
+TOPFUNC 796 qt_ptr_swap
+TOPFUNC 664 operator+
+TOPFUNC 633 emplace
+TOPFUNC 650 q_points_into_range
+TOPFUNC 6868 operator()
+TOPFUNC 781 addressof
+TOPFUNC 1954 qMetaTypeInterfaceForType
+TOPFUNC 956 typenameHelper
+TOPFUNC 1888 test_less_than
+TOPFUNC 961 reference
+TOPFUNC 977 const_reference
+TOPFUNC 532 exchange
+TOPFUNC 2293 copyTo
+TOPFUNC 869 forEach
+TOPFUNC 1109 qTryMetaTypeInterfaceForType
+TOPFUNC 1963 quickSortConcat
+TOPFUNC 7286 impl
+TOPFUNC 2250 hb_declval
+TOPFUNC 974 operator|
+TOPFUNC 1256 dispatch
+TOPFUNC 1240 _dispatch
+MEM parsed 6180 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5425 MB
+MEM lowered 6383 MB
+MEM trees freed 2754 MB
+MEM optimized 4891 MB
+ftlc --time  <qt>/scratch/cache/prog/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   13739815.7 us   21.6%  █████
+    9 parallel loops, 9 threaded: work 599482.2 us, took 373627.9 us
+  parse + sema       43843056.2 us   69.0%  █████████████████
+  lower to IR         653432.1 us    1.0%  
+    2 parallel loops, 1 threaded: work 33081.6 us, took 448643.6 us
+  optimize + codegen 5032736.4 us    7.9%  ██
+    141 parallel loops, 101 threaded: work 12433093.9 us, took 4227653.8 us
+  write object        248086.9 us    0.4%  
+    1 parallel loops, 1 threaded: work 16485.6 us, took 14262.0 us
+  total              63517127.3 us
+WALL 64.36 s CPU 63.08 sys 20.89 PEAK 6538076 KB minflt 2203096 majflt 56
+

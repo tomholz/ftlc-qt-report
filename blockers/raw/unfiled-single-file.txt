@@ -1,0 +1,44 @@
+01-qualified-ordering-name.cpp | cc1 no definition of 'main' | cc1 no definition of 'main' | cc1 ld returned 1 exit status
+02-std-name-captures-member.cpp | cc1 static assertion failed | cc1 static assertion failed | cc1 ld returned 1 exit status
+03-template-friend-hides-friend.cpp | cc1 no matching function for call to 'eq(const S, const S)' | cc1 no matching function for call to 'eq(const S, const S)' | cc1 ld returned 1 exit status
+04-decltype-template.cpp | cc1 no definition of 'main' | cc1 no definition of 'main' | cc1 ld returned 1 exit status
+05-trailing-return-lookup.cpp | cc1 no definition of 'main' | cc1 no definition of 'main' | cc1 ld returned 1 exit status
+06-pic-macro.cpp | cc1 #error -fPIC does not define __PIC__ | cc1 #error -fPIC does not define __PIC__ | cc1 #error -fPIC does not define __PIC__
+07-sys-include.cpp | cc1 'zstd.h' file not found | cc1 'zstd.h' file not found | run0 
+08-using-inline-namespace-hides-global.cpp | run0  | run0  | run0 
+09-typename-double-angle.cpp | run0  | run0  | run0 
+10-friend-visible-to-ordinary-lookup.cpp | run0  | run0  | run0 
+11-nested-class-instantiated-early.cpp | cc1 static assertion failed | cc1 static assertion failed | run0 
+12-protected-alias-in-template-parameter.cpp | cc1 no matching constructor for initialization of 'S<int>' | cc1 no matching constructor for initialization of 'S<int>' | run0 
+13-template-ctor-multiple-inheritance.cpp | run0  | run0  | run0 
+14b-template-parameter-hidden-by-alias.cpp | run0  | run0  | run0 
+14-template-parameter-hidden-by-member.cpp | run0  | run0  | run0 
+15-chrono-abs-after-cmath.cpp | run0  | run0  | run0 
+16-inherited-initializer-list-ctor-template.cpp | cc1 no matching constructor for call to 'B(long)' | cc1 no matching constructor for call to 'B(long)' | run0 
+17-nested-braces-initializer-list.cpp | run0  | run0  | run0 
+18-is-scoped-enum-as-base.cpp | cc1 'std::is_scoped_enum' does not name a type | cc1 'std::is_scoped_enum' does not name a type | run0 
+19-using-std-ranges-algorithm.cpp | cc1 use of undeclared identifier 'all_of' | cc1 use of undeclared identifier 'all_of' | run0 
+20-member-named-like-its-type.cpp | cc1 expected '(' but found ')' | cc1 expected '(' but found ')' | run0 
+21-void-reverse-iterator-instantiated.cpp | cc1 dereferencing 'void*' | cc1 dereferencing 'void*' | run0 
+22-default-template-argument-sfinae.cpp | cc1 call to 'b' is ambiguous | cc1 call to 'b' is ambiguous | run0 
+27-template-size-t-argument-with-overload.cpp | cc1 'T' does not name a type | cc1 'T' does not name a type | run0 
+28-address-of-static-overloaded-with-member.cpp | run0  | run0  | run0 
+33-constraint-through-member-alias-ignored.cpp | run1  | run1  | run0 
+34-sizeof-incomplete-in-return-type-sfinae.cpp | cc1 invalid application of 'sizeof' to incomplete type 'A' | cc1 invalid application of 'sizeof' to incomplete type 'A' | run0 
+35-conversion-to-pointer-const-overload.cpp | run0  | run0  | run0 
+36-elaborated-type-template-argument.cpp | run0  | run0  | run0 
+37-cpp-lib-format-value.cpp | cc1 #error __cpp_lib_format is too old | cc1 #error __cpp_lib_format is too old | run0 
+38-missing-network-header-names.cpp | cc1 variable has incomplete type 'ifreq' | cc1 variable has incomplete type 'ifreq' | run0 
+39-forward-declared-specialization-stays-incomplete.cpp | cc1 base class 'Sp<int>' is incomplete | cc1 base class 'Sp<int>' is incomplete | run0 
+40-struct-defined-in-static-member-declaration.cpp | run0  | run0  | run0 
+41-sizeof-call-member-chain.cpp | cc1 expected ')' but found '.' | cc1 expected ')' but found '.' | run0 
+42-global-qualified-destructor-definition.cpp | cc1 invalid new-expression of abstract class type 'N::A' | cc1 invalid new-expression of abstract class type 'N::A' | run0 
+43-protected-type-alias-in-default-argument.cpp | cc1 'Int' is a protected member of 'S<N::E>' | cc1 'Int' is a protected member of 'S<N::E>' | run0 
+44-injected-class-name-vs-global-struct.cpp | cc1 expected a member name but found '::' | cc1 expected a member name but found '::' | run0 
+45-inherited-function-hides-enum.cpp | cc1 too many arguments for a functional cast to a scalar | cc1 too many arguments for a functional cast to a scalar | run0 
+46-typename-temporary-member-call-statement.cpp | cc1 expected ';' but found '.' | cc1 expected ';' but found '.' | run0 
+24-pthread-clockjoin-null-timeout.c/bin/bash: line 3: 1823183 Segmentation fault         timeout 10 $n > /dev/null 2>&1
+ | run139 /bin/bash: line 3: 1823207 Segmentation fault         timeout 10 $n > /dev/null 2>&1
+ | run139  | run0 
+25-clone-vm-vfork.c | run22  | run22  | run0 
+26-call-through-union-function-pointer.c | run0  | run0  | run0 

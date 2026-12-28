@@ -1,0 +1,17 @@
+widgets-arms.1 e164dde6e071 same-output
+widgets-base.1 fecb40b3d867 same-output
+widgets-base.2 fecb40b3d867 same-output
+widgets-l1.1 8921d0543eaf same-output
+widgets-l1.2 8921d0543eaf same-output
+widgets-l2.1 b83b8dd86e3b same-output
+widgets-l2.2 b83b8dd86e3b same-output
+widgets-l3.1 b83b8dd86e3b same-output
+widgets-l3.2 b83b8dd86e3b same-output
+widgets-l4.1 5adb490ca976 same-output
+widgets-l4.2 5adb490ca976 same-output
+widgets-l4s.1 4402b3782b49 same-output
+widgets-l5.1 56454b8658a9 same-output
+widgets-l5.2 56454b8658a9 same-output
+widgets-off.1 fecb40b3d867 same-output
+widgets-old.1 fecb40b3d867 same-output
+widgets-six.1 21d9ed6f5827 same-output

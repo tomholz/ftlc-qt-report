@@ -1,0 +1,370 @@
+Subject: [05/17] operator-index
+
+Switch: FTLC_FAST_OPS=1. Issue #493.
+
+What: user_operator_found walks every overload of the operator's name (append_chain, adl_cands), and deleted_overload_check / deleted_operator_check walk and rank
+every deleted one. This patch keeps a compact row per overload (OpRow): the enumeration or class each of the first two parameters needs. op_never compares
+rows with the operands and drops overloads that cannot be viable, before any Func is touched or ranked:
+  - an enumeration parameter takes only that enumeration, or a class that has a conversion function;
+  - a class-reference parameter whose class has no converting constructor (conversion_bits()->closed) takes only that class, a class derived from it, or a class with conversions.
+Friends defined inside a class are filed under that class (OpChain::hidden) and only looked at if the class takes part in the call.
+
+Why it is faster: Qt declares ten deleted operators for each flag type, so one `a + b` on strings walked and ranked thousands of functions.
+
+What could go wrong: the index is extended when functions are added at the end of an overload chain, and rebuilt when chain_cut() says that a chain was edited in any other way.
+An edit without chain_cut would leave a stale index and could silently pick another overload. The measuring patch has a self check for this (FTLC_FAST_CHECK=1).
+chain_cut empties the index of all operators, not of one: simple, not optimal.
+Not handled: named functions, operators with more than two operands (operator()), templates (they are still tried one by one), nor is the list itself skipped: the cost is still
+proportional to the number of overloads, with a much smaller factor.
+
+Lines: +178 -13
+---
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1566,6 +1566,7 @@
+                         if (f->hidden_in || (fn && !(f->attrs & FnAttr::Internal) && !f->runtime))
+                             *tail = f, tail = &f->next_overload;
+                     *tail = nullptr;
++                    chain_cut(sym);
+                 }
+                 if (kept) st[i].p = kept, st[i].kind = EntryKind::Func;
+                 else st.erase(st.begin() + i);
+@@ -1707,6 +1708,7 @@
+                 while (g->next_overload && g->next_overload != u.p) g = g->next_overload;
+                 if (g->next_overload) {
+                     g->next_overload = nullptr;
++                    chain_cut(u.key);
+                     break;
+                 }
+             }
+@@ -1723,7 +1725,7 @@
+                 Func* prev = nullptr;
+                 Func* f = head->plain;
+                 while (f && f->ns != head->ns) prev = f, f = f->next_overload;
+-                if (prev) prev->next_overload = nullptr;
++                if (prev) prev->next_overload = nullptr, ++chain_gen_, chain_cut(prev->name);
+                 head->plain = f;
+             }
+             break;
+@@ -1731,6 +1733,7 @@
+         case UnitEdit::Deleted:
+             if (auto it = deleted_fns_.find(u.key); it != deleted_fns_.end()) {
+                 std::erase(it->second, static_cast<Func*>(u.p));
++                chain_cut(u.key);
+                 if (it->second.empty()) deleted_fns_.erase(it);
+             }
+             break;
+@@ -1770,6 +1773,7 @@
+             else if (head) st[i].p = head;
+             else st.erase(st.begin() + i);
+             f->next_overload = nullptr;
++            chain_cut(sym);
+             if (!gone) unit_hidden_funcs_[sym].push_back(f);
+             break;
+         }
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -769,7 +769,9 @@
+     void add_used_lib_cands(u32 f, Vec<Expr*>& args, const Vec<TArg>* explicit_args, Vec<Func*>& cands);
+     bool using_overloads(const Entry* e, Func* head, Vec<Expr*>& args, Vec<Func*>& cands);
+     void add_template_cands(TemplateDef* first, Vec<Expr*>& args, const Vec<TArg>* explicit_args, Vec<Func*>& cands);
+-    void adl_cands(u32 sym, Vec<Expr*>& args, const Entry* seen, Vec<TArg>* explicit_args, Vec<Func*>& cands);
++    struct AdlSet;
++    struct OpFilter;
++    void adl_cands(u32 sym, Vec<Expr*>& args, const Entry* seen, Vec<TArg>* explicit_args, Vec<Func*>& cands, const OpFilter* flt = nullptr);
+     struct AdlSet {
+         Vec<Type*> tys;
+         Vec<u32> nss;
+@@ -782,6 +784,36 @@
+     };
+     UnorderedMap<u64, AdlSet*> adl_sets_;
+     const AdlSet& adl_set(const Vec<Expr*>& args);
++    struct OpFilter {
++        const AdlSet* as;
++        u8 reject[2];     // operand can never convert to an enumeration
++        Type* en[2];      // operand's own enumeration
++        Type* cls[2];     // operand's class, if it has no conversion functions
++        bool scalar[2];   // operand is a number or enumeration
++    };
++    // Compact copy of one overload chain (or deleted-function list) of an operator, so that a lookup does not walk every Func.
++    struct OpRow { Func* f; Type* en[2]; Type* cls[2]; u32 at; bool closed[2]; };
++    struct OpChain {
++        Func* tail = nullptr;
++        u64 gen = 0;
++        u32 n = 0;
++        Vec<OpRow> open;
++        UnorderedMap<StructDef*, Vec<OpRow>> hidden;
++    };
++    UnorderedMap<Func*, OpChain*> op_chains_;
++    struct OpDeleted { usize n = 0; u64 gen = 0; Vec<OpRow> rows; };
++    UnorderedMap<u32, OpDeleted> op_deleted_;
++    u64 chain_gen_ = 1;
++    void chain_cut(u32 sym) {
++        if (sym < op_sym_.size() && op_sym_[sym] == 2) {
++            ++chain_gen_;
++        }
++    }
++    OpRow op_row(Func* f, u32 at);
++    OpFilter op_filter(const AdlSet* as, const Vec<Expr*>& operands);
++    bool op_never(OpRow& r, const OpFilter& flt);
++    void op_deleted(u32 sym, const Vec<Func*>& all, const Vec<Expr*>& operands, Vec<Func*>& out);
++    void op_candidates(Func* head, const OpFilter& flt, Vec<Func*>& out);
+     bool adl_ = false;
+     u32 adl_sym_ = 0;
+     Expr* adl_ref_ = nullptr;
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -2987,7 +2987,7 @@
+                     declaration_attrs(f, member_from);
+                     add_friend(sd, fname);
+                     if (prog_.funcs.size() > known) f->hidden_in = st;
+-                    else if (f && f->hidden_in && f->hidden_in != st) f->hidden_in = nullptr;
++                    else if (f && f->hidden_in && f->hidden_in != st) f->hidden_in = nullptr, chain_cut(fname);
+                     if (nx_at && prog_.funcs.size() > known) defer_nx(f, st, nx_at, params);
+                     cur_ns_ = sv_ns;
+                     force_global_ = sv;
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -633,6 +633,7 @@
+                 if (cxx() && decl_internal_ && tu_main_lines_ && f->body && !in_runtime())
+                     if (auto d = tu_defs_.find(f); d != tu_defs_.end() && d->second.unit != tu_count_) {
+                         Func* nf = make();
++                        chain_cut(name);
+                         nf->next_overload = f->next_overload;
+                         if (read_of_line(f->loc.line)) {
+                             nf->next_overload = f, f->view_exact = f->exact_older = nf->view_exact = true;
+@@ -679,6 +680,7 @@
+                         else nf->link = c;
+                         auto first = c_view_first_.find(f);
+                         c_view_first_[nf] = first != c_view_first_.end() ? first->second : f;
++                        chain_cut(name);
+                         nf->next_overload = f->next_overload;
+                         if (at) *at = nf;
+                         else const_cast<Entry*>(e)->p = nf, forget_lookup(name);
+@@ -688,7 +690,7 @@
+                           Types::display(f->ty->base), Types::display(ty->base));
+                 }
+                 set_defaults(f, params);
+-                if (!force_global_) f->hidden_in = nullptr;
++                if (!force_global_ && f->hidden_in) f->hidden_in = nullptr, chain_cut(name);
+                 if (tu_main_lines_ && !in_runtime()) {
+                     tu_funcs_.insert(f);
+                     if (!in_tu_main(loc)) tu_hdr_redeclared_.insert(f);
+@@ -757,7 +759,7 @@
+             f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
+         else if (used_chain) {
+             while ((*chain)->ns == cur_ns_) chain = &(*chain)->next_overload;
+-            f->next_overload = *chain, *chain = f;
++            f->next_overload = *chain, *chain = f, chain_cut(name);
+         } else {
+             bool used = used_decl_funcs_.contains(static_cast<Func*>(e->p)), any = !used_decl_funcs_.empty();
+             while (*chain) used |= any && used_decl_funcs_.contains(*chain), chain = &(*chain)->next_overload;
+@@ -2614,6 +2616,15 @@
+           Types::display(Types::unqual(cls)));
+ }
+ 
++void Parser::op_deleted(u32 sym, const Vec<Func*>& all, const Vec<Expr*>& operands, Vec<Func*>& out) {
++    OpDeleted& c = op_deleted_[sym];
++    if (c.gen != chain_gen_ || c.n > all.size()) c.n = 0, c.rows.clear(), c.gen = chain_gen_;
++    for (; c.n < all.size(); ++c.n) c.rows.push_back(op_row(all[c.n], u32(c.n)));
++    OpFilter flt = op_filter(nullptr, operands);
++    for (OpRow& r : c.rows)
++        if (!op_never(r, flt)) out.push_back(r.f);
++}
++
+ void Parser::deleted_overload_check(const Vec<Func*>& cands, Func* best, const Vec<Expr*>& args, SrcLoc loc,
+                                     const char* what, bool obj_first, bool copy_init) {
+     if (deleted_specs_.contains(best) || (best->inst_of != nullptr)) {
+@@ -2628,7 +2639,11 @@
+             if (Type* t = unref(x->ty); best->inst_of && t->is_class() && t->sd && !t->sd->outer && t->sd->ns == ns) return true;
+         return false;
+     };
+-    for (Func* d : it->second)
++    static const bool fast = fast_on("FTLC_FAST_OPS");
++    bool op = fast && it->first < op_sym_.size() && op_sym_[it->first] == 2 && args.size() <= 2;
++    Vec<Func*> some;
++    if (op) op_deleted(it->first, it->second, args, some);
++    for (Func* d : op ? some : it->second)
+         if (d->cls == best->cls ? d->cls || d->ns == best->ns || arg_ns(d->ns)
+                                 : d->cls && (any_of(cands, [&](Func* c) { return c->cls == d->cls; })
+                                              || (best->cls && contains(d->cls->sd->using_members, d->method)
+@@ -2668,7 +2683,10 @@
+     Type* o0 = unref(operands[0]->ty);
+     const Vec<u32>& adl = adl_set(operands).nss;
+     Vec<Func*> found;
+-    for (Func* d : it->second)
++    static const bool fast = fast_on("FTLC_FAST_OPS");
++    Vec<Func*> some;
++    if (fast) op_deleted(sym, it->second, operands, some);
++    for (Func* d : fast ? some : it->second)
+         if (d->cls ? o0->is_struct() && (d->cls->sd == o0->sd || is_base_of(d->cls, o0, nullptr))
+                    : ns_rank(d->ns) >= 0 || contains(adl, d->ns))
+             found.push_back(d);
+@@ -3476,7 +3494,85 @@
+     return false;
+ }
+ 
+-void Parser::adl_cands(u32 sym, Vec<Expr*>& args, const Entry* seen, Vec<TArg>* explicit_args, Vec<Func*>& cands) {
++Parser::OpRow Parser::op_row(Func* f, u32 at) {
++    OpRow r{f, {nullptr, nullptr}, {nullptr, nullptr}, at, {false, false}};
++    if (f->runtime || has_this(f)) return r;
++    const Type* rt = f->ty->base;
++    if (rt == auto_ret_ || rt == auto_ref_ret_ || rt == decltype_auto_ret_) return r;
++    usize first = sret_count(f);
++    for (usize i = 0; i < 2 && first + i < f->ty->params.size(); ++i) {
++        Type* p = f->ty->params[first + i];
++        bool ref = p->kind == TypeKind::Ref;
++        if (ref) p = p->base;
++        if (p->is_enum) r.en[i] = Types::unqual(p);
++        else if (ref && p->is_struct() && p->is_class() && p->sd && !is_rt_scalar(p) && !is_function_wrapper(p) && !is_init_list(p)) r.cls[i] = p;
++    }
++    return r;
++}
++
++// Only the same enumeration, or a class with a conversion, converts to an enumeration parameter.
++Parser::OpFilter Parser::op_filter(const AdlSet* as, const Vec<Expr*>& operands) {
++    OpFilter r{as, {0, 0}, {nullptr, nullptr}, {nullptr, nullptr}, {false, false}};
++    for (usize i = 0; i < 2 && i < operands.size(); ++i) {
++        Type* o = operands[i]->ty;
++        if (operands[i]->kind == ExprKind::InitList || operands[i]->kind == ExprKind::Desig) continue;
++        if (o->kind == TypeKind::Ref) o = o->base;
++        r.scalar[i] = o->is_enum || o->is_arith();
++        if (o->is_struct() && o->is_class() && o->sd && o->sd->complete && !o->sd->lazy && !is_rt_scalar(o)
++            && !has_member_templates_in(o) && !has_conversions(o))
++            r.cls[i] = o;
++        if (o->is_enum) r.en[i] = Types::unqual(o);
++        else r.reject[i] = o->is_arith() || (o->is_ptr() && !o->nullp)
++            || (o->is_class() && o->sd && o->sd->complete && !o->sd->lazy && !has_member_templates_in(o) && !has_conversions(o));
++    }
++    return r;
++}
++
++bool Parser::op_never(OpRow& r, const OpFilter& flt) {
++    for (int i = 0; i < 2; ++i) {
++        if (r.en[i] && (flt.reject[i] || (flt.en[i] && flt.en[i] != r.en[i] && !same_type(flt.en[i], r.en[i])))) return true;
++        if (!r.cls[i] || !(flt.scalar[i] || (flt.cls[i] && flt.cls[i]->sd != r.cls[i]->sd))) continue;
++        // `closed`: no constructor of the parameter's class converts from another type.
++        if (!r.closed[i]) {
++            const MethodIndex* bits = conversion_bits(r.cls[i]->sd);
++            if (!bits) continue;
++            if (!bits->closed) {
++                r.cls[i] = nullptr;
++                continue;
++            }
++            r.closed[i] = true;
++        }
++        if (flt.scalar[i] || flt.cls[i]->sd->bases.empty() || !is_base_of(r.cls[i], flt.cls[i], nullptr)) return true;
++    }
++    return false;
++}
++
++void Parser::op_candidates(Func* head, const OpFilter& flt, Vec<Func*>& out) {
++    if (!head) return;
++    OpChain*& slot = op_chains_[head];
++    if (!slot) slot = new OpChain;
++    OpChain& c = *slot;
++    if (c.gen != chain_gen_) c.tail = nullptr, c.n = 0, c.open.clear(), c.hidden.clear(), c.gen = chain_gen_;
++    for (Func* f = c.tail ? c.tail->next_overload : head; f; f = f->next_overload) {
++        OpRow r = op_row(f, c.n++);
++        if (f->hidden_in && f->hidden_in->is_class()) c.hidden[f->hidden_in->sd].push_back(r);
++        else c.open.push_back(r);
++        c.tail = f;
++    }
++    Vec<Pair<u32, Func*>> got;
++    for (OpRow& r : c.open)
++        if (!op_never(r, flt)) got.push_back({r.at, r.f});
++    usize plain = got.size();
++    if (!c.hidden.empty())
++        for (Type* t : flt.as->classes)
++            if (auto it = c.hidden.find(t->sd); it != c.hidden.end())
++                for (OpRow& r : it->second)
++                    if (!op_never(r, flt)) got.push_back({r.at, r.f});
++    if (got.size() > plain) sort(got);
++    for (auto& [at, f] : got) out.push_back(f);
++}
++
++void Parser::adl_cands(u32 sym, Vec<Expr*>& args, const Entry* seen, Vec<TArg>* explicit_args, Vec<Func*>& cands, const OpFilter* flt) {
+     const void* seen_p = seen ? seen->p : nullptr;
+     const AdlSet& as = adl_set(args);
+     const Vec<u32>& nss = as.nss;
+@@ -3507,10 +3603,19 @@
+                 : e->kind == EntryKind::Template ? static_cast<TemplateDef*>(e->p)->runtime
+                                                  : false)) {
+             Func* f = e->kind == EntryKind::Func ? static_cast<Func*>(e->p) : static_cast<TemplateDef*>(e->p)->plain;
+-            append_chain(cands, f, [&](const Func* f) {
++            auto keep = [&](const Func* f) {
+                 return (!f->runtime && own(f->ns))
+                     || (f->hidden_in && contains(work, f->hidden_in->sd, &Type::sd));
+-            });
++            };
++            if (flt) {
++                Vec<Func*> some;
++                op_candidates(f, *flt, some);
++                usize before = cands.size();
++                for (Func* c : some)
++                    if (keep(c) && !contains(cands.begin(), cands.begin() + before, c)) cands.push_back(c);
++                continue;
++            }
++            append_chain(cands, f, keep);
+             continue;
+         }
+         if (e->kind == EntryKind::Func && !explicit_args) {
+@@ -3525,11 +3630,22 @@
+                         if (same(c, f)) return true;
+                 return false;
+             };
++            if (flt) {
++                Vec<Func*> some;
++                op_candidates(static_cast<Func*>(e->p), *flt, some);
++                for (Func* f : some)
++                    if (!hidden(f) && (f->runtime || own(f->ns))) cands.push_back(f);
++            } else
+             for (Func* f = static_cast<Func*>(e->p); f; f = f->next_overload)
+                 if (!hidden(f) && (f->runtime || own(f->ns))) cands.push_back(f);
+         } else if (e->kind == EntryKind::Template && !static_cast<TemplateDef*>(e->p)->is_class) {
+             TemplateDef* first = static_cast<TemplateDef*>(e->p);
+-            if (!explicit_args)
++            if (!explicit_args && flt) {
++                Vec<Func*> some;
++                op_candidates(first->plain, *flt, some);
++                for (Func* f : some)
++                    if (f->runtime || own(f->ns)) cands.push_back(f);
++            } else if (!explicit_args)
+                 for (Func* f = first->plain; f; f = f->next_overload)
+                     if (f->runtime || own(f->ns)) cands.push_back(f);
+             for (TemplateDef* td = first; td; td = td->next) {
+@@ -4318,11 +4434,24 @@
+             cands = ref_qual_viable(cands, operands[0], nullptr);
+     }
+     const Entry* e = lookup(sym);
++    static const bool fast = fast_on("FTLC_FAST_OPS");
++    OpFilter filter{};
++    if (fast && !lean && !verify_memos()) filter = op_filter(&adl_set(operands), operands);
++    const OpFilter* flt = filter.as ? &filter : nullptr;
+     auto add = [&](Func* f) {
+         if (!contains(cands, f)) cands.push_back(f);
+     };
+     auto add_chain = [&](Func* f) {
+-        if (!lean) append_chain(cands, f, [](const Func*) { return true; });
++        if (lean) return;
++        if (flt) {
++            Vec<Func*> some;
++            op_candidates(f, *flt, some);
++            usize before = cands.size();
++            for (Func* c : some)
++                if (!contains(cands.begin(), cands.begin() + before, c)) cands.push_back(c);
++            return;
++        }
++        append_chain(cands, f, [](const Func*) { return true; });
+     };
+     auto add_entry = [&](const Entry* x) {
+         if (x && x->kind == EntryKind::Func) {
+@@ -4350,7 +4479,7 @@
+         return it != befrienders_.end() && contains(it->second, t->sd);
+     };
+     if (nss_.size() > 1 || !friend_tmpls_.empty() || in_runtime() || (e && !e->rt && any_of(operands, befriends)))
+-        adl_cands(sym, operands, e, nullptr, cands);
++        adl_cands(sym, operands, e, nullptr, cands, flt);
+     if (any_of(cands, [](Func* c) { return c->own_entry; })) {
+         auto same_own = [&](Func* f, Func* c) {
+             return c != f && c->own_entry && !has_this(c) && !has_this(f) && c->ns == f->ns && same_signature(c->ty, f->ty)

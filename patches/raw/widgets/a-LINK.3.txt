@@ -1,0 +1,19 @@
+# compiler a-LINK; switches: FTLC_FAST_LINK=1
+rc 0 load before 2.37 after 2.42
+MEM lexed 1454 MB
+MEM parsed 6143 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5388 MB
+MEM lowered 6342 MB
+MEM trees freed 2713 MB
+MEM optimized 4841 MB
+  lex + preprocess   5231677.4 us   16.9%  
+  parse + sema       21958923.3 us   71.1%  
+  lower to IR         252376.8 us    0.8%  
+  optimize + codegen 3339496.0 us   10.8%  
+  write object        113898.6 us    0.4%  
+  total              30896372.0 us
+cpu_core/instructions/u 362432424353
+cpu_core/cycles/u 226742653871
+WALL 31.03 s USER 42.02 SYS 5.37 PEAK 6494760 KB
+sha256 fecb40b3d8675c97 size 33009920

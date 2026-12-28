@@ -1,0 +1,32 @@
+one file(s), fixed: T 4.14 s 1516500 KB sha a856bf911803a041 DIFFERENT
+two file(s), fixed: T 3.89 s 1523204 KB sha 790616f1506204dd DIFFERENT
+one file(s), off: T 4.16 s 1522512 KB sha a856bf911803a041 identical to off
+two file(s), off: T 3.81 s 1542296 KB sha 790616f1506204dd identical to off
+one file(s), INDEX: T 3.62 s 1532084 KB sha a856bf911803a041 identical to off
+two file(s), INDEX: T 3.78 s 1541136 KB sha 790616f1506204dd identical to off
+one file(s), MEMO: T 3.42 s 1529460 KB sha a856bf911803a041 identical to off
+two file(s), MEMO: T 3.49 s 1540248 KB sha 790616f1506204dd identical to off
+one file(s), SIG: T 4.28 s 1531100 KB sha a856bf911803a041 identical to off
+two file(s), SIG: T 4.85 s 1539064 KB sha 790616f1506204dd identical to off
+one file(s), SCR: T 3.60 s 1527400 KB sha a856bf911803a041 identical to off
+two file(s), SCR: T 3.02 s 1538108 KB sha 790616f1506204dd identical to off
+one file(s), ACC: T 3.35 s 1525956 KB sha a856bf911803a041 identical to off
+two file(s), ACC: T 3.73 s 1546724 KB sha 790616f1506204dd identical to off
+one file(s), LINK: T 3.67 s 1530288 KB sha a856bf911803a041 identical to off
+two file(s), LINK: T 3.70 s 1535024 KB sha 790616f1506204dd identical to off
+one file(s), WIDE: T 4.56 s 1524348 KB sha a856bf911803a041 identical to off
+two file(s), WIDE: T 4.38 s 1533736 KB sha 790616f1506204dd identical to off
+one file(s), ARMS: T 4.48 s 1519968 KB sha a856bf911803a041 identical to off
+two file(s), ARMS: T 5.16 s 1544192 KB sha 790616f1506204dd identical to off
+one file(s), HDR: T 3.63 s 1526228 KB sha a856bf911803a041 identical to off
+two file(s), HDR: T 3.92 s 1537308 KB sha 790616f1506204dd identical to off
+one file(s), HFR: T 3.96 s 1521128 KB sha a856bf911803a041 identical to off
+two file(s), HFR: T 4.04 s 1533792 KB sha 790616f1506204dd identical to off
+one file(s), LAZY: T 4.67 s 1534980 KB sha a856bf911803a041 identical to off
+two file(s), LAZY: T 4.31 s 1534324 KB sha c085184cd0c39e0d DIFFERENT
+one file(s), LVL: T 4.72 s 1538188 KB sha a856bf911803a041 identical to off
+two file(s), LVL: T 1.43 s 1145112 KB sha 49bfd567fccad429 DIFFERENT
+one file(s), NOLAZY: T 3.87 s 1540240 KB sha a856bf911803a041 identical to off
+two file(s), NOLAZY: T 3.99 s 1538020 KB sha 790616f1506204dd identical to off
+one file(s), ALL: T 3.67 s 1523624 KB sha a856bf911803a041 identical to off
+two file(s), ALL: T 3.89 s 1528320 KB sha c085184cd0c39e0d DIFFERENT

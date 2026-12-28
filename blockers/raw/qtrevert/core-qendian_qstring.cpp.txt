@@ -1,0 +1,10 @@
+<qt>/qtbase/src/corelib/global/qendian.h:162:21: error: 'qbswap<unsigned long:2>(const void*, long long, void*)' is declared but never defined
+ 162 │ template <int Size> void *qbswap(const void *source, qsizetype count, void *dest) noexcept;
+     │                     ^^^^
+     help: if a library defines it, add the library's sources to the command (FTLC does not link prebuilt libraries)
+     note: defined by none of the 280 units linked: <qt>/ftlc-shim/tests/p_variant.cpp, src/corelib/Core_autogen/mocs_compilation.cpp, <qt>/qtbase/src/corelib/global/qsimd.cpp, <qt>/qtbase/src/corelib/tools/qhash.cpp, and 276 more
+     note: used here, in 'qToBigEndian<char16_t>(const void*, long long, void*)'
+ 210 │ { qbswap<sizeof(T)>(source, count, dest); }
+     │   ------
+
+1 error

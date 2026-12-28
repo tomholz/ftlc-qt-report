@@ -1,0 +1,21 @@
+# compiler c-all; switches: FTLC_LAZYALL=2
+SAME p_base64
+SAME p_date
+SAME p_cbor
+SAME p_easing
+SAME p_eventloop
+SAME p_file
+SAME p_hash
+SAME p_json
+SAME p_list
+SAME p_map
+SAME p_number
+SAME p_process
+SAME p_regex
+SAME p_sha256
+SAME p_split
+SAME p_string
+SAME p_thread
+SAME p_uuid
+SAME p_variant
+programs byte-identical to the baseline: 19 of 19

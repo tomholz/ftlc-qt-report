@@ -1,0 +1,45 @@
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -2730,6 +2730,15 @@
+     td->name = name;
+     note_overload_decl(name);
+     if (tu_main_lines_) note_fn_place(name, toks_[td->pos].loc());
++    // Each file sees only the function templates of the headers it reads, as with functions.
++    if (view_filter_ && !owner && !in_runtime() && depth() == 0 && class_body_depth_ == 0 && !tu_view_decls_.contains(td))
++        tu_view_decls_[td].push_back({static_cast<u32>(tu_count_), read_of_line(toks_[td->pos].loc().line)});
++    auto also_seen = [&](TemplateDef* f) {
++        if (auto v = tu_view_decls_.find(td); v != tu_view_decls_.end() && f != td && tu_view_decls_.contains(f)) {
++            auto seen = v->second.back();
++            tu_view_decls_[f].push_back(seen);
++        }
++    };
+     if (owner) {
+         if (invented && !td->outer && td->params.size() > invented) {
+             TemplateDef* outer = arena().make<TemplateDef>();
+@@ -2819,14 +2828,13 @@
+             for (TemplateDef* g = t; g; g = g->next)
+                 for (TemplateDef* f : {g, g->def})
+                 if (f && f->pos < tu_start_ && f->ns == td->ns && tu_first_difference(f->pos, td->pos, true) == SIZE_MAX) {
+-                    if (auto v = tu_view_decls_.find(td); v != tu_view_decls_.end() && f->deleted) {
+-                        auto seen = v->second.back();
+-                        tu_view_decls_[f].push_back(seen);
+-                    }
++                    also_seen(g);
++                    also_seen(f);
+                     return;
+                 }
+         if (!td->fwd_decl) {
+             if (TemplateDef* f = decl_of(t, UINT32_MAX)) {
++                also_seen(f);
+                 f->def = td;
+                 return;
+             }
+@@ -6688,7 +6696,7 @@
+ }
+ 
+ bool Parser::deduce(TemplateDef* td, Vec<Expr*>& args, Vec<TArg>& out) {
+-    if (td->deleted && !td->owner && view_filter_ && !td->runtime && unseen_exact(td)) return false;
++    if (!td->owner && view_filter_ && !td->runtime && !class_inst_depth_ && !(fn_ && fn_->inst_depth) && unseen_exact(td)) return false;
+     for (usize i = 0; i < out.size() && i < td->params.size(); ++i)
+         if (const TArg& a = out[i]; !a.ty && !a.obj && !a.fn && !a.tt && !a.vph && !td->params[i].is_type
+             && !td->params[i].is_template && !td->params[i].is_pack) {

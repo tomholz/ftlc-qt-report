@@ -1,0 +1,43 @@
+Patch 07 (scratch-release) of the series without its switch: always on. It belongs to our own fix for #203 (patch 01), so the baseline has it.
+---
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -4058,10 +4058,10 @@
+     static constexpr usize scratch_block = 16384;
+     Vec<Expr*> scratch_;
+     usize scratch_n_ = 0;
+-    struct ScratchMark { usize n; usize maps[8]; };
++    struct ScratchMark { usize n; usize maps[8]; usize exc, refs; };
+     ScratchMark scratch_mark() const {
+         return {scratch_n_, {qual_prvalue_.size(), mfp_overloads_.size(), overload_refs_.size(), mixed_refs_.size(),
+-                             partial_refs_.size(), vec_masks_.size(), vla_exprs_.size(), decltype_types_.size()}};
++                             partial_refs_.size(), vec_masks_.size(), vla_exprs_.size(), decltype_types_.size()}, exc_calls_.size(), ref_bound_.size()};
+     }
+     Expr* scratch_expr();
+     void scratch_release(const ScratchMark& m);
+--- a/src/front/sema_exprs.cpp
++++ b/src/front/sema_exprs.cpp
+@@ -25,6 +25,11 @@
+     };
+     auto purge = [&](auto& map, usize before) {
+         if (map.size() == before) return;
++        if (scratch_n_ - m.n < map.size()) {
++            for (usize i = m.n; i < scratch_n_ && map.size() > before; ++i)
++                map.erase(scratch_[i / scratch_block] + i % scratch_block);
++            return;
++        }
+         for (auto it = map.begin(); it != map.end();) {
+             const Expr* key;
+             if constexpr (requires { it->first; }) key = it->first;
+@@ -36,8 +41,9 @@
+     purge(qual_prvalue_, m.maps[0]), purge(mfp_overloads_, m.maps[1]), purge(overload_refs_, m.maps[2]);
+     purge(mixed_refs_, m.maps[3]), purge(partial_refs_, m.maps[4]), purge(vec_masks_, m.maps[5]);
+     purge(vla_exprs_, m.maps[6]), purge(decltype_types_, m.maps[7]);
+-    erase_if(exc_calls_, [&](const ExcCall& c) { return ours(c.call); });
+-    erase_if(ref_bound_, ours);
++    usize exc0 = min(m.exc, exc_calls_.size()), refs0 = min(m.refs, ref_bound_.size());
++    exc_calls_.erase(std::remove_if(exc_calls_.begin() + exc0, exc_calls_.end(), [&](const ExcCall& c) { return ours(c.call); }), exc_calls_.end());
++    ref_bound_.erase(std::remove_if(ref_bound_.begin() + refs0, ref_bound_.end(), ours), ref_bound_.end());
+     for (Expr** last : {&adl_ref_, &block_ref_, &ns_fn_ref_, &vtmpl_const_expr_, &stmt_expr_value_, &co_ret_val_})
+         if (*last && ours(*last)) *last = nullptr;
+     if (vtmpl_ref_.first && ours(vtmpl_ref_.first)) vtmpl_ref_ = {};

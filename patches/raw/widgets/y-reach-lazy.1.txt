@@ -1,0 +1,31 @@
+# compiler c-all; switches: FTLC_REACH=1 FTLC_LAZYALL=3
+rc 0 load before 4.18 after 3.91
+MEM lexed 1446 MB, at 627892.93 s
+MEM tokens 32760762
+LAZY skipped 75776, of these already needed 3959; files opened again 2062
+MEM parsed 5009 MB, at 627908.55 s
+MEM rebuilt: virtual dispatch 25 MB, function pointers 32 MB
+MEM tokens freed 4255 MB, at 627908.55 s
+MEM lowered 5176 MB, at 627908.78 s
+REACH runtime              used   12219   0.28 s   unused    3974   0.40 s
+REACH instance             used   75273   3.22 s   unused   27218   1.80 s
+REACH in-class             used    7265   0.35 s   unused     136   0.00 s
+REACH member out of class  used   17975   3.60 s   unused     111   0.01 s
+REACH inline free          used    1553   0.13 s   unused     425   0.01 s
+REACH static free          used    3619   0.57 s   unused      33   0.00 s
+REACH free                 used    3058   0.57 s   unused    1535   0.05 s
+REACH made                 used    1411   0.01 s   unused      70   0.00 s
+REACH lambda               used      24   0.00 s   unused       0   0.00 s
+REACH gone 0 0.00 s; functions with a body: used 147135 unused 39087; odd 0
+MEM trees freed 2387 MB, at 627908.86 s
+MEM optimized 4411 MB, at 627912.13 s
+  lex + preprocess   5700362.8 us   22.8%  
+  parse + sema       15616651.8 us   62.4%  
+  lower to IR         312318.8 us    1.2%  
+  optimize + codegen 3274138.0 us   13.1%  
+  write object        130158.4 us    0.5%  
+  total              25033629.7 us
+cpu_core/instructions/u 265122898179
+cpu_core/cycles/u 186147116635
+WALL 25.58 s USER 34.61 SYS 6.91 PEAK 5320020 KB
+sha256 66d4248d7da15498 size 31934144

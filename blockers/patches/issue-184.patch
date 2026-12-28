@@ -1,0 +1,77 @@
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -1393,6 +1393,8 @@
+     TemplateDef* alias_ctad_target(TemplateDef* td, Type** pattern);
+     Type* instantiate_partial(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* t = nullptr);
+     bool lib_instance_waits(const TemplateDef* td, const Vec<TArg>& args) const;
++    UnorderedSet<StructDef*> early_pairs_;  // std::pair instances with a class of the program, see settle_pair
++    void settle_pair(Type* t);
+     usize defining_base(const TemplateDef* td) const;
+     void instance_now(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* st);
+     void partial_body(TemplateDef* td, TemplateDef* ps, const Vec<TArg>& out, const Vec<TArg>& args, Type* t);
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -5245,6 +5245,7 @@
+ 
+ Expr* Parser::list_init(Type* cls, Expr* obj, Expr* list, SrcLoc loc, InitKind k) {
+     complete_lazy(cls);
++    settle_pair(cls);
+     bool copy = k == InitKind::CopyList;
+     auto nc_lref = [](const Type* p) {
+         return p->kind == TypeKind::Ref && !p->rref && !p->copy_in && !((p->pcv | p->base->cv) & Type::cv_const);
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -1240,6 +1240,7 @@
+ bool Parser::list_converts(Type* b, Expr* a) {
+     complete_lazy(b);
+     if (!b->sd->complete) return false;
++    settle_pair(b);
+     bool desig = false;
+     const Field* last = nullptr;
+     for (Expr* x : a->args())
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -5116,7 +5116,11 @@
+     if (!grows && owner == defining_.size() && !td->runtime)
+         for (const TArg& a : args)
+             if (a.ty && a.ty->is_class() && a.ty->sd && !a.ty->sd->complete && !a.ty->sd->lazy) grows = true;
+-    bool on_demand = !grows && ((decl_types_lazy_ && !td->runtime) || lib_instance_waits(td, args));
++    // std::pair's explicit(...) asks about its members: wait while a member's class is not defined yet.
++    static const u32 pair_sym = interner().intern("pair");
++    bool pair_waits = td->runtime && td->name == pair_sym && decl_types_lazy_ && !in_runtime()
++        && any_of(args, [](const TArg& a) { return a.ty && a.ty->is_struct() && a.ty->sd && !a.ty->sd->complete; });
++    bool on_demand = !grows && ((decl_types_lazy_ && !td->runtime) || pair_waits || lib_instance_waits(td, args));
+     if (on_demand && owner == defining_.size()) grows = true;
+     Type* st = nullptr;
+     if (owner == defining_.size() && !grows && !td->partials.empty() && (st = instantiate_partial(td, args, key)))
+@@ -5898,8 +5902,30 @@
+     return td->lazy_marked;
+ }
+ 
++// explicit(...) of a std::pair may have been decided before a member type was usable: decide it again at first use.
++void Parser::settle_pair(Type* t) {
++    if (early_pairs_.empty() || !t->is_struct() || !t->sd || !early_pairs_.contains(t->sd)) return;
++    for (const auto& [n, a] : t->sd->bindings)
++        if (a.ty && a.ty->is_struct() && a.ty->sd && !a.ty->sd->complete) return;
++    bool undecided = false;
++    for (usize i = 0; i < t->sd->methods.size(); ++i) {
++        Func* m = t->sd->methods[i];
++        if (!m->is_ctor || !m->is_explicit || m->tmpl_inst) continue;
++        usize first = sret_count(m) + 1;
++        if (m->ty->params.size() != first + 2 || t->sd->bindings.size() != 2) continue;
++        m->is_explicit = !probe_convertible(m->ty->params[first], t->sd->bindings[0].second.ty)
++            || !probe_convertible(m->ty->params[first + 1], t->sd->bindings[1].second.ty);
++        undecided |= m->is_explicit;  // perhaps only inside a nested check
++    }
++    if (!undecided) early_pairs_.erase(t->sd);
++}
++
+ void Parser::instance_body(TemplateDef* td, TemplateDef* ps, Type* st) {
+     StructDef* sd = st->sd;
++    static const u32 pair_sym = interner().intern("pair");
++    if (td->runtime && td->name == pair_sym)
++        for (const auto& [n, a] : sd->bindings)
++            if (a.ty && a.ty->is_struct() && a.ty->sd && (a.ty->sd->user_class || !a.ty->sd->complete)) early_pairs_.insert(sd);
+     SavedState s = enter_template(td->ns);
+     cur_class_ = nullptr;
+     this_var_ = nullptr;

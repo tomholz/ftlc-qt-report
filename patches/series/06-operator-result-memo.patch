@@ -1,0 +1,232 @@
+Subject: [06/17] operator-result-memo
+
+Switch: FTLC_FAST_OPMEMO=1. Issue #493. Applies after 05 because both use chain_cut; works without 05 too (see standalone/).
+
+What: remembers which function a user-operator lookup chose, or that there is none. The key is the operator, the operands' types, their value category and similar
+properties (operand_bits), and what ordinary lookup finds in this scope. A counter per operator name (op_gen_) makes entries stale when an overload of that operator is declared,
+removed, or becomes visible in another file.
+
+Why it is faster: programs apply the same few operators to the same types many thousand times.
+
+What could go wrong: this is the riskiest of the lookup patches, because the result must depend on nothing outside the key. Not stored: lookups that asked about access, that failed softly, or that
+gave a message. No key at all: initializer lists, function names, nullptr, member pointers, incomplete classes, anything inside a converting constructor's own check.
+One thing we reasoned about but did not prove: the class of another overload's *parameter* may be completed after the result was stored.
+The measuring patch can recompute every hit and compare (FTLC_FAST_CHECK=1).
+
+Lines: +106 -10
+---
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -791,6 +791,7 @@
+         Type* cls[2];     // operand's class, if it has no conversion functions
+         bool scalar[2];   // operand is a number or enumeration
+     };
++    u64 operand_bits(Expr* a);
+     // Compact copy of one overload chain (or deleted-function list) of an operator, so that a lookup does not walk every Func.
+     struct OpRow { Func* f; Type* en[2]; Type* cls[2]; u32 at; bool closed[2]; };
+     struct OpChain {
+@@ -807,12 +808,17 @@
+     void chain_cut(u32 sym) {
+         if (sym < op_sym_.size() && op_sym_[sym] == 2) {
+             ++chain_gen_;
++            if (sym >= op_gen_.size()) op_gen_.resize(op_sym_.size(), 0);
++            ++op_gen_[sym];  // what a remembered lookup of this operator chose may be gone, or no longer the best
+         }
+     }
+     OpRow op_row(Func* f, u32 at);
+     OpFilter op_filter(const AdlSet* as, const Vec<Expr*>& operands);
+     bool op_never(OpRow& r, const OpFilter& flt);
+     void op_deleted(u32 sym, const Vec<Func*>& all, const Vec<Expr*>& operands, Vec<Func*>& out);
++    void op_view_change(const Func* f, u32 sym) {
++        if (!f->view_kept && sym < op_gen_.size()) ++op_gen_[sym];
++    }
+     void op_candidates(Func* head, const OpFilter& flt, Vec<Func*>& out);
+     bool adl_ = false;
+     u32 adl_sym_ = 0;
+@@ -3936,6 +3942,17 @@
+         bool same(const NoUserOp& o) const;
+     };
+     UnorderedMap<u64, NoUserOp> no_user_op_;
++    // The function a user-operator lookup chose (null: none), for operands alike in type and value category.
++    struct OpMemo {
++        NoUserOp k;
++        u64 kind[2], sym_gen, scope, view, unit;
++        u32 ns;
++        Func* f;
++    };
++    UnorderedMap<u64, OpMemo> op_memo_;
++    Vec<u32> op_gen_;
++    u64 op_memo_key(u32 sym, const Vec<Expr*>& operands, bool exact, OpMemo& m);
++    u64 op_sym_gen(u32 sym) const { return sym < op_gen_.size() ? op_gen_[sym] : 0; }
+     UnorderedMap<u64, Pair<NoUserOp, i8>> cmp_memo_;
+     Vec<usize> user_using_pos_;
+     UnorderedMap<usize, Pair<u32, u32>> using_views_;
+--- a/src/front/parser_state.cpp
++++ b/src/front/parser_state.cpp
+@@ -772,7 +772,12 @@
+     if (!cxx()) return;
+     if (sym >= op_sym_.size()) op_sym_.resize(max<usize>(sym + 64, op_sym_.size() * 2), 0);
+     if (!op_sym_[sym]) op_sym_[sym] = interner().name(sym).starts_with("operator") ? 2 : 1;
+-    if (op_sym_[sym] == 2) note_lookup_change();
++    if (op_sym_[sym] == 2) {
++        if (sym >= op_gen_.size()) op_gen_.resize(op_sym_.size(), 0);
++        ++op_gen_[sym];
++        ++lookup_gen_;
++        lookup_gen_depth_ = max(lookup_gen_depth_, depth());
++    }
+ }
+ 
+ void Parser::note_lookup_change() {
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -428,7 +428,7 @@
+     }
+     auto it = first ? tu_view_decls_.try_emplace(f).first : tu_view_decls_.find(f);
+     if (it != tu_view_decls_.end())
+-        it->second.push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)}), f->view_kept = fn_views_ = cand_filters_ = true;
++        it->second.push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)}), op_view_change(f, sym), f->view_kept = fn_views_ = cand_filters_ = true;
+ }
+ 
+ void Parser::note_fn_place(u32 sym, SrcLoc loc) {
+@@ -443,7 +443,7 @@
+         return;
+     }
+     for (u32 i = p.pending; i; i = fn_pending_[i - 1].second)
+-        tu_view_decls_[fn_pending_[i - 1].first].push_back({p.unit - 1, p.read}), fn_pending_[i - 1].first->view_kept = true;
++        tu_view_decls_[fn_pending_[i - 1].first].push_back({p.unit - 1, p.read}), op_view_change(fn_pending_[i - 1].first, sym), fn_pending_[i - 1].first->view_kept = true;
+     if (p.pending) fn_views_ = cand_filters_ = true;
+     p = {~0u, 0, 0};
+ }
+@@ -3528,6 +3528,22 @@
+     return r;
+ }
+ 
++u64 Parser::operand_bits(Expr* a) {
++    if (!a || !a->ty || conv_ctor_depth_) return 0;
++    Expr* last = comma_last(a);
++    if (!last || !last->ty || last->kind == ExprKind::InitList || last->kind == ExprKind::FuncRef || last->kind == ExprKind::Desig) return 0;
++    Type* t = unref(a->ty);
++    if (t->is_struct() ? !t->sd || t->sd->lazy || !t->sd->complete
++                       : !(t->is_ptr() || t->is_arith() || t->is_enum || (t->kind == TypeKind::Array && a->kind == ExprKind::Str))
++                             || t->nullp || t->mem_of || (t->is_ptr() && t->base->kind == TypeKind::Func))
++        return 0;
++    return u64{is_rvalue(a)} | u64{a->xvalue} << 1 | u64{a->is_lvalue()} << 2 | u64{plain_rvalue(a)} << 3
++        | u64{arg_obj_cv(a)} << 8 | u64{obj_const(a)} << 16 | u64{obj_vol(a)} << 17 | u64{zero_literal(a)} << 19
++        | u64{a->bit_width != 0} << 20 | u64{t->is_ptr() && points_to_const(a)} << 21 | u64{null_ptr_const(a)} << 22
++        | u64{a->kind == ExprKind::Str} << 23 | u64{last->xvalue} << 24 | u64{last->is_lvalue()} << 25
++        | u64{last->kind == ExprKind::Str} << 26 | u64{last->kind == ExprKind::Int} << 27 | u64{lvalue_like(a)} << 28 | u64{1} << 32;
++}
++
+ bool Parser::op_never(OpRow& r, const OpFilter& flt) {
+     for (int i = 0; i < 2; ++i) {
+         if (r.en[i] && (flt.reject[i] || (flt.en[i] && flt.en[i] != r.en[i] && !same_type(flt.en[i], r.en[i])))) return true;
+@@ -4406,7 +4422,67 @@
+     return r;
+ }
+ 
++u64 Parser::op_memo_key(u32 sym, const Vec<Expr*>& operands, bool exact, OpMemo& m) {
++    if (!cxx() || conv_ctor_depth_ || in_deleted_check_ || block_fn_decl_) return 0;
++    m = {};
++    for (usize i = 0; i < operands.size() && i < 2; ++i) {
++        m.kind[i] = operand_bits(operands[i]);
++        if (!m.kind[i]) return 0;
++    }
++    u64 key = no_user_op_key(sym, operands, m.k, exact, true);
++    if (!key) return 0;
++    // What the scope contributes is the set found by ordinary lookup. A lookup that asked about access is not stored,
++    // so the class around the use does not matter.
++    const Entry* e = lookup(sym);
++    m.scope = reinterpret_cast<uptr>(e ? e->p : nullptr) ^ u64(e ? e->ns : 0) << 48;
++    if (e)
++        for (const Entry& x : directive_mates(sym, e)) m.scope = (m.scope ^ reinterpret_cast<uptr>(x.p)) * 0x100000001B3ull;
++    m.ns = cur_ns_;
++    m.k.cls = m.k.body = nullptr, m.k.floor = m.k.ns = m.k.vis = 0;
++    // Which file asks matters only if a candidate is hidden from some files.
++    m.unit = pos_ < tu_start_ || class_inst_depth_ || (fn_ && fn_->inst_depth) ? ~u64{0} : tu_count_;
++    m.view = u64{decltype_depth_ != 0} | u64{adl_lib_soft_} << 1;
++    static const u32 eq = interner().intern("operator=="), ne = interner().intern("operator!=");
++    m.sym_gen = op_sym_gen(sym) + (sym == ne ? op_sym_gen(eq) : 0);
++    key = sym * 0x9E3779B97F4A7C15ull ^ m.k.flags;
++    for (u64 x : {u64(reinterpret_cast<uptr>(m.k.ty[0])), u64(reinterpret_cast<uptr>(m.k.ty[1])), m.kind[0], m.kind[1], m.scope, m.view})
++        key = (key ^ x) * 0x100000001B3ull, key ^= key >> 31;
++    return key | 1;
++}
++
+ Expr* Parser::user_operator_found(u32 sym, Vec<Expr*> operands, SrcLoc loc, bool exact) {
++    static const bool memo_on = fast_on("FTLC_FAST_OPMEMO");
++    OpMemo mk;
++    u64 mkey = memo_on && !verify_memos() ? op_memo_key(sym, operands, exact, mk) : 0;
++    u32 access_before = access_asked_;
++    int diags_before = diag_errors() + diag_warnings();
++    bool soft_failed = sfinae_fail_;
++    auto finish = [&](Func* f, bool pick_only) -> Expr* {
++        last_op_fn_ = f;
++        if (pick_only) return operands[0];
++        if (f->cls)
++            check_func_access(operands[0]->ty->is_class() ? operands[0]->ty : f->cls, f, loc);
++        if (f->is_virtual) return virtual_call(f, operands, loc);
++        return call_func(f, std::move(operands), loc, f->cls && f->is_static);
++    };
++    if (mkey)
++        if (auto it = op_memo_.find(mkey); it != op_memo_.end())
++            // `unit` UINT64_MAX - 1: no candidate was hidden from any file, so the file that asks does not matter.
++            if (const OpMemo& m = it->second; m.k.same(mk.k) && m.kind[0] == mk.kind[0] && m.kind[1] == mk.kind[1] && m.scope == mk.scope
++                && m.view == mk.view && (m.unit == UINT64_MAX - 1 || m.unit == mk.unit) && (m.f || m.ns == mk.ns) && m.sym_gen == mk.sym_gen) {
++                Func* f = m.f;
++                no_lean_ = false;
++                bool pick_only = exchange(pick_only_, false);
++                return f ? finish(f, pick_only) : nullptr;
++            }
++    auto settled = [&](Func* f, const Vec<Func*>& cands) {
++        if (!mkey || soft_failed || sfinae_fail_ || access_asked_ != access_before || diag_errors() + diag_warnings() != diags_before) return;
++        OpMemo now;
++        if (op_memo_key(sym, operands, exact, now) != mkey || now.sym_gen != mk.sym_gen) return;
++        now.f = f, now.k.gen = 0;
++        if (none_of(cands, [](Func* c) { return c->view_kept; })) now.unit = UINT64_MAX - 1;
++        op_memo_[mkey] = now;
++    };
+     bool pick_only = exchange(pick_only_, false);
+     auto plain_none = [&] {
+         return !verify_memos() && std::ranges::all_of(operands, [](Expr* o) {
+@@ -4588,6 +4664,7 @@
+     }
+     if (!f) {
+         if (!deleted_fns_.empty()) deleted_operator_check(sym, operands, loc);
++        settled(nullptr, cands);
+         return nullptr;
+     }
+     if (f->default_cmp_fn && defaulted_cmp_deleted(f, loc))
+@@ -4598,12 +4675,8 @@
+         StringView n = interner().name(sym);
+         fatal(loc, "call to '{}' is ambiguous: the built-in operator matches as well", n);
+     }
+-    last_op_fn_ = f;
+-    if (pick_only) return operands[0];
+-    if (f->cls)
+-        check_func_access(operands[0]->ty->is_class() ? operands[0]->ty : f->cls, f, loc);
+-    if (f->is_virtual) return virtual_call(f, operands, loc);
+-    return call_func(f, std::move(operands), loc, f->cls && f->is_static);
++    settled(f, cands);
++    return finish(f, pick_only);
+ }
+ 
+ int Parser::builtin_vs(Func* f, u32 sym, const Vec<Expr*>& ops) {
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -1222,7 +1222,7 @@
+         td->fwd_decl = true;
+         note_deleted_template(td, j);
+         pos_ = j;
+-        if (friend_decl) td->is_static = true, friend_tmpls_.insert(td), note_lookup_change();
++        if (friend_decl) td->is_static = true, friend_tmpls_.insert(td), note_lookup_change(), note_overload_decl(td->name);
+     } else {
+         pos_ = j;
+         skip_method_body();
+@@ -1230,6 +1230,7 @@
+             td->is_static = true;
+             friend_tmpls_.insert(td);
+             note_lookup_change();
++            note_overload_decl(td->name);
+             if (const Entry* ne = lookup_in(cls->sd->ns, td->name); ne && ne->kind == EntryKind::Template)
+                 for (TemplateDef* nt = static_cast<TemplateDef*>(ne->p); nt; nt = nt->next)
+                     if (nt->fwd_decl && !nt->def && !nt->owner && nt->params.size() == td->params.size()

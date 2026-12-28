@@ -1,0 +1,9 @@
+<qt>/qtbase/src/corelib/text/qbytearray.cpp:2496:61: error: no matching constructor for call to 'QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(long long)'
+ 2496 │     const qsizetype newlen = A::newSize(*this, len, after, {pos});
+      │                                                             ^^^
+      note: candidate 'template <class U, auto __tparam_1> QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(std::initializer_list<long long>)': no conversion from 'long long' to 'std::initializer_list<long long>' for argument 1
+      note: candidate 'template <auto N> QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(const long long[]&)': argument 1 of type 'const long long' does not match 'const long long[]&'
+      note: candidate 'template <class S, auto N, auto __tparam_2> QSpanPrivate::QSpanBase<const long long, 18446744073709551615>(array<S, void>&)': argument 1 of type 'long long' does not match 'array<S, void>&'
+      note: 7 other candidates not viable (--all-candidates)
+
+1 error

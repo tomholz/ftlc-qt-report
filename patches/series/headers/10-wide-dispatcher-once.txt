@@ -1,0 +1,5 @@
+Switch: FTLC_LATE_WIDE=1. Related: #139.
+
+What: build_fp_wide makes the dispatcher for function pointers that were cast to another function type. It covers the whole program and was brought up to date after each file. Now it is built only with the last file.
+
+What could go wrong: something that needs this dispatcher's body before the last file. We found nothing that does.

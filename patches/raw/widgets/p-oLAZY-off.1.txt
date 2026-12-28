@@ -1,0 +1,19 @@
+# compiler o-LAZY; switches: none
+rc 0 load before 4.28 after 3.29
+MEM lexed 1446 MB
+MEM parsed 6138 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5383 MB
+MEM lowered 6337 MB
+MEM trees freed 2704 MB
+MEM optimized 4836 MB
+  lex + preprocess   5300370.4 us   16.3%  
+  parse + sema       23355390.4 us   71.6%  
+  lower to IR         267672.7 us    0.8%  
+  optimize + codegen 3508693.5 us   10.8%  
+  write object        173947.0 us    0.5%  
+  total              32606074.1 us
+cpu_core/instructions/u 362813134370
+cpu_core/cycles/u 229855625255
+WALL 32.80 s USER 42.57 SYS 7.45 PEAK 6491948 KB
+sha256 fecb40b3d8675c97 size 33009920

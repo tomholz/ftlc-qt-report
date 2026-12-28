@@ -1,0 +1,9 @@
+<qt>/qtbase/src/corelib/text/qstringconverter.cpp:1817:24: error: unknown class or namespace 'State'
+ 1817 │ void QStringConverter::State::clear() noexcept
+      │                        ^^^^^
+
+<qt>/qtbase/src/corelib/text/qstringconverter.cpp:1828:24: error: unknown class or namespace 'State'
+ 1828 │ void QStringConverter::State::reset() noexcept
+      │                        ^^^^^
+
+2 errors

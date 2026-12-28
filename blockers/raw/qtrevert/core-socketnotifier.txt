@@ -1,0 +1,49 @@
+<qt>/qtbase/src/corelib/kernel/qsocketnotifier.h:14:21: error: redefinition of 'class QSocketNotifier'
+ 14 │ class Q_CORE_EXPORT QSocketNotifier : public QObject
+    │                     ^^^^^^^^^^^^^^^
+    note: previous definition here
+ 14 │ class Q_CORE_EXPORT QSocketNotifier : public QObject
+    │                     ---------------
+
+<qt>/qtbase/src/corelib/io/qfilesystemwatcher_inotify.cpp:221:5: error: no matching function for call to 'connect(QSocketNotifier*, void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal), QInotifyFileSystemWatcherEngine*, void (QInotifyFileSystemWatcherEngine::*)())'
+ 221 │     QObject::connect(&notifier, &QSocketNotifier::activated,
+     │     ^^^^^^^
+     note: candidate 'connect(const QObject*, const char*, const QObject*, const char*, Qt::ConnectionType)': no conversion from 'void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal)' to 'const char*' for 'signal'
+ 213 │                         const QObject *receiver, const char *member, Qt::ConnectionType = Qt::AutoConnection);
+     │                                                                                                              -
+     note: candidate 'connect(const QObject*, const QMetaMethod&, const QObject*, const QMetaMethod&, Qt::ConnectionType)': no conversion from 'void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal)' to 'const QMetaMethod&' for 'signal'
+ 217 │                         Qt::ConnectionType type = Qt::AutoConnection);
+     │                                                                      -
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:541:17: error: no matching function for call to 'connect(QSocketNotifier*, void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal), QProcessPrivate*, bool (QProcessPrivate::*)())'
+ 541 │                 QObjectPrivate::connect(channel.notifier, &QSocketNotifier::activated, this,
+     │                 ^^^^^^^^^^^^^^
+     note: the 2 candidates:
+ 191 │     static QMetaObject::Connection connect(const QObject *sender, int signal_index, QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type);
+     │                                    ------- no conversion from 'void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal)' to 'int' for 'signal_index'
+     note: candidate 'connect(const QObject*, int, const QObject*, QtPrivate::QSlotObjectBase*, Qt::ConnectionType)': expects 5 arguments, 4 given
+ 195 │                                            Qt::ConnectionType type);
+     │                                                                    -
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:766:9: error: no matching function for call to 'connect(QSocketNotifier*, void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal), QProcessPrivate*, bool (QProcessPrivate::*)())'
+ 766 │         QObjectPrivate::connect(stateNotifier, &QSocketNotifier::activated, this,
+     │         ^^^^^^^^^^^^^^
+     note: the 2 candidates:
+ 191 │     static QMetaObject::Connection connect(const QObject *sender, int signal_index, QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type);
+     │                                    ------- no conversion from 'void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal)' to 'int' for 'signal_index'
+     note: candidate 'connect(const QObject*, int, const QObject*, QtPrivate::QSlotObjectBase*, Qt::ConnectionType)': expects 5 arguments, 4 given
+ 195 │                                            Qt::ConnectionType type);
+     │                                                                    -
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1019:13: error: no matching function for call to 'connect(QSocketNotifier*, void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal), QProcessPrivate*, void (QProcessPrivate::*)())'
+ 1019 │             QObjectPrivate::connect(stateNotifier, &QSocketNotifier::activated, this,
+      │             ^^^^^^^^^^^^^^
+      note: the 2 candidates:
+  191 │     static QMetaObject::Connection connect(const QObject *sender, int signal_index, QtPrivate::QSlotObjectBase *slotObj, Qt::ConnectionType type);
+      │                                    ------- no conversion from 'void (QSocketNotifier::*)(QSocketDescriptor, QSocketNotifier::Type, QSocketNotifier::QPrivateSignal)' to 'int' for 'signal_index'
+      note: candidate 'connect(const QObject*, int, const QObject*, QtPrivate::QSlotObjectBase*, Qt::ConnectionType)': expects 5 arguments, 4 given
+  195 │                                            Qt::ConnectionType type);
+      │                                                                    -
+
+5 errors

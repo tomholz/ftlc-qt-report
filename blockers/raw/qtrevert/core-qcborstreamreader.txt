@@ -1,0 +1,6 @@
+<qt>/qtbase/src/corelib/serialization/qcborstreamreader.cpp:1800:54: error: expected ')' but found '::'
+ 1800 │     QStringConverter::State cs(QStringConverter::Flag::Stateless);
+      │                                                      ^^
+    note: 4 follow-on errors suppressed
+
+1 error

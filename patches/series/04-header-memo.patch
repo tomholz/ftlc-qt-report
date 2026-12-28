@@ -1,0 +1,623 @@
+Subject: [04/17] header-memo
+
+Switch: FTLC_HDRMEMO=1. Also fixes four wrong-result bugs: #386, #388, #389, #390.
+
+What: when a second C++ file includes a header, ftlc may skip it if it would give the same tokens as before. Today a read is kept with an unordered set
+of macro dependencies (note_dep, deps_hold, nested_hold, plain_hold). Here a read is kept as the ordered list of what the header asked the macro table
+(value of X, is X defined), what it changed (#define, #undef, #pragma once, __COUNTER__) and which guarded headers it included. Including it again replays
+that list against the current macros. If every answer is the same, the changes are applied and nothing is emitted; at the first different answer the changes
+are undone and the header is read.
+
+Why it is faster: more reads can be skipped, because a nested header is looked up on its own instead of being part of the outer header's key, and
+because a macro that the header itself sets first is no dependency. Dependencies are no longer copied into every open header (#393). Fewer tokens also mean
+less work and memory in the parser.
+
+Why it fixes the four bugs: the order of questions and changes is kept, so `#ifndef X / #define X` is a question followed by a change.
+
+What could go wrong: anything that makes a header's tokens depend on something that is not in the list. Known and handled: macros that replace keywords (kw_env),
+names that were plain identifiers and are macros now (plain_ok), the enclosing namespace (ctx), __COUNTER__, assert/NDEBUG, macro arguments that never reach the output.
+Not shared at all (read every time): headers without a guard or #pragma once, headers with #line, GCC poison, #pragma weak, unbalanced push_macro, or a mutable `static`
+variable (as before), and all headers of C files. At most 32 reads per header are kept.
+
+The old code path stays for the switch-off case. If you adopt this, note_dep, deps_hold, nested_hold, reuse and what only they use can go.
+
+Lines: +347 -15
+---
+--- a/src/front/include_expand.cpp
++++ b/src/front/include_expand.cpp
+@@ -513,6 +513,53 @@
+         if (!*closing_rest) return "";
+         return g;
+     }
++    // The include guard of a file whose #ifndef comes after `#if 0` groups or #includes only.
++    static String late_guard_in(void* self, u32 f) {
++        auto* p = static_cast<IncludePlan*>(self);
++        usize n = p->begin.size();
++        StringView t = f < n ? p->text_moved.substr(p->begin[f], (f + 1 < n ? p->begin[f + 1] : p->text_moved.size()) - p->begin[f] - 3 - p->eol_added[f])
++                             : p->late_files[f - n].first;
++        for (u32 k = f < p->head_lines.size() ? p->head_lines[f] : 0; k > 0; --k) t.remove_prefix(t.find('\n') + 1);
++        bool comment = false;
++        int depth = 0;
++        for (usize at = 0; at < t.size();) {
++            usize e = t.find('\n', at);
++            e = e == StringView::npos ? t.size() : e;
++            StringView ln = t.substr(at, e - at);
++            usize was = at;
++            at = e + 1;
++            if (comment) {
++                usize c = ln.find("*/");
++                if (c == StringView::npos) continue;
++                comment = false, ln.remove_prefix(c + 2);
++            }
++            StringView d = IncludeText::directive_of(ln);
++            if (d.starts_with("if")) {
++                if (depth == 0 && IncludeText::word(d, 0) == "ifndef") {
++                    usize a, b;
++                    return was == 0 ? String() : IncludeText::guard_of(t.substr(was), &a, &b);
++                }
++                if (depth == 0 && !(IncludeText::word(d, 0) == "if" && IncludeText::word(d, 2) == "0")) return "";
++                ++depth;
++            } else if (depth) {
++                if (d.starts_with("endif")) --depth;
++                else if (depth == 1 && d.starts_with("el")) return "";
++            } else if (!d.empty()) {
++                if (IncludeText::word(d, 0) != "include") return "";
++
++            } else {
++                usize k = 0;
++                while (k < ln.size() && (ln[k] == ' ' || ln[k] == '\t' || ln[k] == '\r')) ++k;
++                ln.remove_prefix(k);
++                if (ln.empty() || ln.starts_with("//")) continue;
++                if (!ln.starts_with("/*")) return "";
++                usize c = ln.find("*/", 2);
++                if (c == StringView::npos) comment = true;
++                else if (!StringView(ln.substr(c + 2)).empty() && ln.find_first_not_of(" \t\r", c + 2) != StringView::npos) return "";
++            }
++        }
++        return "";
++    }
+     static String find_in(void* self, u32 f, StringView name, bool angle) {
+         auto* p = static_cast<IncludePlan*>(self);
+         return p->search(f).resolve_include(name, angle, p->dir(f));
+@@ -812,7 +859,7 @@
+     bool scan() {
+         bool ok = true;
+         String builtins;
+-        resolver = this, has_include = &has_include_in, late = &late_in, find = &find_in, read_guard = &read_guard_in;
++        resolver = this, has_include = &has_include_in, late = &late_in, find = &find_in, read_guard = &read_guard_in, late_guard = &late_guard_in;
+         u32 line = 1;
+         auto blank = [](char c) { return c == ' ' || c == '\t' || c == '\f' || c == '\v'; };
+         auto at = [&](const char* p) { return usize(p - text.data()); };
+--- a/src/front/lexer.h
++++ b/src/front/lexer.h
+@@ -379,6 +379,7 @@
+     Vec<Pair<u32, u32>> line_alias;
+     Vec<u8>* main_lines = nullptr;
+     String (*read_guard)(void*, u32, bool*, bool*) = nullptr;
++    String (*late_guard)(void*, u32) = nullptr;
+     Vec<Pair<u32, u32>> line_reads;
+     Vec<Vec<u32>> unit_read_sets;
+     Vec<Vec<u32>> unit_exact_reads;
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -1126,7 +1126,7 @@
+     bool is_macro_or_builtin(u32 sym) const {
+         return needs_expansion_check(sym) || (in_condition && sym == sym_defined);
+     }
+-    bool kw_macros = false;
++    bool kw_macros = false, kw_unknown = false;
+     bool painted = false;
+     bool args_closed = false;
+     bool args_from_source = false;
+@@ -1203,7 +1203,7 @@
+                 macros.add_text(lx.deferred_macros, lx, user_macros);
+             }
+         }
+-        kw_macros = macros.contains(kw_marker);
++        kw_unknown = kw_macros = macros.contains(kw_marker);
+         for (usize k = 0; k <= BHasBuiltin; ++k) {
+             static const char* const names[] = {"__COUNTER__", "__DATE__", "__TIME__", "assert", "__has_c_attribute",
+                                                 "__has_cpp_attribute", "_Pragma", "__has_attribute", "__BASE_FILE__",
+@@ -2230,7 +2230,7 @@
+             ++i;
+             if (at_line_end()) continue;
+             u32 n = name_sym(in[i]);
+-            if (!open_reads.empty() && (n == s_if || n == s_ifdef || n == s_ifndef || n == s_elif || n == s_elifdef || n == s_elifndef))
++            if (!open_reads.empty() && (!exact || (depth == 0 && !to_endif && n != s_if && n != s_ifdef && n != s_ifndef)) && (n == s_if || n == s_ifdef || n == s_ifndef || n == s_elif || n == s_elifdef || n == s_elifndef))
+                 note_tests(i + 1, n != s_if && n != s_elif);
+             if (n == s_if || n == s_ifdef || n == s_ifndef) {
+                 ++depth;
+@@ -2559,6 +2559,7 @@
+             if (at_line_end()) fatal(loc, "no macro name given in #define directive");
+             u32 name = name_sym(in[i]);
+             if (name == ~0u) fatal(loc, "macro names must be identifiers");
++            if (exact && is_keyword(in[i].kind) && !std::ranges::contains(kw_names, name)) kw_names.push_back(name);
+             if (is_keyword(in[i].kind) && !kw_macros) {
+                 kw_macros = true;
+                 macros[kw_marker] = Macro{};
+@@ -2666,6 +2667,7 @@
+             skip_line();
+             skip_group(open, true);
+         } else if (d == "line" || marker) {
++            if (exact) unshareable_now();
+             Vec<Token> raw;
+             while (!at_line_end()) raw.push_back(in[i++]);
+             Vec<Token> ex = expand_tokens(raw);
+@@ -2692,7 +2694,7 @@
+         } else if (d == "pragma") {
+             static const u32 sym_once = interner().intern("once");
+             if (program_files && !at_line_end() && in[i].kind == Tok::Ident && in[i].sym == sym_once)
+-                once[program_files->id[cur_file]] = 1;
++                read_once();
+             auto pragma_operator = [&](Token t, String text) {
+                 t.line_start = false;
+                 t.kind = Tok::Ident;
+@@ -2732,6 +2734,7 @@
+                        && in[i + 1].kind == Tok::Ident && !in[i + 1].line_start
+                        && interner().name(in[i + 1].sym) == "poison") {
+                 i += 2;
++                if (exact) unshareable_now();
+                 poison_names();
+             } else if (lx.preprocessed && !at_line_end() && !(in[i].kind == Tok::Ident && in[i].sym == sym_once)) {
+                 Token at = in[i];
+@@ -2740,6 +2743,7 @@
+                        && in[i + 1].kind == Tok::Ident && !in[i + 1].line_start) {
+                 if (in[i + 2].kind == Tok::Assign && !in[i + 2].line_start)
+                     fatal(loc, "FTLC does not support #pragma weak NAME = TARGET");
++                if (exact) unshareable_now();
+                 lx.weak_vars.insert(u64(unit_at) << 32 | in[i + 1].sym);
+             } else {
+                 if (!at_line_end() && in[i].kind == Tok::Ident && in[i].sym == sym_gcc) ++i;
+@@ -2797,6 +2801,7 @@
+                 continue;
+             }
+             res.push_back(t);
++            if (exact && t.kind == Tok::Ident && !open_reads.empty()) note_plain_name(t.sym);
+             if (carry) res.back().space = true, carry = false;
+             had = res.size();
+         }
+@@ -2833,7 +2838,8 @@
+     void expand(const Token& at, const Macro& m, u32 name, MacroArgs& args) {
+         if (!open_reads.empty()) [[unlikely]]
+             if (bool identity = m.body.size() == 1 && !m.function_like && m.body[0].kind == Tok::Ident && m.body[0].sym == name;
+-                !identity && open_reads.back().expanded.insert(name).second)
++                exact) note_expansion(name, m);
++            else if (!identity && open_reads.back().expanded.insert(name).second)
+                 note_dep(name, value_of(name));
+         if (m.function_like) {
+             usize n = args.size() <= 1 && (args.empty() || args[0].empty()) ? m.params.empty() ? 0 : 1 : args.size();
+@@ -3136,11 +3142,15 @@
+         give_seq();
+     }
+ 
++    void read_once() {
++        once[program_files->id[cur_file]] = 1;
++        if (exact && !open_reads.empty()) open_reads.back().ev.push_back({EvOnce, program_files->id[cur_file], 0});
++    }
+     void push_pop_macro(bool push, StringView name) {
+         u32 sym = interner().intern(name);
+         if (push) {
+             const Macro* m = macros.find(sym);
+-            if (!open_reads.empty()) note_dep(sym, value_of(sym));
++            if (!open_reads.empty()) exact ? ask_value(sym, false) : note_dep(sym, value_of(sym));
+             pushed_macros.push_back({sym, {m != nullptr, m ? *m : Macro{}}});
+             return;
+         }
+@@ -3238,7 +3248,7 @@
+             return true;
+         }
+         if (program_files && s == "once") {
+-            once[program_files->id[cur_file]] = 1;
++            read_once();
+             k += 3;
+             return true;
+         }
+@@ -3309,7 +3319,7 @@
+             && it->body[0].kind == Tok::Ident && it->body[0].sym == builtin_syms[BAssert])
+             it = nullptr, builtin_assert = true;
+         if (builtin_assert && !open_reads.empty()) [[unlikely]]
+-            note_dep(sym_ndebug, macros.contains(sym_ndebug) ? "\x02" : "\x01");
++            exact ? ask_defined(sym_ndebug) : note_dep(sym_ndebug, macros.contains(sym_ndebug) ? "\x02" : "\x01");
+         if (!it && t.sym == sym_line) {
+             Token l = t;
+             l.kind = Tok::IntLit;
+@@ -3328,7 +3338,9 @@
+                 c.ival = t.sym == builtin_syms[BCounter] ? next_counter++
+                     : program_files                  ? i64(frames.size())
+                                               : include_level(use_line(t));
+-                if (t.sym == builtin_syms[BCounter] && !open_reads.empty() && !replaying) {
++                if (exact && t.sym == builtin_syms[BCounter]) {
++                    if (!open_reads.empty()) open_reads.back().ev.push_back({EvCounter, 0, u32(next_counter - 1)});
++                } else if (t.sym == builtin_syms[BCounter] && !open_reads.empty() && !replaying) {
+                     read_log.push_back({0, 0, 4, {}});
+                     if (share) note_dep(t.sym, {});
+                 }
+@@ -3872,7 +3884,7 @@
+         program_files->taken.push_back({loc.line, file});
+         u32 twin = program_files->id_file[program_files->id[file]];
+         once.resize(program_files->id_file.size()), guards.resize(program_files->id.size(), ~u32{0});
+-        if (sharing() && !shared_include(file, twin)) return;
++        if (sharing() && !(exact ? exact_include(file) : shared_include(file, twin))) return;
+         if (once[program_files->id[file]] || (guard_of(twin) && macros.contains(guards[twin]))) return;
+         if (frames.size() >= 200) fatal(loc, "#include nested too deeply (200 levels)");
+         if (sharing()) open_read(file);
+@@ -3965,6 +3977,11 @@
+             if (macros.contains(sym)) note_shadow(sym);
+             return;
+         }
++        if (exact) {
++            trace_change(sym);
++            if (macros.contains(sym)) note_shadow(sym);
++            return;
++        }
+         u32 n = open_reads.back().n;
+         if (read_file[n] != program_files->id[cur_file] && !read_guard_of(cur_file).sym && !has_pragma_once(cur_file))
+             n |= text_bit;
+@@ -4017,6 +4034,11 @@
+         Vec<Dep> deps;
+         u32 n;
+     };
++    enum : u8 { EvValue, EvDefined, EvDefine, EvUndef, EvInclude, EvOnce, EvCounter };
++    struct Ev {
++        u8 k;
++        u32 a, b;
++    };
+     struct OpenRead {
+         UnorderedSet<u32> defined;
+         UnorderedSet<u32> expanded, included;
+@@ -4027,6 +4049,11 @@
+         Vec<u32> ctx;
+         bool kept;
+         i64 counter;
++        Vec<Ev> ev;
++        UnorderedMap<u32, Pair<u32, u8>> asked;
++        u32 epoch = 0;
++        usize pushes = 0;
++        u32 kw = 0;
+     };
+     UnorderedMap<u32, Vec<FileRead>> file_reads;
+     Vec<OpenRead> open_reads;
+@@ -4061,7 +4088,7 @@
+     }
+     String value_of(u32 sym) const { return macro_value(macros.find(sym)); }
+     void note_define(u32 sym) {
+-        if (open_reads.empty()) return;
++        if (open_reads.empty() || exact) return;
+         usize c = cond_now();
+         for (OpenRead& r : open_reads)
+             if (r.cond == c) r.defined.insert(sym);
+@@ -4101,6 +4128,7 @@
+         }
+     }
+     void note_tests(usize j, bool def_only, bool ifndef = false) {
++        if (exact) return ask_tests(j, def_only);
+         static const u32 s_define = interner().intern("define"), s_endif = interner().intern("endif");
+         if (ifndef && in[j].kind == Tok::Ident && value_of(in[j].sym) == "\x01" && in[j + 1].kind == Tok::Hash
+             && in[j + 1].line_start && name_sym(in[j + 2]) == s_define && in[j + 3].kind == Tok::Ident
+@@ -4190,7 +4218,11 @@
+         Vec<u8> braces;
+         usize inside = 0, parens = 0;
+         bool is_static = false, is_const = false, call = false, ns = false, in_static = false, first = true, init = false;
+-        auto fresh = [&] { is_static = is_const = call = ns = init = false, parens = 0, first = true; };
++        // exact: `static inline f(params);` is only a prototype if the file also defines f, or if it is a template
++        bool tmpl = false, inl = false;
++        u32 proto = 0;
++        Vec<u32> declared;
++        auto fresh = [&] { tmpl = inl = false, proto = 0, is_static = is_const = call = ns = init = false, parens = 0, first = true; };
+         for (usize k = 0; k < s.size(); ++k) {
+             Tok t = s[k].kind;
+             if (t == Tok::Hash && s[k].line_start) {
+@@ -4203,11 +4235,28 @@
+             else if (t == Tok::KwConst || t == Tok::KwConstexpr) is_const = true;
+             else if (t == Tok::Star && !init) is_const = false;
+             else if (t == Tok::Comma && parens == 0) init = false;
+-            else if (t == Tok::LParen) call = true, ++parens;
++            else if (t == Tok::KwInline) inl = true;
++            else if (t == Tok::KwTemplate && first) tmpl = true;
++            else if (t == Tok::LParen) {
++                if (exact && parens == 0 && k && k + 2 < s.size() && s[k - 1].kind == Tok::Ident) {
++                    auto word = [&](usize j) { return s[j].kind == Tok::Ident || is_keyword(s[j].kind); };
++                    Tok b = s[k + 2].kind;
++                    if (s[k + 1].kind == Tok::RParen || (word(k + 1) && (word(k + 2) || b == Tok::Star || b == Tok::Amp || b == Tok::Lt)))
++                        proto = s[k - 1].sym;
++                }
++                call = true, ++parens;
++            }
+             else if (t == Tok::RParen && parens) --parens;
+             first = false;
+             if (t == Tok::Assign && parens == 0) init = true;
+             bool ends = t == Tok::Semi || (parens == 0 && (t == Tok::Assign || t == Tok::LBrace));
++            if (exact && is_static && call && proto && parens == 0 && !inside) {
++                if (t == Tok::LBrace) erase_if(declared, [&](u32 d) { return d == proto; });
++                else if (t == Tok::Semi && inl && !init) {
++                    if (!tmpl) declared.push_back(proto);
++                    is_static = false;
++                }
++            }
+             if (ends && is_static && !is_const && !(call && t == Tok::LBrace) && (!inside || in_static)) file_state[id] = 2;
+             if (t == Tok::LBrace) {
+                 bool open = !inside && ns && !call;
+@@ -4221,6 +4270,7 @@
+                 fresh();
+             }
+         }
++        if (!declared.empty()) file_state[id] = 2;
+         return file_state[id];
+     }
+     Vec<u32> ns_context() {
+@@ -4251,9 +4301,15 @@
+             const Token& t = (*dst)[plain_from];
+             if (t.kind != Tok::Ident) continue;
+             if (t.sym >= plain_seen.size()) plain_seen.resize(t.sym + 1 + t.sym / 2, 0);
+-            if (exchange(plain_seen[t.sym], n) != n && !macros.contains(t.sym)) plain_in[t.sym].push_back(n);
++            if (exact ? plain_seen[t.sym] != n && !macros.contains(t.sym) && exchange(plain_seen[t.sym], n) != n
++                      : exchange(plain_seen[t.sym], n) != n && !macros.contains(t.sym)) plain_in[t.sym].push_back(n);
+         }
+     }
++    void note_plain_name(u32 sym) {  // a macro argument, which may never reach the output
++        u32 n = open_reads.back().n;
++        if (sym >= plain_seen.size()) plain_seen.resize(sym + 1 + sym / 2, 0);
++        if (plain_seen[sym] != n && !macros.contains(sym) && exchange(plain_seen[sym], n) != n) plain_in[sym].push_back(n);
++    }
+     void note_shadow(u32 sym) {
+         if (sym >= plain_seen.size() || !plain_seen[sym] || !shadows.insert(sym).second) return;
+         if (auto it = plain_in.find(sym); it != plain_in.end())
+@@ -4328,6 +4384,10 @@
+             String n =
+                 program_files->read_guard(program_files->resolver, program_files->id_file[id], &g.plain, &g.closing_rest);
+             g.sym = n.empty() ? 0 : interner().intern(n);
++            if (!g.plain && exact && program_files->late_guard) {
++                String v = program_files->late_guard(program_files->resolver, program_files->id_file[id]);
++                if (!v.empty()) g.sym = interner().intern(v), g.plain = true, g.closing_rest = false;
++            }
+         }
+         return g;
+     }
+@@ -4381,6 +4441,7 @@
+         return true;
+     }
+     void open_read(u32 file) {
++        if (exact) return exact_open(file);
+         ReadGuard& rg = read_guard_of(file);
+         u32 g = rg.plain ? rg.sym : 0, bg = rg.plain ? 0 : rg.sym;
+         bool po = has_pragma_once(file);
+@@ -4408,6 +4469,7 @@
+         have_read(n);
+     }
+     void close_read() {
++        if (exact) return exact_close();
+         note_plain();
+         OpenRead r = std::move(open_reads.back());
+         open_reads.pop_back();
+@@ -4425,9 +4487,231 @@
+         Vec<FileRead>& fr = file_reads[read_file[r.n]];
+         if (fr.size() < 32 && r.kept) fr.push_back({std::move(r.ctx), std::move(r.deps), r.n});
+     }
++    // ---- FTLC_HDRMEMO=1: exact header traces.
++    // A read of a header is recorded as the ordered list of what it asked the macro table, what it changed, and which guarded
++    // headers it included. Including it again replays that list against the current macros. If every answer is the same, the
++    // header would produce the same tokens as before, so none are emitted: the parser already has its declarations.
++    struct Trace {
++        Vec<Ev> ev;
++        u32 ctx, n;
++        u32 kw, kw_end;  // see kw_env
++    };
++    const bool exact = [] { const char* e = std::getenv("FTLC_HDRMEMO"); return e && *e && *e != '0'; }();
++    UnorderedMap<u32, Vec<Shared<Trace>>> traces;  // by file id, last used first
++    Vec<Macro> traced;
++    Vec<Vec<u32>> ctxs;
++    UnorderedMap<String, u32> value_ids;
++    Vec<u32> value_of_serial, value_of_builtin;
++    struct Undo {
++        u8 k;  // 0 macro, 1 once, 2 read, 3 counter
++        u32 a;
++        bool had;
++        Macro m;
++        i64 was;
++    };
++    Vec<Undo> undo;
++    u32 replay_depth = 0;
++    Vec<u32> kw_names;
++    u32 kw_env() {  // the macros that now replace keywords, with their values: 0 if none
++        Vec<u32> env;
++        for (u32 k : kw_names)
++            if (macros.contains(k)) env.push_back(k), env.push_back(value_id(k));
++        return env.empty() ? 0 : ctx_id(env) + 1;
++    }
++    u32 ctx_id(const Vec<u32>& c) {
++        for (u32 k = 0; k < ctxs.size(); ++k)
++            if (ctxs[k] == c) return k;
++        ctxs.push_back(c);
++        return u32(ctxs.size() - 1);
++    }
++    u32 value_id(u32 sym) {
++        const Macro* m = macros.find(sym);
++        if (!m) return 0;
++        Vec<u32>& by = m->serial ? value_of_serial : value_of_builtin;
++        u32 at = m->serial ? m->serial : sym;
++        if (at >= by.size()) by.resize(at + 1 + at / 2, 0);
++        if (!by[at]) by[at] = value_ids.try_emplace(macro_value(m), u32(value_ids.size() + 1)).first->second;
++        return by[at];
++    }
++    bool record(u32 sym, u8 bit) {  // is this question new since the last nested #include?
++        OpenRead& r = open_reads.back();
++        auto [it, fresh] = r.asked.try_emplace(sym, Pair<u32, u8>{r.epoch, bit});
++        if (fresh) return true;
++        if (it->second.first != r.epoch) return it->second = {r.epoch, bit}, true;
++        if ((it->second.second & bit) == bit) return false;
++        it->second.second |= bit;
++        return true;
++    }
++    void ask_value(u32 sym, bool deep) {
++        if (!record(sym, deep ? 7 : 3)) return;
++        open_reads.back().ev.push_back({EvValue, sym, value_id(sym)});
++        if (!deep) return;
++        if (const Macro* m = macros.find(sym)) {
++            Vec<u32> names;
++            for (const Token& t : m->body)
++                if (t.kind == Tok::Ident && !std::ranges::contains(m->params, t.sym)) names.push_back(t.sym);
++            for (u32 n : names) ask_value(n, true);
++        }
++    }
++    void note_expansion(u32 name, const Macro& m) {
++        ask_value(name, false);
++        if (record(name, 8))
++            for (const Token& t : m.body)
++                if (t.kind == Tok::Ident) note_plain_name(t.sym);
++    }
++    void ask_defined(u32 sym) {
++        if (record(sym, 1)) open_reads.back().ev.push_back({EvDefined, sym, is_defined(sym)});
++    }
++    void ask_tests(usize j, bool def_only) {
++        bool after_defined = false;
++        for (; in[j].kind != Tok::Eof && !in[j].line_start; ++j) {
++            if (in[j].kind != Tok::Ident) continue;
++            if (in[j].sym == sym_defined) {
++                after_defined = true;
++                continue;
++            }
++            if (def_only || after_defined) ask_defined(in[j].sym);
++            else ask_value(in[j].sym, true);
++            after_defined = false;
++        }
++    }
++    void trace_change(u32 sym) {
++        OpenRead& r = open_reads.back();
++        const Macro* m = macros.find(sym);
++        r.asked[sym] = {r.epoch, u8(3)};
++        if (!m) return r.ev.push_back({EvUndef, sym, 0});
++        r.ev.push_back({EvDefine, sym, u32(traced.size())});
++        traced.push_back(*m);
++    }
++    bool memoizable(u32 file) { return read_guard_of(file).sym || has_pragma_once(file); }
++    void unshareable_now() {
++        for (OpenRead& r : open_reads) r.kept = false;
++    }
++    void save_macro(u32 sym) {
++        const Macro* m = macros.find(sym);
++        undo.push_back({0, sym, m != nullptr, m ? *m : Macro{}, def_read_of(sym)});
++    }
++    i64 def_read_of(u32 sym) const { return sym < def_read.size() ? def_read[sym] : 0; }
++    void roll_back(usize to) {
++        while (undo.size() > to) {
++            Undo u = take_back(undo);
++            if (u.k == 1) once[u.a] = 0;
++            else if (u.k == 2) unit_reads_all.erase(u.a);
++            else if (u.k == 3) next_counter = u.was;
++            else if (u.had) macros[u.a] = std::move(u.m), note_macro(u.a);
++            else macros.erase(u.a);
++        }
++    }
++    bool plain_ok(u32 n) {
++        auto it = shadowed.find(n);
++        return it == shadowed.end() || none_of(it->second, [&](u32 sym) { return macros.contains(sym); });
++    }
++    bool replay(const Trace& t) {
++        if (!plain_ok(t.n) || kw_env() != t.kw) return false;
++        for (const Ev& e : t.ev) {
++            switch (e.k) {
++            case EvValue:
++                if (value_id(e.a) != e.b) return false;
++                break;
++            case EvDefined:
++                if (is_defined(e.a) != (e.b != 0)) return false;
++                break;
++            case EvDefine:
++                save_macro(e.a);
++                unit_change(e.a);
++                macros[e.a] = traced[e.b], note_macro(e.a), note_shadow(e.a);
++                break;
++            case EvUndef:
++                save_macro(e.a);
++                unit_change(e.a);
++                macros.erase(e.a);
++                break;
++            case EvInclude:
++                if (!replay_include(e.a, e.b) || !plain_ok(t.n)) return false;
++                break;
++            case EvOnce:
++                if (!once[e.a]) undo.push_back({1, e.a, false, {}, 0}), once[e.a] = 1;
++                break;
++            case EvCounter:
++                if (next_counter != i64(e.b)) return false;
++                undo.push_back({3, 0, false, {}, next_counter}), ++next_counter;
++                break;
++            }
++        }
++        if (kw_env() != t.kw_end) return false;
++        if (unit_reads_all.insert(t.n).second) undo.push_back({2, t.n, false, {}, 0});
++        return true;
++    }
++    bool skipped(u32 file) {
++        u32 id = program_files->id[file], twin = program_files->id_file[id];
++        once.resize(program_files->id_file.size()), guards.resize(program_files->id.size(), ~u32{0});
++        return once[id] || (guard_of(twin) && macros.contains(guards[twin]));
++    }
++    // True if including `file` now adds no tokens; its effect on the macros is then done.
++    bool replay_include(u32 file, u32 ctx) {
++        if (skipped(file)) return true;
++        auto it = traces.find(program_files->id[file]);
++        if (it == traces.end() || replay_depth >= 200) return false;
++        usize mark = undo.size();
++        ++replay_depth;
++        bool ok = false;
++        for (usize k = 0; k < it->second.size() && !ok; ++k) {
++            Shared<Trace> t = it->second[k];  // a nested replay may reorder the list
++            if (t->ctx != ctx) continue;
++            ok = replay(*t);
++            if (!ok) roll_back(mark);
++            else if (auto at = std::ranges::find(it->second, t); at != it->second.begin()) std::rotate(it->second.begin(), at, at + 1);
++        }
++        --replay_depth;
++        return ok;
++    }
++    // Returns true if the file must be read.
++    bool exact_include(u32 file) {
++        bool memoize = memoizable(file);
++        u32 ctx = 0;
++        if (memoize) {
++            include_ctx = ns_context(), ctx = ctx_id(include_ctx);
++            if (!open_reads.empty()) open_reads.back().ev.push_back({EvInclude, file, ctx}), ++open_reads.back().epoch;
++        }
++        if (skipped(file)) return false;
++        if (!memoize) return true;
++        bool hit = replay_include(file, ctx);
++        undo.clear();
++        return !hit;
++    }
++    void exact_open(u32 file) {
++        if (!memoizable(file)) return;
++        note_plain();
++        auto n = u32(read_file.size());
++        u32 id = program_files->id[file];
++        read_file.push_back(id), read_parent.push_back(open_reads.empty() ? 0 : open_reads.back().n), read_guard_sym.push_back(0);
++        open_reads.push_back({{}, {}, {}, {}, {}, n, 0, frames.size() + 1, 0, include_ctx, !kw_unknown, next_counter});
++        open_reads.back().kw = kw_env();
++        open_reads.back().pushes = pushed_macros.size();
++        if (file_state_of(file) == 2
++            && none_of(open_reads, [&](const OpenRead& r) { return file_state[read_file[r.n]] == 3; }))
++            unshareable_now();
++        unit_reads_all.insert(n);
++    }
++    void exact_close() {
++        note_plain();
++        OpenRead r = std::move(open_reads.back());
++        open_reads.pop_back();
++        if (pushed_macros.size() != r.pushes) r.kept = false;
++        if (!r.kept) return;
++        Vec<Shared<Trace>>& all = traces[read_file[r.n]];
++        u32 ctx = ctx_id(r.ctx);
++        auto same = [&](const Ev& a, const Ev& b) {
++            return a.k == b.k && a.a == b.a && (a.b == b.b || (a.k == EvDefine && macro_value(&traced[a.b]) == macro_value(&traced[b.b])));
++        };
++        for (const Shared<Trace>& t : all)
++            if (t->ctx == ctx && t->kw == r.kw && t->ev.size() == r.ev.size() && std::equal(t->ev.begin(), t->ev.end(), r.ev.begin(), same)) return;
++        if (all.size() < 32) all.insert(all.begin(), std::make_shared<Trace>(Trace{std::move(r.ev), ctx, r.n, r.kw, kw_env()}));
++    }
+     bool sharing() const { return share && (!unit_langs || (*unit_langs)[unit]); }
+     void end_sharing() {
+         file_reads.clear(), read_deps.clear(), read_nested.clear(), reads_inside.clear(), read_guards.clear();
++        traces.clear();
+         used_from.clear(), used_at.clear(), used_inside.clear(), same_value.clear(), plain_in.clear();
+     }
+     void note_unit_reads() {

@@ -1,0 +1,9 @@
+607958 bodies, 19.1 s
+  7.53 s  39.3%   166683 bodies, of which unused  3.06 s  Qt
+  7.09 s  37.0%    14757 bodies, of which unused  6.50 s  glaze (JSON library)
+  2.26 s  11.8%   330872 bodies, of which unused  1.71 s  C/C++ libraries (HarfBuzz, OpenSSL, SQLite, ...), recognised by prefix
+  1.38 s   7.2%    57674 bodies, of which unused  0.30 s  rest: application, other libraries, names not recognised
+  0.88 s   4.6%    37972 bodies, of which unused  0.52 s  C++ standard library (ftlc's own)
+  7.10 s  mention glaze anywhere in signature or requester
+top glaze (JSON library) glz::detail::combined_entry_element 5.25 s, glz::filter_indices_expand 0.62 s, glz::get 0.22 s, glz::from::op 0.17 s, glz::detail::aggregate_accessor::operator() 0.10 s, glz::decode_field_value 0.07 s, glz::detail::get_ptr 0.06 s, glz::detail::find_member_index 0.06 s, glz::for_each 0.05 s, glz::detail::modify_data_impl::find_replacement_impl 0.05 s, glz::detail::join 0.05 s, glz::decode_index 0.05 s
+top Qt QtPrivate::qTryMetaTypeInterfaceForType 0.77 s, QtPrivate::qMetaTypeInterfaceForType 0.68 s, QtPrivate::QMetaTypeForType::flags 0.21 s, operator 0.19 s, QObject::connect 0.16 s, QList::end 0.15 s, QtMocHelpers::detail::UintDataStorage::forEach 0.10 s, QList::begin 0.09 s, qRegisterNormalizedMetaTypeImplementation 0.07 s, QtPrivate::TypeNameHelper::typenameHelper 0.07 s, QList::emplaceBack 0.07 s, QtPrivate::QDebugStreamOperatorForType::debugStream 0.06 s

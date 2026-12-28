@@ -1,0 +1,153 @@
+01-ordering-names.md
+      all allg no-190 => rc 0 out='' 
+02-member-named-like-std-type.md
+      all allg no-190 => rc 1 out='' member_array.cpp:2:61: error: static assertion failed
+03-template-friend-hides-friend.md
+      all allg no-190 => rc 1 out='' friend.cpp:6:61: error: no matching function for call to 'eq(const S, const S)'
+04-decltype-template-statement.md
+      all allg no-190 => rc 0 out='' 
+05-trailing-return-lookup.md
+      all allg no-190 => rc 0 out='' 
+06-missing-linux-names.md
+      all allg no-190 => rc 1 out='' name.cpp:3:21: error: use of undeclared identifier 'dup3'
+07-friend-visible-to-lookup.md
+      all allg no-190 => rc 0 out='' 
+08-nested-class-instantiated-early.md
+      all allg no-190 => rc 1 out='' nested.cpp:2:55: error: static assertion failed
+09-protected-alias-template.md
+      all allg no-190 => rc 1 out='' alias.cpp:9:21: error: no matching constructor for initialization of 'S<int>'
+10-typename-double-angle.md
+      all allg no-190 => rc 0 out='' 
+11-template-parameter-hidden-by-member.md
+      all allg no-190 => rc 0 out='' 
+116-comment.md
+      all allg no-190 => NO EXAMPLE
+12-address-of-static-overload.md
+      all allg no-190 => rc 0 out='' 
+13-call-through-union.md
+      all allg no-190 => rc 0 out='' 
+14-constraint-through-member-alias.md
+      all allg no-190 => rc 1 out='' 
+15-less-than-specialization-two-files.md
+      all allg no-190 => rc 1 out='' b.cpp:5:35: error: ambiguous partial specializations of 'less'
+16-chrono-abs-with-cmath.md
+      all allg no-190 => rc 0 out='' 
+17-nested-braces-initializer-list.md
+      all allg no-190 => rc 0 out='' 
+18-using-std-ranges-in-namespace.md
+      all allg no-190 => rc 1 out='' using.cpp:4:35: error: use of undeclared identifier 'all_of'
+19-constexpr-friend-two-files.md
+      all allg no-190 => rc 1 out='' h.h:5:1: error: redefinition of 'V'
+20-static-overload-mixed-c.md
+      all allg no-190 => rc 0 out='' 
+21-c-vector-size-with-cpp.md
+      all allg no-190 => rc 1 out='' v.c:2:16: error: '__ftl_gvec' does not name a type
+22-using-operator-two-files.md
+      all allg no-190 => rc 0 out='' 
+23-static-operator-two-files.md
+      all allg no-190 => rc 1 out='' h.h:6:13: error: multiple definition of 'operator==(S&, S&)'
+24-member-pointer-void-cast.md
+      all allg no-190 => rc 0 out='' 
+25-member-pointer-too-few-arguments.md
+      all allg no-190 => rc 0 out='' 
+26-decltype-member-address-instantiates.md
+      all allg no-190 => rc 0 out='' 
+27-c-struct-tag-in-parameter-list.md
+      all allg no-190 => rc 1 out='' c.c:5:39: error: incompatible function pointer types: 'struct S* (*)(struct C*)' to 'struct S* (*)(struct C*)'
+28-termios-macros-in-other-files.md
+      all allg no-190 => rc 1 out='' b.c:3:22: error: expected ';' but found 'integer literal'
+29-c-headers-memory.md
+      all allg no-190 => rc 0 out='' 
+30-c-member-named-template.md
+      all allg no-190 => rc 0 out='' 
+31-fn-dispatchers-rebuilt.md
+      all allg no-190 => rc 0 out='' 
+32-conversion-probe-nodes.md
+      all allg no-190 => rc 0 out='' 
+33-link-runs-twice.md
+      all allg no-190 => rc 0 out='1' 
+34-static-member-loose-call.md
+      all allg no-190 => rc 0 out='' 
+35-archive-all-members-with-sources.md
+      all allg no-190 => rc 1 out='' g2.c:2:5: error: multiple definition of 'g()'
+36-variable-template-class-name.md
+      all allg no-190 => rc 0 out='' 
+37-second-file-later-function.md
+      all allg no-190 => rc 0 out='' 
+38-empty-base-overwrites.md
+      all allg no-190 => rc 0 out='' 
+39-std-name-taken-for-concept.md
+      all allg no-190 => rc 0 out='' 
+40-later-using-directive.md
+      all allg no-190 => rc 0 out='' 
+41-pair-incomplete-explicit.md
+      all allg no-190 => rc 0 out='' 
+42-paren-aggregate-list.md
+      all allg no-190 => rc 0 out='' 
+43-refqual-member-of-optional-vector.md
+      all allg no-190 => rc 0 out='' 
+44-string-literal-in-initializer-list.md
+      all allg no-190 => rc 0 out='' 
+45-using-std-in-namespace.md
+      all allg no-190 => rc 0 out='' 
+46-template-of-other-file.md
+      all allg => rc 0 out='' 
+      no-190 => rc 1 out='' 
+47-token-stream-capacity.md
+      all allg no-190 => rc 0 out='' 
+48-requires-memory.md
+      all allg no-190 => rc 0 out='' 
+49-implicit-dtor-with-c-file.md
+      all allg no-190 => rc 0 out='160 168' 
+50-static-overload-recursive.md
+      all allg no-190 => rc 0 out='22' 
+51-alias-last-in-header.md
+      all allg no-190 => rc 0 out='2' 
+52-static-overload-late-body.md
+      all allg no-190 => rc 0 out='210' 
+53-reinterpret-cast-function.md
+      all allg no-190 => rc 0 out='5' 
+54-cache-stack-protector.md
+      all allg no-190 => rc 0 out='' 
+54-comment-fnptr-table.md
+      all allg no-190 => NO EXAMPLE
+55-memo-if-before-guard.md
+      all allg no-190 => rc 0 out='lost' 
+56-memo-ifndef-default.md
+      all allg no-190 => rc 0 out='6' 
+57-comment-fix-does-not-finish.md
+      all allg no-190 => NO EXAMPLE
+57-memo-nested-include.md
+      all allg no-190 => rc 0 out='1' 
+58-comment-qt-example.md
+      all allg no-190 => NO EXAMPLE
+58-memo-include-cycle.md
+      all allg no-190 => rc 0 out='0' 
+59-virtual-dispatchers-rebuilt.md
+      all allg no-190 => rc 0 out='' 
+60-o0-ignored-with-o3-object.md
+      all allg no-190 => rc 0 out='same' 
+61-macro-deps-quadratic.md
+      all allg no-190 => rc 0 out='' 
+62-cache-lambda-numbers.md
+      all allg no-190 => rc 0 out='' 
+63-std-hash-global-name.md
+      all allg no-190 => rc 1 out='6' a.cpp:5:25: error: 'hash' is not a class template
+64-header-static-merged-with-global.md
+      all allg no-190 => rc 1 out='' a.cpp:3:18: error: use of undeclared identifier 'f'
+65-unnamed-namespaces-of-two-headers.md
+      all allg no-190 => rc 0 out='1 1' 
+66-typedef-enumerator-two-headers.md
+      all allg no-190 => rc 1 out='' k.h:3:14: error: redefinition of 'T'
+67-const-array-param-template-alias.md
+      all allg no-190 => rc 0 out='1' a.cpp:5:45: error: invalid conversion from 'const A*' to 'A*'
+68-operator-lookup-time.md
+      all allg no-190 => NO EXAMPLE
+69-rebuild-repeats-front-end.md
+      all allg no-190 => NO EXAMPLE
+70-unused-out-of-class-bodies.md
+      all allg no-190 => NO EXAMPLE
+71-comment-92-named-instance-cost.md
+      all allg no-190 => NO EXAMPLE
+72-feature-test-macros.md
+      all allg no-190 => rc 0 out='exit 4' 

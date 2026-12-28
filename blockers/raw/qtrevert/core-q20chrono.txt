@@ -1,0 +1,17 @@
+<qt>/qtbase/src/corelib/global/q20chrono.h:49:15: error: static assertion failed
+ 49 │ static_assert(std::is_same_v<days::rep, IntRep>);
+    │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+<qt>/qtbase/src/corelib/global/q20chrono.h:50:15: error: static assertion failed
+ 50 │ static_assert(std::is_same_v<weeks::rep, IntRep>);
+    │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+<qt>/qtbase/src/corelib/global/q20chrono.h:51:15: error: static assertion failed
+ 51 │ static_assert(std::is_same_v<years::rep, IntRep>);
+    │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+<qt>/qtbase/src/corelib/global/q20chrono.h:52:15: error: static assertion failed
+ 52 │ static_assert(std::is_same_v<months::rep, IntRep>);
+    │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ false
+
+4 errors

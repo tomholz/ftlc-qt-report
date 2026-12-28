@@ -1,0 +1,64 @@
+Subject: [09/17] virtual-dispatcher-cases
+
+Switch: FTLC_X_ARMS=1. Issue #391. Mainly a memory change.
+
+What: the function that dispatches a virtual call is a switch over the class id, and is rebuilt when a file adds classes to the family. The old trees stay in the arena. The cases are now
+kept per class (virtual_arms_), and a rebuild makes only the new ones.
+
+What could go wrong: a kept case must be equal to the one that would be built now. It is reused only if the class still has the same final overrider, and is kept only if building it created no local variable in the dispatcher.
+Not handled: classes that contain the same base twice (poly_repeat) are rebuilt as before.
+
+Lines: +22 -1
+---
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -1621,6 +1621,10 @@
+     Expr* destroying_call(Func* dd, Type* tag, Type* cls, Expr* obj, SrcLoc loc);
+     Expr* ref_cast_check(Expr* r, Type* target, SrcLoc loc);
+     UnorderedMap<Func*, Func*> dispatchers_;
++    // The cases a virtual dispatcher already has, so that a rebuild for a grown class family only makes the new ones.
++    struct VirtualArm { Func* impl; Stmt *cs, *run; };
++    struct VirtualArms { Stmt *sw = nullptr, *body = nullptr; UnorderedMap<StructDef*, VirtualArm> of; };
++    UnorderedMap<Func*, VirtualArms> virtual_arms_;
+     Vec<Func*> dispatch_order_;
+     UnorderedMap<Func*, u32> dispatch_version_;
+     bool in_user_std_ = false;
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -7772,6 +7772,13 @@
+         if (cls->sd != impl->cls->sd) is_base_of(impl->cls, cls, &off_i);
+         return call_adj(impl, adjust(impl, cls, off_f, off_i));
+     };
++    static const bool keep_arms = std::getenv("FTLC_X_ARMS") != nullptr;
++    VirtualArms* arms = keep_arms ? &virtual_arms_[d] : nullptr;
++    if (arms) {
++        for (Stmt* old : {arms->sw, arms->body})
++            if (old) Vec<Stmt*>().swap(old->list());
++        arms->sw = sw, arms->body = body;
++    }
+     for (Type* c : poly_family(base)) {
+         if (!c->sd->has_objects && !view_on_) continue;
+         if (c->sd->poly_repeat) [[unlikely]] {
+@@ -7791,11 +7798,21 @@
+         }
+         Func* impl = final_overrider(c, f);
+         if (impl->is_pure) continue;
++        if (arms)
++            if (auto it = arms->of.find(c->sd); it != arms->of.end() && it->second.impl == impl) {
++                sw->list().push_back(it->second.cs);
++                body->list().push_back(it->second.cs);
++                body->list().push_back(it->second.run);
++                continue;
++            }
+         Stmt* cs = mk_stmt(StmtKind::Case, loc);
+         cs->case_value = c->sd->class_id;
+         sw->list().push_back(cs);
+         body->list().push_back(cs);
+-        body->list().push_back(call_to(impl, c));
++        usize n_locals = d->locals.size();
++        Stmt* run = call_to(impl, c);
++        body->list().push_back(run);
++        if (arms && d->locals.size() == n_locals) arms->of[c->sd] = {impl, cs, run};
+     }
+     sw->body = body;
+     Stmt* outer = block_of({sw}, loc);

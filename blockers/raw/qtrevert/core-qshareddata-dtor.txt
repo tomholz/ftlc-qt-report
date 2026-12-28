@@ -1,0 +1,5 @@
+<qt>/qtbase/src/corelib/text/qcollator.h:17:1: error: no declaration of '~' in 'QExplicitlySharedDataPointer<QCollatorSortKeyPrivate>' matches this definition
+ 17 │ QT_DECLARE_QESDP_SPECIALIZATION_DTOR(QCollatorSortKeyPrivate)
+    │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1 error

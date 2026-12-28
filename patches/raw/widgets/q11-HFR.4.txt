@@ -1,0 +1,19 @@
+# compiler q11-HFR; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_LAZYALL=2
+rc 0 load before 3.01 after 3.04
+MEM lexed 869 MB
+MEM parsed 5005 MB
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4623 MB
+MEM lowered 5571 MB
+MEM trees freed 2397 MB
+MEM optimized 4547 MB
+  lex + preprocess   1193145.4 us    8.2%  
+  parse + sema       9794494.8 us   67.7%  
+  lower to IR         309471.5 us    2.1%  
+  optimize + codegen 3011474.8 us   20.8%  
+  write object        168763.6 us    1.2%  
+  total              14477350.2 us
+cpu_core/instructions/u 178794936466
+cpu_core/cycles/u 139982097343
+WALL 14.58 s USER 26.19 SYS 3.26 PEAK 5703576 KB
+sha256 8921d0543eaf241b size 33005888

@@ -1,0 +1,26 @@
+Subject: [02/17] array-parameter-const
+
+Fix for #409: `const A t[]` loses its const if A names a class template instance that is still to be instantiated.
+declared_array completes the class while the array suffix is parsed, and parsing the members' declarators overwrites decl_cv_.
+The value is now restored after that loop instead of before it.
+Switch: none, always on.
+
+Lines: +2 -1
+---
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -3009,12 +3009,13 @@
+         if (ice_ub_ && !cxx() && !fn_) fatal(d->loc, "expression is not an integer constant");
+         expect(Tok::RBrack);
+     }
+-    decl_cv_ = sv_dcv;
+     for (usize i = dims.size(); i-- > 0;) {
+         complete_lazy(base);
+         base = declared_array(base, dims[i]);
+         if (vdims[i]) base->vla = vdims[i];
+     }
++    // After the loop: completing the element's class parses its members' declarators.
++    decl_cv_ = sv_dcv;
+     return base;
+ }
+ 

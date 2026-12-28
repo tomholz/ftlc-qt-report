@@ -1,0 +1,8 @@
+<qt>/qtbase/src/corelib/global/qflags.h:112:32: error: 'Int' is a protected member of 'QFlagsStorage<QDrawBorderPixmap::DrawingHint>'
+ 112 │     using Int = typename Base::Int;
+     │                                ^^^
+     note: in instantiation of 'QFlags<QDrawBorderPixmap::DrawingHint>'
+ 131 │                                     , QDrawBorderPixmap::DrawingHints hints = QDrawBorderPixmap::DrawingHints()
+     │                                                                                                              - required from here
+
+1 error

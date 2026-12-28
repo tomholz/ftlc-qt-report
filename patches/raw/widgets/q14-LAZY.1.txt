@@ -1,0 +1,19 @@
+# compiler q14-LAZY; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3
+rc 0 load before 8.48 after 10.20
+MEM lexed 878 MB
+MEM parsed 4359 MB
+MEM rebuilt: virtual dispatch 12 MB, function pointers 29 MB
+MEM tokens freed 3977 MB
+MEM lowered 4877 MB
+MEM trees freed 2208 MB
+MEM optimized 4247 MB
+  lex + preprocess   2043968.6 us   11.4%  
+  parse + sema       10919688.1 us   60.9%  
+  lower to IR         508534.5 us    2.8%  
+  optimize + codegen 4223146.3 us   23.6%  
+  write object        221881.4 us    1.2%  
+  total              17917218.9 us
+cpu_core/instructions/u 157622515086
+cpu_core/cycles/u 146041009840
+WALL 18.34 s USER 27.23 SYS 11.81 PEAK 4994652 KB
+sha256 b83b8dd86e3b960f size 31934144

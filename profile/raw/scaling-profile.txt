@@ -1,0 +1,117 @@
+=== dispatch800
+2899 samples; 2845 on the main thread; deep stacks completed 0 not completed 2
+phases (share of user CPU samples): parse 97.0%, other threads 1.9%, rest 0.6%, lex 0.5%
+
+## self, whole build, all threads
+22.28%  src/front/sema_funcptr.cpp:Parser::build_fp_wide
+16.38%  src/front/sema_templates.cpp:Parser::type_key_to
+ 8.18%  src/front/sema_funcptr.cpp:Parser::build_fn_dispatchers
+ 8.07%  src/front/sema_funcptr.cpp:lambda in Parser::build_fp_wide (front/sema_funcptr.cpp:1521)
+ 6.62%  library:__ftl_str_hash
+ 6.11%  library:unordered_map<string,vector<Ftl::Type*>,hash<string>,equal_to<string>,allocator<pair<K:string,vector<Ftl::Type
+ 4.90%  library:unordered_map<string,vector<Ftl::Func*>,hash<string>,equal_to<string>,allocator<pair<K:string,vector<Ftl::Func
+ 4.31%  src/front/sema_funcptr.cpp:lambda in Parser::build_fp_wide (front/sema_funcptr.cpp:1539)
+(sum of the above 76.9%, functions in all: 176)
+
+## self, parse+analyse
+22.96%  src/front/sema_funcptr.cpp:Parser::build_fp_wide
+16.89%  src/front/sema_templates.cpp:Parser::type_key_to
+ 8.43%  src/front/sema_funcptr.cpp:Parser::build_fn_dispatchers
+ 8.32%  src/front/sema_funcptr.cpp:lambda in Parser::build_fp_wide (front/sema_funcptr.cpp:1521)
+ 6.83%  library:__ftl_str_hash
+ 6.29%  library:unordered_map<string,vector<Ftl::Type*>,hash<string>,equal_to<string>,allocator<pair<K:string,vector<Ftl::Type
+ 5.05%  library:unordered_map<string,vector<Ftl::Func*>,hash<string>,equal_to<string>,allocator<pair<K:string,vector<Ftl::Func
+ 4.44%  src/front/sema_funcptr.cpp:lambda in Parser::build_fp_wide (front/sema_funcptr.cpp:1539)
+(sum of the above 79.2%, functions in all: 132)
+
+## self incl. library helpers called directly, parse+analyse
+24.46%  src/front/sema_funcptr.cpp:Parser::build_fp_wide
+22.40%  src/front/sema_funcptr.cpp:Parser::build_fn_dispatchers
+17.31%  src/front/sema_templates.cpp:Parser::type_key_to
+14.18%  src/front/sema_funcptr.cpp:lambda in Parser::build_fp_wide (front/sema_funcptr.cpp:1521)
+ 5.30%  src/front/sema_funcptr.cpp:lambda in Parser::build_fp_wide (front/sema_funcptr.cpp:1539)
+ 4.05%  src/front/sema_funcptr.cpp:Parser::fp_words
+ 3.16%  src/front/sema_templates.cpp:Parser::drain_lazy
+ 2.17%  src/front/sema_funcptr.cpp:Parser::visible_func_type
+(sum of the above 93.0%, functions in all: 98)
+
+## inclusive, parse+analyse
+100.00%  src/front/parser.cpp:Ftl::parse
+100.00%  src/support/support.cpp:large_stack_entry
+99.68%  src/front/parser.cpp:Parser::run
+(sum of the above 799.7%, functions in all: 192)
+=== depth160
+2042 samples; 2035 on the main thread; deep stacks completed 0 not completed 0
+phases (share of user CPU samples): lex 99.0%, rest 0.6%, other threads 0.3%, parse 0.0%
+
+## self, whole build, all threads
+63.76%  src/front/preprocess.cpp:Preprocessor::note_dep
+29.48%  src/front/lexer.cpp:OpenRead::~OpenRead
+ 1.62%  library:__ftl_vec_assign<Preprocessor::Dep,Preprocessor::Dep~k*,bool:0,bool:1>
+ 0.73%  library:memcpy
+ 0.69%  library:__ftl_otable<unsigned int,vector<Preprocessor::FileRead>,hash<unsigned int>,equal_to<unsigned int>,bool:0,bool
+ 0.54%  src/front/lexer.cpp:Preprocessor::~Preprocessor
+ 0.24%  library:__ftl_malloc_slow
+ 0.24%  library:__ftl_vec_set_capacity_slow
+(sum of the above 97.3%, functions in all: 37)
+
+## self, parse+analyse
+100.00%  src/support/common.h:Ftl::Interner::find_in_layers
+(sum of the above 100.0%, functions in all: 1)
+
+## self incl. library helpers called directly, parse+analyse
+100.00%  src/front/sema_templates.cpp:lambda in Parser::instantiate_class (front/sema_templates.cpp:4930)
+(sum of the above 100.0%, functions in all: 1)
+
+## inclusive, parse+analyse
+100.00%  src/support/common.h:Ftl::Interner::find_in_layers
+100.00%  src/front/sema_templates.cpp:lambda in Parser::instantiate_class (front/sema_templates.cpp:4930)
+100.00%  src/front/sema_templates.cpp:Parser::instantiate_class
+100.00%  src/front/parse_decls.cpp:lambda in Parser::decl_spec (front/parse_decls.cpp:510)
+100.00%  src/front/parse_decls.cpp:Parser::decl_spec
+100.00%  src/front/parse_decls.cpp:Parser::type_name
+100.00%  src/front/sema_templates.cpp:Parser::parse_template_arg_list
+100.00%  src/front/sema_templates.cpp:Parser::specialization
+(sum of the above 800.0%, functions in all: 18)
+=== enums2000
+401 samples; 395 on the main thread; deep stacks completed 0 not completed 0
+phases (share of user CPU samples): parse 96.5%, lex 1.7%, other threads 1.5%, rest 0.2%
+
+## self, whole build, all threads
+82.04%  library:__ranges_binary_search<vector<unsigned int>&,unsigned int,__ranges_less,identity>
+11.72%  src/front/parse_decls.cpp:Parser::enum_spec
+ 0.75%  src/front/lexer_raw.cpp:RawLexer::run_common
+ 0.50%  src/front/lexer_raw.cpp:ChunkLex::local
+ 0.50%  src/support/common.h:Ftl::Interner::find_in_layers
+ 0.50%  src/front/parser_state.cpp:Parser::declare_checked
+ 0.25%  library:__ftl_find32_rest
+ 0.25%  src/front/lexer_raw.cpp:RawLexer::short_miss
+(sum of the above 96.5%, functions in all: 22)
+
+## self, parse+analyse
+85.01%  library:__ranges_binary_search<vector<unsigned int>&,unsigned int,__ranges_less,identity>
+12.14%  src/front/parse_decls.cpp:Parser::enum_spec
+ 0.52%  src/front/parser_state.cpp:Parser::declare_checked
+ 0.26%  src/front/parser.cpp:Ftl::strip_attributes
+ 0.26%  src/front/parse_decls.cpp:Parser::constrained_placeholder_end
+ 0.26%  library:__ftl_malloc_slow
+ 0.26%  src/front/parser_state.cpp:Parser::save
+ 0.26%  library:unordered_set<Ftl::Type~k*,hash<Ftl::Type~k*>,equal_to<Ftl::Type~k*>,allocator<Ftl::Type~k*>>::insert
+(sum of the above 99.0%, functions in all: 12)
+
+## self incl. library helpers called directly, parse+analyse
+94.32%  src/front/parse_decls.cpp:Parser::enum_spec
+ 3.62%  src/front/sema_classes.cpp:Parser::class_body
+ 0.52%  src/front/parser_state.cpp:Parser::declare_checked
+ 0.26%  src/front/parser.cpp:Ftl::strip_attributes
+ 0.26%  src/front/parse_decls.cpp:Parser::constrained_placeholder_end
+ 0.26%  src/front/parser_state.cpp:Parser::save
+ 0.26%  src/front/parse_decls.cpp:lambda in Parser::enum_spec (front/parse_decls.cpp:1796)
+ 0.26%  src/front/parser_state.cpp:Parser::class_scope_first
+(sum of the above 99.7%, functions in all: 9)
+
+## inclusive, parse+analyse
+100.00%  src/front/parser.cpp:Ftl::parse
+100.00%  src/support/support.cpp:large_stack_entry
+99.74%  src/front/parser.cpp:Parser::run
+(sum of the above 799.7%, functions in all: 46)

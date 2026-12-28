@@ -1,0 +1,113 @@
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -2903,6 +2903,7 @@
+             parse_setup.line_reads = &plan.line_reads;
+             parse_setup.unit_reads = &plan.unit_read_sets;
+             parse_setup.exact_reads = &plan.unit_exact_reads;
++            parse_setup.reads_partial = &plan.unit_reads_partial;
+             spliced = scan_text(src), spliced_known = true;
+             u32 line = 1;
+             usize at = 0;
+--- a/src/front/lexer.h
++++ b/src/front/lexer.h
+@@ -382,6 +382,7 @@
+     Vec<Pair<u32, u32>> line_reads;
+     Vec<Vec<u32>> unit_read_sets;
+     Vec<Vec<u32>> unit_exact_reads;
++    Vec<u8> unit_reads_partial;
+     i32 target(u32 line) const {
+         auto it = std::lower_bound(includes.begin(), includes.end(), line,
+                                    [](const Pair<u32, i32>& a, u32 l) { return a.first < l; });
+--- a/src/front/parser.h
++++ b/src/front/parser.h
+@@ -17,6 +17,7 @@
+     const Vec<Pair<u32, u32>>* foreign_reads = nullptr;
+     const Vec<Vec<u32>>* unit_reads = nullptr;
+     const Vec<Vec<u32>>* exact_reads = nullptr;
++    const Vec<u8>* reads_partial = nullptr;
+     const Vec<u8>* unit_langs = nullptr;
+     usize c_lib_begin = 0, c_lib_end = 0;
+     bool main_optional = false;
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -4045,6 +4045,10 @@
+     UnorderedMap<u64, bool> same_value;
+     UnorderedMap<u32, u32> unit_read_of;
+     UnorderedSet<u32> unit_files, unit_reads_all;
++    // Reads that began with their guard defined, so they hold no declarations, and that guard. A file that reuses one
++    // without having the guard defined has an incomplete list of reads.
++    UnorderedMap<u32, u32> empty_reads;
++    bool reads_partial = false;
+     Vec<u8> pragma_once;
+     Vec<u32> ns_open;
+     u32 ns_pending = 0, ns_line = 0;
+@@ -4277,6 +4281,7 @@
+         Vec<u32> work{n};
+         while (!work.empty()) {
+             u32 m = take_back(work);
++            if (auto e = empty_reads.find(m); e != empty_reads.end() && !is_defined(e->second)) reads_partial = true;
+             if (auto u = unit_read_of.find(read_file[m]); m != n && u != unit_read_of.end() && u->second != m) continue;
+             if (!unit_reads_all.insert(m).second) continue;
+             if (auto it = reads_inside.find(m); it != reads_inside.end()) work.insert(work.end(), it->second.begin(), it->second.end());
+@@ -4402,6 +4407,7 @@
+         u32 guard = g ? g : po ? 0 : bg;
+         if (guard)
+             for (OpenRead& r : open_reads) r.defined.insert(guard);
++        if (bg && is_defined(bg)) empty_reads[n] = bg;
+         if (bg && is_defined(bg)) unit_read_of.try_emplace(id, n);
+         else unit_read_of[id] = n;
+         if (open_reads.size() > 1) reads_inside[open_reads[open_reads.size() - 2].n].push_back(n);
+@@ -4438,6 +4444,7 @@
+             if (files.contains(read_file[r])) s.push_back(r);
+         Vec<u32>& x = program_files->unit_exact_reads.emplace_back(unit_reads_all.begin(), unit_reads_all.end());
+         sort(x);
++        program_files->unit_reads_partial.push_back(exchange(reads_partial, false));
+         unit_reads_all.clear(), unit_files.clear(), unit_read_of.clear(), shadows.clear(), shadowed.clear();
+         open_reads.clear(), unit_reads.clear();
+     }
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -2730,6 +2730,15 @@
+     td->name = name;
+     note_overload_decl(name);
+     if (tu_main_lines_) note_fn_place(name, toks_[td->pos].loc());
++    // Each file sees only the function templates of the headers it reads, as with functions.
++    if (view_filter_ && !owner && !in_runtime() && depth() == 0 && class_body_depth_ == 0 && !tu_view_decls_.contains(td))
++        tu_view_decls_[td].push_back({static_cast<u32>(tu_count_), read_of_line(toks_[td->pos].loc().line)});
++    auto also_seen = [&](TemplateDef* f) {
++        if (auto v = tu_view_decls_.find(td); v != tu_view_decls_.end() && f != td && tu_view_decls_.contains(f)) {
++            auto seen = v->second.back();
++            tu_view_decls_[f].push_back(seen);
++        }
++    };
+     if (owner) {
+         if (invented && !td->outer && td->params.size() > invented) {
+             TemplateDef* outer = arena().make<TemplateDef>();
+@@ -2819,14 +2828,13 @@
+             for (TemplateDef* g = t; g; g = g->next)
+                 for (TemplateDef* f : {g, g->def})
+                 if (f && f->pos < tu_start_ && f->ns == td->ns && tu_first_difference(f->pos, td->pos, true) == SIZE_MAX) {
+-                    if (auto v = tu_view_decls_.find(td); v != tu_view_decls_.end() && f->deleted) {
+-                        auto seen = v->second.back();
+-                        tu_view_decls_[f].push_back(seen);
+-                    }
++                    also_seen(g);
++                    also_seen(f);
+                     return;
+                 }
+         if (!td->fwd_decl) {
+             if (TemplateDef* f = decl_of(t, UINT32_MAX)) {
++                also_seen(f);
+                 f->def = td;
+                 return;
+             }
+@@ -6688,7 +6696,8 @@
+ }
+ 
+ bool Parser::deduce(TemplateDef* td, Vec<Expr*>& args, Vec<TArg>& out) {
+-    if (td->deleted && !td->owner && view_filter_ && !td->runtime && unseen_exact(td)) return false;
++    if (!td->owner && view_filter_ && !td->runtime && !class_inst_depth_ && !(fn_ && fn_->inst_depth) && unseen_exact(td)
++        && !(*parse_setup.reads_partial)[tu_count_]) return false;
+     for (usize i = 0; i < out.size() && i < td->params.size(); ++i)
+         if (const TArg& a = out[i]; !a.ty && !a.obj && !a.fn && !a.tt && !a.vph && !td->params[i].is_type
+             && !td->params[i].is_template && !td->params[i].is_pack) {

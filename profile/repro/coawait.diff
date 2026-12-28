@@ -1,0 +1,20 @@
+472a473
+>             Vec<usize> co_drop;
+487,490c488
+<                         toks_.erase(toks_.begin() + i);
+<                         shift_token_tables(i, -1);
+<                         peek_lim_ = 0;
+<                         --i;
+---
+>                         co_drop.push_back(i);
+492a491,500
+>             }
+>             if (!co_drop.empty()) {
+>                 usize to = co_drop[0], k = 0;
+>                 for (usize i = to; i < toks_.size(); ++i) {
+>                     if (k < co_drop.size() && co_drop[k] == i) { ++k; continue; }
+>                     toks_[to++] = toks_[i];
+>                 }
+>                 toks_.resize(to, toks_[0]);
+>                 for (usize j = co_drop.size(); j-- > 0;) shift_token_tables(co_drop[j], -1);
+>                 peek_lim_ = 0;

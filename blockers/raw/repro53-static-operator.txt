@@ -1,0 +1,5 @@
+53 via .o: ftlc 1 <qt>/ftlc-shim/repros/53-static-operator-mixed-c/h.h:6:25: error: call to 'operator~' is ambiguous
+53 via .o: ftlc.all ran:0 
+53 via .o: ftlc.no-116c 1 <qt>/ftlc-shim/repros/53-static-operator-mixed-c/h.h:6:25: error: call to 'operator~' is ambiguous
+53 via .o: ftlc.six ran:0 
+53 via .o: ftlc.six-no-116c 1 <qt>/ftlc-shim/repros/53-static-operator-mixed-c/h.h:6:25: error: call to 'operator~' is ambiguous

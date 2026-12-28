@@ -1,0 +1,10 @@
+<qt>/qtbase/src/corelib/global/qnumeric_p.h:333:9: error: cannot assemble this inline assembly: the instruction 'vldmxcsr' is not supported by FTLC yet in "vldmxcsr  %[csr]
+	vcvtsd2ss %[in], %[in], %[out]
+	vstmxcsr  %[csr]"
+ 333 │         asm ("vldmxcsr  %[csr]\n\t"
+     │         ^^^
+     note: in instantiation of 'convertDoubleTo<T>' with T = float
+ 347 │         bool b = convertDoubleTo<float>(d, &result);
+     │                  --------------- required from here
+
+1 error

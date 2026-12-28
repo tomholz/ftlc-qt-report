@@ -1,0 +1,2 @@
+fast_on(name): is this experiment's environment variable set (or FTLC_FAST_ALL)? Used by the patches below, so that one binary gives before and after.
+If you adopt a patch for good, drop its switch and this helper.

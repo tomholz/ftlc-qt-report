@@ -1,0 +1,21 @@
+# compiler c-all; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_SCRATCH=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_SIG=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=2 FTLC_FAST_CHECK=1 FTLC_FAST_STATS=1
+rc 0 load before 8.96 after 9.26
+MEM lexed 859 MB, at 625837.18 s
+MEM tokens 16090049
+OPMEMO asked 233857 no-key 4091 hit 145636 fresh 68356 stale: sym 6617 any 1142 view 8015; stored 228974; checked 145636 of 145636
+MEM parsed 5040 MB, at 625859.16 s
+MEM rebuilt: virtual dispatch 35 MB, function pointers 37 MB
+MEM tokens freed 4658 MB, at 625859.18 s
+MEM lowered 5613 MB, at 625859.79 s
+MEM trees freed 2417 MB, at 625859.90 s
+MEM optimized 4548 MB, at 625865.01 s
+  lex + preprocess   3632127.5 us   11.5%  
+  parse + sema       22011453.6 us   69.5%  
+  lower to IR         719852.7 us    2.3%  
+  optimize + codegen 5114696.2 us   16.2%  
+  write object        191512.7 us    0.6%  
+  total              31669642.7 us
+cpu_core/instructions/u 206624143837
+cpu_core/cycles/u 199006707447
+WALL 32.41 s USER 36.84 SYS 15.37 PEAK 5746900 KB
+sha256 8921d0543eaf241b size 33005888

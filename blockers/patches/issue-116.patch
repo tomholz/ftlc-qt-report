@@ -1,0 +1,10 @@
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -732,6 +732,7 @@
+         }
+     }
+     if (chain) {
++        if (decl_internal_ && e->kind == EntryKind::Func && static_cast<Func*>(e->p)->own_entry) f->own_entry = true;
+         if (used_chain && static_cast<Func*>(e->p)->ns != cur_ns_)
+             f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
+         else if (used_chain) {

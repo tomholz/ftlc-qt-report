@@ -1,0 +1,10 @@
+rc 1
+<qt>/qtbase/src/3rdparty/harfbuzz-ng/src/hb-map.hh:140:69: error: call to deleted copy constructor of 'hb::unique_ptr<hb_set_t>'
+ 140 │     hb_pair_t<K, V> get_pair() const { return hb_pair_t<K, V> (key, value); }
+     │                                                                     ^^^^^
+    note: 1 follow-on error suppressed
+
+1 error
+Command exited with non-zero status 1
+WALL 33.33 s CPU 28.76 sys 7.49 PEAK 7853520 KB minflt 2039472 majflt 28
+

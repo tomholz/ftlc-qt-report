@@ -1,0 +1,68 @@
+09-virtual-dispatcher-cases, for the released 0.4.28 source (no other patch needed). Description: ../series/09-virtual-dispatcher-cases.patch
+
+---
+--- a/src/front/parser_impl.h
++++ b/src/xARMS/front/parser_impl.h	2026-12-27 21:02:46.692777916 -0600
+@@ -1576,6 +1576,10 @@
+     Expr* destroying_call(Func* dd, Type* tag, Type* cls, Expr* obj, SrcLoc loc);
+     Expr* ref_cast_check(Expr* r, Type* target, SrcLoc loc);
+     UnorderedMap<Func*, Func*> dispatchers_;
++    // The cases a virtual dispatcher already has, so that a rebuild for a grown class family only makes the new ones.
++    struct VirtualArm { Func* impl; Stmt *cs, *run; };
++    struct VirtualArms { Stmt *sw = nullptr, *body = nullptr; UnorderedMap<StructDef*, VirtualArm> of; };
++    UnorderedMap<Func*, VirtualArms> virtual_arms_;
+     Vec<Func*> dispatch_order_;
+     UnorderedMap<Func*, u32> dispatch_version_;
+     bool in_user_std_ = false;
+--- a/src/front/sema_classes.cpp
++++ b/src/xARMS/front/sema_classes.cpp	2026-12-27 21:02:46.693766254 -0600
+@@ -7764,6 +7764,13 @@
+         if (cls->sd != impl->cls->sd) is_base_of(impl->cls, cls, &off_i);
+         return call_adj(impl, adjust(impl, cls, off_f, off_i));
+     };
++    static const bool keep_arms = std::getenv("FTLC_X_ARMS") != nullptr;
++    VirtualArms* arms = keep_arms ? &virtual_arms_[d] : nullptr;
++    if (arms) {
++        for (Stmt* old : {arms->sw, arms->body})
++            if (old) Vec<Stmt*>().swap(old->list());
++        arms->sw = sw, arms->body = body;
++    }
+     for (Type* c : poly_family(base)) {
+         if (!c->sd->has_objects && !view_on_) continue;
+         if (c->sd->poly_repeat) [[unlikely]] {
+@@ -7783,11 +7790,21 @@
+         }
+         Func* impl = final_overrider(c, f);
+         if (impl->is_pure) continue;
++        if (arms)
++            if (auto it = arms->of.find(c->sd); it != arms->of.end() && it->second.impl == impl) {
++                sw->list().push_back(it->second.cs);
++                body->list().push_back(it->second.cs);
++                body->list().push_back(it->second.run);
++                continue;
++            }
+         Stmt* cs = mk_stmt(StmtKind::Case, loc);
+         cs->case_value = c->sd->class_id;
+         sw->list().push_back(cs);
+         body->list().push_back(cs);
+-        body->list().push_back(call_to(impl, c));
++        usize n_locals = d->locals.size();
++        Stmt* run = call_to(impl, c);
++        body->list().push_back(run);
++        if (arms && d->locals.size() == n_locals) arms->of[c->sd] = {impl, cs, run};
+     }
+     sw->body = body;
+     Stmt* outer = block_of({sw}, loc);
+--- a/src/support/common.h
++++ b/src/xARMS/support/common.h	2026-12-27 21:02:46.694398672 -0600
+@@ -281,6 +281,10 @@
+         return v && *v && *v != '0';
+     }();
+ };
++inline bool fast_on(const char* name) {
++    static const char* all = std::getenv("FTLC_FAST_ALL");
++    return all || std::getenv(name);
++}
+ inline const DebugEnv& debug_env() {
+     static const DebugEnv e;
+     return e;

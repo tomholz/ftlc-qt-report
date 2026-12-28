@@ -1,0 +1,19 @@
+# compiler c-none; switches: none
+rc 0 load before 5.20 after 3.82
+MEM lexed 1452 MB
+MEM parsed 6143 MB
+MEM rebuilt: virtual dispatch 371 MB, function pointers 37 MB
+MEM tokens freed 5388 MB
+MEM lowered 6340 MB
+MEM trees freed 2708 MB
+MEM optimized 4834 MB
+  lex + preprocess   6014244.5 us   18.2%  
+  parse + sema       23281540.6 us   70.3%  
+  lower to IR         257864.1 us    0.8%  
+  optimize + codegen 3383562.7 us   10.2%  
+  write object        186712.0 us    0.6%  
+  total              33123923.8 us
+cpu_core/instructions/u 362457951086
+cpu_core/cycles/u 228777449859
+WALL 33.41 s USER 42.39 SYS 7.85 PEAK 6491848 KB
+sha256 fecb40b3d8675c97 size 33009920

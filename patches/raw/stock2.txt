@@ -1,0 +1,19 @@
+-- friend operator<< of 3000 classes
+HFR-released | 0.45 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+HFR-released | 0.31 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+HFR-off | 0.36 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+HFR-off | 0.36 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+HFR-on | 0.34 s | 2.37 Ginstr | 74 MB | exit of program 0 | 3d4719744ef0 
+HFR-on | 0.40 s | 2.37 Ginstr | 77 MB | exit of program 0 | 3d4719744ef0 
+INDEX-released | 0.24 s | 2.94 Ginstr | 85 MB | exit of program 0 | 3d4719744ef0 
+INDEX-released | 0.37 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+INDEX-off | 0.38 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+INDEX-off | 0.33 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+INDEX-on | 0.14 s | 1.24 Ginstr | 75 MB | exit of program 0 | 3d4719744ef0 
+INDEX-on | 0.16 s | 1.24 Ginstr | 75 MB | exit of program 0 | 3d4719744ef0 
+MEMO-released | 0.34 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+MEMO-released | 0.34 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+MEMO-off | 0.40 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+MEMO-off | 0.40 s | 2.94 Ginstr | 73 MB | exit of program 0 | 3d4719744ef0 
+MEMO-on | 0.16 s | 1.64 Ginstr | 74 MB | exit of program 0 | 3d4719744ef0 
+MEMO-on | 0.21 s | 1.64 Ginstr | 72 MB | exit of program 0 | 3d4719744ef0 

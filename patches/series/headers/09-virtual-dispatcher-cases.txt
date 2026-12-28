@@ -1,0 +1,7 @@
+Switch: FTLC_X_ARMS=1. Issue #391. Mainly a memory change.
+
+What: the function that dispatches a virtual call is a switch over the class id, and is rebuilt when a file adds classes to the family. The old trees stay in the arena. The cases are now
+kept per class (virtual_arms_), and a rebuild makes only the new ones.
+
+What could go wrong: a kept case must be equal to the one that would be built now. It is reused only if the class still has the same final overrider, and is kept only if building it created no local variable in the dispatcher.
+Not handled: classes that contain the same base twice (poly_repeat) are rebuilt as before.

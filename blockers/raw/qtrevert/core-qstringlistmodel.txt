@@ -1,0 +1,9 @@
+<qt>/qtbase/src/corelib/itemmodels/qstringlistmodel.cpp:118:12: error: no matching constructor for call to 'std::pair<int, QVariant>(std::pair<int, QVariant>, std::pair<int, QVariant>)'
+ 118 │     return QMap<int, QVariant>{{
+     │            ^^^^
+     note: candidate 'template <class U1, class U2> std::pair<int, QVariant>(U1&&, U2&&)': its requires-clause is not satisfied with U1 = 'std::pair<int, QVariant>', U2 = 'std::pair<int, QVariant>'
+     note: candidate 'std::pair<int, QVariant>(const int&, const QVariant&)': no conversion from 'std::pair<int, QVariant>' to 'const int&' for argument 1
+     note: candidate 'std::pair<int, QVariant>()': expects 0 arguments, 2 given
+     note: 6 other candidates not viable (--all-candidates)
+
+1 error

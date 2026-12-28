@@ -1,0 +1,18 @@
+applies cleanly: 01-correctness-fixes.patch Lines: +500 -111
+applies cleanly: 02-array-parameter-const.patch Lines: +2 -1
+applies cleanly: 03-switch-helper.patch Lines: +4 -0
+applies cleanly: 04-header-memo.patch Lines: +347 -15
+applies cleanly: 05-operator-index.patch Lines: +178 -13
+applies cleanly: 06-operator-result-memo.patch Lines: +106 -10
+applies cleanly: 07-scratch-release.patch Lines: +12 -4
+applies cleanly: 08-friend-access.patch Lines: +4 -1
+applies cleanly: 09-virtual-dispatcher-cases.patch Lines: +22 -1
+applies cleanly: 10-wide-dispatcher-once.patch Lines: +3 -1
+applies cleanly: 11-hidden-friends.patch Lines: +25 -6
+applies cleanly: 12-signature-hash.patch Lines: +35 -1
+applies cleanly: 13-lazy-link-key.patch Lines: +5 -2
+applies cleanly: 14-delayed-bodies.patch Lines: +585 -60
+applies cleanly: 15-level-switch.patch Lines: +1 -0
+applies cleanly: 16-measuring.patch Lines: +267 -30
+applies cleanly: 17-not-proposed.patch Lines: +607 -55
+result = the measured 'levers' source, all files

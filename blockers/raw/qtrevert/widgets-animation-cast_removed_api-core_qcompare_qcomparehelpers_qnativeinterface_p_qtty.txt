@@ -1,0 +1,118 @@
+<qt>/qtbase/src/corelib/kernel/qtestsupport_core.h:70:37: error: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+  70 │             qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
+     │                                     ^^^^
+     note: candidate 'template <class T> ceil(T)': its requires-clause is not satisfied with T = 'std::chrono::duration<long, std::ratio<1, 1000>>'
+     note: in instantiation of 'qWaitFor<Functor>' with Functor = (lambda)
+  26 │     return QTest::qWaitFor([&, wp = QPointer(w)]() {
+     │                   -------- required from here
+     note: in instantiation of 'qWaitForWidgetWindow<Predicate>' with Predicate = (lambda)
+ 152 │     return qWaitForWidgetWindow(widget,
+     │            -------------------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/kernel/qtestsupport_core.h:70:37: error: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+  70 │             qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
+     │                                     ^^^^
+     note: candidate 'template <class T> ceil(T)': its requires-clause is not satisfied with T = 'std::chrono::duration<long, std::ratio<1, 1000>>'
+     note: in instantiation of 'qWaitFor<Functor>' with Functor = (lambda)
+  26 │     return QTest::qWaitFor([&, wp = QPointer(w)]() {
+     │                   -------- required from here
+     note: in instantiation of 'qWaitForWidgetWindow<Predicate>' with Predicate = (lambda)
+ 107 │     return qWaitForWidgetWindow(widget,
+     │            -------------------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/kernel/qtestsupport_core.h:70:37: error: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+ 70 │             qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
+    │                                     ^^^^
+    note: candidate 'template <class T> ceil(T)': its requires-clause is not satisfied with T = 'std::chrono::duration<long, std::ratio<1, 1000>>'
+    note: in instantiation of 'qWaitFor<Functor>' with Functor = (lambda)
+ 26 │     return QTest::qWaitFor([&, wp = QPointer(w)]() {
+    │                   -------- required from here
+    note: in instantiation of 'qWaitForWidgetWindow<Predicate>' with Predicate = (lambda)
+ 73 │     return qWaitForWidgetWindow(widget,
+    │            -------------------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/tools/qset.h:295:50: error: expected ';' but found '.'
+  295 │         typename Hash::Data::Bucket(r.iterator.i).node()->key = std::forward<E>(e);
+      │                                                  ^
+      note: in instantiation of 'QSet<QWidget*>::_emplace_or_overwrite<E>' with E = QWidget* const
+  276 │                 _emplace_or_overwrite(e);
+      │                 --------------------- required from here
+      note: in instantiation of 'QSet<QWidget*>::unite'
+  197 │     QSet &operator+=(QSet &&other) { return unite(std::move(other)); }
+      │                                             ----- required from here
+      note: in instantiation of 'QSet<QWidget*>::operator+='
+ 2374 │             result += item.subinfo->usedSeparatorWidgets();
+      │                                     -------------------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/tools/qset.h:295:50: error: expected ';' but found '.'
+  295 │         typename Hash::Data::Bucket(r.iterator.i).node()->key = std::forward<E>(e);
+      │                                                  ^
+      note: in instantiation of 'QSet<QTabBar*>::_emplace_or_overwrite<E>' with E = QTabBar* const
+  276 │                 _emplace_or_overwrite(e);
+      │                 --------------------- required from here
+      note: in instantiation of 'QSet<QTabBar*>::unite'
+  197 │     QSet &operator+=(QSet &&other) { return unite(std::move(other)); }
+      │                                             ----- required from here
+      note: in instantiation of 'QSet<QTabBar*>::operator+='
+ 2354 │             result += item.subinfo->usedTabBars();
+      │                                     ----------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/widgets/widgets/qabstractspinbox.cpp:2030:32: error: call to 'qBound' is ambiguous
+ 2030 │         ret = static_cast<int>(qBound<double>(INT_MIN, arg1.toInt() * multiplier, INT_MAX));
+      │                                ^^^^^^
+      note: candidate 'qBound<double,int>(const double&, const double&, const int&)': argument 1 'int' to 'const double&' is a conversion
+   52 │ constexpr inline QTypeTraits::Promoted<T, U> qBound(const T &min, const T &val, const U &max)
+      │ ---------
+      note: candidate 'qBound<double,int>(const int&, const double&, const double&)': argument 3 'int' to 'const double&' is a conversion
+   59 │ constexpr inline QTypeTraits::Promoted<T, U> qBound(const U &min, const T &val, const T &max)
+      │ ---------
+      note: each candidate is better for a different argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<const double&>(...)' for argument 1
+
+<qt>/qtbase/src/corelib/kernel/qtestsupport_core.h:70:37: error: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+  70 │             qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
+     │                                     ^^^^
+     note: candidate 'template <class T> ceil(T)': its requires-clause is not satisfied with T = 'std::chrono::duration<long, std::ratio<1, 1000>>'
+     note: in instantiation of 'qWaitFor<Functor>' with Functor = (lambda)
+ 150 │     return QTest::qWaitFor([wp = QPointer(window)]() {
+     │                   -------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/kernel/qtestsupport_core.h:70:37: error: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+  70 │             qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
+     │                                     ^^^^
+     note: candidate 'template <class T> ceil(T)': its requires-clause is not satisfied with T = 'std::chrono::duration<long, std::ratio<1, 1000>>'
+     note: in instantiation of 'qWaitFor<Functor>' with Functor = (lambda)
+ 103 │     return QTest::qWaitFor([wp = QPointer(window)]() {
+     │                   -------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/kernel/qtestsupport_core.h:70:37: error: no matching function for call to 'ceil<milliseconds>(const std::chrono::duration<long, std::ratio<1, 1000000000>>)'
+ 70 │             qSleep((std::min)(10ms, ceil<milliseconds>(remaining)));
+    │                                     ^^^^
+    note: candidate 'template <class T> ceil(T)': its requires-clause is not satisfied with T = 'std::chrono::duration<long, std::ratio<1, 1000>>'
+    note: in instantiation of 'qWaitFor<Functor>' with Functor = (lambda)
+ 65 │     return QTest::qWaitFor([wp = QPointer(window)]() {
+    │                   -------- required from here
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/corelib/global/qttypetraits.h:103:31: error: invalid operands 'EdgeData' and 'EdgeData' to binary 'operator+'
+ 103 │     using type = decltype(T() + U());
+     │                               ^
+     note: the 3 closest of the 908 candidates (--all-candidates shows all):
+ 215 │         friend inline iterator operator+(qsizetype j, iterator k) { return k + j; }
+     │                                -------- no conversion from 'EdgeData' to 'long long' for argument 1
+ 215 │         friend inline iterator operator+(qsizetype j, iterator k) { return k + j; }
+     │                                -------- no conversion from 'EdgeData' to 'long long' for argument 1
+ 295 │         friend inline const_iterator operator+(qsizetype j, const_iterator k) { return k + j; }
+     │                                      -------- no conversion from 'EdgeData' to 'long long' for argument 1
+     note: in instantiation of 'QTypeTraits::detail::Promoted<EdgeData, EdgeData, std::enable_if<false>>'
+ 108 │ using Promoted = typename detail::Promoted<T, U>::type;
+     │                                                 -- required from here
+
+10 errors

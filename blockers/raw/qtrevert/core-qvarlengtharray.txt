@@ -1,0 +1,16 @@
+<qt>/qtbase/src/corelib/tools/qvarlengtharray.h:46:5: error: static assertion failed
+  46 │     static_assert(std::is_same_v<print<sizeof(std::aligned_storage_t<Size, Align>[Prealloc])>,
+     │     ^^^^^^^^^^^^^
+     note: in instantiation of 'QVLAStorage<1, 1, 256>'
+ 291 │ {
+     │ - required from here
+     note: in instantiation of 'QVarLengthArray<char, 256>'
+ 296 │     using CharBuff = QVarLengthArray<char, 256>;
+     │                                                - required from here
+    note: 19 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/kernel/qproperty_p.h:906:39: error: variable has incomplete type 'QtPrivate::BindingEvaluationState'
+ 906 │     QtPrivate::BindingEvaluationState evaluationFrame(this, status);
+     │                                       ^^^^^^^^^^^^^^^
+
+2 errors

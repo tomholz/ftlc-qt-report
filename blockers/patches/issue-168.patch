@@ -1,0 +1,16 @@
+--- a/src/front/parser_state.cpp
++++ b/src/front/parser_state.cpp
+@@ -720,6 +720,13 @@
+     if (view_filter_ && !skip && sym < ns_dup_syms_.size() && ns_dup_syms_[sym] && best && best->kind == EntryKind::Namespace
+         && !best->rt && ns_view_hides(u64(best->value)))
+         if (const Entry* other = lookup_ns(st, sym, nullptr, best)) return other;
++    if (fn_views_ && !skip && best && best->kind == EntryKind::Func && !best->rt && best->ns && !class_inst_depth_
++        && !(fn_ && fn_->inst_depth) && !in_runtime()) [[unlikely]] {
++        bool hidden = true;
++        for (Func* f = static_cast<Func*>(best->p); f && hidden; f = f->next_overload)
++            hidden = f->view_kept && unseen_exact(f);
++        if (const Entry* other = hidden ? lookup_ns(st, sym, nullptr, best) : nullptr) return other;
++    }
+     return best;
+ }
+ 
