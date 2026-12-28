@@ -14,6 +14,19 @@ The main report stays pinned to 0.4.28; this page says what the release changed 
 - **None of the cost issues #862 to #869 changed.** #493 (operator lookup) is 2.5 to 4.5 times faster in its example but still grows with the number of declared operators.
   #390 is fixed; #388 is fixed for its second example only.
 
+## 0.5.1 and 0.5.2
+
+Both came out on the same day, after the measurements on this page. Checked with their released binaries and sources ([`later-releases/`](later-releases/)):
+
+- **0.5.1** differs from 0.5.0 in two source lines (the fixes for #880 and #881). Every issue example behaves as on 0.5.0, and the 0.5.0 patches apply unchanged.
+- **0.5.2** repairs the examples of **#169** and **#211**, two of the fixes in our baseline. Every other example behaves as on 0.5.0, among them #862 to #869, #386, #389, the first example of #388, #885, #890 (`src/front/preprocess.cpp` is the same file in all three releases) and the limit of #202.
+- **The Widgets program with 0.5.2**, one run each: the released compiler stops with the same 403 errors; with **five fixes** (the six without #211) it builds and prints its two lines; baseline 56.5 s and 6.48 GiB; everything on 12.0 s and 3.77 GiB.
+  In the same session the 0.5.0 baseline took 55.8 s and 6.47 GiB. So for this program 0.5.2 costs what 0.5.0 costs.
+- **The patches for 0.5.2** are the 0.5.0 ones without the hunks for #169 and #211 ([`../../kit/patches/`](../../kit/patches/) `baseline-0.5.2.patch`, `six-fixes-0.5.2.patch`); `everything-on-baseline-0.5.0.patch` applies on top unchanged. `kit/build_compilers.sh` takes the source of any of the three releases.
+- **Not done on 0.5.1 or 0.5.2:** the whole application, the QtCore tests, the application's tests. The first hunk of the #169 patch (a helper that is now unused) is still in `baseline-0.5.2.patch`.
+
+The marks in the two `RECHECK` files there are timing noise from other builds running at the same time: every first output line is the same.
+
 ## Result
 
 Whole application, two runs each. The 0.5.0 rows are from one session; the 0.4.28 columns are the published table.
@@ -174,5 +187,6 @@ each program prints its two lines. The `baseline` and `everything` compilers bui
 | `*/scripts/`, `*/raw/` | the scripts as we ran them (they expect our local build folders) and their output |
 | `*/repro/` | small examples without Qt |
 | `kit-run/` | output of the kit with the three 0.5.0 compilers, and their checksums |
+| `later-releases/` | 0.5.1 and 0.5.2: every issue example with the three releases, and the Widgets program with 0.5.2 |
 
 The pack-element change (patch 14) has no switch: a compiler with that patch always has it.

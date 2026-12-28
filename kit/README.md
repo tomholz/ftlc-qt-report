@@ -61,7 +61,7 @@ Known fault of this compiler: a source file of 0 bytes together with a C object 
 even when that variable is not set. Released, `sixfix` and `baseline` do not have it.
 
 ## With ftlc 0.5.0
-`build_compilers.sh` reads the version from the source's `src/version.h` and takes the 0.5.0 patches (`patches/*-0.5.0.patch`). The commands are the same.
+`build_compilers.sh` reads the version from the source's `src/version.h` and takes the patches for it: 0.5.0 and 0.5.1 use `patches/*-0.5.0.patch`; 0.5.2 uses `baseline-0.5.2.patch` and `six-fixes-0.5.2.patch`, which leave out the fixes for #169 and #211 that 0.5.2 has itself (so `sixfix` is five fixes there). The commands are the same.
 In the switch list leave out `FTLC_FAST_SIG=1`: 0.5.0 does that itself and the patch is gone. The fault with the 0-byte source file is not in the 0.5.0 `everything` compiler.
 
 Measured on 2026-12-28 with these scripts on our machine, CPUs 0-7, 12 GB cap, two runs each (not repeated in the sandbox; the work folder was prepared by an earlier run):
@@ -74,6 +74,8 @@ Measured on 2026-12-28 with these scripts on our machine, CPUs 0-7, 12 GB cap, t
 | `everything`, switches on | runs, output as expected | 12.0 / 12.3 | 3.79 / 3.79 | 31,978,752 |
 
 The `baseline` and `everything` compilers built this way are byte for byte the ones measured in [`../update/0.5.0/`](../update/0.5.0/README.md).
+
+With 0.5.2, one run each on the same day: released 403 errors; `sixfix` 53.2 s, 8.85 GiB; `baseline` 56.5 s, 6.48 GiB; `everything` with the switches 12.0 s, 3.77 GiB; all three programs print the two lines. With 0.5.1 only `everything` was run: 12.1 s, 3.79 GiB.
 
 ## How it works
 1. **Qt's sources.** `src`, `mkspecs` and `cmake` are copied and `patches/qtbase-6.12.1-ftlc.patch` is applied: 113 files, +588 -240 lines,

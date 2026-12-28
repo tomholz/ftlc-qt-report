@@ -1,0 +1,12 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        19.6 s
+  parse + sema            29.5 s
+  lower to IR              0.5 s
+  optimize + codegen       3.2 s
+  write object             0.2 s
+  total                   52.9 s
+exit code 0, 0 errors, wall 53.2 s, CPU 57.3 user + 14.2 system s, 3.78 million page faults, peak memory 8.85 GiB
+full output: w/widgets-k052-five.log
+program: w/widgets-k052-five, 32819520 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
