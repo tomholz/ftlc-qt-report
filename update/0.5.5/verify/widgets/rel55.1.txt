@@ -1,0 +1,8 @@
+## rel55 round 1; switches: ; before: available 20481 MB, load 0.72
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 459 errors, wall 78.8 s, CPU 69.6 user + 13.2 system s, 2.79 million page faults, peak memory 8.34 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-rel55-1.log
+  qtbase/src/widgets/widgets/qdockarealayout.cpp:137:16: error: call to 'perp' is ambiguous
+  qtbase/src/widgets/widgets/qdockarealayout.cpp:322:29: error: call to 'pick' is ambiguous
+  qtbase/src/widgets/widgets/qdockarealayout.cpp:328:22: error: call to 'pick' is ambiguous

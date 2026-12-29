@@ -1,0 +1,78 @@
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -3089,6 +3089,7 @@
+             parse_setup.unit_reads = &plan.unit_read_sets;
+             parse_setup.exact_reads = &plan.unit_exact_reads;
+             parse_setup.read_after = &plan.unit_read_after;
++            parse_setup.reads_partial = &plan.unit_reads_partial;
+             if (!spliced_known) spliced = scan_text(src), spliced_known = true;
+             u32 line = 1;
+             usize at = 0;
+--- a/src/front/lexer.h
++++ b/src/front/lexer.h
+@@ -414,6 +414,7 @@
+     Vec<Vec<u32>> unit_read_sets;
+     Vec<Vec<u32>> unit_exact_reads;
+     Vec<Vec<u32>> unit_read_after;
++    Vec<u8> unit_reads_partial;
+     i32 target(u32 line) const {
+         auto it = std::lower_bound(includes.begin(), includes.end(), line,
+                                    [](const Pair<u32, i32>& a, u32 l) { return a.first < l; });
+--- a/src/front/parser.h
++++ b/src/front/parser.h
+@@ -18,6 +18,7 @@
+     const Vec<Vec<u32>>* unit_reads = nullptr;
+     const Vec<Vec<u32>>* exact_reads = nullptr;
+     const Vec<Vec<u32>>* read_after = nullptr;
++    const Vec<u8>* reads_partial = nullptr;
+     const Vec<u8>* unit_langs = nullptr;
+     usize c_lib_begin = 0, c_lib_end = 0;
+     bool main_optional = false;
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3311,7 +3311,7 @@
+             td->view_unit = tu_count_ + 1;
+             td->view_ok = sees(td) || (td->def && sees(td->def));
+         }
+-        return !td->view_ok && unit_sees(pos_);
++        return !td->view_ok && unit_sees(pos_) && !(*parse_setup.reads_partial)[tu_count_];
+     }
+     bool fn_name_hidden(u32 sym, const Entry& x) const;
+     bool fn_view_hides(Func* f);
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -5356,6 +5356,10 @@
+     UnorderedSet<u32> unit_files, unit_reads_all;
+     UnorderedMap<u32, u32> read_after;
+     usize unit_out_from = 0;
++    // Reads that began with their guard defined, so they hold no declarations, and that guard. A file that reuses one
++    // without having the guard defined has an incomplete list of reads.
++    UnorderedMap<u32, u32> empty_reads;
++    bool reads_partial = false;
+     Vec<u8> pragma_once;
+     Vec<u32> ns_open;
+     u32 ns_pending = 0, ns_line = 0;
+@@ -5629,6 +5633,7 @@
+         u32 line = ~0u;
+         while (!work.empty()) {
+             u32 m = take_back(work);
++            if (auto e = empty_reads.find(m); e != empty_reads.end() && !is_defined(e->second)) reads_partial = true;
+             if (u32 u = unit_read_of.of(read_file[m]); m != n && u && u != m) continue;
+             if (!unit_reads_all.insert(m).second) continue;
+             if (line == ~0u) line = unit_out_line();
+@@ -5787,6 +5792,7 @@
+         u32 guard = g ? g : po ? 0 : bg;
+         if (guard)
+             for (OpenRead& r : open_reads) r.defined.insert(guard);
++        if (bg && is_defined(bg)) empty_reads[n] = bg;
+         if (bg && is_defined(bg)) unit_read_of.note(id, n);
+         else unit_read_of[id] = n;
+         if (open_reads.size() > 1) reads_inside[open_reads[open_reads.size() - 2].n].push_back(n);
+@@ -5867,6 +5873,7 @@
+             after.push_back(it == read_after.end() ? 0 : it->second);
+         }
+         read_after.clear(), unit_out_from = dst->size();
++        program_files->unit_reads_partial.push_back(exchange(reads_partial, false));
+         unit_reads_all.clear(), unit_files.clear(), unit_read_of.clear(), shadows.clear(), shadowed.clear();
+         open_reads.clear(), unit_reads.clear();
+     }

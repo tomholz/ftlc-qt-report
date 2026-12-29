@@ -1,0 +1,108 @@
+Tue Dec 29 09:22:07 AM CST 2026
+09:22:07 load 1.24, 20503 MB available
+## rel55.1
+exit code 1, 459 errors, wall 80.6 s, CPU 70.4 user + 14.3 system s, 3.00 million page faults, peak memory 8.33 GiB
+    138 call to 'operator~' is ambiguous
+    135 cannot deduce template arguments for 'QMutexLocker'
+     56 call to 'pick' is ambiguous
+     25 call to 'operator|=' is ambiguous
+     18 call to 'rpick' is ambiguous
+     18 call to 'perp' is ambiguous
+     17 call to 'blend_pixel' is ambiguous
+     14 call to 'rperp' is ambiguous
+      8 call to 'operator==' is ambiguous
+      7 cannot deduce template arguments for 'QPointer'
+      7 call to 'toArgb32' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+09:23:28 load 1.24, 20510 MB available
+## min55.1
+exit code 0, 0 errors, wall 85.8 s, CPU 87.5 user + 18.9 system s, 3.81 million page faults, peak memory 8.88 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:24:54 load 1.67, 20550 MB available
+## b55.1
+exit code 0, 0 errors, wall 83.5 s, CPU 86.4 user + 15.7 system s, 3.13 million page faults, peak memory 6.52 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:26:18 load 1.79, 20556 MB available
+## off55.1
+exit code 0, 0 errors, wall 56.3 s, CPU 58.3 user + 16.3 system s, 3.10 million page faults, peak memory 6.53 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:27:15 load 1.49, 20550 MB available
+## e55.1
+exit code 0, 0 errors, wall 13.0 s, CPU 22.9 user + 4.4 system s, 0.83 million page faults, peak memory 3.78 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:27:28 load 1.86, 20513 MB available
+## b53.1
+exit code 0, 0 errors, wall 56.7 s, CPU 56.9 user + 18.6 system s, 3.41 million page faults, peak memory 6.46 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:28:26 load 1.80, 20573 MB available
+## e53.1
+exit code 0, 0 errors, wall 12.3 s, CPU 22.4 user + 4.6 system s, 0.80 million page faults, peak memory 3.76 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:28:45 load 1.86, 20571 MB available
+## rel55.2
+exit code 1, 459 errors, wall 78.0 s, CPU 69.9 user + 12.6 system s, 2.82 million page faults, peak memory 8.30 GiB
+    138 call to 'operator~' is ambiguous
+    135 cannot deduce template arguments for 'QMutexLocker'
+     56 call to 'pick' is ambiguous
+     25 call to 'operator|=' is ambiguous
+     18 call to 'rpick' is ambiguous
+     18 call to 'perp' is ambiguous
+     17 call to 'blend_pixel' is ambiguous
+     14 call to 'rperp' is ambiguous
+      8 call to 'operator==' is ambiguous
+      7 cannot deduce template arguments for 'QPointer'
+      7 call to 'toArgb32' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+09:30:03 load 1.47, 20599 MB available
+## min55.2
+exit code 0, 0 errors, wall 86.0 s, CPU 87.1 user + 19.5 system s, 3.76 million page faults, peak memory 8.89 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:31:29 load 1.85, 20550 MB available
+## b55.2
+exit code 0, 0 errors, wall 82.8 s, CPU 85.7 user + 16.3 system s, 3.08 million page faults, peak memory 6.49 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:32:52 load 1.41, 20441 MB available
+## off55.2
+exit code 0, 0 errors, wall 53.3 s, CPU 58.5 user + 11.5 system s, 3.09 million page faults, peak memory 6.52 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:33:46 load 1.74, 20502 MB available
+## e55.2
+exit code 0, 0 errors, wall 12.6 s, CPU 22.7 user + 3.7 system s, 0.83 million page faults, peak memory 3.79 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:33:58 load 1.57, 20476 MB available
+## b53.2
+exit code 0, 0 errors, wall 53.7 s, CPU 56.5 user + 14.5 system s, 3.36 million page faults, peak memory 6.44 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:34:52 load 1.78, 20485 MB available
+## e53.2
+exit code 0, 0 errors, wall 12.3 s, CPU 22.4 user + 3.9 system s, 0.79 million page faults, peak memory 3.78 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+WIDGETS DONE
+e55.1     rc 0 err 0 wall   35.5 lex  6.88 parse  20.25 lower  0.94 opt  5.42 write  0.96 user   62.7 sys  20.4 peak   9.75 GiB Ginstr   404.3 load 2.01
+b55.1     rc 0 err 0 wall  212.9 lex 37.40 parse 161.97 lower  1.31 opt  9.99 write  1.19 user  236.2 sys  49.4 peak  15.17 GiB Ginstr  2774.8 load 2.82
+off55.1   rc 0 err 0 wall  111.8 lex 39.01 parse  59.17 lower  1.39 opt 10.08 write  1.23 user  132.3 sys  54.4 peak  14.91 GiB Ginstr   929.6 load 2.04
+e50.1     rc 0 err 0 wall   37.0 lex  7.19 parse  20.82 lower  1.03 opt  5.95 write  1.11 user   62.1 sys  27.7 peak   9.70 GiB Ginstr   407.3 load 1.64
+b50.1     rc 0 err 0 wall  147.1 lex 40.94 parse  92.44 lower  1.42 opt 10.02 write  1.26 user  164.6 sys  58.0 peak  15.55 GiB Ginstr  1051.2 load 1.43
+e55.2     rc 0 err 0 wall   37.7 lex  7.36 parse  21.45 lower  1.04 opt  5.89 write  1.12 user   62.8 sys  27.0 peak   9.76 GiB Ginstr   404.4 load 1.36
+b55.2     rc 0 err 0 wall  221.2 lex 43.45 parse 163.99 lower  1.49 opt 10.16 write  1.18 user  236.7 sys  57.5 peak  15.17 GiB Ginstr  2775.0 load 1.27
+off55.2   rc 0 err 0 wall  111.7 lex 39.05 parse  59.12 lower  1.44 opt  9.90 write  1.21 user  132.4 sys  52.2 peak  14.91 GiB Ginstr   929.7 load 2.87
+e50.2     rc 0 err 0 wall   36.6 lex  7.18 parse  20.74 lower  1.04 opt  5.69 write  1.10 user   61.8 sys  26.9 peak   9.69 GiB Ginstr   407.3 load 2.39
+b50.2     rc 0 err 0 wall  148.1 lex 41.44 parse  93.16 lower  1.35 opt  9.91 write  1.28 user  166.3 sys  56.6 peak  15.56 GiB Ginstr  1051.3 load 2.71
+APP DONE
+b55: 19 SAME, 0 DIFF
+e55: 19 SAME, 0 DIFF
+b55: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[873231]: [session uid=1001 pid=873231 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=873234 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[873231]: [session uid=1001 pid=873231 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-b55.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 29 09:56 <v055>/work/start/b55/shot/shot.png
+e55: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[873468]: [session uid=1001 pid=873468 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=873471 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[873468]: [session uid=1001 pid=873468 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-e55.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 29 09:56 <v055>/work/start/e55/shot/shot.png
+off identical
+Tue Dec 29 09:56:48 AM CST 2026
+SESSION DONE

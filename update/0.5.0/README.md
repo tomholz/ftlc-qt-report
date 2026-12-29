@@ -3,6 +3,7 @@
 Measured on 2026-12-28, the day 0.5.0 came out, on the machine and with the commands of the [main report](../../README.md).
 The main report stays pinned to 0.4.28; this page says what the release changed for this workload.
 **Baseline** again means a release plus our correctness fixes, and **everything on** the baseline plus our speed and memory changes, carried over to 0.5.0.
+For 0.5.4 and 0.5.5 see [`../0.5.5/`](../0.5.5/README.md).
 
 ## In short
 

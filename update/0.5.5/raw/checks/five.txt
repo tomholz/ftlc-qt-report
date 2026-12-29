@@ -1,0 +1,37 @@
+## left out: all
+exit code 0, 0 errors, wall 97.4 s, CPU 94.8 user + 24.4 system s, 3.95 million page faults, peak memory 8.88 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+## left out: issue-116
+exit code 1, 328 errors, wall 84.2 s, CPU 73.1 user + 16.2 system s, 3.18 million page faults, peak memory 8.47 GiB
+    164 call to 'operator~' is ambiguous
+     56 call to 'pick' is ambiguous
+     27 call to 'operator|=' is ambiguous
+     18 call to 'rpick' is ambiguous
+     18 call to 'perp' is ambiguous
+     17 call to 'blend_pixel' is ambiguous
+     14 call to 'rperp' is ambiguous
+      7 call to 'toArgb32' is ambiguous
+      3 call to 'multiplyAlpha65535' is ambiguous
+      2 call to 'interpolate65535' is ambiguous
+      1 call to 'operator^=' is ambiguous
+      1 call to 'interpolate255' is ambiguous
+## left out: issue-116c
+exit code 1, 282 errors, wall 108.5 s, CPU 95.7 user + 18.1 system s, 3.23 million page faults, peak memory 8.82 GiB
+    253 call to 'operator~' is ambiguous
+     26 call to 'operator|=' is ambiguous
+      2 call to 'operator|' is ambiguous
+      1 call to 'operator^=' is ambiguous
+## left out: issue-119
+exit code 1, 15 errors, wall 88.1 s, CPU 76.9 user + 15.3 system s, 3.22 million page faults, peak memory 8.83 GiB
+      8 call to 'operator==' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+      1 invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+      1 invalid operands 'QList<QShaderDescription::InOutVariable>' and 'QList<QShaderDescription::InOutVariable>' to binary 'operator=='
+## left out: ctor-guides
+exit code 1, 144 errors, wall 85.0 s, CPU 73.1 user + 18.0 system s, 3.32 million page faults, peak memory 8.81 GiB
+    135 cannot deduce template arguments for 'QMutexLocker'
+      7 cannot deduce template arguments for 'QPointer'
+      2 cannot deduce template arguments for 'QExplicitlySharedDataPointer'
+## left out: enumerator-struct
+exit code 1, 1 errors, wall 81.6 s, CPU 71.6 user + 14.1 system s, 3.19 million page faults, peak memory 8.79 GiB
+      1 redefinition of 'MD_SPAN_WIKILINK'

@@ -1,0 +1,245 @@
+same    01-ordering-names.md
+       rc 0 out='' 
+same    02-member-named-like-std-type.md
+       rc 0 out='' 
+same    03-template-friend-hides-friend.md
+       rc 1 out='' friend.cpp:6:61: error: no matching function for call to 'eq(const S, const S)'
+same    04-decltype-template-statement.md
+       rc 0 out='' 
+same    05-trailing-return-lookup.md
+       rc 0 out='' 
+same    06-missing-linux-names.md
+       rc 0 out='' 
+same    07-friend-visible-to-lookup.md
+       rc 0 out='' 
+same    08-nested-class-instantiated-early.md
+       rc 1 out='' nested.cpp:2:55: error: static assertion failed
+same    09-protected-alias-template.md
+       rc 1 out='' alias.cpp:9:21: error: no matching constructor for initialization of 'S<int>'
+same    10-typename-double-angle.md
+       rc 0 out='' 
+same    100-comment-404-fixed-0.5.3.md
+       NO EXAMPLE
+same    101-using-inline-namespace-hides-later-overload.md
+       rc 0 out='2' 
+same    102-comment-870-batching-warm-image.md
+       NO EXAMPLE
+same    103-ctad-header-read-again.md
+       rc 0 out='0' 
+same    104-comment-51-fixed-0.5.5.md
+       NO EXAMPLE
+same    105-comment-89-fixed-0.5.5.md
+       NO EXAMPLE
+same    106-comment-116-fixed-0.5.5.md
+       NO EXAMPLE
+same    107-comment-118-fixed-0.5.5.md
+       NO EXAMPLE
+same    108-comment-119-fixed-0.5.5.md
+       NO EXAMPLE
+same    109-comment-125-fixed-0.5.5.md
+       NO EXAMPLE
+same    11-template-parameter-hidden-by-member.md
+       rc 0 out='' 
+same    110-comment-138-fixed-0.5.5.md
+       NO EXAMPLE
+same    111-comment-158-fixed-0.5.5.md
+       NO EXAMPLE
+same    112-comment-183-fixed-0.5.5.md
+       NO EXAMPLE
+same    113-comment-202-fixed-0.5.5.md
+       NO EXAMPLE
+same    114-comment-212-fixed-0.5.5.md
+       NO EXAMPLE
+same    115-comment-213-fixed-0.5.5.md
+       NO EXAMPLE
+same    116-comment-216-fixed-0.5.5.md
+       NO EXAMPLE
+same    116-comment.md
+       NO EXAMPLE
+same    117-comment-409-fixed-0.5.5.md
+       NO EXAMPLE
+same    12-address-of-static-overload.md
+       rc 0 out='' 
+same    13-call-through-union.md
+       rc 0 out='' 
+same    14-constraint-through-member-alias.md
+       rc 1 out='' 
+same    15-less-than-specialization-two-files.md
+       rc 0 out='' 
+same    16-chrono-abs-with-cmath.md
+       rc 0 out='' 
+same    17-nested-braces-initializer-list.md
+       rc 0 out='' 
+same    18-using-std-ranges-in-namespace.md
+       rc 1 out='' using.cpp:4:35: error: use of undeclared identifier 'all_of'
+same    19-constexpr-friend-two-files.md
+       rc 0 out='' 
+same    20-static-overload-mixed-c.md
+       rc 0 out='' 
+same    21-c-vector-size-with-cpp.md
+       rc 0 out='' 
+same    22-using-operator-two-files.md
+       rc 0 out='' 
+CHANGED 23-static-operator-two-files.md
+       rc 1 out='' h.h:6:13: error: multiple definition of 'operator==(S&, S&)'
+       rc 0 out='' 
+same    24-member-pointer-void-cast.md
+       rc 0 out='' 
+same    25-member-pointer-too-few-arguments.md
+       rc 0 out='' 
+same    26-decltype-member-address-instantiates.md
+       rc 0 out='' 
+same    27-c-struct-tag-in-parameter-list.md
+       rc 1 out='' c.c:5:39: error: incompatible function pointer types: 'struct S* (*)(struct C*)' to 'struct S* (*)(struct C*)'
+same    28-termios-macros-in-other-files.md
+       rc 1 out='' b.c:3:22: error: expected ';' but found 'integer literal'
+same    29-c-headers-memory.md
+       rc 0 out='' 
+same    30-c-member-named-template.md
+       rc 0 out='' 
+same    31-fn-dispatchers-rebuilt.md
+       rc 0 out='' 
+same    32-conversion-probe-nodes.md
+       rc 0 out='' 
+same    33-link-runs-twice.md
+       rc 0 out='0' 
+same    34-static-member-loose-call.md
+       rc 0 out='' 
+same    35-archive-all-members-with-sources.md
+       rc 0 out='' 
+same    36-variable-template-class-name.md
+       rc 0 out='' 
+same    37-second-file-later-function.md
+       rc 0 out='' 
+same    38-empty-base-overwrites.md
+       rc 0 out='' 
+same    39-std-name-taken-for-concept.md
+       rc 0 out='' 
+same    40-later-using-directive.md
+       rc 0 out='' 
+same    41-pair-incomplete-explicit.md
+       rc 0 out='' 
+same    42-paren-aggregate-list.md
+       rc 0 out='' 
+same    43-refqual-member-of-optional-vector.md
+       rc 0 out='' 
+same    44-string-literal-in-initializer-list.md
+       rc 0 out='' 
+same    45-using-std-in-namespace.md
+       rc 0 out='' 
+same    46-template-of-other-file.md
+       rc 0 out='' 
+same    47-token-stream-capacity.md
+       rc 0 out='' 
+same    48-requires-memory.md
+       rc 0 out='' 
+same    49-implicit-dtor-with-c-file.md
+       rc 0 out='160 168' 
+same    50-static-overload-recursive.md
+       rc 0 out='22' 
+same    51-alias-last-in-header.md
+       rc 0 out='2' 
+same    52-static-overload-late-body.md
+       rc 0 out='210' 
+same    53-reinterpret-cast-function.md
+       rc 0 out='5' 
+same    54-cache-stack-protector.md
+       rc 0 out='' 
+same    54-comment-fnptr-table.md
+       NO EXAMPLE
+CHANGED 55-memo-if-before-guard.md
+       rc 0 out='lost' 
+       rc 0 out='debug' 
+same    56-memo-ifndef-default.md
+       rc 0 out='100' 
+same    57-comment-fix-does-not-finish.md
+       NO EXAMPLE
+CHANGED 57-memo-nested-include.md
+       rc 0 out='1' 
+       rc 0 out='0' 
+same    58-comment-qt-example.md
+       NO EXAMPLE
+same    58-memo-include-cycle.md
+       rc 0 out='2' 
+same    59-virtual-dispatchers-rebuilt.md
+       rc 0 out='' 
+same    60-o0-ignored-with-o3-object.md
+       rc 1 out='a b differ: byte 25, line 1' 
+same    61-macro-deps-quadratic.md
+       rc 0 out='' 
+same    62-cache-lambda-numbers.md
+       rc 0 out='' 
+same    63-std-hash-global-name.md
+       rc 0 out='0' 
+same    64-header-static-merged-with-global.md
+       rc 1 out='' a.cpp:3:18: error: use of undeclared identifier 'f'
+same    65-unnamed-namespaces-of-two-headers.md
+       rc 0 out='1 1' 
+same    66-typedef-enumerator-two-headers.md
+       rc 1 out='' k.h:3:14: error: redefinition of 'T'
+same    67-const-array-param-template-alias.md
+       rc 0 out='0' 
+same    68-operator-lookup-time.md
+       NO EXAMPLE
+same    69-rebuild-repeats-front-end.md
+       NO EXAMPLE
+same    70-unused-out-of-class-bodies.md
+       NO EXAMPLE
+same    71-comment-92-named-instance-cost.md
+       NO EXAMPLE
+same    72-feature-test-macros.md
+       rc 0 out='exit 4' 
+same    73-co-await-token-erase.md
+       rc 0 out='' 
+same    74-auto-variable-template.md
+       NO EXAMPLE
+same    75-type-pack-element.md
+       rc 0 out='exit 0\nexit 0' 
+same    76-function-pointer-dispatchers-time.md
+       rc 0 out='exit 0' 
+same    77-comment-391-virtual-dispatchers.md
+       NO EXAMPLE
+same    78-header-with-static.md
+       rc 0 out='exit 0\nexit 0' 
+same    79-friend-access-time.md
+       rc 0 out='' 
+same    80-enum-scan-time.md
+       rc 0 out='exit 0' 
+same    81-comment-386-if-0-before-guard.md
+       NO EXAMPLE
+same    82-pack-indexing.md
+       rc 0 out='exit 0' 
+same    83-comment-92-wrong-result.md
+       NO EXAMPLE
+same    84-member-pointer-of-qualified-template.md
+       rc 0 out='0' 
+same    85-comment-393-depth.md
+       NO EXAMPLE
+same    86-comment-132-c-headers.md
+       NO EXAMPLE
+same    87-qt-build-cost-report.md
+       NO EXAMPLE
+same    88-static-variable-shared-include-cycle.md
+       rc 0 out='1' 
+same    89-header-reuse-0.5.0.md
+       rc 0 out='exit 0\nexit 0' 
+same    90-comment-202-lower-limit.md
+       NO EXAMPLE
+same    91-comment-386-static-0.5.0.md
+       NO EXAMPLE
+same    92-comment-870-0.5.0-update.md
+       NO EXAMPLE
+same    93-comment-890-profile.md
+       NO EXAMPLE
+same    94-comment-870-fork-results.md
+       NO EXAMPLE
+same    95-comment-864-fixed-0.5.3.md
+       NO EXAMPLE
+same    96-comment-863-fixed-0.5.3.md
+       NO EXAMPLE
+same    97-comment-867-fixed-0.5.3.md
+       NO EXAMPLE
+same    98-comment-869-fixed-0.5.3.md
+       NO EXAMPLE
+same    99-comment-862-fixed-0.5.3.md
+       NO EXAMPLE

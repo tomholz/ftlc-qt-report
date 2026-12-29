@@ -1,0 +1,11 @@
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3302,7 +3302,7 @@
+     bool fn_hidden(Func* f) { return f->view_kept && fn_view_hides(f); }
+     bool template_hidden(TemplateDef* td) const {
+         if (!view_filter_ || !tu_main_lines_ || program_end_ || td->runtime || td->owner || td->is_class || td->pos >= tu_start_
+-            || in_runtime() || (pattern_lambda_ && pattern_lambda_->tmpl == td))
++            || in_runtime() || (pattern_lambda_ && pattern_lambda_->tmpl == td) || td->is_ctor)
+             return false;
+         if (td->view_unit != tu_count_ + 1) {
+             auto sees = [&](const TemplateDef* t) {

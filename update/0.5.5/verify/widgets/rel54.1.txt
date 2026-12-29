@@ -1,0 +1,8 @@
+## rel54 round 1; switches: ; before: available 20132 MB, load 1.89
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 403 errors, wall 47.5 s, CPU 41.3 user + 9.2 system s, 2.88 million page faults, peak memory 8.38 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-rel54-1.log
+  qtbase/src/gui/painting/qdrawhelper_p.h:855:36: error: call to 'interpolate_rgba32f' is ambiguous
+  qtbase/src/gui/painting/qdrawhelper_p.h:856:36: error: call to 'interpolate_rgba32f' is ambiguous
+  qtbase/src/gui/painting/qdrawhelper_p.h:855:36: error: call to 'interpolate_rgba32f' is ambiguous

@@ -13,6 +13,17 @@ can be updated quickly and so that anyone else can see what a release changed fo
 - A new release can need a new fix (#885), and can change where the time goes (#890), so step 3 has to profile again
   before it trusts the old ranking.
 
+**Done for 0.5.4 and 0.5.5 on 2026-12-29: [`0.5.5/`](0.5.5/README.md).** What we learned there:
+
+- Step 1 marked 19 issue examples as changed on 0.5.5. Running each with variations found two only partly fixed (#116, #216) and one
+  not fixed at all: the example of #203 used to stop at the error of #202, so "no error" looked like a repair.
+- An example that passes does not mean the fix can go. We dropped our part for #169 because its example passes; the application
+  still compiled, and 48 of its 189 test programs failed. Qt also still needs our parts for #116 and #119, whose examples pass.
+- 0.5.5 rewrote the code most of our patches touch: the three-way merge left 21 conflicts in the baseline and 12 in the speed and
+  memory changes. After the merge each baseline part was tested for whether the release still needs it; twelve do not.
+- The release added four bugs of its own, one of them a loop that costs the Widgets program 30 s. Step 3 found it only because it
+  profiles before it compares.
+
 ## Step 1: what changed (about 2 minutes, no Qt build folders needed)
 
 ```sh

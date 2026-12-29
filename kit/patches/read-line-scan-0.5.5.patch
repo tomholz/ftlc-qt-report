@@ -1,0 +1,11 @@
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1522,7 +1522,7 @@
+         read_line_at_.clear();
+         for (u32 l : after)
+             if (l) read_line_at_[l] = 0;
+-        for (usize i = tu_start_; i < prog_end_ && toks_[i].kind != Tok::Eof; ++i)
++        for (usize i = tu_start_; i < prog_end_ && toks_[i].kind != Tok::Eof && !(toks_[i].kind == Tok::Ident && toks_[i].sym == sym_tu_end_); ++i)
+             if (auto at = read_line_at_.find(toks_[i].line); at != read_line_at_.end()) at->second = i;
+     }
+     return pos_ > read_line_at_[line];

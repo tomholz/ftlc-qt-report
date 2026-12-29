@@ -7,7 +7,7 @@ prints the time per phase and the peak memory.
 ## You need
 - Linux x86-64 (the options include `-march=haswell`: AVX2). About 9 GB of free memory and 1 GB of disk.
 - Python 3.8 or later, g++ and `ar` with C++17, `patch`, bash. **No CMake, no Qt, no network** once the inputs are there.
-- the released ftlc 0.4.28 binary and its source (or those of 0.5.0: see "With ftlc 0.5.0" below)
+- the released ftlc 0.4.28 binary and its source (or those of 0.5.0 to 0.5.5: see "With ftlc 0.5.0" and "With ftlc 0.5.4 and 0.5.5" below)
 - `git clone --depth 1 -b v6.12.1 https://code.qt.io/qt/qtbase.git`
 
 Tested with g++ 16.2.1, Python 3.15.3, GNU patch 2.8.1, Linux 7.3 only.
@@ -78,6 +78,31 @@ The `baseline` and `everything` compilers built this way are byte for byte the o
 With 0.5.2, one run each on the same day: released 403 errors; `sixfix` 53.2 s, 8.85 GiB; `baseline` 56.5 s, 6.48 GiB; `everything` with the switches 12.0 s, 3.77 GiB; all three programs print the two lines. With 0.5.1 only `everything` was run: 12.1 s, 3.79 GiB.
 
 With 0.5.3 (other builds running): released 403 errors; `sixfix` 54.2 s, 8.84 GiB; `baseline` 59.8 / 57.4 s, 6.44 / 6.47 GiB; `everything` with the switches 13.3 / 12.4 s, 3.79 / 3.77 GiB; all three programs print the two lines. 0.5.3 uses the 0.5.2 patches for `sixfix` and `baseline` and `everything-on-baseline-0.5.3.patch`, which leaves out the four speed changes 0.5.3 has itself.
+
+## With ftlc 0.5.4 and 0.5.5
+0.5.4 uses the 0.5.3 patches. 0.5.5 rewrote much of the code they change and repairs many of the issues itself, so it has its own three patches:
+`widgets-fixes-0.5.5.patch` (`sixfix`: five fixes there, two of them for bugs that are new in 0.5.5, #1040 and #1082), `baseline-0.5.5.patch` and
+`everything-on-baseline-0.5.5.patch`. The commands and the switch list are the same as for 0.5.0.
+
+0.5.5 also has a new loop that makes the baseline about 30 s slower on this program (#1089). `build_compilers.sh <source> <binary> compilers scanfix`
+makes the baseline with the one-line fix `read-line-scan-0.5.5.patch` added; the `everything` patch contains that line already.
+
+Measured on 2026-12-29 with these scripts on our machine, CPUs 0-7, 12 GB cap, two runs each. Small jobs were running beside them, so some times are a few seconds higher
+than in the quiet session of [`../update/0.5.5/`](../update/0.5.5/README.md):
+
+| Compiler | Result | Wall, s | Peak, GiB |
+|---|---|---|---|
+| released 0.5.5 | exit 1, 459 errors | 78.8 / 77.2 | 8.34 / 8.30 |
+| 0.5.5 `sixfix` | runs, output as expected | 90.0 / 84.6 | 8.89 / 8.90 |
+| 0.5.5 `baseline` | runs, output as expected | 82.6 / 84.4 | 6.52 / 6.50 |
+| 0.5.5 `scanfix` | runs, output as expected | 53.5 / 55.4 | 6.51 / 6.50 |
+| 0.5.5 `everything`, switches on | runs, output as expected | 12.6 / 12.6 | 3.81 / 3.79 |
+| released 0.5.4 | exit 1, 403 errors | 47.5 / 49.5 | 8.38 / 8.38 |
+| 0.5.4 `sixfix` | runs, output as expected | 61.0 / 55.8 | 8.85 / 8.83 |
+| 0.5.4 `baseline` | runs, output as expected | 59.1 / 53.5 | 6.47 / 6.46 |
+| 0.5.4 `everything`, switches on | runs, output as expected | 12.7 / 12.6 | 3.79 / 3.78 |
+
+The 0.5.5 `baseline` and `everything` compilers built this way are byte for byte the ones measured in `../update/0.5.5/`.
 
 ## How it works
 1. **Qt's sources.** `src`, `mkspecs` and `cmake` are copied and `patches/qtbase-6.12.1-ftlc.patch` is applied: 113 files, +588 -240 lines,

@@ -1,0 +1,13 @@
+## scan55 round 1; switches: ; before: available 20303 MB, load 1.88
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        19.7 s
+  parse + sema            29.7 s
+  lower to IR              0.4 s
+  optimize + codegen       3.3 s
+  write object             0.2 s
+  total                   53.2 s
+exit code 0, 0 errors, wall 53.5 s, CPU 57.9 user + 12.7 system s, 3.06 million page faults, peak memory 6.51 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-scan55-1.log
+program: <qt>/scratch/report/upd/w055/widgets-scan55-1, 33085888 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

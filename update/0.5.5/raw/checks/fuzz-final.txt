@@ -1,0 +1,14 @@
+887 valid programs of 1000, seed 1
+rel          wrong 175 (76 rejected) [('tmp38om8y74', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmp1pu699z_', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpj5486i4w', '1209 3
+base         wrong 175 (76 rejected) [('tmp38om8y74', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmp1pu699z_', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpj5486i4w', '1209 3
+on           wrong 0 (0 rejected) 
+889 valid programs of 1000, seed 1
+rel          wrong 8 (1 rejected) [('tmp3cp291ze', '20123 6533 493 10293 20168 6578 498 10318 ', '20123 6533 1888 10293 20168 6578 1893 10318 '), ('tmpflixj21u', '1120 439 5359 709 1570 439 5629 979 '
+base         wrong 7 (0 rejected) [('tmp3cp291ze', '20123 6533 493 10293 20168 6578 498 10318 ', '20123 6533 1888 10293 20168 6578 1893 10318 '), ('tmpflixj21u', '1120 439 5359 709 1570 439 5629 979 '
+on           wrong 0 (0 rejected) 
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 58 (58 rejected) work/fz/tmp5grbbwnx ERR no matching function for call to 'm0(S0,
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  

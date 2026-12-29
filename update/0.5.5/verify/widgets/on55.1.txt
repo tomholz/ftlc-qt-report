@@ -1,0 +1,13 @@
+## on55 round 1; switches: FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC_X_ARMS=1 FTLC_LATE_WIDE=1 FTLC_FAST_LINK=1 FTLC_LAZYALL=3 FTLC_FAST_COAWAIT=1 FTLC_AUTO_MEMO=1 FTLC_MEM_ARMS=1 FTLC_MEM_LOWER=1 FTLC_MEM_INIT=1; before: available 20106 MB, load 1.89
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.1 s
+  parse + sema             7.8 s
+  lower to IR              0.3 s
+  optimize + codegen       3.0 s
+  write object             0.1 s
+  total                   12.4 s
+exit code 0, 0 errors, wall 12.6 s, CPU 22.7 user + 3.6 system s, 0.82 million page faults, peak memory 3.81 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-on55-1.log
+program: <qt>/scratch/report/upd/w055/widgets-on55-1, 32012032 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

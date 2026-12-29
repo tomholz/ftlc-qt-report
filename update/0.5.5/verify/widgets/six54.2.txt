@@ -1,0 +1,13 @@
+## six54 round 2; switches: ; before: available 19753 MB, load 1.64
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        20.6 s
+  parse + sema            30.7 s
+  lower to IR              0.5 s
+  optimize + codegen       3.6 s
+  write object             0.1 s
+  total                   55.5 s
+exit code 0, 0 errors, wall 55.8 s, CPU 57.8 user + 19.0 system s, 3.62 million page faults, peak memory 8.83 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-six54-2.log
+program: <qt>/scratch/report/upd/w055/widgets-six54-2, 32819520 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

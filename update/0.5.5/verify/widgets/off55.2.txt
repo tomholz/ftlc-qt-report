@@ -1,0 +1,13 @@
+## off55 round 2; switches: ; before: available 19810 MB, load 1.69
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        21.2 s
+  parse + sema            30.2 s
+  lower to IR              0.4 s
+  optimize + codegen       3.3 s
+  write object             0.2 s
+  total                   55.3 s
+exit code 0, 0 errors, wall 55.6 s, CPU 57.7 user + 15.8 system s, 2.89 million page faults, peak memory 6.52 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-off55-2.log
+program: <qt>/scratch/report/upd/w055/widgets-off55-2, 33085888 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

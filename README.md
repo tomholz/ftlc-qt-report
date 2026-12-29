@@ -26,6 +26,12 @@ release does not ship one. Treat the patches as evidence and as a starting point
 > #404. They are small ones for Qt: the Widgets program costs what it did, and the released compiler still stops with
 > the same 403 errors ([`update/0.5.0/`](update/0.5.0/README.md#053)).
 >
+> **0.5.4 and 0.5.5, 2026-12-29:** [`update/0.5.5/`](update/0.5.5/README.md). 0.5.4 changes nothing here. 0.5.5 repairs
+> the examples of twelve of our issues, but the released compiler still stops on the Widgets program (459 errors) and
+> has four new bugs, among them a loop that makes its baseline slower (#1040, #1082, #1083, #1089). Whole
+> application, two runs each: 0.5.5 baseline 212.9 / 221.2 s and 15.2 GiB; everything on 35.5 / 37.7 s and 9.8 GiB.
+> With the one-line fix for that loop the baseline takes 112 s (one run).
+>
 > **Follow-ups, 2026-12-28:** [`follow-ups/`](follow-ups/README.md) looks at the fork `pakompom/ftlc` (separate
 > machine-code objects: the application in 23 s with a 3.9 GiB peak, edits rebuilt in about a second) and at ftlc's
 > plugin system (no saving for this workload), and at a compiler that stays alive and forks for each build (rebuilds
