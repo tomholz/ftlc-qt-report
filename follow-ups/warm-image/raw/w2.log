@@ -1,0 +1,112 @@
+MEM lexed 1238 MB, at 691863.46 s
+SERVER 0: ready
+AT   read main.cpp 0.011 s
+<qt>/qtbase/src/corelib/text/qstring.h:1250:1: error: no declaration of 'compare' const in 'QLatin1String' matches this definition
+ 1250 │ { return QtPrivate::compareStrings(*this, other, cs); }
+      │ ^
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/gui/image/qpixmap.h:166:1: error: no declaration of 'loadFromData' in 'QPixmap' matches this definition
+ 166 │ {
+     │ ^
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/gui/text/qrawfont.h:134:1: error: no declaration of 'advancesForGlyphIndexes' const in 'QRawFont' matches this definition
+ 134 │ {
+     │ ^
+
+<qt>/qtbase/src/gui/text/qtextoption.h:110:1: error: no declaration of 'setAlignment' in 'QTextOption' matches this definition
+ 110 │ { align = uint(aalignment.toInt()); }
+     │ ^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/painting/qpainter.h:483:1: error: no declaration of 'drawLines' in 'QPainter' matches this definition
+ 483 │ {
+     │ ^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/painting/qpainter.h:549:1: error: no declaration of 'drawRects' in 'QPainter' matches this definition
+ 549 │ {
+     │ ^
+    note: 4 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:242:1: error: no declaration of 'setTextAlignment' in 'QStandardItem' matches this definition
+ 242 │ { setData(QVariant::fromValue(atextAlignment), Qt::TextAlignmentRole); }
+     │ ^
+
+<qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:263:1: error: no declaration of 'appendRow' in 'QStandardItem' matches this definition
+ 263 │ { insertRow(rowCount(), aitems); }
+     │ ^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/widgets/widgets/qlabel.h:39:85: error: no matching constructor for initialization of 'QtPrivate::QFlagsStorage<Qt::WindowType>' (none takes 1 argument)
+ 39 │     explicit QLabel(const QString &text, QWidget *parent=nullptr, Qt::WindowFlags f=Qt::WindowFlags());
+    │                                                                                     ^^ called with (QFlags<Qt::WindowType>)
+    note: the candidate takes 0:
+    note: the types differ here:
+      from: QFlags<Qt::WindowType>
+        to: QtPrivate::QFlagsStorage<Qt::WindowType>
+            ^
+    │ QtPrivate::QFlagsStorage<Qt::WindowType>()
+
+<qt>/qtbase/src/widgets/kernel/qwidget.h:356:55: error: use of undeclared identifier 'QRect'
+ 356 │     Q_INVOKABLE QPixmap grab(const QRect &rectangle = QRect(QPoint(0, 0), QSize(-1, -1)));
+     │                                                       ^^^^^
+
+10 errors
+SERVER 0: child done in 0.236 s, status 256
+AT   read main.cpp 0.009 s
+<qt>/qtbase/src/corelib/text/qstring.h:1250:1: error: no declaration of 'compare' const in 'QLatin1String' matches this definition
+ 1250 │ { return QtPrivate::compareStrings(*this, other, cs); }
+      │ ^
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/gui/image/qpixmap.h:166:1: error: no declaration of 'loadFromData' in 'QPixmap' matches this definition
+ 166 │ {
+     │ ^
+    note: 1 follow-on error suppressed
+
+<qt>/qtbase/src/gui/text/qrawfont.h:134:1: error: no declaration of 'advancesForGlyphIndexes' const in 'QRawFont' matches this definition
+ 134 │ {
+     │ ^
+
+<qt>/qtbase/src/gui/text/qtextoption.h:110:1: error: no declaration of 'setAlignment' in 'QTextOption' matches this definition
+ 110 │ { align = uint(aalignment.toInt()); }
+     │ ^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/painting/qpainter.h:483:1: error: no declaration of 'drawLines' in 'QPainter' matches this definition
+ 483 │ {
+     │ ^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/painting/qpainter.h:549:1: error: no declaration of 'drawRects' in 'QPainter' matches this definition
+ 549 │ {
+     │ ^
+    note: 4 follow-on errors suppressed
+
+<qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:242:1: error: no declaration of 'setTextAlignment' in 'QStandardItem' matches this definition
+ 242 │ { setData(QVariant::fromValue(atextAlignment), Qt::TextAlignmentRole); }
+     │ ^
+
+<qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:263:1: error: no declaration of 'appendRow' in 'QStandardItem' matches this definition
+ 263 │ { insertRow(rowCount(), aitems); }
+     │ ^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/widgets/widgets/qlabel.h:39:85: error: no matching constructor for initialization of 'QtPrivate::QFlagsStorage<Qt::WindowType>' (none takes 1 argument)
+ 39 │     explicit QLabel(const QString &text, QWidget *parent=nullptr, Qt::WindowFlags f=Qt::WindowFlags());
+    │                                                                                     ^^ called with (QFlags<Qt::WindowType>)
+    note: the candidate takes 0:
+    note: the types differ here:
+      from: QFlags<Qt::WindowType>
+        to: QtPrivate::QFlagsStorage<Qt::WindowType>
+            ^
+    │ QtPrivate::QFlagsStorage<Qt::WindowType>()
+
+<qt>/qtbase/src/widgets/kernel/qwidget.h:356:55: error: use of undeclared identifier 'QRect'
+ 356 │     Q_INVOKABLE QPixmap grab(const QRect &rectangle = QRect(QPoint(0, 0), QSize(-1, -1)));
+     │                                                       ^^^^^
+
+10 errors
+SERVER 0: child done in 0.237 s, status 256

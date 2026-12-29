@@ -1,0 +1,64 @@
+k3: server up in 17.32 s; holds 3755 MB, highest on the way 5376 MB (cgroup peak 5744 MB)
+  a1: 1.04 s, status 0, server 3755 MB + child 871 MB = 4626 MB, md5 41ec4f063084
+      AT read C++ files 0.030 s
+      AT tail files analysed 0.043 s
+      AT   parser: end of program done 0.509 s
+      MEM parsed 3838 MB, at 0.51 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3346 MB, at 0.51 s; own pages 0 MB
+      MEM lowered 3528 MB, at 0.74 s; own pages 0 MB
+      MEM trees freed 3528 MB, at 0.74 s; own pages 0 MB
+      AT   opt: first clean-up 0.753 s
+      AT   opt: inlined 0.790 s
+      AT   opt: before code lookup 0.791 s
+      AT   opt: code looked up 0.791 s
+      AT   opt: functions done 0.885 s
+      MEM optimized 3701 MB, at 0.89 s; own pages 0 MB
+      AT kept code: 48641 functions reused, 0 made to keep, 27 made for this build, 0 differ
+      AT program written 1.025 s; code: 0 reused, 0 generated
+      SERVER: code of 182400 functions kept, 0 MB sent
+      SERVER: copy done in 1.060 s, status 0
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them
+  a2: 1.05 s, status 0, server 3757 MB + child 892 MB = 4649 MB, md5 bcc17041dc54
+      AT read C++ files 0.050 s
+      AT tail files analysed 0.063 s
+      AT   parser: end of program done 0.510 s
+      MEM parsed 3840 MB, at 0.51 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3348 MB, at 0.51 s; own pages 0 MB
+      MEM lowered 3529 MB, at 0.69 s; own pages 0 MB
+      MEM trees freed 3529 MB, at 0.69 s; own pages 0 MB
+      AT   opt: first clean-up 0.703 s
+      AT   opt: inlined 0.760 s
+      AT   opt: before code lookup 0.761 s
+      AT   opt: code looked up 0.761 s
+      AT   opt: functions done 0.880 s
+      MEM optimized 3707 MB, at 0.89 s; own pages 0 MB
+      AT kept code: 48641 functions reused, 0 made to keep, 27 made for this build, 0 differ
+      AT program written 1.034 s; code: 0 reused, 0 generated
+      SERVER: code of 182400 functions kept, 0 MB sent
+      SERVER: copy done in 1.070 s, status 0
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them
+  a3: 1.20 s, status 0, server 3759 MB + child 878 MB = 4637 MB, md5 bcc17041dc54
+      AT read C++ files 0.039 s
+      AT tail files analysed 0.053 s
+      AT   parser: end of program done 0.474 s
+      MEM parsed 3842 MB, at 0.47 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3350 MB, at 0.47 s; own pages 0 MB
+      MEM lowered 3531 MB, at 0.73 s; own pages 0 MB
+      MEM trees freed 3531 MB, at 0.73 s; own pages 0 MB
+      AT   opt: first clean-up 0.751 s
+      AT   opt: inlined 0.848 s
+      AT   opt: before code lookup 0.850 s
+      AT   opt: code looked up 0.850 s
+      AT   opt: functions done 1.001 s
+      MEM optimized 3712 MB, at 1.01 s; own pages 0 MB
+      AT kept code: 48641 functions reused, 0 made to keep, 27 made for this build, 0 differ
+      AT program written 1.189 s; code: 0 reused, 0 generated
+      SERVER: code of 182400 functions kept, 0 MB sent
+      SERVER: copy done in 1.226 s, status 0
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them

@@ -1,0 +1,7 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 403 errors, wall 51.6 s, CPU 41.2 user + 14.9 system s, 2.98 million page faults, peak memory 8.38 GiB
+full output: <qt>/scratch/report/upd/w/widgets-k053-released.log
+  qtbase/src/gui/painting/qdrawhelper_p.h:855:36: error: call to 'interpolate_rgba32f' is ambiguous
+  qtbase/src/gui/painting/qdrawhelper_p.h:856:36: error: call to 'interpolate_rgba32f' is ambiguous
+  qtbase/src/gui/painting/qdrawhelper_p.h:855:36: error: call to 'interpolate_rgba32f' is ambiguous

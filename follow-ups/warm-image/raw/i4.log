@@ -1,0 +1,241 @@
+AT server: later files looked at 699480.561 s
+MEM lexed 1226 MB, at 699481.28 s; own pages 0 MB
+AT server: files analysed 699488.761 s
+SERVER: start-up code of 95 statements, 0 of them for variables without a use so far
+AT server: ready 699488.809 s
+AT    exc: before the call graph 699488.889 s
+AT    exc: call graph 699488.998 s
+AT    exc: callers 699489.065 s
+AT read C++ files 0.039 s
+AT tail files analysed 0.053 s
+AT    end: begins 0.053 s
+AT    dispatchers of function pointers: 24 rebuilt, 4883 cases, from 0.212 to 0.221 s
+AT    end: bodies settled 0.223 s
+AT    end: 510769 functions, 50720 variables
+AT    end: a1 0.238 s
+AT    end: a2 0.241 s
+AT    end: a3 0.241 s
+AT    end: bodies drained 0.243 s
+AT    end: b1 0.256 s
+AT    end: b2 0.256 s
+AT    end: before exceptions 0.257 s
+AT    exc: first part 0.261 s
+AT    exc: which type a clause takes 0.261 s
+AT    exc: end of a handler 0.261 s
+AT    exc: before the call graph 0.264 s
+AT    exc: call graph 0.265 s
+AT    exc: callers 0.265 s
+AT    end: exceptions 0.265 s
+AT    end: main and start-up code 0.272 s
+AT    end: gates 0.272 s
+AT   parser: end of program done 0.274 s
+MEM parsed 3735 MB, at 0.27 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3243 MB, at 0.27 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 0.298 s, status 0
+SERVER: bodies the changing files need (1852) 0.30 s
+AT    exc: before the call graph 0.469 s
+AT    exc: call graph 0.573 s
+AT    exc: callers 0.587 s
+AT read C++ files 0.078 s
+AT tail files analysed 0.092 s
+AT    end: begins 0.092 s
+AT    end: bodies settled 0.095 s
+AT    end: 510769 functions, 50720 variables
+AT    end: a1 0.112 s
+AT    end: a2 0.114 s
+AT    end: a3 0.114 s
+AT    end: bodies drained 0.116 s
+AT    end: b1 0.129 s
+AT    end: b2 0.129 s
+AT    end: before exceptions 0.130 s
+AT    exc: first part 0.131 s
+AT    exc: which type a clause takes 0.131 s
+AT    exc: end of a handler 0.131 s
+AT    exc: before the call graph 0.133 s
+AT    exc: call graph 0.134 s
+AT    exc: callers 0.134 s
+AT    end: exceptions 0.134 s
+AT    end: main and start-up code 0.142 s
+AT    end: gates 0.142 s
+AT   parser: end of program done 0.144 s
+MEM parsed 3741 MB, at 0.14 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3249 MB, at 0.14 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 0.165 s, status 0
+SERVER: bodies the changing files need (1852) 0.77 s
+AT read C++ files 0.034 s
+AT tail files analysed 0.086 s
+AT    end: begins 0.086 s
+AT    end: bodies settled 0.089 s
+AT    end: 510769 functions, 50720 variables
+AT    end: a1 0.106 s
+AT    end: a2 0.109 s
+AT    end: a3 0.109 s
+AT    end: bodies drained 0.111 s
+AT    end: b1 0.123 s
+AT    end: b2 0.123 s
+AT    end: before exceptions 0.124 s
+AT    exc: first part 0.125 s
+AT    exc: which type a clause takes 0.125 s
+AT    exc: end of a handler 0.125 s
+AT    exc: before the call graph 0.127 s
+AT    exc: call graph 0.128 s
+AT    exc: callers 0.128 s
+AT    end: exceptions 0.128 s
+AT    end: main and start-up code 0.137 s
+AT    end: gates 0.137 s
+AT   parser: end of program done 0.138 s
+MEM parsed 3741 MB, at 0.14 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3250 MB, at 0.14 s; own pages 0 MB
+SERVER: 143634 functions to compile ahead, found at 0.267 s
+AT    lower: variables 0.061 s
+AT    lower: v1 0.061 s
+AT    lower: v2 0.109 s
+AT    lower: new functions 0.260 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.508 s
+AT    lower: reached 0.513 s
+MEM lowered 3695 MB, at 0.51 s; own pages 0 MB
+MEM trees freed 3695 MB, at 0.51 s; own pages 0 MB
+AT   opt: first clean-up 0.588 s
+AT   opt: inlined 1.264 s
+AT   opt: before code lookup 1.346 s
+AT   opt: code looked up 1.346 s
+AT    slow: QStyleSheetStyle::drawControl 0.055 s, 18884 instructions
+AT   opt: functions done 2.145 s
+AT   kept code joined 2.202 s
+MEM optimized 4706 MB, at 2.20 s; own pages 0 MB
+SERVER: code of 45695 functions kept, 35 MB sent
+SERVER: part 1 of 3 done at 2.317 s, status 0
+AT    lower: variables 0.064 s
+AT    lower: v1 0.064 s
+AT    lower: v2 0.113 s
+AT    lower: new functions 0.255 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.456 s
+AT    lower: reached 0.463 s
+MEM lowered 3703 MB, at 0.46 s; own pages 0 MB
+MEM trees freed 3703 MB, at 0.46 s; own pages 0 MB
+AT   opt: first clean-up 0.533 s
+AT   opt: inlined 1.179 s
+DBG def 0x7fe3f00a8240 QHashPrivate::Data<QHashPrivate::Node<QString,int>>::findBucketWithHash part 2 regret 1 attrs 0 held 0 bare 0 undefined 0 blocks 46 pieces 2
+AT   opt: before code lookup 1.243 s
+AT   opt: code looked up 1.243 s
+AT   opt: functions done 1.982 s
+AT   kept code joined 1.989 s
+MEM optimized 4608 MB, at 1.99 s; own pages 0 MB
+SERVER: code of 88340 functions kept, 27 MB sent
+SERVER: part 2 of 3 done at 2.133 s, status 0
+AT    lower: variables 0.065 s
+AT    lower: v1 0.065 s
+AT    lower: v2 0.112 s
+AT    lower: new functions 0.241 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.438 s
+AT    lower: reached 0.445 s
+MEM lowered 3748 MB, at 0.45 s; own pages 0 MB
+MEM trees freed 3748 MB, at 0.45 s; own pages 0 MB
+AT   opt: first clean-up 0.516 s
+AT   opt: inlined 0.999 s
+AT   opt: before code lookup 1.054 s
+AT   opt: code looked up 1.054 s
+AT    slow: match 0.071 s, 24773 instructions
+AT    slow: __ftl_fnptr_wide_base 0.141 s, 37051 instructions
+AT   opt: functions done 1.588 s
+AT   kept code joined 1.611 s
+MEM optimized 4484 MB, at 1.61 s; own pages 0 MB
+SERVER: code of 130576 functions kept, 16 MB sent
+SERVER: part 3 of 3 done at 1.693 s, status 0
+AT    lower: variables 1.735 s
+AT    lower: v1 1.735 s
+AT    lower: v2 1.735 s
+AT    lower: new functions 0.005 s; kept ones: found 0.004, made 0.025, taken 0.024
+AT    lower: functions 1.793 s
+AT    lower: reached 1.796 s
+MEM lowered 3547 MB, at 1.80 s; own pages 0 MB
+MEM trees freed 3547 MB, at 1.80 s; own pages 0 MB
+AT   opt: first clean-up 1.798 s
+AT   opt: inlined 1.850 s
+AT   opt: before code lookup 1.851 s
+AT   opt: code looked up 1.851 s
+AT   opt: functions done 1.891 s
+AT   kept code joined 1.899 s
+MEM optimized 3689 MB, at 1.90 s; own pages 0 MB
+SERVER: code of 130861 functions kept, 78 MB sent
+SERVER: copy done in 6.748 s, status 0
+SERVER: functions compiled ahead (130861) 7.52 s
+SERVER 0: ready
+AT read C++ files 0.025 s
+AT tail files analysed 0.034 s
+AT    end: begins 0.034 s
+AT    end: bodies settled 0.040 s
+AT    end: 510785 functions, 50720 variables
+AT    end: a1 0.195 s
+AT    end: a2 0.198 s
+AT    end: a3 0.198 s
+AT    end: bodies drained 0.200 s
+AT    end: b1 0.201 s
+AT    end: b2 0.201 s
+AT    end: before exceptions 0.202 s
+AT    exc: first part 0.203 s
+AT    exc: which type a clause takes 0.203 s
+AT    exc: end of a handler 0.203 s
+AT    exc: before the call graph 0.205 s
+AT    exc: call graph 0.206 s
+AT    exc: callers 0.206 s
+AT    end: exceptions 0.206 s
+AT    end: main and start-up code 0.215 s
+AT    end: gates 0.215 s
+AT   parser: end of program done 0.216 s
+MEM parsed 3804 MB, at 0.22 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3312 MB, at 0.22 s; own pages 0 MB
+AT    lower: variables 0.260 s
+AT    lower: v1 0.260 s
+AT    lower: v2 0.260 s
+AT    lower: new functions 0.004 s; kept ones: found 0.005, made 0.004, taken 0.038
+AT    lower: functions 0.311 s
+AT    lower: reached 0.313 s
+MEM lowered 3434 MB, at 0.31 s; own pages 0 MB
+MEM trees freed 3434 MB, at 0.31 s; own pages 0 MB
+AT   opt: first clean-up 0.315 s
+AT   opt: inlined 0.323 s
+DBG QHash<QString,int>::tryEmplace_impl calls 0x7fe3fdcfc440 part 0 regret 1 attrs 0 held 1 undefined 1 dead 0 ops 4
+DBG QHash<QString,int>::tryEmplace_impl calls 0x7fe3fdcfc440 part 0 regret 1 attrs 0 held 1 undefined 1 dead 0 ops 4
+AT   opt: before code lookup 0.323 s
+AT   opt: code looked up 0.323 s
+AT    slow: QIcc::parseMabData 0.053 s, 4960 instructions
+AT   opt: functions done 0.376 s
+AT   kept code joined 0.384 s
+MEM optimized 3563 MB, at 0.38 s; own pages 0 MB
+AT    write: room reserved 0.388 s
+AT    write: hashed 0.390 s
+AT    write: places given 0.393 s
+AT    write: room for code 0.394 s
+AT    write: room for references 0.486 s
+AT   write: code in one piece 0.489 s
+AT   write: live data found 0.493 s
+AT   write: data laid out 0.498 s
+AT   write: addresses filled in 0.502 s
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1136408.9 us    6.6%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 65139.1 us
+  parse + sema       15869749.6 us   91.8%  ██████████████████████
+    3 parallel loops, 3 threaded: work 153235.6 us, took 159787.6 us
+  lower to IR          96242.0 us    0.6%  
+    74 parallel loops, 34 threaded: work 143722.5 us, took 50007.2 us
+  optimize + codegen   71711.5 us    0.4%  
+    39 parallel loops, 29 threaded: work 20680.2 us, took 57988.6 us
+  write object        121129.9 us    0.7%  
+    4 parallel loops, 4 threaded: work 168280.5 us, took 6624.5 us
+  total              17295241.9 us
+AT kept code: 38915 functions reused, 0 made to keep, 36 made for this build, 0 differ
+AT program written 0.506 s; code: 0 reused, 0 generated
+SERVER: code of 130861 functions kept, 0 MB sent
+SERVER: copy done in 0.540 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+AT    exc: before the call graph 0.603 s
+AT    exc: call graph 0.709 s
+AT    exc: callers 0.721 s
+SERVER: learnt them

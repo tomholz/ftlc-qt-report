@@ -1,0 +1,20 @@
+w7: server up in 13.30 s; holds 3841 MB, highest on the way 7814 MB (cgroup peak 8374 MB)
+  a1: 4.75 s, status 0, server 3841 MB + child 3608 MB = 7449 MB, md5 9a54cb3fa9e0
+      AT read C++ files 0.036 s
+      AT tail files analysed 0.047 s
+      AT   parser: end of program done 0.555 s
+      MEM parsed 3916 MB, at 0.56 s
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 20 MB
+      MEM tokens freed 3250 MB, at 0.56 s
+      MEM lowered 3274 MB, at 1.46 s
+      MEM trees freed 3274 MB, at 1.46 s
+      AT   opt: first clean-up 1.587 s
+      AT   opt: inlined 2.885 s
+      AT   opt: before code lookup 3.099 s
+      AT   opt: code looked up 3.099 s
+      AT   opt: functions done 4.586 s
+      MEM optimized 5223 MB, at 4.59 s
+      AT program written 4.733 s; code: 0 reused, 0 generated
+      SERVER: copy done in 4.835 s, status 0
+      SERVER: that build analysed 6 more bodies of the server's files
+      SERVER: learnt them

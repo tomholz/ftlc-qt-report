@@ -1,0 +1,114 @@
+b5: server up in 55.86 s; holds 9451 MB, highest on the way 14719 MB (cgroup peak 15521 MB)
+  a1: 6.21 s, status 0, server 9451 MB + child 5442 MB = 14893 MB, md5 41fe87e5d294
+      AT read C++ files 0.356 s
+      AT tail files analysed 1.445 s
+      AT    end: begins 1.445 s
+      AT    end: bodies settled 1.590 s
+      AT    end: bodies drained 1.732 s
+      AT    end: before exceptions 1.813 s
+      AT    exc: first part 2.405 s
+      AT    exc: which type a clause takes 2.405 s
+      AT    exc: before the call graph 2.985 s
+      AT    exc: call graph 3.013 s
+      AT    exc: callers 3.013 s
+      AT    end: exceptions 3.030 s
+      AT    end: main and start-up code 3.065 s
+      AT    end: gates 3.065 s
+      AT   parser: end of program done 3.082 s
+      MEM parsed 9669 MB, at 3.08 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+      MEM tokens freed 8121 MB, at 3.09 s; own pages 0 MB
+      AT    lower: variables 3.131 s
+      AT    lower: functions 3.847 s
+      AT    lower: reached 3.866 s
+      MEM lowered 9124 MB, at 3.87 s; own pages 0 MB
+      MEM trees freed 9124 MB, at 3.87 s; own pages 0 MB
+      AT   opt: first clean-up 4.040 s
+      AT   opt: inlined 4.428 s
+      AT   opt: before code lookup 4.443 s
+      AT   opt: code looked up 4.443 s
+      AT    slow: main.user 0.065 s, 10596 instructions
+      AT    slow: QIcc::parseMabData 0.074 s, 6422 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.073 s, 5690 instructions
+      AT    slow: QIcc::fromIccProfile 0.093 s, 5773 instructions
+      AT    slow: (anonymous491)::read_payload<poe::StashPayload,poe::StashTab,json::raw::StashWrapper> 0.070 s, 4718 instructions
+      AT    slow: MainWindow::InitializeUi 0.113 s, 5853 instructions
+      AT    slow: MainWindow::OnExportTradeLink 0.081 s, 4796 instructions
+      AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.061 s, 3693 instructions
+      AT    slow: glz::read<glz::opts{0a000000010000010000000000000000},poe::StashTab,string_view~k&,glz::context&> 0.065 s, 2904 instructions
+      AT    slow: __ftl_global_init 0.305 s, 148158 instructions
+      AT    slow: __ftl_fnptr_wide_f 0.539 s, 103315 instructions
+      AT    slow: __ftl_fnptr_wide 0.745 s, 119224 instructions
+      AT   opt: functions done 5.190 s
+      AT   kept code joined 5.270 s
+      MEM optimized 10459 MB, at 5.27 s; own pages 0 MB
+      AT   write: code in one piece 6.008 s
+      AT   write: live data found 6.085 s
+      AT   write: data laid out 6.097 s
+      AT   write: addresses filled in 6.121 s
+      AT kept code: 227449 functions reused, 0 made to keep, 1307 made for this build, 0 differ
+      AT program written 6.133 s; code: 0 reused, 0 generated
+      SERVER: code of 335357 functions kept, 0 MB sent
+      SERVER: copy done in 6.307 s, status 0
+      SERVER: that build analysed 6810 more bodies of the server's files
+      AT    exc: before the call graph 6.575 s
+      AT    exc: call graph 6.796 s
+      AT    exc: callers 6.818 s
+      SERVER: learnt them
+  a2: 5.69 s, status 0, server 9461 MB + child 5444 MB = 14905 MB, md5 8f716ce307b8
+      AT read C++ files 0.116 s
+      AT tail files analysed 0.821 s
+      AT    end: begins 0.821 s
+      AT    end: bodies settled 0.974 s
+      AT    end: bodies drained 1.116 s
+      AT    end: before exceptions 1.197 s
+      AT    exc: first part 1.788 s
+      AT    exc: which type a clause takes 1.788 s
+      AT    exc: before the call graph 2.369 s
+      AT    exc: call graph 2.398 s
+      AT    exc: callers 2.399 s
+      AT    end: exceptions 2.415 s
+      AT    end: main and start-up code 2.450 s
+      AT    end: gates 2.450 s
+      AT   parser: end of program done 2.467 s
+      MEM parsed 9675 MB, at 2.47 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+      MEM tokens freed 8127 MB, at 2.48 s; own pages 0 MB
+      AT    lower: variables 2.517 s
+      AT    lower: functions 3.353 s
+      AT    lower: reached 3.372 s
+      MEM lowered 9138 MB, at 3.38 s; own pages 0 MB
+      MEM trees freed 9138 MB, at 3.38 s; own pages 0 MB
+      AT   opt: first clean-up 3.547 s
+      AT   opt: inlined 3.937 s
+      AT   opt: before code lookup 3.957 s
+      AT   opt: code looked up 3.957 s
+      AT    slow: QIcc::parseMabData 0.073 s, 6422 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.051 s, 5690 instructions
+      AT    slow: QIcc::fromIccProfile 0.064 s, 5773 instructions
+      AT    slow: main.user 0.101 s, 10596 instructions
+      AT    slow: MainWindow::OnExportTradeLink 0.051 s, 4796 instructions
+      AT    slow: (anonymous491)::read_payload<poe::CharacterPayload,poe::Character,json::raw::CharacterWrapper> 0.052 s, 3963 instructions
+      AT    slow: MainWindow::InitializeUi 0.123 s, 5853 instructions
+      AT    slow: (anonymous491)::read_payload<poe::StashPayload,poe::StashTab,json::raw::StashWrapper> 0.089 s, 4718 instructions
+      AT    slow: MainWindow::MainWindow 0.061 s, 3936 instructions
+      AT    slow: MainWindow::OnTradeLink 0.090 s, 3904 instructions
+      AT    slow: __ftl_global_init 0.318 s, 148158 instructions
+      AT    slow: __ftl_fnptr_wide_f 0.570 s, 103315 instructions
+      AT    slow: __ftl_fnptr_wide 0.763 s, 119224 instructions
+      AT   opt: functions done 4.722 s
+      AT   kept code joined 4.773 s
+      MEM optimized 10481 MB, at 4.78 s; own pages 0 MB
+      AT   write: code in one piece 5.550 s
+      AT   write: live data found 5.569 s
+      AT   write: data laid out 5.625 s
+      AT   write: addresses filled in 5.650 s
+      AT kept code: 227449 functions reused, 0 made to keep, 1307 made for this build, 0 differ
+      AT program written 5.661 s; code: 0 reused, 0 generated
+      SERVER: code of 335357 functions kept, 0 MB sent
+      SERVER: copy done in 5.834 s, status 0
+      SERVER: that build analysed 6810 more bodies of the server's files
+      AT    exc: before the call graph 6.099 s
+      AT    exc: call graph 6.317 s
+      AT    exc: callers 6.338 s
+      SERVER: learnt them

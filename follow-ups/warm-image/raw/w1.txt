@@ -1,0 +1,23 @@
+w1: server up in 6.40 s; holds 3165 MB, highest on the way 3165 MB (cgroup peak 3557 MB)
+  a1: 2.23 s, status 256, server 3165 MB + child 929 MB = 4094 MB, md5 None
+      AT   read main.cpp 0.009 s
+      AT tail files analysed 0.036 s
+      <qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:173:10: error: invalid conversion from 'int (*)(MD_BLOCKTYPE, void*, void*)' to 'int (*)(unsigned int, void*, void*)'
+      <qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:301:43: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+      <qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:303:70: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+      <qt>/qtbase/src/gui/painting/qpaintengine_raster.cpp:3640:35: error: invalid conversion from 'void (*)(int, const QT_FT_Span_*, void*)' to 'void (*)(int, const QT_FT_Span_*, void*)'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:1404:35: error: no matching member function for call to 'operator()(unsigned int)'
+          note: 2 follow-on errors suppressed
+      5 errors
+      SERVER 0: child done in 2.211 s, status 256
+  a2: 2.31 s, status 256, server 3165 MB + child 928 MB = 4093 MB, md5 None
+      AT   read main.cpp 0.007 s
+      AT tail files analysed 0.105 s
+      <qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:173:10: error: invalid conversion from 'int (*)(MD_BLOCKTYPE, void*, void*)' to 'int (*)(unsigned int, void*, void*)'
+      <qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:301:43: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+      <qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:303:70: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+      <qt>/qtbase/src/gui/painting/qpaintengine_raster.cpp:3640:35: error: invalid conversion from 'void (*)(int, const QT_FT_Span_*, void*)' to 'void (*)(int, const QT_FT_Span_*, void*)'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:1404:35: error: no matching member function for call to 'operator()(unsigned int)'
+          note: 2 follow-on errors suppressed
+      5 errors
+      SERVER 0: child done in 2.297 s, status 256

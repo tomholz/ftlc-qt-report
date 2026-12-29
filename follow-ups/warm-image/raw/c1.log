@@ -1,0 +1,124 @@
+AT server: later files looked at 697121.880 s
+MEM lexed 3183 MB, at 697127.83 s; own pages 0 MB
+AT server: files analysed 697145.063 s
+SERVER: start-up code of 186 statements, 0 of them for variables without a use so far
+AT server: ready 697146.214 s
+AT    exc: before the call graph 697146.326 s
+AT    exc: call graph 697146.604 s
+AT    exc: callers 697146.642 s
+AT read C++ files 0.091 s
+AT tail files analysed 0.104 s
+AT    end: begins 0.104 s
+AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.116 to 0.132 s
+AT    end: bodies settled 0.136 s
+AT    end: bodies drained 0.285 s
+AT    end: before exceptions 0.370 s
+AT    exc: first part 0.389 s
+AT    exc: which type a clause takes 0.389 s
+AT    exc: end of a handler 0.389 s
+AT    exc: before the call graph 0.466 s
+AT    exc: call graph 0.496 s
+AT    exc: callers 0.496 s
+AT    end: exceptions 0.521 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 0.522 to 0.533 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 0.534 to 0.544 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.579 to 0.606 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 0.607 to 0.616 s
+AT    end: main and start-up code 0.616 s
+AT    end: gates 0.616 s
+AT   parser: end of program done 0.654 s
+MEM parsed 9441 MB, at 0.65 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+MEM tokens freed 7887 MB, at 0.67 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 0.738 s, status 0
+SERVER: bodies the changing files need (21) 0.74 s
+AT    exc: before the call graph 1.003 s
+AT    exc: call graph 1.310 s
+AT    exc: callers 1.335 s
+AT read C++ files 0.125 s
+AT tail files analysed 0.138 s
+AT    end: begins 0.138 s
+AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.149 to 0.165 s
+AT    end: bodies settled 0.169 s
+AT    end: bodies drained 0.318 s
+AT    end: before exceptions 0.404 s
+AT    exc: first part 0.407 s
+AT    exc: which type a clause takes 0.407 s
+AT    exc: end of a handler 0.407 s
+AT    exc: before the call graph 0.485 s
+AT    exc: call graph 0.511 s
+AT    exc: callers 0.511 s
+AT    end: exceptions 0.526 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.552 to 0.563 s
+AT    end: main and start-up code 0.565 s
+AT    end: gates 0.566 s
+AT   parser: end of program done 0.585 s
+MEM parsed 9443 MB, at 0.59 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+MEM tokens freed 7889 MB, at 0.60 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 0.650 s, status 0
+SERVER: bodies the changing files need (21) 2.05 s
+AT read C++ files 0.118 s
+AT tail files analysed 0.131 s
+AT    end: begins 0.131 s
+AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.143 to 0.160 s
+AT    end: bodies settled 0.164 s
+AT    end: bodies drained 0.317 s
+AT    end: before exceptions 0.403 s
+AT    exc: first part 0.406 s
+AT    exc: which type a clause takes 0.406 s
+AT    exc: end of a handler 0.406 s
+AT    exc: before the call graph 0.485 s
+AT    exc: call graph 0.513 s
+AT    exc: callers 0.513 s
+AT    end: exceptions 0.529 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.555 to 0.567 s
+AT    end: main and start-up code 0.569 s
+AT    end: gates 0.569 s
+AT   parser: end of program done 0.589 s
+MEM parsed 9443 MB, at 0.59 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+MEM tokens freed 7889 MB, at 0.60 s; own pages 0 MB
+SERVER: 370780 functions to compile ahead, found at 1.050 s
+AT    lower: variables 0.120 s
+AT    lower: new functions 0.418 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 1.010 s
+AT    lower: reached 1.019 s
+MEM lowered 8514 MB, at 1.02 s; own pages 0 MB
+MEM trees freed 8514 MB, at 1.02 s; own pages 0 MB
+ftlc: internal compiler error: __ftl_co_fsize<QCoro::detail::TaskPromise<RateLimit::SleepResult>,RateLimit::__lambda14026> without its coroutine
+This is a bug in FTLC. Report it: https://rysana.com/ftlc/issues
+SERVER: part 1 of 8 done at 1.253 s, status 1024
+SERVER: copy done in 2.444 s, status 256
+SERVER: functions compiled ahead (0) 4.50 s
+SERVER 0: ready
+AT read C++ files 0.110 s
+AT tail files analysed 0.123 s
+AT    end: begins 0.123 s
+AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.135 to 0.151 s
+AT    end: bodies settled 0.155 s
+AT    end: bodies drained 0.305 s
+AT    end: before exceptions 0.392 s
+AT    exc: first part 0.394 s
+AT    exc: which type a clause takes 0.394 s
+AT    exc: end of a handler 0.394 s
+AT    exc: before the call graph 0.472 s
+AT    exc: call graph 0.498 s
+AT    exc: callers 0.498 s
+AT    end: exceptions 0.514 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.539 to 0.550 s
+AT    end: main and start-up code 0.552 s
+AT    end: gates 0.552 s
+AT   parser: end of program done 0.572 s
+MEM parsed 9443 MB, at 0.57 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+MEM tokens freed 7889 MB, at 0.58 s; own pages 0 MB
+AT    lower: variables 0.682 s
+AT    lower: new functions 0.966 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 1.687 s
+AT    lower: reached 1.738 s
+MEM lowered 10639 MB, at 1.74 s; own pages 0 MB
+MEM trees freed 10637 MB, at 1.74 s; own pages 0 MB
+AT   opt: first clean-up 2.345 s

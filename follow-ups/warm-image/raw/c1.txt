@@ -1,0 +1,31 @@
+c1: server up in 30.60 s; holds 9405 MB, highest on the way 10506 MB (cgroup peak 11255 MB)
+  a1: 4.13 s, status server gone, server 9405 MB + child 7512 MB = 16917 MB, md5 None
+      AT read C++ files 0.110 s
+      AT tail files analysed 0.123 s
+      AT    end: begins 0.123 s
+      AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.135 to 0.151 s
+      AT    end: bodies settled 0.155 s
+      AT    end: bodies drained 0.305 s
+      AT    end: before exceptions 0.392 s
+      AT    exc: first part 0.394 s
+      AT    exc: which type a clause takes 0.394 s
+      AT    exc: end of a handler 0.394 s
+      AT    exc: before the call graph 0.472 s
+      AT    exc: call graph 0.498 s
+      AT    exc: callers 0.498 s
+      AT    end: exceptions 0.514 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.539 to 0.550 s
+      AT    end: main and start-up code 0.552 s
+      AT    end: gates 0.552 s
+      AT   parser: end of program done 0.572 s
+      MEM parsed 9443 MB, at 0.57 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+      MEM tokens freed 7889 MB, at 0.58 s; own pages 0 MB
+      AT    lower: variables 0.682 s
+      AT    lower: new functions 0.966 s; kept ones: found 0.000, made 0.000, taken 0.000
+      AT    lower: functions 1.687 s
+      AT    lower: reached 1.738 s
+      MEM lowered 10639 MB, at 1.74 s; own pages 0 MB
+      MEM trees freed 10637 MB, at 1.74 s; own pages 0 MB
+      AT   opt: first clean-up 2.345 s
+server gone

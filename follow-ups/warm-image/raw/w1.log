@@ -1,0 +1,58 @@
+MEM lexed 1253 MB, at 691846.31 s
+SERVER 0: ready
+AT   read main.cpp 0.009 s
+AT tail files analysed 0.036 s
+<qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:173:10: error: invalid conversion from 'int (*)(MD_BLOCKTYPE, void*, void*)' to 'int (*)(unsigned int, void*, void*)'
+ 173 │         &CbEnterBlock,
+     │          ^^^^^^^^^^^^
+
+<qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:301:43: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+ 301 │         blockFmt.setAlignment(MdAlignment(detail->align));
+     │                                           ^^^^^^
+
+<qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:303:70: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+ 303 │         qCDebug(lcMD) << "TD; align" << detail->align << MdAlignment(detail->align) << "col" << m_tableCol;
+     │                                                                      ^^^^^^
+
+<qt>/qtbase/src/gui/painting/qpaintengine_raster.cpp:3640:35: error: invalid conversion from 'void (*)(int, const QT_FT_Span_*, void*)' to 'void (*)(int, const QT_FT_Span_*, void*)'
+ 3640 │         rasterParams.gray_spans = callback;
+      │                                   ^^^^^^^^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:1404:35: error: no matching member function for call to 'operator()(unsigned int)'
+ 1404 │                     extendToSpread(paint.u.linear_gradient.colorline.extend);
+      │                                   ^
+      note: candidate 'operator()(FT_PaintExtend_)': the object argument does not fit (const?)
+ 1377 │         auto extendToSpread = [](FT_PaintExtend extend) {
+      │                                                         -
+    note: 2 follow-on errors suppressed
+
+5 errors
+SERVER 0: child done in 2.211 s, status 256
+AT   read main.cpp 0.007 s
+AT tail files analysed 0.105 s
+<qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:173:10: error: invalid conversion from 'int (*)(MD_BLOCKTYPE, void*, void*)' to 'int (*)(unsigned int, void*, void*)'
+ 173 │         &CbEnterBlock,
+     │          ^^^^^^^^^^^^
+
+<qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:301:43: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+ 301 │         blockFmt.setAlignment(MdAlignment(detail->align));
+     │                                           ^^^^^^
+
+<qt>/qtbase/src/gui/text/qtextmarkdownimporter.cpp:303:70: error: invalid conversion from 'unsigned int' to 'MD_ALIGN'
+ 303 │         qCDebug(lcMD) << "TD; align" << detail->align << MdAlignment(detail->align) << "col" << m_tableCol;
+     │                                                                      ^^^^^^
+
+<qt>/qtbase/src/gui/painting/qpaintengine_raster.cpp:3640:35: error: invalid conversion from 'void (*)(int, const QT_FT_Span_*, void*)' to 'void (*)(int, const QT_FT_Span_*, void*)'
+ 3640 │         rasterParams.gray_spans = callback;
+      │                                   ^^^^^^^^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:1404:35: error: no matching member function for call to 'operator()(unsigned int)'
+ 1404 │                     extendToSpread(paint.u.linear_gradient.colorline.extend);
+      │                                   ^
+      note: candidate 'operator()(FT_PaintExtend_)': the object argument does not fit (const?)
+ 1377 │         auto extendToSpread = [](FT_PaintExtend extend) {
+      │                                                         -
+    note: 2 follow-on errors suppressed
+
+5 errors
+SERVER 0: child done in 2.297 s, status 256

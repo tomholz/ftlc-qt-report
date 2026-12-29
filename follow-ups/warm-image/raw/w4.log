@@ -1,0 +1,76 @@
+MEM lexed 1210 MB, at 691949.07 s
+AT server: C++ header names are back 691955.577 s
+AT server: bodies settled 691955.599 s
+SERVER 0: ready
+AT   read main.cpp 0.011 s
+AT tail files analysed 0.041 s
+<qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:217:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+ 217 │             error = FT_New_Memory_Face(library, (const FT_Byte *)fontData.constData(), fontData.size(), index, &face);
+     │                                                                          ^
+
+<qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:219:46: error: invalid conversion from 'const char*' to 'const char*'
+ 219 │             error = FT_New_Face(library, file.constData(), index, &face);
+     │                                              ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:288:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+ 288 │                                    (const FT_Byte *)newFreetype->fontData.constData(),
+     │                                                                          ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:303:82: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+ 303 │                                            (const FT_Byte *)newFreetype->fontData.constData(),
+     │                                                                                  ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:310:52: error: cannot convert 'const QByteArray' to 'const char*'
+ 310 │             if (FT_New_Face(freetypeData->library, face_id.filename, face_id.index, &face))
+     │                                                    ^^^^^^^
+     note: the types differ here:
+       from: const QByteArray
+         to: const char*
+                   ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:320:59: error: cannot convert 'const QByteArray' to 'const char*'
+ 320 │                     || FT_New_Face(freetypeData->library, face_id.filename, face_id.index, &tmpFace) != FT_Err_Ok) {
+     │                                                           ^^^^^^^
+     note: the types differ here:
+       from: const QByteArray
+         to: const char*
+                   ^
+
+6 errors
+SERVER 0: child done in 0.240 s, status 256
+AT   read main.cpp 0.008 s
+AT tail files analysed 0.038 s
+<qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:217:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+ 217 │             error = FT_New_Memory_Face(library, (const FT_Byte *)fontData.constData(), fontData.size(), index, &face);
+     │                                                                          ^
+
+<qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:219:46: error: invalid conversion from 'const char*' to 'const char*'
+ 219 │             error = FT_New_Face(library, file.constData(), index, &face);
+     │                                              ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:288:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+ 288 │                                    (const FT_Byte *)newFreetype->fontData.constData(),
+     │                                                                          ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:303:82: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+ 303 │                                            (const FT_Byte *)newFreetype->fontData.constData(),
+     │                                                                                  ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:310:52: error: cannot convert 'const QByteArray' to 'const char*'
+ 310 │             if (FT_New_Face(freetypeData->library, face_id.filename, face_id.index, &face))
+     │                                                    ^^^^^^^
+     note: the types differ here:
+       from: const QByteArray
+         to: const char*
+                   ^
+
+<qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:320:59: error: cannot convert 'const QByteArray' to 'const char*'
+ 320 │                     || FT_New_Face(freetypeData->library, face_id.filename, face_id.index, &tmpFace) != FT_Err_Ok) {
+     │                                                           ^^^^^^^
+     note: the types differ here:
+       from: const QByteArray
+         to: const char*
+                   ^
+
+6 errors
+SERVER 0: child done in 0.237 s, status 256

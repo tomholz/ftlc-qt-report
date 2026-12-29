@@ -1,0 +1,1150 @@
+AT server: later files looked at 693281.292 s
+MEM lexed 1237 MB, at 693282.01 s; own pages 0 MB
+AT server: files analysed 693288.861 s
+AT server: ready 693288.890 s
+SERVER 0: ready
+AT read C++ files 0.032 s
+AT tail files analysed 0.044 s
+AT   parser: end of program done 0.696 s
+MEM parsed 3746 MB, at 0.70 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3255 MB, at 0.70 s; own pages 0 MB
+MEM lowered 4169 MB, at 1.27 s; own pages 0 MB
+MEM trees freed 4169 MB, at 1.27 s; own pages 0 MB
+AT   opt: first clean-up 1.403 s
+AT   opt: inlined 2.673 s
+AT   opt: before code lookup 2.793 s
+AT   opt: code looked up 2.793 s
+AT   opt: functions done 4.348 s
+NOTKEPT new main
+NOTKEPT nobody __ftl_sink_put
+NOTKEPT nobody __ftl_put_shared
+NOTKEPT nobody __ftl_owner_of
+NOTKEPT nobody __ftl_free_remote
+NOTKEPT new __ftl_free_orphan
+NOTKEPT nobody __ftl_spare_give_list
+NOTKEPT nobody __ftl_remote_block
+NOTKEPT nobody __ftl_own
+NOTKEPT newbody __ftl_fnptr_call<void()>
+NOTKEPT nobody __ftl_exc_current
+NOTKEPT new __ftl_exc_what
+NOTKEPT newbody __ftl_fnptr_call<void(void*)>
+NOTKEPT new __thunk<__lambda5790|void(FT_MM_Var_*)>.fnptr.298
+NOTKEPT new dont_delete.fnptr.299
+NOTKEPT newbody __ftl_fnptr_wide
+NOTKEPT nobody indexOfSignal_helper
+NOTKEPT nobody ft_getSfntTable
+NOTKEPT new main.statics
+NOTKEPT new __ftl_run_atexit
+NOTKEPT new __ftl_run_atexit_after
+NOTKEPT new __ftl_run_atexit_from
+NOTKEPT newbody QFontEngine::~QFontEngine.dispatch
+NOTKEPT nobody QFontEngineFT::~QFontEngineFT
+NOTKEPT nobody QFreetypeFace::release
+NOTKEPT nobody TransformedGlyphSets::~TransformedGlyphSets
+NOTKEPT nobody QGlyphSet::clear
+NOTKEPT nobody QHash<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>::~QHash<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::~Data<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>
+NOTKEPT new QHashPrivate::Span<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::__dtor_array
+NOTKEPT nobody QHash<unsigned int,QHashDummyValue>::~QHash<unsigned int,QHashDummyValue>
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned int,QHashDummyValue>>::~Data<QHashPrivate::Node<unsigned int,QHashDummyValue>>
+NOTKEPT new QHashPrivate::Span<QHashPrivate::Node<unsigned int,QHashDummyValue>>::__dtor_array
+NOTKEPT nobody QHashPrivate::iterator<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::operator++
+NOTKEPT new QtPrivate::QCallableObject<QGuiApplication::*void(QGuiApplication*)*,QtPrivate::List<pack()>,void>::impl
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<QFontEngine::FaceId,QFreetypeFace*>>::erase
+NOTKEPT nobody qAccessibleCleanup
+NOTKEPT nobody QHashPrivate::Span<QHashPrivate::Node<QFontEngine::FaceId,QFreetypeFace*>>::addStorage
+NOTKEPT nobody __ftl_fd_write_nl
+NOTKEPT nobody qHash
+NOTKEPT nobody QArrayDataPointer<QFont::Tag>::~QArrayDataPointer<QFont::Tag>
+NOTKEPT nobody QMapData<map<QFont::Tag,float,less<QFont::Tag>,allocator<pair<K:QFont::Tag,float>>>>::values
+NOTKEPT new QList<float>::emplaceBack
+NOTKEPT new QArrayDataPointer<float>::reallocateAndGrow
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<QFontEngine::FaceId,QFreetypeFace*>>::detached
+NOTKEPT new QTypedArrayData<float>::allocate
+NOTKEPT nobody QMapData<map<QFont::Tag,float,less<QFont::Tag>,allocator<pair<K:QFont::Tag,float>>>>::keys
+NOTKEPT new QtPrivate::QMovableArrayOps<QFont::Tag>::emplace
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<QFontEngine::FaceId,QFreetypeFace*>>::allocateSpans
+NOTKEPT nobody QArrayDataPointer<QFont::Tag>::reallocateAndGrow
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngine::FaceId,QFreetypeFace*>>::findBucketWithHash
+NOTKEPT nobody QTypedArrayData<QFont::Tag>::allocate
+NOTKEPT nobody QArrayDataPointer<QFreetypeFace*>::reallocateAndGrow
+NOTKEPT new QtPrivate::sequential_erase_if<QList<QFreetypeFace*>,__lambda5795>
+NOTKEPT new __lambda5795::operator()
+NOTKEPT nobody QList<QFreetypeFace*>::erase
+NOTKEPT newbody __ftl_fnptr_call<void*(FT_ModuleRec_*,char~k*)>
+NOTKEPT new qAccessibleFactory.fnptr.488
+NOTKEPT new indexOfSignal_helper.fnptr.489
+NOTKEPT nobody qAccessibleFactory
+NOTKEPT nobody QAccessibleLineEdit::QAccessibleLineEdit
+NOTKEPT nobody QAccessibleComboBox::QAccessibleComboBox
+NOTKEPT nobody QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox
+NOTKEPT nobody QAccessibleSpinBox::QAccessibleSpinBox
+NOTKEPT nobody QAccessibleDoubleSpinBox::QAccessibleDoubleSpinBox
+NOTKEPT nobody QAccessibleScrollBar::QAccessibleScrollBar
+NOTKEPT nobody QAccessibleAbstractSlider::QAccessibleAbstractSlider
+NOTKEPT nobody QAccessibleSlider::QAccessibleSlider
+NOTKEPT nobody QAccessibleToolButton::QAccessibleToolButton
+NOTKEPT nobody QAccessibleButton::QAccessibleButton
+NOTKEPT nobody QAccessibleWidgetV2::QAccessibleWidgetV2
+NOTKEPT nobody QAccessibleMessageBox::QAccessibleMessageBox
+NOTKEPT nobody QAccessibleMainWindow::QAccessibleMainWindow
+NOTKEPT nobody QAccessibleDisplay::QAccessibleDisplay
+NOTKEPT nobody QAccessibleGroupBox::QAccessibleGroupBox
+NOTKEPT nobody QAccessibleProgressBar::QAccessibleProgressBar
+NOTKEPT nobody QAccessibleWidgetV2::QAccessibleWidgetV2
+NOTKEPT nobody QAccessibleMenuBar::QAccessibleMenuBar
+NOTKEPT nobody QAccessibleMenu::QAccessibleMenu
+NOTKEPT nobody QAccessibleTree::QAccessibleTree
+NOTKEPT nobody QAccessibleList::QAccessibleList
+NOTKEPT nobody QAccessibleTable::QAccessibleTable
+NOTKEPT nobody QAccessibleTabBar::QAccessibleTabBar
+NOTKEPT nobody QAccessibleTextEdit::QAccessibleTextEdit
+NOTKEPT nobody QAccessiblePlainTextEdit::QAccessiblePlainTextEdit
+NOTKEPT nobody QAccessibleStackedWidget::QAccessibleStackedWidget
+NOTKEPT nobody QAccessibleToolBox::QAccessibleToolBox
+NOTKEPT nobody QAccessibleMdiArea::QAccessibleMdiArea
+NOTKEPT nobody QAccessibleMdiSubWindow::QAccessibleMdiSubWindow
+NOTKEPT nobody QAccessibleDialogButtonBox::QAccessibleDialogButtonBox
+NOTKEPT nobody QAccessibleDial::QAccessibleDial
+NOTKEPT nobody QAccessibleTextBrowser::QAccessibleTextBrowser
+NOTKEPT nobody QAccessibleAbstractScrollArea::QAccessibleAbstractScrollArea
+NOTKEPT nobody QAccessibleScrollArea::QAccessibleScrollArea
+NOTKEPT nobody QAccessibleCalendarWidget::QAccessibleCalendarWidget
+NOTKEPT nobody QAccessibleDockWidget::QAccessibleDockWidget
+NOTKEPT nobody QAccessibleColorWell::QAccessibleColorWell
+NOTKEPT nobody QAccessibleWindowContainer::QAccessibleWindowContainer
+NOTKEPT new __ftl_vec_members<optional<unsigned int>>::resize
+NOTKEPT nobody QAccessibleColorWell::childCount
+NOTKEPT newbody QAccessibleObject::object.dispatch
+NOTKEPT newbody QObject::metaObject.dispatch
+NOTKEPT nobody QAccessibleWidget::addControllingSignal
+NOTKEPT newbody QObject::disconnectNotify.dispatch
+NOTKEPT newbody QObjectData::~QObjectData.dispatch
+NOTKEPT nobody QCoreApplicationPrivate::~QCoreApplicationPrivate
+NOTKEPT nobody QGuiApplicationPrivate::~QGuiApplicationPrivate
+NOTKEPT nobody QApplicationPrivate::~QApplicationPrivate
+NOTKEPT nobody __ftl_tls_init
+NOTKEPT nobody QSessionManagerPrivate::~QSessionManagerPrivate
+NOTKEPT nobody __ftl_exc_free
+NOTKEPT nobody __ftl_exc_end
+NOTKEPT refs __ftl_fnptr_call<QChar*(QChar*,QByteArrayView,QStringConverterBase::State*)>
+NOTKEPT newbody __ftl_fnptr_call<void(int,QtPrivate::QSlotObjectBase*,QObject*,void**,bool*)>
+NOTKEPT newbody __ftl_fnptr_call<void(void~k*)>
+NOTKEPT nobody __ftl_sin_take
+NOTKEPT nobody __ftl_sin_give
+NOTKEPT nobody __ftl_flock_drop
+NOTKEPT nobody __ftl_flock_take
+NOTKEPT new flockfile
+NOTKEPT newbody QObject::connectNotify.dispatch
+NOTKEPT nobody __ftl_exc_isa
+NOTKEPT newbody QPlatformTheme::font.dispatch
+NOTKEPT newbody QPlatformFontDatabase::defaultFont.dispatch
+NOTKEPT refs QImage::fill
+NOTKEPT newbody QPlatformIntegration::fontDatabase.dispatch
+NOTKEPT nobody OffscreenTheme::font
+NOTKEPT newbody QPlatformIntegration::createPlatformPixmap.dispatch
+NOTKEPT newbody QPlatformScreen::format.dispatch
+NOTKEPT newbody QPlatformIntegration::hasCapability.dispatch
+NOTKEPT refs __ftl_fnptr_call<char*(char*,QStringView,QStringConverterBase::State*)>
+NOTKEPT new QVarLengthArray<long,long long:16>::QVarLengthArray<long,long long:16>
+NOTKEPT new QVarLengthArray<long,long long:16>::~QVarLengthArray<long,long long:16>
+NOTKEPT nobody QHash<QFontEngine::FaceId,QFreetypeFace*>::insert
+NOTKEPT new QHash<QFontEngine::FaceId,QFreetypeFace*>::emplace_helper
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngine::FaceId,QFreetypeFace*>>::findOrInsert
+NOTKEPT new QtPrivate::QMovableArrayOps<QFontVariableAxis>::emplace
+NOTKEPT nobody QArrayDataPointer<QFontVariableAxis>::reallocateAndGrow
+NOTKEPT nobody QFontVariableAxis::detach
+NOTKEPT newbody QPlatformFontDatabase::fontEngine.dispatch
+NOTKEPT nobody QFreeTypeFontDatabase::fontEngine
+NOTKEPT nobody QFontEngineFT::create
+NOTKEPT new unique_ptr<QFontEngineFT,default_delete<QFontEngineFT>>::~unique_ptr<QFontEngineFT,default_delete<QFontEngineFT>>
+NOTKEPT nobody QFontEngineFT::init
+NOTKEPT nobody QFreetypeFace::getFace
+NOTKEPT new unique_ptr<QFreetypeFace,K:__lambda5794>::~unique_ptr<QFreetypeFace,K:__lambda5794>
+NOTKEPT nobody qt_fontdata_from_index
+NOTKEPT newbody __ftl_fnptr_call<int(void~k*,void~k*)>
+NOTKEPT newbody QPlatformFontDatabase::populateFamilyAliases.dispatch
+NOTKEPT newbody __ftl_fnptr_call<unsigned long(FT_StreamRec_*,unsigned long,unsigned char*,unsigned long)>
+NOTKEPT newbody __ftl_fnptr_call<void*(FT_MemoryRec_*,long,long,void*)>
+NOTKEPT newbody QPlatformFontDatabase::fallbacksForFamily.dispatch
+NOTKEPT newbody __ftl_fnptr_call<void(FT_StreamRec_*)>
+NOTKEPT new qAccessibleFactory.fnptr.488
+NOTKEPT newbody QPlatformFontDatabase::populateFamily.dispatch
+NOTKEPT new indexOfSignal_helper.fnptr.489
+NOTKEPT newbody QPlatformFontDatabase::fontsAlwaysScalable.dispatch
+NOTKEPT newbody QPlatformFontDatabase::fontEngineMulti.dispatch
+NOTKEPT nobody QSupportedWritingSystems::QSupportedWritingSystems
+NOTKEPT new QtPrivate::sequential_erase_if<QList<QFreetypeFace*>,__lambda5793>
+NOTKEPT nobody QSupportedWritingSystems::setSupported
+NOTKEPT new __lambda5793::operator()
+NOTKEPT nobody QSupportedWritingSystems::~QSupportedWritingSystems
+NOTKEPT nobody QFontEngineFT::lockFace
+NOTKEPT nobody QSupportedWritingSystems::operator=
+NOTKEPT nobody QPlatformFontDatabase::writingSystemsFromTrueTypeBits
+NOTKEPT newbody QFontEngine::faceId.dispatch
+NOTKEPT nobody QFreeTypeFontDatabase::addNamedInstancesForFace
+NOTKEPT newbody QFontEngine::emSquareSize.dispatch
+NOTKEPT nobody QFontEngineFT::faceId
+NOTKEPT nobody QPlatformScreen::subpixelAntialiasingTypeHint
+NOTKEPT nobody qt_registerFont
+NOTKEPT nobody QFontEngineFT::QFontEngineFT
+NOTKEPT newbody QPlatformFontDatabase::releaseHandle.dispatch
+NOTKEPT newbody QFontEngine::getSfntTableData.dispatch
+NOTKEPT nobody QFreeTypeFontDatabase::releaseHandle
+NOTKEPT new QtPrivate::QGenericArrayOps<QFontDatabasePrivate::ApplicationFont::Properties>::emplace
+NOTKEPT nobody QArrayDataPointer<QFontDatabasePrivate::ApplicationFont::Properties>::reallocateAndGrow
+NOTKEPT new QtPrivate::q_relocate_overlap_n_left_move<QFontDatabasePrivate::ApplicationFont::Properties*,long long>
+NOTKEPT new QtPrivate::q_relocate_overlap_n_left_move<reverse_iterator<QFontDatabasePrivate::ApplicationFont::Properties*>,long long>
+NOTKEPT newbody QPlatformFontDatabase::populateFontDatabase.dispatch
+NOTKEPT nobody QFreeTypeFontDatabase::populateFontDatabase
+NOTKEPT newbody QPlatformFontDatabase::addApplicationFont.dispatch
+NOTKEPT new QPlatformFontDatabase::fontDir.dispatch
+NOTKEPT nobody QFreeTypeFontDatabase::addApplicationFont
+NOTKEPT nobody QDir::entryInfoList
+NOTKEPT nobody QFreeTypeFontDatabase::addTTFile
+NOTKEPT nobody QDirPrivate::initFileLists
+NOTKEPT nobody QDirPrivate::toDirListingFlags
+NOTKEPT nobody QDirListing::QDirListing
+NOTKEPT nobody appendIfMatchesNonDirListingFlags
+NOTKEPT nobody QDirPrivate::sortFileList
+NOTKEPT new QVarLengthArray<QDirSortItem,long long:64>::~QVarLengthArray<QDirSortItem,long long:64>
+NOTKEPT new __ftl_intro_sort<QDirSortItem,QDirSortItemComparator>
+NOTKEPT new __ftl_heap_drain<QDirSortItem,QDirSortItem*,QDirSortItemComparator>
+NOTKEPT nobody QDirSortItemComparator::operator()
+NOTKEPT new __ftl_adl_swap<QDirSortItem>
+NOTKEPT new __ftl_heap_down<QDirSortItem,QDirSortItem*,QDirSortItemComparator>
+NOTKEPT new QVLABase<QDirSortItem>::reallocate_impl
+NOTKEPT nobody QDirPrivate::checkNonDirListingFlags
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.128
+NOTKEPT refs operator>>
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.315
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.416
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.417
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.8
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.34
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT nobody __ftl_udec
+NOTKEPT nobody __ftl_inwc
+NOTKEPT nobody __ftl_scan_text
+NOTKEPT nobody __ftl_x87_scan_text
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT new __ftl_x87_strtold
+NOTKEPT new __ftl_lb_shl
+NOTKEPT new __ftl_scanset_has
+NOTKEPT new __ftl_in_extend
+NOTKEPT newbody QPlatformIntegration::inputContext.dispatch
+NOTKEPT newbody QPlatformScreen::virtualSiblings.dispatch
+NOTKEPT nobody QOffscreenScreen::virtualSiblings
+NOTKEPT newbody QPlatformScreen::physicalSize.dispatch
+NOTKEPT newbody QPlatformScreen::geometry.dispatch
+NOTKEPT newbody QPlatformIntegration::drag.dispatch
+NOTKEPT newbody QPlatformScreen::name.dispatch
+NOTKEPT newbody QPlatformScreen::logicalBaseDpi.dispatch
+NOTKEPT newbody QPlatformScreen::logicalDpi.dispatch
+NOTKEPT newbody QPlatformWindow::mapFromGlobal.dispatch
+NOTKEPT newbody QPlatformWindow::format.dispatch
+NOTKEPT newbody QPlatformWindow::frameMargins.dispatch
+NOTKEPT newbody QPlatformWindow::isForeignWindow.dispatch
+NOTKEPT newbody QPlatformWindow::isEmbedded.dispatch
+NOTKEPT newbody QPlatformWindow::mapToGlobal.dispatch
+NOTKEPT newbody QPlatformWindow::geometry.dispatch
+NOTKEPT newbody QPlatformWindow::setVisible.dispatch
+NOTKEPT nobody QOffscreenWindow::setVisible
+NOTKEPT newbody QPlatformScreen::topLevelAt.dispatch
+NOTKEPT newbody WindowSystemEvent::~WindowSystemEvent.dispatch
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.89
+NOTKEPT newbody QPlatformTheme::themeHint.dispatch
+NOTKEPT nobody OffscreenTheme::themeHint
+NOTKEPT newbody QPlatformIntegration::styleHint.dispatch
+NOTKEPT refs operator<<
+NOTKEPT newbody QPlatformScreen::devicePixelRatio.dispatch
+NOTKEPT newbody QPlatformTheme::createIconEngine.dispatch
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.296
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.21
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.424
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.1111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1484
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1489
+NOTKEPT refs operator<<
+NOTKEPT refs Data::serialize
+NOTKEPT refs QTimeZonePrivate::serialize.dispatch
+NOTKEPT refs QUtcTimeZonePrivate::serialize
+NOTKEPT refs operator<<
+NOTKEPT refs operator<<
+NOTKEPT refs QIconEngine::write.dispatch
+NOTKEPT nobody QAccessibleButton::text
+NOTKEPT nobody QAccessibleDisplay::text
+NOTKEPT nobody QAccessibleGroupBox::text
+NOTKEPT newbody QPlatformBackingStore::paintDevice.dispatch
+NOTKEPT nobody QAccessibleLineEdit::text
+NOTKEPT nobody QAccessibleMessageBox::text
+NOTKEPT newbody QPlatformIntegration::createPlatformBackingStore.dispatch
+NOTKEPT nobody QAccessibleAbstractSpinBox::text
+NOTKEPT nobody QOffscreenIntegration::createPlatformBackingStore
+NOTKEPT nobody QAccessibleDoubleSpinBox::text
+NOTKEPT nobody QAccessibleScrollBar::text
+NOTKEPT nobody QAccessibleSlider::text
+NOTKEPT nobody QAccessibleDial::text
+NOTKEPT nobody QAccessibleTableCell::text
+NOTKEPT nobody QAccessibleTableHeaderCell::text
+NOTKEPT newbody QPlatformScreen::depth.dispatch
+NOTKEPT newbody QAccessibleTableInterface::modelChange.dispatch
+NOTKEPT newbody QPlatformIntegration::accessibility.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::applyQIconStyleHelper.dispatch
+NOTKEPT nobody QAccessibleTable::modelChange
+NOTKEPT nobody QApplicationPrivate::applyQIconStyleHelper
+NOTKEPT nobody QHash<int,unsigned int>::~QHash<int,unsigned int>
+NOTKEPT newbody QAccessibleInterface::role.dispatch
+NOTKEPT new QStyle::generatedIconPixmap.dispatch
+NOTKEPT nobody QHash<int,unsigned int>::insert
+NOTKEPT nobody QHash<int,unsigned int>::operator=
+NOTKEPT newbody QAccessibleInterface::interface_cast.dispatch
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<int,unsigned int>>::~Data<QHashPrivate::Node<int,unsigned int>>
+NOTKEPT new QHashPrivate::Span<QHashPrivate::Node<int,unsigned int>>::__dtor_array
+NOTKEPT nobody QHash<int,unsigned int>::detach
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<int,unsigned int>>::allocateSpans
+NOTKEPT new QHashPrivate::Bucket::insert
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<int,unsigned int>>::findOrInsert
+NOTKEPT nobody QAccessibleTable::indexOfChild
+NOTKEPT nobody QAccessibleTree::indexOfChild
+NOTKEPT new QAccessibleInterface::parent.dispatch
+NOTKEPT newbody QAccessibleInterface::object.dispatch
+NOTKEPT nobody QAccessibleTable::horizontalHeader
+NOTKEPT newbody QAccessibleInterface::text.dispatch
+NOTKEPT nobody QAccessibleTabBar::text
+NOTKEPT nobody QAccessibleComboBox::text
+NOTKEPT nobody QAccessibleTabButton::text
+NOTKEPT nobody QAccessibleColorWellItem::text
+NOTKEPT nobody QAccessibleMenu::text
+NOTKEPT nobody QAccessibleMenuItem::text
+NOTKEPT nobody QAccessiblePlainTextEdit::text
+NOTKEPT nobody QAccessibleTextEdit::text
+NOTKEPT nobody QAccessibleDockWidget::text
+NOTKEPT newbody QFontEngine::ascent.dispatch
+NOTKEPT newbody QFontEngine::xHeight.dispatch
+NOTKEPT nobody QFontEngineFT::xHeight
+NOTKEPT newbody QFontEngine::glyphIndex.dispatch
+NOTKEPT newbody QFontEngine::boundingBox.dispatch
+NOTKEPT nobody QFontEngineFT::boundingBox
+NOTKEPT nobody QGlyphSet::getGlyph
+NOTKEPT nobody QFontEngineFT::loadGlyph
+NOTKEPT nobody QFontEngineFT::scaledBitmapMetrics
+NOTKEPT nobody QFontEngineFT::loadColrv1Glyph
+NOTKEPT new unique_ptr<unsigned char[-1],default_delete<unsigned char[-1]>>::~unique_ptr<unsigned char[-1],default_delete<unsigned char[-1]>>
+NOTKEPT refs operator<<
+NOTKEPT new QHash<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>::emplace
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::allocateSpans
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::findBucket
+NOTKEPT new QHashPrivate::Bucket::insert
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::findOrInsert
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QFontEngineFT::GlyphAndSubPixelPosition,QFontEngine::Glyph*>>::rehash
+NOTKEPT new QHash<unsigned int,QHashDummyValue>::emplace
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned int,QHashDummyValue>>::allocateSpans
+NOTKEPT new QHashPrivate::Bucket::insert
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned int,QHashDummyValue>>::findOrInsert
+NOTKEPT nobody lcColrv1
+NOTKEPT new QScopeGuard<__lambda5798>::~QScopeGuard<__lambda5798>
+NOTKEPT new QColrPaintGraphRenderer::QColrPaintGraphRenderer
+NOTKEPT nobody QColrPaintGraphRenderer::beginCalculateBoundingBox
+NOTKEPT nobody QColrPaintGraphRenderer::~QColrPaintGraphRenderer
+NOTKEPT nobody QFontEngineFT::traverseColr1
+NOTKEPT nobody QColrPaintGraphRenderer::beginRender
+NOTKEPT nobody QHash<pair<unsigned char*,unsigned char>,QHashDummyValue>::~QHash<pair<unsigned char*,unsigned char>,QHashDummyValue>
+NOTKEPT nobody QColrPaintGraphRenderer::endRender
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::~Data<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>
+NOTKEPT new QHashPrivate::Span<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::__dtor_array
+NOTKEPT nobody QColrPaintGraphRenderer::save
+NOTKEPT new QScopeGuard<__lambda5799>::~QScopeGuard<__lambda5799>
+NOTKEPT nobody FTAffineToQTransform
+NOTKEPT nobody QColrPaintGraphRenderer::prependTransform
+NOTKEPT new __lambda5801::operator()
+NOTKEPT nobody QColrPaintGraphRenderer::setLinearGradient
+NOTKEPT nobody QColrPaintGraphRenderer::setRadialGradient
+NOTKEPT nobody QColrPaintGraphRenderer::setConicalGradient
+NOTKEPT new __lambda5800::operator()
+NOTKEPT nobody QColrPaintGraphRenderer::setSolidColor
+NOTKEPT nobody QColrPaintGraphRenderer::drawCurrentPath
+NOTKEPT nobody QColrPaintGraphRenderer::setCompositionMode
+NOTKEPT nobody QColrPaintGraphRenderer::drawImage
+NOTKEPT nobody QFreetypeFace::addGlyphToPath
+NOTKEPT nobody QColrPaintGraphRenderer::appendPath
+NOTKEPT newbody QPlatformIntegration::createImagePaintEngine.dispatch
+NOTKEPT nobody QColrPaintGraphRenderer::restore
+NOTKEPT nobody QArrayDataPointer<QTransform>::reallocateAndGrow
+NOTKEPT nobody QArrayDataPointer<QTransform>::~QArrayDataPointer<QTransform>
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::findBucket
+NOTKEPT new QHashPrivate::Span<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::addStorage
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::detached
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::allocateSpans
+NOTKEPT new QHash<pair<unsigned char*,unsigned char>,QHashDummyValue>::emplace_helper
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<pair<unsigned char*,unsigned char>,QHashDummyValue>>::rehash
+NOTKEPT new QtPrivate::QMovableArrayOps<QTransform>::emplace
+NOTKEPT nobody QFontEngineFT::glyphIndex
+NOTKEPT newbody QFontEngine::initializeHeightMetrics.dispatch
+NOTKEPT nobody QFontEngineFT::initializeHeightMetrics
+NOTKEPT newbody QFontEngine::supportsHorizontalSubPixelPositions.dispatch
+NOTKEPT newbody QFontEngine::supportsVerticalSubPixelPositions.dispatch
+NOTKEPT newbody QFontEngine::descent.dispatch
+NOTKEPT newbody QObject::qt_metacast.dispatch
+NOTKEPT newbody QPlatformTheme::standardPixmap.dispatch
+NOTKEPT newbody QPlatformWindow::isActive.dispatch
+NOTKEPT machinery __ftl_tls_lazy
+NOTKEPT newbody QPlatformTheme::fileIcon.dispatch
+NOTKEPT nobody QAccessibleAbstractSpinBox::abstractSpinBox
+NOTKEPT nobody QAccessibleLineEdit::lineEdit
+NOTKEPT nobody __ftl_x87_put_fmt
+NOTKEPT nobody QAccessibleTableCell::isValid
+NOTKEPT nobody QAccessibleSlider::slider
+NOTKEPT nobody QAccessibleScrollBar::scrollBar
+NOTKEPT newbody QFontEngine::cloneWithSize.dispatch
+NOTKEPT nobody QFontEngineFT::cloneWithSize
+NOTKEPT newbody QFontEngine::stringToCMap.dispatch
+NOTKEPT newbody QFontEngine::leading.dispatch
+NOTKEPT newbody QFontEngine::recalcAdvances.dispatch
+NOTKEPT nobody QFontEngineFT::recalcAdvances
+NOTKEPT newbody QFontEngine::getGlyphBearings.dispatch
+NOTKEPT nobody QFontEngineFT::averageCharWidth
+NOTKEPT nobody QFontEngineFT::stringToCMap
+NOTKEPT newbody QFontEngine::minRightBearing.dispatch
+NOTKEPT newbody __ftl_fnptr_call<int(QMetaObject~k*,char~k*)>
+NOTKEPT newbody QFontEngine::averageCharWidth.dispatch
+NOTKEPT new removeStringImpl<QLatin1String>
+NOTKEPT nobody QAccessibleColorWell::indexOfChild
+NOTKEPT new __lambda5789::operator()
+NOTKEPT nobody QAccessibleTabButton::isValid
+NOTKEPT nobody QAccessibleTabBar::tabBar
+NOTKEPT newbody QPlatformWindow::windowTitle.dispatch
+NOTKEPT newbody QAccessibleInterface::isValid.dispatch
+NOTKEPT newbody QAccessibleInterface::childCount.dispatch
+NOTKEPT newbody QAccessibleInterface::child.dispatch
+NOTKEPT nobody QAccessibleAbstractScrollArea::child
+NOTKEPT nobody QAccessibleTabBar::child
+NOTKEPT nobody QAccessibleComboBox::child
+NOTKEPT nobody QAccessibleColorWell::child
+NOTKEPT nobody QAccessibleMenu::child
+NOTKEPT nobody QAccessibleWidget::parent
+NOTKEPT nobody QAccessibleMenuBar::child
+NOTKEPT nobody QAccessibleMenu::parent
+NOTKEPT nobody QAccessibleMenuItem::child
+NOTKEPT nobody QAccessibleTable::parent
+NOTKEPT nobody QAccessibleStackedWidget::child
+NOTKEPT nobody QAccessibleMdiArea::child
+NOTKEPT nobody QAccessibleMdiSubWindow::child
+NOTKEPT nobody QAccessibleDockWidget::child
+NOTKEPT nobody QAccessibleMainWindow::child
+NOTKEPT nobody QAccessibleWindowContainer::child
+NOTKEPT nobody QAccessibleTable::child
+NOTKEPT nobody QAccessibleTree::child
+NOTKEPT nobody QAccessibleList::child
+NOTKEPT nobody QHash<int,unsigned int>::constFind
+NOTKEPT nobody QAccessibleTableCell::QAccessibleTableCell
+NOTKEPT nobody QHash<int,unsigned int>::insert
+NOTKEPT nobody QAccessible::uniqueId
+NOTKEPT new QAccessibleWidget::role.dispatch
+NOTKEPT nobody QAccessibleButton::role
+NOTKEPT nobody QAccessibleToolButton::role
+NOTKEPT nobody QAccessibleDisplay::role
+NOTKEPT nobody QAccessibleGroupBox::role
+NOTKEPT nobody QAccessibleToolButton::menu
+NOTKEPT newbody __ftl_fnptr_call<QAccessibleInterface*(QString~k&,QObject*)>
+NOTKEPT nobody QAccessibleTable::columnCount
+NOTKEPT nobody QAccessibleTree::indexFromLogical
+NOTKEPT new QAccessibleWidget::isValid.dispatch
+NOTKEPT nobody QAccessibleAbstractScrollArea::isValid
+NOTKEPT nobody QAccessibleTable::verticalHeader
+NOTKEPT nobody QAccessibleDockWidget::dockWidgetLayout
+NOTKEPT nobody QAccessibleTabBar::childCount
+NOTKEPT nobody QAccessibleComboBox::childCount
+NOTKEPT nobody getOrCreateMenu
+NOTKEPT nobody QAccessibleMenuItem::childCount
+NOTKEPT nobody QAccessibleMdiArea::childCount
+NOTKEPT nobody QAccessibleMenuBar::childCount
+NOTKEPT nobody QAccessibleDockWidget::childCount
+NOTKEPT nobody QAccessibleMenu::childCount
+NOTKEPT nobody QAccessibleMainWindow::childCount
+NOTKEPT nobody QAccessibleToolButton::childCount
+NOTKEPT nobody QAccessibleWindowContainer::childCount
+NOTKEPT nobody QAccessibleTable::childCount
+NOTKEPT nobody QAccessibleTree::childCount
+NOTKEPT nobody QAccessibleTableHeaderCell::isValid
+NOTKEPT nobody QAccessibleAbstractScrollArea::accessibleChildren
+NOTKEPT newbody QAccessibleInterface::state.dispatch
+NOTKEPT newbody QAccessibleInterface::rect.dispatch
+NOTKEPT nobody QAccessibleTabButton::rect
+NOTKEPT nobody QAccessibleColorWellItem::rect
+NOTKEPT newbody QFontEngine::glyphCount.dispatch
+NOTKEPT nobody QAccessibleMenuItem::rect
+NOTKEPT nobody QAccessibleMdiSubWindow::rect
+NOTKEPT nobody QFontEngineFT::glyphCount
+NOTKEPT nobody QAccessibleDockWidget::rect
+NOTKEPT nobody QAccessibleButton::rect
+NOTKEPT nobody QAccessibleTableCell::rect
+NOTKEPT nobody QAccessibleTableHeaderCell::rect
+NOTKEPT newbody QPlatformBackingStore::scroll.dispatch
+NOTKEPT nobody QOffscreenBackingStore::scroll
+NOTKEPT newbody QFontEngine::findGlyph.dispatch
+NOTKEPT newbody QPlatformWindow::safeAreaMargins.dispatch
+NOTKEPT newbody QPlatformTheme::keyBindings.dispatch
+NOTKEPT newbody QPlatformWindow::requestActivateWindow.dispatch
+NOTKEPT newbody QPlatformWindow::setWindowState.dispatch
+NOTKEPT nobody QOffscreenWindow::setWindowState
+NOTKEPT nobody QOffscreenWindow::setFrameMarginsEnabled
+NOTKEPT nobody QOffscreenWindow::setGeometryImpl
+NOTKEPT newbody QPlatformWindow::screen.dispatch
+NOTKEPT newbody QPlatformScreen::availableGeometry.dispatch
+NOTKEPT newbody QObject::~QObject.dispatch
+NOTKEPT newbody QPlatformBackingStore::~QPlatformBackingStore.dispatch
+NOTKEPT nobody QOffscreenBackingStore::clearHash
+NOTKEPT nobody QHash<unsigned long long,QRect>::~QHash<unsigned long long,QRect>
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QRect>>::~Data<QHashPrivate::Node<unsigned long long,QRect>>
+NOTKEPT nobody QHashPrivate::iterator<QHashPrivate::Node<unsigned long long,QRect>>::operator++
+NOTKEPT nobody QHashPrivate::Span<QHashPrivate::Node<unsigned long long,QOffscreenBackingStore*>>::addStorage
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QOffscreenBackingStore*>>::detached
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QOffscreenBackingStore*>>::allocateSpans
+NOTKEPT newbody __ftl_fnptr_call<void(QUntypedPropertyData*)>
+NOTKEPT newbody QPlatformTheme::createPlatformDialogHelper.dispatch
+NOTKEPT newbody QPlatformWindow::raise.dispatch
+NOTKEPT newbody QPlatformTheme::standardButtonShortcut.dispatch
+NOTKEPT newbody QPlatformTheme::usePlatformNativeDialog.dispatch
+NOTKEPT newbody QPlatformTheme::standardButtonText.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::createActionPrivate.dispatch
+NOTKEPT newbody QPlatformWindow::setMask.dispatch
+NOTKEPT nobody QApplicationPrivate::createActionPrivate
+NOTKEPT newbody QFontEngine::hasInternalCaching.dispatch
+NOTKEPT newbody QFontEngine::subPixelPositionFor.dispatch
+NOTKEPT newbody QFontEngine::glyphData.dispatch
+NOTKEPT newbody QFontEngine::addOutlineToPath.dispatch
+NOTKEPT newbody QFontEngine::expectsGammaCorrectedBlending.dispatch
+NOTKEPT newbody QFontEngine::lineThickness.dispatch
+NOTKEPT newbody QFontEngine::underlinePosition.dispatch
+NOTKEPT nobody QFontEngineFT::addOutlineToPath
+NOTKEPT newbody QFontEngine::glyphMargin.dispatch
+NOTKEPT newbody QFontEngine::addGlyphsToPath.dispatch
+NOTKEPT nobody QFontEngineFT::addGlyphsToPath
+NOTKEPT newbody QFontEngine::maxCharWidth.dispatch
+NOTKEPT newbody QFontEngine::alphaMapForGlyph.dispatch
+NOTKEPT nobody QFontEngineFT::alphaMapForGlyph
+NOTKEPT nobody QFontEngineFT::alphaMapForGlyph
+NOTKEPT nobody QFontEngineFT::loadGlyphFor
+NOTKEPT newbody QFontEngine::alphaRGBMapForGlyph.dispatch
+NOTKEPT newbody QFontEngine::bitmapForGlyph.dispatch
+NOTKEPT newbody QFontEngine::alphaMapForGlyph.dispatch
+NOTKEPT nobody QFontEngineFT::glyphData
+NOTKEPT newbody QFontEngine::alphaMapForGlyph.dispatch
+NOTKEPT newbody QFontEngine::alphaMapForGlyph.dispatch
+NOTKEPT newbody QFontEngine::boundingBox.dispatch
+NOTKEPT nobody QFontEngineFT::alphaMapBoundingBox
+NOTKEPT nobody QFontEngineFT::bitmapForGlyph
+NOTKEPT nobody QFontEngineFT::alphaRGBMapForGlyph
+NOTKEPT newbody QFontEngine::alphaMapBoundingBox.dispatch
+NOTKEPT newbody QFontEngine::boundingBox.dispatch
+NOTKEPT nobody QFontEngineFT::boundingBox
+NOTKEPT refs QPicturePaintEngine::drawTextItem
+NOTKEPT newbody QFontEngine::supportsTransformation.dispatch
+NOTKEPT nobody QOffscreenCursor::setPos
+NOTKEPT newbody QPlatformWindow::lower.dispatch
+NOTKEPT newbody QPlatformWindow::setMouseGrabEnabled.dispatch
+NOTKEPT newbody QPlatformCursor::changeCursor.dispatch
+NOTKEPT newbody QPlatformCursor::clearOverrideCursor.dispatch
+NOTKEPT newbody QPlatformCursor::setOverrideCursor.dispatch
+NOTKEPT newbody QPlatformScreen::cursor.dispatch
+NOTKEPT newbody QPlatformCursor::pos.dispatch
+NOTKEPT newbody QPlatformCursor::setPos.dispatch
+NOTKEPT newbody QPlatformWindow::setOpacity.dispatch
+NOTKEPT newbody QPlatformTheme::contrastPreference.dispatch
+NOTKEPT newbody QPlatformTheme::colorScheme.dispatch
+NOTKEPT newbody __ftl_function_call<void()>
+NOTKEPT newbody QGuiApplicationPrivate::createShortcutPrivate.dispatch
+NOTKEPT nobody QApplicationPrivate::createShortcutPrivate
+NOTKEPT newbody QPlatformWindow::propagateSizeHints.dispatch
+NOTKEPT newbody QShortcutPrivate::contextMatcher.dispatch
+NOTKEPT newbody QPlatformServices::hasCapability.dispatch
+NOTKEPT newbody QPlatformIntegration::services.dispatch
+NOTKEPT nobody QOffscreenIntegration::services
+NOTKEPT new QScopedPointerDeleter<QPlatformServices>::cleanup
+NOTKEPT newbody QPlatformWindow::devicePixelRatio.dispatch
+NOTKEPT nobody __ftl_exc_type_info
+NOTKEPT newbody QPlatformIntegration::clipboard.dispatch
+NOTKEPT newbody QPlatformWindow::setKeyboardGrabEnabled.dispatch
+NOTKEPT newbody QPlatformScreen::refreshRate.dispatch
+NOTKEPT nobody QOffscreenIntegration::createPlatformWindow
+NOTKEPT nobody QOffscreenWindow::QOffscreenWindow
+NOTKEPT new QHash<unsigned long long,QOffscreenWindow*>::tryEmplace_impl
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QOffscreenWindow*>>::detached
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QOffscreenWindow*>>::detached
+NOTKEPT nobody QHashPrivate::Span<QHashPrivate::Node<unsigned long long,QOffscreenWindow*>>::addStorage
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QOffscreenWindow*>>::allocateSpans
+NOTKEPT nobody QOffscreenWindow::setGeometry
+NOTKEPT newbody QAccessibleInterface::~QAccessibleInterface.dispatch
+NOTKEPT newbody QPlatformIntegration::createForeignWindow.dispatch
+NOTKEPT nobody QAccessibleTabBar::~QAccessibleTabBar
+NOTKEPT newbody QPlatformIntegration::createPlatformWindow.dispatch
+NOTKEPT nobody QAccessibleColorWell::~QAccessibleColorWell
+NOTKEPT newbody QPlatformWindow::initialize.dispatch
+NOTKEPT nobody QAccessibleAbstractSpinBox::~QAccessibleAbstractSpinBox
+NOTKEPT newbody QPlatformWindow::setParent.dispatch
+NOTKEPT newbody QPlatformWindow::setWindowFlags.dispatch
+NOTKEPT nobody QAccessibleTable::~QAccessibleTable
+NOTKEPT newbody QPlatformWindow::requestUpdate.dispatch
+NOTKEPT newbody QPlatformDrag::defaultAction.dispatch
+NOTKEPT newbody QSessionManager::~QSessionManager.dispatch
+NOTKEPT newbody QPlatformWindow::setWindowModified.dispatch
+NOTKEPT newbody QPlatformTheme::createPlatformMenuBar.dispatch
+NOTKEPT newbody QPlatformFontDatabase::invalidate.dispatch
+NOTKEPT newbody QPlatformDrag::cancelDrag.dispatch
+NOTKEPT newbody QPlatformWindow::~QPlatformWindow.dispatch
+NOTKEPT nobody QOffscreenWindow::~QOffscreenWindow
+NOTKEPT newbody QPlatformWindow::windowEvent.dispatch
+NOTKEPT newbody QPlatformWindow::deliverUpdateRequest.dispatch
+NOTKEPT newbody QPlatformServices::openDocument.dispatch
+NOTKEPT newbody QPlatformServices::openUrl.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::windowNeverBlocked.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::defaultModality.dispatch
+NOTKEPT newbody QPlatformWindow::setFrameStrutEventsEnabled.dispatch
+NOTKEPT newbody QPlatformWindow::isAncestorOf.dispatch
+NOTKEPT newbody QPlatformWindow::winId.dispatch
+NOTKEPT newbody QPlatformWindow::close.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::notifyDragStarted.dispatch
+NOTKEPT newbody QPlatformDrag::drag.dispatch
+NOTKEPT newbody QPlatformDrag::ownsDragObject.dispatch
+NOTKEPT newbody QPlatformScreen::grabWindow.dispatch
+NOTKEPT nobody QOffscreenScreen::grabWindow
+NOTKEPT nobody QOffscreenBackingStore::backingStoreForWinId
+NOTKEPT newbody QPlatformCursor::size.dispatch
+NOTKEPT nobody QApplicationPrivate::basePalette
+NOTKEPT nobody QCommonStyle::generatedIconPixmap
+NOTKEPT nobody QStyleSheetStyle::generatedIconPixmap
+NOTKEPT nobody QProxyStyle::generatedIconPixmap
+NOTKEPT nobody QAccessibleComboBox::state
+NOTKEPT nobody QAccessibleTabButton::state
+NOTKEPT nobody QAccessibleColorWellItem::state
+NOTKEPT nobody QAccessibleMenuItem::state
+NOTKEPT nobody QAccessiblePlainTextEdit::state
+NOTKEPT nobody QAccessibleTextEdit::state
+NOTKEPT nobody QAccessibleMdiSubWindow::state
+NOTKEPT nobody QAccessibleButton::state
+NOTKEPT nobody QAccessibleToolButton::state
+NOTKEPT nobody QAccessibleGroupBox::state
+NOTKEPT refs QPixmapIconEngine::write
+NOTKEPT nobody QAccessibleLineEdit::state
+NOTKEPT nobody QAccessibleAbstractSpinBox::state
+NOTKEPT nobody QAccessibleTableCell::state
+NOTKEPT nobody QAccessibleTableHeaderCell::state
+NOTKEPT nobody QHashPrivate::iterator<QHashPrivate::Node<int,unsigned int>>::operator++
+NOTKEPT newbody QGuiApplicationPrivate::handlePaletteChanged.dispatch
+NOTKEPT nobody QApplicationPrivate::handlePaletteChanged
+NOTKEPT nobody QApplicationPrivate::initializeWidgetPalettesFromTheme
+NOTKEPT newbody QPlatformTheme::palette.dispatch
+NOTKEPT new QStyle::polish.dispatch
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<QByteArray,QPalette>>::detached
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<QByteArray,QPalette>>::allocateSpans
+NOTKEPT nobody QHashPrivate::Bucket::insert
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<QByteArray,QPalette>>::findOrInsert
+NOTKEPT nobody QCommonStyle::polish
+NOTKEPT newbody QGuiApplicationPrivate::handleThemeChanged.dispatch
+NOTKEPT nobody QWindowsStyle::polish
+NOTKEPT nobody QStyleSheetStyle::polish
+NOTKEPT nobody QPixmapStyle::polish
+NOTKEPT nobody QProxyStyle::polish
+NOTKEPT nobody QFusionStyle::polish
+NOTKEPT new QStyle::standardPalette.dispatch
+NOTKEPT nobody QStyle::standardPalette
+NOTKEPT nobody qt_init_tooltip_palette
+NOTKEPT nobody QStyleSheetStyle::standardPalette
+NOTKEPT nobody QProxyStyle::standardPalette
+NOTKEPT newbody QPlatformIntegration::defaultWindowState.dispatch
+NOTKEPT newbody QPlatformTheme::motionPreference.dispatch
+NOTKEPT nobody QHashPrivate::iterator<QHashPrivate::Node<QString,QHashDummyValue>>::operator++
+NOTKEPT newbody QGuiApplicationPrivate::basePalette.dispatch
+NOTKEPT refs __ftl_fnptr_call<void(QRasterBuffer*,int,int,int,int,QRgba64~k&)>
+NOTKEPT newbody QPlatformIntegration::keyMapper.dispatch
+NOTKEPT newbody QPlatformIntegration::possibleKeys.dispatch
+NOTKEPT newbody QPlatformCursor::pointerEvent.dispatch
+NOTKEPT newbody QPlatformWindow::isAlertState.dispatch
+NOTKEPT newbody QPlatformWindow::setAlertState.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::notifyActiveWindowChange.dispatch
+NOTKEPT nobody QApplicationPrivate::notifyActiveWindowChange
+NOTKEPT newbody QPlatformWindow::isExposed.dispatch
+NOTKEPT newbody QPlatformWindow::setGeometry.dispatch
+NOTKEPT newbody QPlatformWindow::setWindowIcon.dispatch
+NOTKEPT newbody QPlatformWindow::setWindowTitle.dispatch
+NOTKEPT newbody QPlatformBackingStore::flush.dispatch
+NOTKEPT nobody QOffscreenBackingStore::flush
+NOTKEPT new QHash<unsigned long long,QOffscreenBackingStore*>::tryEmplace_impl
+NOTKEPT newbody QObject::event.dispatch
+NOTKEPT nobody QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QOffscreenBackingStore*>>::detached
+NOTKEPT new QHash<unsigned long long,QRect>::tryEmplace_impl
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QRect>>::detached
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QRect>>::detached
+NOTKEPT new QHashPrivate::Bucket::insert
+NOTKEPT new QHashPrivate::Data<QHashPrivate::Node<unsigned long long,QRect>>::allocateSpans
+NOTKEPT newbody QPlatformBackingStore::endPaint.dispatch
+NOTKEPT newbody QObject::eventFilter.dispatch
+NOTKEPT newbody QPlatformBackingStore::beginPaint.dispatch
+NOTKEPT nobody QOffscreenBackingStore::beginPaint
+NOTKEPT newbody QPlatformBackingStore::resize.dispatch
+NOTKEPT nobody QOffscreenBackingStore::resize
+NOTKEPT newbody QShortcutPrivate::handleWhatsThis.dispatch
+NOTKEPT nobody QtWidgetsShortcutPrivate::handleWhatsThis
+NOTKEPT newbody QPlatformBackingStore::graphicsBuffer.dispatch
+NOTKEPT newbody QPlatformBackingStore::toImage.dispatch
+NOTKEPT newbody QPlatformWindow::normalGeometry.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::canQuitAutomatically.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::notifyLayoutDirectionChange.dispatch
+NOTKEPT nobody QApplicationPrivate::notifyLayoutDirectionChange
+NOTKEPT newbody QPlatformBackingStore::rhiFlush.dispatch
+NOTKEPT newbody QPlatformTheme::createPlatformMenu.dispatch
+NOTKEPT newbody QPlatformTheme::createPlatformMenuItem.dispatch
+NOTKEPT newbody QPlatformWindow::startSystemResize.dispatch
+NOTKEPT newbody QObject::timerEvent.dispatch
+NOTKEPT newbody QObject::childEvent.dispatch
+NOTKEPT newbody QObject::customEvent.dispatch
+NOTKEPT newbody QObjectPrivate::writeToDebugStream.dispatch
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT nobody __ftl_tls_fini
+NOTKEPT nobody QPlatformSessionManager::~QPlatformSessionManager
+NOTKEPT newbody QPlatformTheme::~QPlatformTheme.dispatch
+NOTKEPT nobody QList<QWindow*>::clear
+NOTKEPT nobody QOffscreenIntegration::~QOffscreenIntegration
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT nobody QWindowSystemInterface::handleScreenRemoved
+NOTKEPT new QScopedPointerDeleter<QPlatformFontDatabase>::cleanup
+NOTKEPT new QScopedPointerDeleter<QPlatformDrag>::cleanup
+NOTKEPT new QScopedPointerDeleter<QPlatformInputContext>::cleanup
+NOTKEPT new QScopedPointerDeleter<QPlatformNativeInterface>::cleanup
+NOTKEPT newbody QPlatformNativeInterface::~QPlatformNativeInterface.dispatch
+NOTKEPT nobody QArrayDataPointer<QOffscreenScreen*>::reallocateAndGrow
+NOTKEPT newbody QPlatformScreen::~QPlatformScreen.dispatch
+NOTKEPT nobody QOffscreenScreen::~QOffscreenScreen
+NOTKEPT newbody QApplicationPrivate::compressEvent.dispatch
+NOTKEPT newbody QCoreApplicationPrivate::compressEvent.dispatch
+NOTKEPT newbody QObject::qt_metacall.dispatch
+NOTKEPT nobody QSessionManager::qt_metacall
+NOTKEPT newbody __ftl_fnptr_call<void(QUnicodeTools::Tailored::_ThBrk*)>
+NOTKEPT nobody QTypedArrayData<QAccessibleInterface*(QString~k&,QObject*)*>::allocate
+NOTKEPT nobody QAccessibleTextWidget::QAccessibleTextWidget
+NOTKEPT nobody QAccessibleWidget::QAccessibleWidget
+NOTKEPT newbody __ftl_fnptr_call<int(FT_RasterRec_*,FT_Raster_Params_*)>
+NOTKEPT newbody __ftl_fnptr_call<int(FT_Vector_~k*,void*)>
+NOTKEPT newbody __ftl_fnptr_call<int(FT_Vector_~k*,FT_Vector_~k*,FT_Vector_~k*,void*)>
+NOTKEPT newbody QFontEngine::getPointInOutline.dispatch
+NOTKEPT nobody QFontEngineFT::getPointInOutline
+NOTKEPT newbody __ftl_fnptr_call<bool(hb_ot_shape_normalize_context_t~k*,unsigned int,unsigned int,unsigned int*)>
+NOTKEPT newbody __ftl_fnptr_call<unsigned long(unsigned char~k*,unsigned long,QUnicodeTools::Tailored::thcell_t*,int)>
+NOTKEPT newbody __ftl_fnptr_call<int(QUnicodeTools::Tailored::_ThBrk*,unsigned char~k*,int*,unsigned long)>
+NOTKEPT newbody QCoreApplicationPrivate::quit.dispatch
+NOTKEPT nobody QPlatformIntegration::quit
+NOTKEPT newbody QPlatformScreen::nativeOrientation.dispatch
+NOTKEPT newbody QPlatformScreen::serialNumber.dispatch
+NOTKEPT newbody QPlatformWindow::handleContentOrientationChange.dispatch
+NOTKEPT newbody QPlatformScreen::model.dispatch
+NOTKEPT newbody QPlatformWindow::startSystemMove.dispatch
+NOTKEPT newbody QPlatformScreen::manufacturer.dispatch
+NOTKEPT newbody QPlatformIntegration::createPlatformOffscreenSurface.dispatch
+NOTKEPT newbody QPlatformTheme::requestColorScheme.dispatch
+NOTKEPT newbody QPlatformIntegration::setApplicationIcon.dispatch
+NOTKEPT newbody QGuiApplicationPrivate::notifyWindowIconChanged.dispatch
+NOTKEPT nobody QApplicationPrivate::notifyWindowIconChanged
+NOTKEPT newbody QPlatformIntegration::setApplicationBadge.dispatch
+NOTKEPT newbody QFontEngine::doKerning.dispatch
+NOTKEPT nobody QFontEngineFT::doKerning
+NOTKEPT nobody QFontEngine::loadKerningPairs
+NOTKEPT nobody QArrayDataPointer<QFontEngine::KernPair>::reallocateAndGrow
+NOTKEPT nobody QTypedArrayData<QFontEngine::KernPair>::allocate
+NOTKEPT new __ftl_staged<bool:0,QList<QFontEngine::KernPair>::iterator,__lambda5803>
+NOTKEPT new __ftl_vec_members<QFontEngine::KernPair>::reserve
+NOTKEPT new __ftl_intro_sort<QFontEngine::KernPair,less<QFontEngine::KernPair>>
+NOTKEPT new __ftl_heap_drain<QFontEngine::KernPair,QFontEngine::KernPair*,less<QFontEngine::KernPair>>
+NOTKEPT newbody __ftl_fnptr_call<bool(void*,unsigned int,unsigned char*,unsigned int*)>
+NOTKEPT newbody QPlatformServices::colorPicker.dispatch
+NOTKEPT newbody QPlatformFontDatabase::standardSizes.dispatch
+NOTKEPT newbody QPlatformFontDatabase::isPrivateFontFamily.dispatch
+NOTKEPT newbody QPlatformTheme::createPlatformSystemTrayIcon.dispatch
+NOTKEPT nobody qt_get_metadata
+NOTKEPT newbody __ftl_fnptr_call<QPluginMetaData()>
+NOTKEPT new __lambda5770::operator()
+NOTKEPT nobody QPluginParsedMetaData::parse
+NOTKEPT new qAccessibleCleanup.fnptr.386
+NOTKEPT new iterateInPluginMetaData<__lambda5774>
+NOTKEPT new main.statics.fnptr.387
+NOTKEPT nobody QPluginParsedMetaData::setError
+NOTKEPT new __ftl_run_atexit.fnptr.388
+NOTKEPT nobody QCborError::toString
+NOTKEPT machinery __ftl_global_init
+NOTKEPT nobody QCborMap::operator[]
+NOTKEPT new main.user
+NOTKEPT nobody cbor_error_string
+NOTKEPT nobody QString::QString
+NOTKEPT new __lambda5774::operator()
+NOTKEPT nobody QImage::pixelColor
+NOTKEPT nobody QPluginParsedMetaData::toJson
+NOTKEPT nobody QColor::setRgbF
+NOTKEPT nobody QElfParser::parse
+NOTKEPT nobody QGuiApplicationPrivate::init
+NOTKEPT nobody (anonymous277)::ErrorMaker::operator()
+NOTKEPT nobody QApplicationPrivate::process_cmdline
+NOTKEPT new (anonymous297)::StaticQOffscreenIntegrationPluginPluginInstance::StaticQOffscreenIntegrationPluginPluginInstance
+NOTKEPT nobody (anonymous277)::ElfHeaderCheck<unsigned long long,QSysInfo::Endian:1>::explainCheckFailure
+NOTKEPT nobody QApplicationPrivate::initialize
+NOTKEPT nobody preScanProgramHeaders
+NOTKEPT nobody QAccessible::installFactory
+NOTKEPT nobody (anonymous277)::ErrorMaker::notfound
+NOTKEPT nobody QArrayDataPointer<QAccessibleInterface*(QString~k&,QObject*)*>::reallocateAndGrow
+NOTKEPT nobody scanSections
+NOTKEPT nobody QCoreApplicationPrivate::init
+NOTKEPT nobody (anonymous277)::ErrorMaker::notplugin
+NOTKEPT nobody QGuiApplicationPrivate::createPlatformIntegration
+NOTKEPT new scanProgramHeaders<__lambda5773>
+NOTKEPT nobody init_plugins
+NOTKEPT nobody QOffscreenIntegration::themeNames
+NOTKEPT nobody QLibrary::QLibrary
+NOTKEPT nobody SegmentStorage::~SegmentStorage
+NOTKEPT nobody QMessageLogger::critical
+NOTKEPT nobody QOffscreenIntegration::QOffscreenIntegration
+NOTKEPT nobody QLibrary::errorString
+NOTKEPT nobody QOffscreenIntegration::resolveConfigFileConfiguration
+NOTKEPT nobody QMessageLogger::critical
+NOTKEPT nobody QOffscreenIntegration::defaultConfiguration
+NOTKEPT new QObject::connect
+NOTKEPT nobody QOffscreenIntegration::setConfiguration
+NOTKEPT nobody QPlatformIntegration::createPlatformSessionManager
+NOTKEPT nobody QJsonValueRef::toBool
+NOTKEPT nobody QHighDpiScaling::initHighDpiScaling
+NOTKEPT nobody QJsonValueRef::toArray
+NOTKEPT nobody init_platform
+NOTKEPT new __lambda5782::operator()
+NOTKEPT nobody lcQpaPluginLoading
+NOTKEPT new QList<QOffscreenScreen*>::removeAll
+NOTKEPT nobody QPlatformIntegrationFactory::keys
+NOTKEPT new __lambda5784::operator()
+NOTKEPT nobody QPlatformIntegrationFactory::create
+NOTKEPT nobody QOffscreenScreen::QOffscreenScreen
+NOTKEPT nobody QLibraryInfo::version
+NOTKEPT new __lambda5785::operator()
+NOTKEPT nobody QVersionNumber::QVersionNumber
+NOTKEPT new __lambda5786::operator()
+NOTKEPT nobody lcQpaTheme
+NOTKEPT nobody QJsonValueRef::toDouble
+NOTKEPT new QPlatformIntegration::themeNames.dispatch
+NOTKEPT nobody QWindowSystemInterface::handleScreenAdded
+NOTKEPT nobody QPlatformThemeFactory::create
+NOTKEPT nobody QWindowSystemInterface::handleScreenGeometryChange
+NOTKEPT nobody QOffscreenIntegration::nativeInterface
+NOTKEPT nobody QWindowSystemInterface::handleScreenLogicalDotsPerInchChange
+NOTKEPT nobody QPlatformIntegration::createPlatformTheme
+NOTKEPT new QWindowSystemHelper<QWindowSystemInterface::AsynchronousDelivery>::handleEvent
+NOTKEPT nobody QFactoryLoader::setExtraSearchPath
+NOTKEPT new handleWindowSystemEvent<QWindowSystemInterfacePrivate::ScreenGeometryEvent,QWindowSystemInterface::DefaultDelivery,pack(QScreen*,QRect,QRect,)>
+NOTKEPT nobody Private::updateSinglePath
+NOTKEPT new QWindowSystemHelper<QWindowSystemInterface::AsynchronousDelivery>::handleEvent
+NOTKEPT nobody map<QString,QLibraryPrivate*,less<QString>,allocator<pair<K:QString,QLibraryPrivate*>>>::operator[]
+NOTKEPT nobody QList<bool>::resize
+NOTKEPT nobody QScreen::QScreen
+NOTKEPT new __ftl_tree<QString,QLibraryPrivate*,less<QString>,bool:0>::insert
+NOTKEPT new QList<QOffscreenScreen*>::emplaceBack
+NOTKEPT nobody QLibraryPrivate::updatePluginState
+NOTKEPT nobody QJsonValue::operator[]
+NOTKEPT nobody findPatternUnloaded
+NOTKEPT nobody QJsonObject::value
+NOTKEPT new QtPrivate::sequential_erase_if<QList<QOffscreenScreen*>,QtPrivate::__lambda5787>
+NOTKEPT new QJsonObject::atImpl
+NOTKEPT nobody optional<QByteArray>::~optional<QByteArray>
+NOTKEPT new optional<QByteArray>::value
+NOTKEPT nobody QHighDpiScaling::parseScreenScaleFactorsSpec
+NOTKEPT new joinEnumValues<QHighDpiScaling::DpiAdjustmentPolicy>
+NOTKEPT new QtPrivate::QGenericArrayOps<QHighDpiScaling::ScreenFactor>::emplace
+NOTKEPT nobody QArrayDataPointer<QHighDpiScaling::ScreenFactor>::relocate
+NOTKEPT nobody QCoreApplicationPrivate::initLocale
+NOTKEPT nobody QOffscreenIntegration::initialize
+NOTKEPT nobody QPlatformInputContextFactory::requested
+NOTKEPT nobody QPlatformInputContextFactory::create
+NOTKEPT nobody QCoreApplicationPrivate::createEventDispatcher
+NOTKEPT nobody QOffscreenIntegration::createEventDispatcher
+NOTKEPT nobody libraryPathsLocked
+NOTKEPT new __lambda5776::operator()
+NOTKEPT new setlocale
+NOTKEPT nobody QGuiApplicationPrivate::QGuiApplicationPrivate
+NOTKEPT nobody QShortcutMapPrivate::QShortcutMapPrivate
+MEM optimized 6156 MB, at 4.39 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1110998.0 us    8.6%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59017.7 us
+  parse + sema       8000845.2 us   62.0%  ███████████████
+  lower to IR         571432.1 us    4.4%  █
+    69 parallel loops, 57 threaded: work 1147056.0 us, took 447522.6 us
+  optimize + codegen 3118480.4 us   24.2%  ██████
+    183 parallel loops, 177 threaded: work 6753032.4 us, took 2881089.7 us
+  write object        101321.3 us    0.8%  
+    1 parallel loops, 1 threaded: work 17157.3 us, took 1714.3 us
+  total              12903077.1 us
+AT kept code: 0 functions reused, 35077 made to keep, 853 made for this build, 0 differ
+AT program written 4.488 s; code: 0 reused, 0 generated
+SERVER: code of 35077 functions kept, 51 MB sent
+SERVER: copy done in 4.624 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.060 s
+AT tail files analysed 0.073 s
+AT   parser: end of program done 0.483 s
+MEM parsed 3795 MB, at 0.48 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3303 MB, at 0.48 s; own pages 0 MB
+MEM lowered 3503 MB, at 0.69 s; own pages 0 MB
+MEM trees freed 3503 MB, at 0.69 s; own pages 0 MB
+AT   opt: first clean-up 0.700 s
+AT   opt: inlined 0.814 s
+AT   opt: before code lookup 0.819 s
+AT   opt: code looked up 0.819 s
+AT   opt: functions done 0.928 s
+NOTKEPT new main
+NOTKEPT nobody __ftl_exc_isa
+NOTKEPT machinery __ftl_tls_lazy
+NOTKEPT refs __ftl_fnptr_call<QChar*(QChar*,QByteArrayView,QStringConverterBase::State*)>
+NOTKEPT newbody __ftl_fnptr_call<void()>
+NOTKEPT refs operator>>
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.417
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.416
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.315
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.128
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.89
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.34
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.8
+NOTKEPT refs operator<<
+NOTKEPT nobody __ftl_tls_init
+NOTKEPT nobody __ftl_tls_fini
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT nobody __ftl_exc_current
+NOTKEPT nobody __ftl_exc_type_info
+NOTKEPT newbody __ftl_fnptr_wide
+NOTKEPT new main.statics
+NOTKEPT new __ftl_run_atexit
+NOTKEPT new __ftl_run_atexit_after
+NOTKEPT new __ftl_run_atexit_from
+NOTKEPT refs __ftl_fnptr_call<char*(char*,QStringView,QStringConverterBase::State*)>
+NOTKEPT nobody __ftl_exc_end
+NOTKEPT nobody __ftl_exc_free
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.21
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT refs __ftl_fnptr_call<void(QRasterBuffer*,int,int,int,int,QRgba64~k&)>
+NOTKEPT refs QImage::fill
+NOTKEPT refs QPicturePaintEngine::drawTextItem
+NOTKEPT newbody __ftl_function_call<void()>
+NOTKEPT refs operator<<
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1489
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1484
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.1111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.424
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.296
+NOTKEPT refs operator<<
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.111
+NOTKEPT refs QIconEngine::write.dispatch
+NOTKEPT refs operator<<
+NOTKEPT refs Data::serialize
+NOTKEPT refs QTimeZonePrivate::serialize.dispatch
+NOTKEPT refs QUtcTimeZonePrivate::serialize
+NOTKEPT refs operator<<
+NOTKEPT new main.statics.fnptr.387
+NOTKEPT new __ftl_run_atexit.fnptr.388
+NOTKEPT machinery __ftl_global_init
+NOTKEPT new main.user
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT new (anonymous297)::StaticQOffscreenIntegrationPluginPluginInstance::StaticQOffscreenIntegrationPluginPluginInstance
+MEM optimized 3766 MB, at 0.94 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1110998.0 us    7.6%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59017.7 us
+  parse + sema       12941622.3 us   88.6%  █████████████████████
+  lower to IR         202980.6 us    1.4%  
+    29 parallel loops, 29 threaded: work 443152.0 us, took 157490.5 us
+  optimize + codegen  250631.9 us    1.7%  
+    64 parallel loops, 59 threaded: work 360730.3 us, took 221171.3 us
+  write object        106451.2 us    0.7%  
+    1 parallel loops, 1 threaded: work 16905.7 us, took 19215.8 us
+  total              14612684.0 us
+AT kept code: 35067 functions reused, 842 made to keep, 56 made for this build, 0 differ
+AT program written 1.043 s; code: 0 reused, 0 generated
+SERVER: code of 35919 functions kept, 2 MB sent
+SERVER: copy done in 1.085 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.037 s
+AT tail files analysed 0.052 s
+AT   parser: end of program done 0.488 s
+MEM parsed 3799 MB, at 0.49 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3308 MB, at 0.49 s; own pages 0 MB
+MEM lowered 3468 MB, at 0.68 s; own pages 0 MB
+MEM trees freed 3468 MB, at 0.68 s; own pages 0 MB
+AT   opt: first clean-up 0.690 s
+AT   opt: inlined 0.727 s
+AT   opt: before code lookup 0.728 s
+AT   opt: code looked up 0.728 s
+AT   opt: functions done 0.895 s
+NOTKEPT new main
+NOTKEPT newbody __ftl_fnptr_call<void()>
+NOTKEPT nobody __ftl_exc_current
+NOTKEPT newbody __ftl_fnptr_wide
+NOTKEPT new main.statics
+NOTKEPT new __ftl_run_atexit
+NOTKEPT new __ftl_run_atexit_after
+NOTKEPT new __ftl_run_atexit_from
+NOTKEPT refs __ftl_fnptr_call<char*(char*,QStringView,QStringConverterBase::State*)>
+NOTKEPT nobody __ftl_exc_end
+NOTKEPT nobody __ftl_exc_free
+NOTKEPT nobody __ftl_exc_isa
+NOTKEPT refs QImage::fill
+NOTKEPT nobody __ftl_tls_init
+NOTKEPT nobody __ftl_tls_fini
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT machinery __ftl_tls_lazy
+NOTKEPT refs __ftl_fnptr_call<QChar*(QChar*,QByteArrayView,QStringConverterBase::State*)>
+NOTKEPT nobody __ftl_exc_type_info
+NOTKEPT refs operator>>
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.417
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.416
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.315
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.128
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.89
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.34
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.8
+NOTKEPT refs operator<<
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT refs operator<<
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1489
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1484
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.1111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.424
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.296
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.21
+NOTKEPT refs QPicturePaintEngine::drawTextItem
+NOTKEPT refs operator<<
+NOTKEPT refs QIconEngine::write.dispatch
+NOTKEPT refs operator<<
+NOTKEPT refs Data::serialize
+NOTKEPT refs QTimeZonePrivate::serialize.dispatch
+NOTKEPT refs QUtcTimeZonePrivate::serialize
+NOTKEPT refs operator<<
+NOTKEPT refs __ftl_fnptr_call<void(QRasterBuffer*,int,int,int,int,QRgba64~k&)>
+NOTKEPT newbody __ftl_function_call<void()>
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT new main.statics.fnptr.387
+NOTKEPT new __ftl_run_atexit.fnptr.388
+NOTKEPT machinery __ftl_global_init
+NOTKEPT new main.user
+NOTKEPT new (anonymous297)::StaticQOffscreenIntegrationPluginPluginInstance::StaticQOffscreenIntegrationPluginPluginInstance
+MEM optimized 3654 MB, at 0.91 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1110998.0 us    6.8%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59017.7 us
+  parse + sema       14656497.9 us   89.9%  ██████████████████████
+  lower to IR         188784.4 us    1.2%  
+    19 parallel loops, 19 threaded: work 378560.0 us, took 121987.4 us
+  optimize + codegen  234236.1 us    1.4%  
+    44 parallel loops, 33 threaded: work 118097.0 us, took 206261.4 us
+  write object        116111.1 us    0.7%  
+    1 parallel loops, 1 threaded: work 16905.9 us, took 2537.3 us
+  total              16306627.5 us
+AT kept code: 35892 functions reused, 0 made to keep, 56 made for this build, 0 differ
+AT program written 1.028 s; code: 0 reused, 0 generated
+SERVER: code of 35919 functions kept, 0 MB sent
+SERVER: copy done in 1.063 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.034 s
+AT tail files analysed 0.050 s
+AT   parser: end of program done 0.464 s
+MEM parsed 3801 MB, at 0.46 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3310 MB, at 0.46 s; own pages 0 MB
+MEM lowered 3469 MB, at 0.61 s; own pages 0 MB
+MEM trees freed 3469 MB, at 0.61 s; own pages 0 MB
+AT   opt: first clean-up 0.618 s
+AT   opt: inlined 0.679 s
+AT   opt: before code lookup 0.680 s
+AT   opt: code looked up 0.680 s
+AT   opt: functions done 0.796 s
+NOTKEPT new main
+NOTKEPT newbody __ftl_fnptr_call<void()>
+NOTKEPT nobody __ftl_exc_current
+NOTKEPT newbody __ftl_fnptr_wide
+NOTKEPT new main.statics
+NOTKEPT new __ftl_run_atexit
+NOTKEPT new __ftl_run_atexit_after
+NOTKEPT new __ftl_run_atexit_from
+NOTKEPT refs __ftl_fnptr_call<char*(char*,QStringView,QStringConverterBase::State*)>
+NOTKEPT nobody __ftl_exc_end
+NOTKEPT nobody __ftl_exc_free
+NOTKEPT nobody __ftl_exc_isa
+NOTKEPT refs QImage::fill
+NOTKEPT nobody __ftl_tls_init
+NOTKEPT nobody __ftl_tls_fini
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT machinery __ftl_tls_lazy
+NOTKEPT refs __ftl_fnptr_call<QChar*(QChar*,QByteArrayView,QStringConverterBase::State*)>
+NOTKEPT nobody __ftl_exc_type_info
+NOTKEPT refs operator>>
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.417
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.416
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.315
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.128
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.89
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.34
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.8
+NOTKEPT refs operator<<
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT refs operator<<
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QHash<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1489
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QMap<QString,QVariant>,bool:1>::dataStreamOut.fnptr.1484
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QRegularExpression,bool:1>::dataStreamOut.fnptr.1111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QList<QString>,bool:1>::dataStreamOut.fnptr.424
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QTimeZone,bool:1>::dataStreamOut.fnptr.296
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QLocale,bool:1>::dataStreamOut.fnptr.111
+NOTKEPT refs QtPrivate::QDataStreamOperatorForType<QString,bool:1>::dataStreamOut.fnptr.21
+NOTKEPT refs QPicturePaintEngine::drawTextItem
+NOTKEPT refs operator<<
+NOTKEPT refs QIconEngine::write.dispatch
+NOTKEPT refs operator<<
+NOTKEPT refs Data::serialize
+NOTKEPT refs QTimeZonePrivate::serialize.dispatch
+NOTKEPT refs QUtcTimeZonePrivate::serialize
+NOTKEPT refs operator<<
+NOTKEPT refs __ftl_fnptr_call<void(QRasterBuffer*,int,int,int,int,QRgba64~k&)>
+NOTKEPT newbody __ftl_function_call<void()>
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT new main.statics.fnptr.387
+NOTKEPT new __ftl_run_atexit.fnptr.388
+NOTKEPT machinery __ftl_global_init
+NOTKEPT new main.user
+NOTKEPT new (anonymous297)::StaticQOffscreenIntegrationPluginPluginInstance::StaticQOffscreenIntegrationPluginPluginInstance
+MEM optimized 3658 MB, at 0.80 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1110998.0 us    6.2%  █
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59017.7 us
+  parse + sema       16323886.2 us   91.1%  ██████████████████████
+  lower to IR         141572.5 us    0.8%  
+    19 parallel loops, 19 threaded: work 378560.0 us, took 94062.0 us
+  optimize + codegen  198401.4 us    1.1%  
+    44 parallel loops, 33 threaded: work 118097.0 us, took 162243.1 us
+  write object        142399.8 us    0.8%  
+    1 parallel loops, 1 threaded: work 16905.9 us, took 2009.2 us
+  total              17917257.9 us
+AT kept code: 35892 functions reused, 0 made to keep, 56 made for this build, 0 differ
+AT program written 0.947 s; code: 0 reused, 0 generated
+SERVER: code of 35919 functions kept, 0 MB sent
+SERVER: copy done in 0.982 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them

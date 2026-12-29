@@ -22,9 +22,14 @@ release does not ship one. Treat the patches as evidence and as a starting point
 > changes is no longer needed, the others save as much as before or more. The rest of this page is unchanged and
 > describes 0.4.28.
 >
+> **0.5.3, same day:** ftlc now has four of the speed changes itself (#863, #864, #867, #869) and repairs #862 and
+> #404. They are small ones for Qt: the Widgets program costs what it did, and the released compiler still stops with
+> the same 403 errors ([`update/0.5.0/`](update/0.5.0/README.md#053)).
+>
 > **Follow-ups, 2026-12-28:** [`follow-ups/`](follow-ups/README.md) looks at the fork `pakompom/ftlc` (separate
 > machine-code objects: the application in 23 s with a 3.9 GiB peak, edits rebuilt in about a second) and at ftlc's
-> plugin system (no saving for this workload).
+> plugin system (no saving for this workload), and at a compiler that stays alive and forks for each build (rebuilds
+> in 1.3 to 2.4 s after an edit, at 9 GiB held; the fork does better).
 
 ## The workload
 

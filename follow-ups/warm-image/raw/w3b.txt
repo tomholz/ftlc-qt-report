@@ -1,0 +1,19 @@
+w3b: server up in 8.07 s; holds 3595 MB, highest on the way 3595 MB (cgroup peak 3928 MB)
+  a1: 0.09 s, status 256, server 3595 MB + child 38 MB = 3633 MB, md5 None
+      AT   read main.cpp 0.012 s
+      <qt>/qtbase/src/corelib/global/qcompare.h:27:31: error: 'qint8' does not name a type
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/corelib/global/qcompare.h:80:18: error: 'QtPrivate::Ordering' has not been declared
+      <qt>/qtbase/src/corelib/global/qcompare.h:81:18: error: 'QtPrivate::Uncomparable' has not been declared
+      <qt>/qtbase/src/corelib/global/qcompare.h:303:58: error: use of undeclared identifier 'Ordering'
+      4 errors
+      SERVER 0: child done in 0.078 s, status 256
+  a2: 0.08 s, status 256, server 3595 MB + child 45 MB = 3640 MB, md5 None
+      AT   read main.cpp 0.009 s
+      <qt>/qtbase/src/corelib/global/qcompare.h:27:31: error: 'qint8' does not name a type
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/corelib/global/qcompare.h:80:18: error: 'QtPrivate::Ordering' has not been declared
+      <qt>/qtbase/src/corelib/global/qcompare.h:81:18: error: 'QtPrivate::Uncomparable' has not been declared
+      <qt>/qtbase/src/corelib/global/qcompare.h:303:58: error: use of undeclared identifier 'Ordering'
+      4 errors
+      SERVER 0: child done in 0.069 s, status 256

@@ -1,0 +1,41 @@
+w9: server up in 9.99 s; holds 3625 MB, highest on the way 3625 MB (cgroup peak 4115 MB)
+  a1: 5.29 s, status 0, server 3625 MB + child 3692 MB = 7317 MB, md5 1d5e34103de9
+      AT read C++ files 0.034 s
+      AT tail files analysed 0.048 s
+      AT   parser: end of program done 0.691 s
+      MEM parsed 3739 MB, at 0.70 s; own pages 311 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3248 MB, at 0.72 s; own pages 304 MB
+      MEM lowered 3264 MB, at 1.50 s; own pages 1616 MB
+      MEM trees freed 3264 MB, at 1.52 s; own pages 1616 MB
+      AT   opt: first clean-up 1.646 s
+      AT   opt: inlined 2.862 s
+      AT   opt: before code lookup 3.089 s
+      AT   opt: code looked up 3.164 s
+      AT   opt: functions done 4.662 s
+      MEM optimized 5230 MB, at 4.69 s; own pages 3585 MB
+      AT program written 5.280 s; code: 0 reused, 43640 generated
+      SERVER: copy done in 5.430 s, status 0
+      SERVER code of 41672 functions, 45 MB
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them
+  a2: 3.41 s, status 0, server 3698 MB + child 3533 MB = 7231 MB, md5 f787e3bc7fcf
+      AT read C++ files 0.034 s
+      AT tail files analysed 0.089 s
+      AT   parser: end of program done 0.547 s
+      MEM parsed 3784 MB, at 0.56 s; own pages 220 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3293 MB, at 0.57 s; own pages 216 MB
+      MEM lowered 3313 MB, at 1.31 s; own pages 1569 MB
+      MEM trees freed 3313 MB, at 1.33 s; own pages 1569 MB
+      AT   opt: first clean-up 1.471 s
+      AT   opt: inlined 2.690 s
+      AT   opt: before code lookup 2.963 s
+      AT   opt: code looked up 3.047 s
+      AT   opt: functions done 3.159 s
+      MEM optimized 5166 MB, at 3.19 s; own pages 3424 MB
+      AT program written 3.391 s; code: 43268 reused, 372 generated
+      SERVER: copy done in 3.529 s, status 0
+      SERVER code of 41672 functions, 45 MB
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them

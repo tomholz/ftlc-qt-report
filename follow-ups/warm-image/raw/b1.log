@@ -1,0 +1,192 @@
+AT server: later files looked at 693453.851 s
+MEM lexed 3212 MB, at 693458.43 s; own pages 0 MB
+AT server: files analysed 693473.286 s
+AT server: ready 693474.343 s
+AT read C++ files 0.145 s
+AT tail files analysed 0.875 s
+AT   parser: end of program done 3.892 s
+MEM parsed 9472 MB, at 3.89 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7924 MB, at 3.90 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 3.997 s, status 0
+SERVER: bodies the changing files need (6826) 4.00 s
+AT read C++ files 0.167 s
+AT tail files analysed 0.857 s
+AT   parser: end of program done 2.849 s
+MEM parsed 9478 MB, at 2.85 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7929 MB, at 2.86 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 2.963 s, status 0
+SERVER: bodies the changing files need (6829) 8.24 s
+AT read C++ files 0.133 s
+AT tail files analysed 0.871 s
+AT   parser: end of program done 2.892 s
+MEM parsed 9480 MB, at 2.89 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7931 MB, at 2.90 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 3.005 s, status 0
+SERVER: bodies the changing files need (6829) 11.30 s
+AT read C++ files 0.132 s
+AT tail files analysed 0.823 s
+AT   parser: end of program done 2.794 s
+MEM parsed 9480 MB, at 2.79 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7932 MB, at 2.80 s; own pages 0 MB
+SERVER: 366512 functions to compile ahead, found at 3.142 s
+MEM lowered 8528 MB, at 0.69 s; own pages 0 MB
+MEM trees freed 8528 MB, at 0.69 s; own pages 0 MB
+AT   opt: first clean-up 0.800 s
+AT   opt: inlined 1.271 s
+AT   opt: before code lookup 1.351 s
+AT   opt: code looked up 1.351 s
+AT   opt: functions done 1.975 s
+MEM optimized 10288 MB, at 1.98 s; own pages 0 MB
+SERVER: code of 40018 functions kept, 44 MB sent
+SERVER: part 1 of 8 done at 2.576 s, status 0
+MEM lowered 8522 MB, at 0.64 s; own pages 0 MB
+MEM trees freed 8522 MB, at 0.64 s; own pages 0 MB
+AT   opt: first clean-up 0.697 s
+AT   opt: inlined 1.223 s
+AT   opt: before code lookup 1.279 s
+AT   opt: code looked up 1.279 s
+AT   opt: functions done 1.774 s
+MEM optimized 10141 MB, at 1.78 s; own pages 0 MB
+SERVER: code of 83034 functions kept, 36 MB sent
+SERVER: part 2 of 8 done at 1.973 s, status 0
+MEM lowered 8519 MB, at 0.70 s; own pages 0 MB
+MEM trees freed 8519 MB, at 0.70 s; own pages 0 MB
+AT   opt: first clean-up 0.751 s
+AT   opt: inlined 1.298 s
+AT   opt: before code lookup 1.342 s
+AT   opt: code looked up 1.342 s
+AT   opt: functions done 1.815 s
+MEM optimized 10084 MB, at 1.82 s; own pages 0 MB
+SERVER: code of 123556 functions kept, 30 MB sent
+SERVER: part 3 of 8 done at 1.976 s, status 0
+MEM lowered 8877 MB, at 1.14 s; own pages 0 MB
+MEM trees freed 8877 MB, at 1.14 s; own pages 0 MB
+AT   opt: first clean-up 1.321 s
+AT   opt: inlined 1.892 s
+AT   opt: before code lookup 1.934 s
+AT   opt: code looked up 1.934 s
+AT   opt: functions done 2.329 s
+MEM optimized 10426 MB, at 2.34 s; own pages 0 MB
+SERVER: code of 161236 functions kept, 22 MB sent
+SERVER: part 4 of 8 done at 2.503 s, status 0
+MEM lowered 8949 MB, at 0.87 s; own pages 0 MB
+MEM trees freed 8949 MB, at 0.87 s; own pages 0 MB
+AT   opt: first clean-up 0.947 s
+AT   opt: inlined 1.424 s
+AT   opt: before code lookup 1.466 s
+AT   opt: code looked up 1.466 s
+AT   opt: functions done 1.858 s
+MEM optimized 10371 MB, at 1.88 s; own pages 0 MB
+SERVER: code of 198800 functions kept, 31 MB sent
+SERVER: part 5 of 8 done at 2.057 s, status 0
+MEM lowered 8323 MB, at 0.60 s; own pages 0 MB
+MEM trees freed 8323 MB, at 0.60 s; own pages 0 MB
+AT   opt: first clean-up 0.637 s
+AT   opt: inlined 0.781 s
+AT   opt: before code lookup 0.796 s
+AT   opt: code looked up 0.796 s
+AT   opt: functions done 1.003 s
+MEM optimized 9172 MB, at 1.01 s; own pages 0 MB
+SERVER: code of 244614 functions kept, 7 MB sent
+SERVER: part 6 of 8 done at 1.125 s, status 0
+MEM lowered 8460 MB, at 0.72 s; own pages 0 MB
+MEM trees freed 8460 MB, at 0.72 s; own pages 0 MB
+AT   opt: first clean-up 0.754 s
+AT   opt: inlined 0.974 s
+AT   opt: before code lookup 1.011 s
+AT   opt: code looked up 1.011 s
+AT   opt: functions done 1.130 s
+MEM optimized 9403 MB, at 1.13 s; own pages 0 MB
+SERVER: code of 290428 functions kept, 7 MB sent
+SERVER: part 7 of 8 done at 1.408 s, status 0
+MEM lowered 8499 MB, at 0.71 s; own pages 0 MB
+MEM trees freed 8499 MB, at 0.71 s; own pages 0 MB
+AT   opt: first clean-up 0.751 s
+AT   opt: inlined 1.048 s
+AT   opt: before code lookup 1.073 s
+AT   opt: code looked up 1.073 s
+AT   opt: functions done 1.297 s
+MEM optimized 9607 MB, at 1.30 s; own pages 0 MB
+SERVER: code of 333004 functions kept, 11 MB sent
+SERVER: part 8 of 8 done at 1.451 s, status 0
+MEM lowered 9342 MB, at 2.17 s; own pages 0 MB
+MEM trees freed 9342 MB, at 2.17 s; own pages 0 MB
+AT   opt: first clean-up 2.328 s
+AT   opt: inlined 2.693 s
+AT   opt: before code lookup 2.711 s
+AT   opt: code looked up 2.711 s
+AT   opt: functions done 3.499 s
+MEM optimized 10719 MB, at 3.56 s; own pages 0 MB
+SERVER: code of 335363 functions kept, 192 MB sent
+SERVER: copy done in 21.106 s, status 0
+SERVER: functions compiled ahead (335363) 32.40 s
+SERVER 0: ready
+AT read C++ files 0.474 s
+AT tail files analysed 1.291 s
+AT   parser: end of program done 3.481 s
+MEM parsed 9682 MB, at 3.48 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 8134 MB, at 3.49 s; own pages 0 MB
+MEM lowered 9116 MB, at 4.14 s; own pages 0 MB
+MEM trees freed 9116 MB, at 4.14 s; own pages 0 MB
+AT   opt: first clean-up 4.187 s
+AT   opt: inlined 4.546 s
+AT   opt: before code lookup 4.562 s
+AT   opt: code looked up 4.562 s
+AT   opt: functions done 5.243 s
+MEM optimized 10484 MB, at 5.30 s; own pages 0 MB
+ftlc --time  <qt>/qtbase/src/plugins/platforms/wayland/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   5473056.0 us    9.0%  ██
+    20 parallel loops, 20 threaded: work 1116169.9 us, took 110118.6 us
+  parse + sema       52400490.7 us   86.6%  █████████████████████
+  lower to IR         644733.3 us    1.1%  
+    42 parallel loops, 41 threaded: work 2448144.0 us, took 435751.4 us
+  optimize + codegen 1162252.3 us    1.9%  
+    125 parallel loops, 96 threaded: work 2163385.4 us, took 1017547.7 us
+  write object        843122.0 us    1.4%  
+    1 parallel loops, 1 threaded: work 50199.6 us, took 7364.9 us
+  total              60523654.3 us
+AT kept code: 227927 functions reused, 0 made to keep, 1300 made for this build, 0 differ
+AT program written 6.141 s; code: 0 reused, 0 generated
+SERVER: code of 335363 functions kept, 0 MB sent
+SERVER: copy done in 6.320 s, status 0
+SERVER: that build analysed 6829 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.129 s
+AT tail files analysed 1.238 s
+AT   parser: end of program done 3.576 s
+MEM parsed 9689 MB, at 3.58 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 8141 MB, at 3.59 s; own pages 0 MB
+MEM lowered 9129 MB, at 4.25 s; own pages 0 MB
+MEM trees freed 9129 MB, at 4.25 s; own pages 0 MB
+AT   opt: first clean-up 4.298 s
+AT   opt: inlined 4.683 s
+AT   opt: before code lookup 4.699 s
+AT   opt: code looked up 4.699 s
+AT   opt: functions done 5.466 s
+MEM optimized 10494 MB, at 5.56 s; own pages 0 MB
+ftlc --time  <qt>/qtbase/src/plugins/platforms/wayland/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   5473056.0 us    8.1%  ██
+    20 parallel loops, 20 threaded: work 1116169.9 us, took 110118.6 us
+  parse + sema       59420120.6 us   87.9%  █████████████████████
+  lower to IR         658839.0 us    1.0%  
+    42 parallel loops, 41 threaded: work 2448144.0 us, took 581244.3 us
+  optimize + codegen 1318140.9 us    2.0%  
+    125 parallel loops, 96 threaded: work 2163385.4 us, took 1123486.6 us
+  write object        708877.1 us    1.0%  
+    1 parallel loops, 1 threaded: work 50199.6 us, took 14492.1 us
+  total              67579033.5 us
+AT kept code: 227927 functions reused, 0 made to keep, 1300 made for this build, 0 differ
+AT program written 6.272 s; code: 0 reused, 0 generated
+SERVER: code of 335363 functions kept, 0 MB sent
+SERVER: copy done in 6.446 s, status 0
+SERVER: that build analysed 6829 more bodies of the server's files
+SERVER: learnt them

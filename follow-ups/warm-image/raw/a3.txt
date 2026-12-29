@@ -1,0 +1,15 @@
+a3: server up in 22.99 s; holds 8847 MB, highest on the way 8847 MB (cgroup peak 9486 MB)
+  one: 15.55 s, status server gone, server 8847 MB + child 10383 MB = 19230 MB, md5 None
+      AT read C++ files 0.154 s
+      AT tail files analysed 0.978 s
+      AT   parser: end of program done 4.406 s
+      MEM parsed 9478 MB, at 4.41 s
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+      MEM tokens freed 7930 MB, at 4.42 s
+      MEM lowered 8584 MB, at 5.63 s
+      MEM trees freed 8584 MB, at 5.63 s
+      AT   opt: first clean-up 6.147 s
+      AT   opt: inlined 8.249 s
+      AT   opt: before code lookup 8.732 s
+      AT   opt: code looked up 9.042 s
+server gone

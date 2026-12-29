@@ -1,0 +1,13 @@
+ftlc --time  <qt>/scratch/report/warm/app/src/src/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   8398131.6 us   23.2%  ██████
+    19 parallel loops, 19 threaded: work 1114693.3 us, took 122081.7 us
+  parse + sema       20347246.8 us   56.1%  █████████████
+  lower to IR        1022518.1 us    2.8%  █
+    1 parallel loops, 1 threaded: work 747073.0 us, took 495127.4 us
+  optimize + codegen 5782671.9 us   16.0%  ████
+    164 parallel loops, 131 threaded: work 23186173.5 us, took 4533180.4 us
+  write object        696420.0 us    1.9%  
+    1 parallel loops, 1 threaded: work 52589.0 us, took 21055.6 us
+  total              36246988.5 us
+cat: /sys/fs/cgroup/: Is a directory
+cat: /user.slice/user-1001.slice/user@1001.service/app.slice/run-p170991-i67266767.scope/memory.peak: No such file or directory

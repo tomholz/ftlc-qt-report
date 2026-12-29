@@ -1,0 +1,49 @@
+a2: server up in 22.19 s; holds 8852 MB, highest on the way 8852 MB (cgroup peak 9589 MB)
+  one: 2.45 s, status 256, server 8852 MB + child 885 MB = 9737 MB, md5 None
+      AT read C++ files 0.143 s
+      AT tail files analysed 0.912 s
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1369:22: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1370:22: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1377:22: error: call to 'qt_safe_write' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1392:18: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1393:18: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1402:39: error: call to 'qt_safe_read' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1406:20: error: call to 'qt_safe_waitpid' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1411:25: error: call to 'qt_safe_read' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:179:30: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:173:21: error: call to 'qt_safe_pipe' is ambiguous
+      10 errors
+      SERVER: copy done in 2.421 s, status 256
+      SERVER: that build analysed 0 more bodies of the server's files
+  two: 2.30 s, status 256, server 8846 MB + child 881 MB = 9727 MB, md5 None
+      AT read C++ files 0.146 s
+      AT tail files analysed 0.876 s
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1369:22: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1370:22: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1377:22: error: call to 'qt_safe_write' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1392:18: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1393:18: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1402:39: error: call to 'qt_safe_read' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1406:20: error: call to 'qt_safe_waitpid' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1411:25: error: call to 'qt_safe_read' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:179:30: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:173:21: error: call to 'qt_safe_pipe' is ambiguous
+      10 errors
+      SERVER: copy done in 2.267 s, status 256
+      SERVER: that build analysed 0 more bodies of the server's files
+  three: 2.31 s, status 256, server 8846 MB + child 879 MB = 9725 MB, md5 None
+      AT read C++ files 0.139 s
+      AT tail files analysed 0.848 s
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1369:22: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1370:22: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1377:22: error: call to 'qt_safe_write' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1392:18: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1393:18: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1402:39: error: call to 'qt_safe_read' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1406:20: error: call to 'qt_safe_waitpid' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1411:25: error: call to 'qt_safe_read' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:179:30: error: call to 'qt_safe_close' is ambiguous
+      <qt>/qtbase/src/corelib/io/qprocess_unix.cpp:173:21: error: call to 'qt_safe_pipe' is ambiguous
+      10 errors
+      SERVER: copy done in 2.277 s, status 256
+      SERVER: that build analysed 0 more bodies of the server's files

@@ -1,0 +1,13 @@
+AT server: later files looked at 692230.401 s
+MEM lexed 1706 MB, at 692231.39 s
+AT server: C++ files analysed 692240.553 s
+AT read C++ files 0.082 s
+AT read C files 8.642 s
+ftlc: internal compiler error: the last files need more token room (43424235)
+This is a bug in FTLC. Report it: https://rysana.com/ftlc/issues
+SERVER: the first program needs 0 bodies, after 8.938 s
+AT server: told what the first program needs 8.938 s
+AT server: bodies analysed 12.075 s
+AT read C files 15.636 s
+ftlc: internal compiler error: the last files need more token room (43424236)
+This is a bug in FTLC. Report it: https://rysana.com/ftlc/issues

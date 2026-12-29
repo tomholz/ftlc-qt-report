@@ -1,0 +1,42 @@
+MEM lexed 1240 MB, at 691901.52 s
+SERVER 0: ready
+AT   read main.cpp 0.012 s
+<qt>/qtbase/src/corelib/global/qcompare.h:27:31: error: 'qint8' does not name a type
+ 27 │ using CompareUnderlyingType = qint8;
+    │                               ^^^^^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/global/qcompare.h:80:18: error: 'QtPrivate::Ordering' has not been declared
+ 80 │ using QtPrivate::Ordering;
+    │                  ^^^^^^^^
+
+<qt>/qtbase/src/corelib/global/qcompare.h:81:18: error: 'QtPrivate::Uncomparable' has not been declared
+ 81 │ using QtPrivate::Uncomparable;
+    │                  ^^^^^^^^^^^^
+
+<qt>/qtbase/src/corelib/global/qcompare.h:303:58: error: use of undeclared identifier 'Ordering'
+ 303 │ inline constexpr partial_ordering partial_ordering::less(QtPrivate::Ordering::Less);
+     │                                                          ^^^^^^^^^
+
+4 errors
+SERVER 0: child done in 0.078 s, status 256
+AT   read main.cpp 0.009 s
+<qt>/qtbase/src/corelib/global/qcompare.h:27:31: error: 'qint8' does not name a type
+ 27 │ using CompareUnderlyingType = qint8;
+    │                               ^^^^^
+    note: 3 follow-on errors suppressed
+
+<qt>/qtbase/src/corelib/global/qcompare.h:80:18: error: 'QtPrivate::Ordering' has not been declared
+ 80 │ using QtPrivate::Ordering;
+    │                  ^^^^^^^^
+
+<qt>/qtbase/src/corelib/global/qcompare.h:81:18: error: 'QtPrivate::Uncomparable' has not been declared
+ 81 │ using QtPrivate::Uncomparable;
+    │                  ^^^^^^^^^^^^
+
+<qt>/qtbase/src/corelib/global/qcompare.h:303:58: error: use of undeclared identifier 'Ordering'
+ 303 │ inline constexpr partial_ordering partial_ordering::less(QtPrivate::Ordering::Less);
+     │                                                          ^^^^^^^^^
+
+4 errors
+SERVER 0: child done in 0.069 s, status 256

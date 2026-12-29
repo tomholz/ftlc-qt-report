@@ -77,6 +77,8 @@ The `baseline` and `everything` compilers built this way are byte for byte the o
 
 With 0.5.2, one run each on the same day: released 403 errors; `sixfix` 53.2 s, 8.85 GiB; `baseline` 56.5 s, 6.48 GiB; `everything` with the switches 12.0 s, 3.77 GiB; all three programs print the two lines. With 0.5.1 only `everything` was run: 12.1 s, 3.79 GiB.
 
+With 0.5.3 (other builds running): released 403 errors; `sixfix` 54.2 s, 8.84 GiB; `baseline` 59.8 / 57.4 s, 6.44 / 6.47 GiB; `everything` with the switches 13.3 / 12.4 s, 3.79 / 3.77 GiB; all three programs print the two lines. 0.5.3 uses the 0.5.2 patches for `sixfix` and `baseline` and `everything-on-baseline-0.5.3.patch`, which leaves out the four speed changes 0.5.3 has itself.
+
 ## How it works
 1. **Qt's sources.** `src`, `mkspecs` and `cmake` are copied and `patches/qtbase-6.12.1-ftlc.patch` is applied: 113 files, +588 -240 lines,
    nearly all to avoid ftlc bugs or clashes between files of one program. `shim/shim.h` is included before every file.

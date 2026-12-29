@@ -1,0 +1,49 @@
+i3: server up in 9.14 s; holds 3680 MB, highest on the way 3682 MB (cgroup peak 4085 MB)
+  h2: 4.62 s, status 0, server 3680 MB + child 3535 MB = 7215 MB, md5 ef1fb8d9e4b6
+      AT read C++ files 0.026 s
+      AT tail files analysed 0.038 s
+      AT    end: begins 0.038 s
+      AT    end: bodies settled 0.045 s
+      AT    end: a2 0.120 s
+      AT    end: a3 0.120 s
+      AT    end: bodies drained 0.122 s
+      AT    end: b1 0.123 s
+      AT    end: b2 0.123 s
+      AT    end: before exceptions 0.124 s
+      AT    exc: first part 0.231 s
+      AT    exc: which type a clause takes 0.231 s
+      AT    exc: end of a handler 0.231 s
+      AT    exc: before the call graph 0.231 s
+      AT    exc: call graph 0.319 s
+      AT    exc: callers 0.330 s
+      AT    end: exceptions 0.335 s
+      AT    end: main and start-up code 0.349 s
+      AT    end: gates 0.351 s
+      AT   parser: end of program done 0.356 s
+      MEM parsed 3699 MB, at 0.36 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3207 MB, at 0.36 s; own pages 0 MB
+      AT    lower: variables 0.397 s
+      AT    lower: v1 0.397 s
+      AT    lower: v2 0.404 s
+      AT    lower: functions 0.404 s
+      AT    lower: reached 1.276 s
+      MEM lowered 3282 MB, at 1.28 s; own pages 0 MB
+      MEM trees freed 3282 MB, at 1.28 s; own pages 0 MB
+      AT   opt: first clean-up 1.430 s
+      AT   opt: inlined 2.704 s
+      AT   opt: before code lookup 2.951 s
+      AT   opt: code looked up 2.951 s
+      AT   opt: functions done 4.405 s
+      MEM optimized 5124 MB, at 4.41 s; own pages 0 MB
+      AT   write: live data found 4.594 s
+      AT   write: data laid out 4.597 s
+      AT   write: addresses filled in 4.602 s
+      AT program written 4.605 s; code: 0 reused, 0 generated
+      SERVER: code of 0 functions kept, 0 MB sent
+      SERVER: copy done in 4.697 s, status 0
+      SERVER: that build analysed 49 more bodies of the server's files
+      AT    exc: before the call graph 4.761 s
+      AT    exc: call graph 4.864 s
+      AT    exc: callers 4.877 s
+      SERVER: learnt them

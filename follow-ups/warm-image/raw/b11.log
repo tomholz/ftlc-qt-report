@@ -1,0 +1,534 @@
+AT server: later files looked at 696671.797 s
+MEM lexed 3216 MB, at 696677.30 s; own pages 0 MB
+AT server: files analysed 696693.082 s
+SERVER: start-up code of 184 statements, 0 of them for variables without a use so far
+AT server: ready 696694.404 s
+AT    exc: before the call graph 696694.519 s
+AT    exc: call graph 696694.765 s
+AT    exc: callers 696694.800 s
+AT read C++ files 0.125 s
+AT tail files analysed 0.968 s
+AT    end: begins 0.968 s
+AT    dispatchers of virtual calls: from 1.742 to 1.748 s
+AT    dispatchers of function pointers: 427 rebuilt, 639823 cases, from 2.129 to 2.328 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 2.328 to 2.338 s
+AT    end: bodies settled 2.349 s
+AT    end: bodies drained 2.490 s
+AT    end: before exceptions 2.577 s
+AT    exc: first part 2.598 s
+AT    exc: which type a clause takes 2.598 s
+AT    exc: end of a handler 2.598 s
+AT    exc: before the call graph 2.671 s
+AT    exc: call graph 2.701 s
+AT    exc: callers 2.702 s
+AT    end: exceptions 2.718 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 2.741 to 2.753 s
+AT    end: main and start-up code 2.755 s
+AT    end: gates 2.755 s
+AT   parser: end of program done 2.774 s
+MEM parsed 9437 MB, at 2.77 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7889 MB, at 2.79 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 2.866 s, status 0
+SERVER: bodies the changing files need (6807) 2.87 s
+AT    dispatchers of function pointers: 411 rebuilt, 634250 cases, from 4.036 to 4.195 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 4.196 to 4.204 s
+AT    exc: before the call graph 4.461 s
+AT    exc: call graph 4.742 s
+AT    exc: callers 4.826 s
+AT read C++ files 0.154 s
+AT tail files analysed 0.932 s
+AT    end: begins 0.932 s
+AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 0.939 to 1.071 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 1.071 to 1.079 s
+AT    end: bodies settled 1.081 s
+AT    end: bodies drained 1.227 s
+AT    end: before exceptions 1.312 s
+AT    exc: first part 1.314 s
+AT    exc: which type a clause takes 1.314 s
+AT    exc: end of a handler 1.314 s
+AT    exc: before the call graph 1.390 s
+AT    exc: call graph 1.417 s
+AT    exc: callers 1.418 s
+AT    end: exceptions 1.433 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.458 to 1.469 s
+AT    end: main and start-up code 1.472 s
+AT    end: gates 1.472 s
+AT   parser: end of program done 1.491 s
+MEM parsed 9472 MB, at 1.49 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7924 MB, at 1.50 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 1.587 s, status 0
+SERVER: bodies the changing files need (6810) 6.48 s
+AT    exc: before the call graph 1.856 s
+AT    exc: call graph 2.217 s
+AT    exc: callers 2.242 s
+AT read C++ files 0.137 s
+AT tail files analysed 0.846 s
+AT    end: begins 0.846 s
+AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 0.857 to 0.996 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 0.996 to 1.004 s
+AT    end: bodies settled 1.006 s
+AT    end: bodies drained 1.152 s
+AT    end: before exceptions 1.237 s
+AT    exc: first part 1.239 s
+AT    exc: which type a clause takes 1.239 s
+AT    exc: end of a handler 1.239 s
+AT    exc: before the call graph 1.315 s
+AT    exc: call graph 1.342 s
+AT    exc: callers 1.342 s
+AT    end: exceptions 1.357 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.382 to 1.394 s
+AT    end: main and start-up code 1.397 s
+AT    end: gates 1.397 s
+AT   parser: end of program done 1.417 s
+MEM parsed 9474 MB, at 1.42 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7926 MB, at 1.43 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 1.514 s, status 0
+SERVER: bodies the changing files need (6810) 8.72 s
+AT read C++ files 0.189 s
+AT tail files analysed 0.949 s
+AT    end: begins 0.949 s
+AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 0.957 to 1.110 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 1.110 to 1.119 s
+AT    end: bodies settled 1.121 s
+AT    end: bodies drained 1.266 s
+AT    end: before exceptions 1.355 s
+AT    exc: first part 1.358 s
+AT    exc: which type a clause takes 1.358 s
+AT    exc: end of a handler 1.358 s
+AT    exc: before the call graph 1.437 s
+AT    exc: call graph 1.466 s
+AT    exc: callers 1.466 s
+AT    end: exceptions 1.482 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.506 to 1.518 s
+AT    end: main and start-up code 1.520 s
+AT    end: gates 1.520 s
+AT   parser: end of program done 1.540 s
+MEM parsed 9474 MB, at 1.54 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7926 MB, at 1.55 s; own pages 0 MB
+SERVER: 366506 functions to compile ahead, found at 2.101 s
+AT    lower: variables 0.165 s
+AT    lower: new functions 0.246 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.707 s
+AT    lower: reached 0.715 s
+MEM lowered 8540 MB, at 0.72 s; own pages 0 MB
+MEM trees freed 8540 MB, at 0.72 s; own pages 0 MB
+AT   opt: first clean-up 0.870 s
+AT   opt: inlined 1.610 s
+AT   opt: before code lookup 1.678 s
+AT   opt: code looked up 1.678 s
+AT    slow: BuildSpecs 0.063 s, 13286 instructions
+AT    slow: Item::GameText 0.068 s, 15766 instructions
+AT    slow: CurrencyTable::Default 0.085 s, 29219 instructions
+AT    slow: Item::Item 0.086 s, 10378 instructions
+AT    slow: QCommonStyle::drawControl 0.089 s, 21139 instructions
+AT    slow: QCommonStyle::drawComplexControl 0.116 s, 16830 instructions
+AT    slow: LegacyBuyoutImporter::applyPlan 0.144 s, 24446 instructions
+AT    slow: BackupDataOnNewVersion 0.056 s, 7156 instructions
+AT   opt: functions done 2.275 s
+AT   kept code joined 2.284 s
+MEM optimized 10296 MB, at 2.28 s; own pages 0 MB
+SERVER: code of 40023 functions kept, 45 MB sent
+SERVER: part 1 of 8 done at 2.490 s, status 0
+AT    lower: variables 0.154 s
+AT    lower: new functions 0.254 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.678 s
+AT    lower: reached 0.687 s
+MEM lowered 8530 MB, at 0.69 s; own pages 0 MB
+MEM trees freed 8530 MB, at 0.69 s; own pages 0 MB
+AT   opt: first clean-up 0.752 s
+AT   opt: inlined 1.396 s
+AT   opt: before code lookup 1.460 s
+AT   opt: code looked up 1.460 s
+AT    slow: QFusionStyle::drawControl 0.057 s, 20252 instructions
+AT    slow: QStyleSheetStyle::subControlRect 0.065 s, 9753 instructions
+AT    slow: QGestureManager::filterEventThroughContexts 0.083 s, 8554 instructions
+AT    slow: QStyleSheetStyle::drawControl 0.093 s, 22952 instructions
+AT    slow: QWindowsStyle::drawPrimitive 0.093 s, 8889 instructions
+AT    slow: QFusionStyle::drawPrimitive 0.100 s, 10915 instructions
+AT    slow: QWidgetTextControl::createStandardContextMenu 0.062 s, 6893 instructions
+AT    slow: QShader::fromSerialized 0.095 s, 6300 instructions
+AT    slow: QStyleSheetStyle::getDefaultStyleSheet 0.154 s, 23805 instructions
+AT    slow: QFusionStyle::drawComplexControl 0.155 s, 21584 instructions
+AT    slow: QWidgetRepaintManager::paintAndFlush 0.103 s, 6829 instructions
+AT   opt: functions done 2.018 s
+AT   kept code joined 2.026 s
+MEM optimized 10172 MB, at 2.03 s; own pages 0 MB
+SERVER: code of 83028 functions kept, 38 MB sent
+SERVER: part 2 of 8 done at 2.221 s, status 0
+AT    lower: variables 0.151 s
+AT    lower: new functions 0.238 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.662 s
+AT    lower: reached 0.670 s
+MEM lowered 8532 MB, at 0.67 s; own pages 0 MB
+MEM trees freed 8532 MB, at 0.67 s; own pages 0 MB
+AT   opt: first clean-up 0.719 s
+AT   opt: inlined 1.371 s
+AT   opt: before code lookup 1.431 s
+AT   opt: code looked up 1.431 s
+AT    slow: QXmlStreamReaderPrivate::parse 0.054 s, 10684 instructions
+AT    slow: HPack::FieldLookupTable::staticPart 0.065 s, 43293 instructions
+AT    slow: QMessagePattern::setPattern 0.066 s, 9615 instructions
+AT    slow: QTextDocumentLayoutPrivate::layoutTable 0.077 s, 9101 instructions
+AT    slow: standardDeclarationForNode 0.085 s, 8404 instructions
+AT    slow: QTextMarkdownWriter::writeBlock 0.098 s, 9157 instructions
+AT    slow: getFontWeight 0.080 s, 7691 instructions
+AT    slow: QNetworkReplyHttpImplPrivate::postRequest 0.108 s, 13248 instructions
+AT    slow: QXmlStreamReaderPrivate::resolveTag 0.099 s, 9750 instructions
+AT   opt: functions done 1.941 s
+AT   kept code joined 1.957 s
+MEM optimized 10100 MB, at 1.96 s; own pages 0 MB
+SERVER: code of 123543 functions kept, 31 MB sent
+SERVER: part 3 of 8 done at 2.139 s, status 0
+AT    lower: variables 0.148 s
+AT    lower: new functions 0.448 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.876 s
+AT    lower: reached 0.896 s
+MEM lowered 8888 MB, at 0.90 s; own pages 0 MB
+MEM trees freed 8888 MB, at 0.90 s; own pages 0 MB
+AT   opt: first clean-up 1.102 s
+AT   opt: inlined 1.840 s
+AT   opt: before code lookup 1.898 s
+AT   opt: code looked up 1.898 s
+AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda8709> 0.068 s, 11006 instructions
+AT    slow: sqlite3Select 0.065 s, 5153 instructions
+AT    slow: sqlite3VdbeExec 0.085 s, 13713 instructions
+AT    slow: __lambda8709::operator() 0.106 s, 8711 instructions
+AT    slow: sqlite3WhereCodeOneLoopStart 0.076 s, 5622 instructions
+AT   opt: functions done 2.299 s
+AT   kept code joined 2.320 s
+MEM optimized 10457 MB, at 2.32 s; own pages 0 MB
+SERVER: code of 161199 functions kept, 23 MB sent
+SERVER: part 4 of 8 done at 2.517 s, status 0
+AT    lower: variables 0.155 s
+AT    lower: new functions 0.367 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.779 s
+AT    lower: reached 0.788 s
+MEM lowered 8969 MB, at 0.79 s; own pages 0 MB
+MEM trees freed 8969 MB, at 0.79 s; own pages 0 MB
+AT   opt: first clean-up 0.866 s
+AT   opt: inlined 1.406 s
+AT   opt: before code lookup 1.463 s
+AT   opt: code looked up 1.463 s
+AT    slow: encode_one_block 0.062 s, 36730 instructions
+AT    slow: parse_regex 0.089 s, 5186 instructions
+AT    slow: match 0.125 s, 24773 instructions
+AT    slow: tls_parse_ctos_cookie 0.051 s, 3172 instructions
+AT   opt: functions done 1.871 s
+AT   kept code joined 1.883 s
+MEM optimized 10382 MB, at 1.88 s; own pages 0 MB
+SERVER: code of 198759 functions kept, 33 MB sent
+SERVER: part 5 of 8 done at 2.086 s, status 0
+AT    lower: variables 0.153 s
+AT    lower: new functions 0.093 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.501 s
+AT    lower: reached 0.505 s
+MEM lowered 8334 MB, at 0.51 s; own pages 0 MB
+MEM trees freed 8334 MB, at 0.51 s; own pages 0 MB
+AT   opt: first clean-up 0.539 s
+AT   opt: inlined 0.674 s
+AT   opt: before code lookup 0.690 s
+AT   opt: code looked up 0.690 s
+AT    slow: conn_free.fnptr.1502 0.051 s, 238 instructions
+AT    slow: krb5kdf_dup.fnptr.1932 0.063 s, 410 instructions
+AT    slow: ossl_ec_GFp_simple_point_init.fnptr.1555 0.071 s, 220 instructions
+AT    slow: fts5BeginMethod.fnptr.1329 0.076 s, 335 instructions
+AT    slow: dgram_mem_init.fnptr.1509 0.077 s, 231 instructions
+AT    slow: mem_free.fnptr.1513 0.086 s, 207 instructions
+AT    slow: rsa_ossl_finish.fnptr.1638 0.089 s, 323 instructions
+AT    slow: sqlite3_errmsg16.fnptr.1194 0.100 s, 314 instructions
+AT    slow: ossl_ec_key_simple_check_key.fnptr.1557 0.103 s, 222 instructions
+AT    slow: kdf_pbkdf2_new.fnptr.1933 0.102 s, 194 instructions
+AT    slow: cmac_dup.fnptr.2015 0.124 s, 234 instructions
+AT    slow: enc_free.fnptr.1578 0.068 s, 99 instructions
+AT    slow: sqlite3_errmsg.fnptr.1193 0.165 s, 308 instructions
+AT    slow: OSSL_STORE_INFO_new_PUBKEY.fnptr.1644 0.103 s, 152 instructions
+AT   opt: functions done 0.896 s
+AT   kept code joined 0.899 s
+MEM optimized 9168 MB, at 0.90 s; own pages 0 MB
+SERVER: code of 244572 functions kept, 7 MB sent
+SERVER: part 6 of 8 done at 1.026 s, status 0
+AT    lower: variables 0.157 s
+AT    lower: new functions 0.191 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.582 s
+AT    lower: reached 0.592 s
+MEM lowered 8467 MB, at 0.59 s; own pages 0 MB
+MEM trees freed 8467 MB, at 0.59 s; own pages 0 MB
+AT   opt: first clean-up 0.653 s
+AT   opt: inlined 0.930 s
+AT   opt: before code lookup 0.947 s
+AT   opt: code looked up 0.947 s
+AT    slow: dh_import.fnptr.2600 0.057 s, 569 instructions
+AT    slow: check_issued.fnptr.2307 0.071 s, 523 instructions
+AT    slow: core_thread_start.fnptr.2077 0.069 s, 380 instructions
+AT    slow: dtlscallbacks::q_verify_cookie_callback.fnptr.1331 0.074 s, 343 instructions
+AT    slow: QtSharedPointer::ExternalRefCountWithContiguousData<(anonymous283)::MessageDialogCombined>::deleter.fnptr.56 0.084 s, 414 instructions
+AT    slow: hmac_new.fnptr.2020 0.086 s, 371 instructions
+AT    slow: s2i_ASN1_IA5STRING.fnptr.2227 0.085 s, 365 instructions
+AT    slow: rsa_ossl_finish.fnptr.1638 0.088 s, 323 instructions
+AT    slow: dtls1_free.fnptr.547 0.089 s, 397 instructions
+AT    slow: cmd_CipherString.fnptr.843 0.093 s, 266 instructions
+AT    slow: fts5RenameMethod.fnptr.510 0.103 s, 394 instructions
+AT    slow: hmac_drbg_kdf_dup.fnptr.1928 0.068 s, 288 instructions
+AT    slow: OSSL_STORE_INFO_new_PUBKEY.fnptr.1644 0.086 s, 150 instructions
+AT   opt: functions done 1.154 s
+AT   kept code joined 1.158 s
+MEM optimized 9414 MB, at 1.16 s; own pages 0 MB
+SERVER: code of 290385 functions kept, 7 MB sent
+SERVER: part 7 of 8 done at 1.296 s, status 0
+AT    lower: variables 0.154 s
+AT    lower: new functions 0.298 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.707 s
+AT    lower: reached 0.720 s
+MEM lowered 8605 MB, at 0.72 s; own pages 0 MB
+MEM trees freed 8605 MB, at 0.72 s; own pages 0 MB
+AT   opt: first clean-up 0.803 s
+AT   opt: inlined 1.419 s
+AT   opt: before code lookup 1.448 s
+AT   opt: code looked up 1.448 s
+AT    slow: __lambda10990::operator() 0.070 s, 4060 instructions
+AT    slow: (anonymous146)::getStructMap<LegacyBuyout> 0.088 s, 3424 instructions
+AT    slow: spdlog::sinks::qt_color_sink<mutex>::qt_color_sink<mutex> 0.090 s, 4195 instructions
+AT    slow: __lambda10989::operator() 0.092 s, 4943 instructions
+AT    slow: __lambda10991::operator() 0.116 s, 4962 instructions
+AT    slow: glz::from<unsigned int:10,vector<glz::basic_raw_json<string>>>::op 0.124 s, 3705 instructions
+AT    slow: __lambda11013::operator() 0.126 s, 4842 instructions
+AT    slow: __lambda10154::operator() 0.122 s, 3076 instructions
+AT    slow: glz::from<unsigned int:10,optional<glz::basic_raw_json<string>>>::op 0.060 s, 1754 instructions
+AT    slow: glz::from<unsigned int:10,LegacyStash::Metadata>::op 0.092 s, 854 instructions
+AT    slow: __ftl_global_init_base 0.646 s, 246309 instructions
+AT    slow: __ftl_fnptr_wide_f_base 0.759 s, 75425 instructions
+AT    slow: __ftl_fnptr_wide_base 0.958 s, 118718 instructions
+AT   opt: functions done 2.439 s
+AT   kept code joined 2.460 s
+MEM optimized 10122 MB, at 2.46 s; own pages 0 MB
+SERVER: code of 332979 functions kept, 17 MB sent
+SERVER: part 8 of 8 done at 2.630 s, status 0
+AT    lower: variables 2.733 s
+AT    lower: new functions 0.295 s; kept ones: found 0.013, made 0.048, taken 0.134
+AT    lower: functions 3.252 s
+AT    lower: reached 3.270 s
+MEM lowered 9290 MB, at 3.27 s; own pages 0 MB
+MEM trees freed 9290 MB, at 3.27 s; own pages 0 MB
+AT   opt: first clean-up 3.311 s
+AT   opt: inlined 3.620 s
+AT   opt: before code lookup 3.641 s
+AT   opt: code looked up 3.641 s
+AT    slow: __ftl_fnptr_call<void(QtPrivate::QMetaTypeInterface~k*,void*,void*)> 0.065 s, 6045 instructions
+AT    slow: __ftl_fnptr_call<void(QtPrivate::QMetaTypeInterface~k*,void*,void~k*)> 0.067 s, 6045 instructions
+AT    slow: __ftl_fnptr_call<void(png_struct_def*,unsigned char*,unsigned long)> 0.051 s, 6038 instructions
+AT    slow: QIcc::parseMabData 0.075 s, 6422 instructions
+AT    slow: QIcc::fromIccProfile 0.083 s, 5773 instructions
+AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.087 s, 5690 instructions
+AT    slow: main.user 0.123 s, 10596 instructions
+AT    slow: MainWindow::InitializeUi 0.092 s, 5853 instructions
+AT    slow: (anonymous491)::read_payload<poe::StashPayload,poe::StashTab,json::raw::StashWrapper> 0.083 s, 4718 instructions
+AT    slow: QIcc::parseTRC 0.079 s, 4060 instructions
+AT    slow: (anonymous491)::read_payload<poe::CharacterPayload,poe::Character,json::raw::CharacterWrapper> 0.081 s, 3963 instructions
+AT    slow: MainWindow::RestoreSearches 0.067 s, 2749 instructions
+AT    slow: MainWindow::OnTradeLink 0.083 s, 3904 instructions
+AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.099 s, 3693 instructions
+AT    slow: MainWindow::MainWindow 0.102 s, 3936 instructions
+AT   opt: functions done 3.874 s
+AT   kept code joined 3.933 s
+MEM optimized 10357 MB, at 3.93 s; own pages 0 MB
+SERVER: code of 335438 functions kept, 205 MB sent
+SERVER: copy done in 20.199 s, status 0
+SERVER: functions compiled ahead (335438) 28.92 s
+SERVER 0: ready
+AT read C++ files 0.166 s
+AT tail files analysed 0.928 s
+AT    end: begins 0.928 s
+AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 0.936 to 1.084 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 1.084 to 1.092 s
+AT    end: bodies settled 1.094 s
+AT    end: bodies drained 1.237 s
+AT    end: before exceptions 1.327 s
+AT    exc: first part 1.328 s
+AT    exc: which type a clause takes 1.328 s
+AT    exc: end of a handler 1.329 s
+AT    exc: before the call graph 1.408 s
+AT    exc: call graph 1.436 s
+AT    exc: callers 1.436 s
+AT    end: exceptions 1.452 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.477 to 1.488 s
+AT    end: main and start-up code 1.491 s
+AT    end: gates 1.491 s
+AT   parser: end of program done 1.510 s
+MEM parsed 9673 MB, at 1.51 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 8125 MB, at 1.52 s; own pages 0 MB
+AT    lower: variables 1.599 s
+AT    lower: new functions 0.307 s; kept ones: found 0.015, made 0.024, taken 0.143
+AT    lower: functions 2.147 s
+AT    lower: reached 2.170 s
+MEM lowered 9037 MB, at 2.17 s; own pages 0 MB
+MEM trees freed 9037 MB, at 2.17 s; own pages 0 MB
+AT   opt: first clean-up 2.205 s
+AT   opt: inlined 2.468 s
+AT   opt: before code lookup 2.479 s
+AT   opt: code looked up 2.479 s
+AT    slow: __ftl_fnptr_call<void(QtPrivate::QMetaTypeInterface~k*,QDataStream&,void~k*)> 0.051 s, 5588 instructions
+AT    slow: __ftl_fnptr_call<void(unsigned char*,unsigned char*,void*)> 0.052 s, 6045 instructions
+AT    slow: __ftl_fnptr_call<void(sqlite3_vfs*,int,char*)> 0.069 s, 6039 instructions
+AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.054 s, 5690 instructions
+AT    slow: QIcc::fromIccProfile 0.067 s, 5773 instructions
+AT    slow: QIcc::parseMabData 0.093 s, 6422 instructions
+AT    slow: MainWindow::InitializeUi 0.091 s, 5853 instructions
+AT    slow: MainWindow::OnTradeLink 0.051 s, 3904 instructions
+AT    slow: main.user 0.151 s, 10596 instructions
+AT    slow: (anonymous491)::read_payload<poe::StashPayload,poe::StashTab,json::raw::StashWrapper> 0.075 s, 4718 instructions
+AT    slow: MainWindow::MainWindow 0.065 s, 3936 instructions
+AT    slow: QIcc::parseTRC 0.077 s, 3280 instructions
+AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.114 s, 3699 instructions
+AT    slow: MainWindow::RestoreSearches 0.112 s, 2749 instructions
+AT    slow: glz::visit<unsigned long:7,glz::__lambda12098> 0.088 s, 2060 instructions
+AT    slow: glz::read<glz::opts{0a000000010000010000000000000000},poe::StashTab,string_view~k&,glz::context&> 0.117 s, 2904 instructions
+AT   opt: functions done 2.708 s
+AT   kept code joined 2.764 s
+MEM optimized 10096 MB, at 2.77 s; own pages 0 MB
+BAD reloc 864895 at 9490219 kind 3 index -1991061839 of 87498/7032633 func -
+  in blake2b_int_init, held 1, table 0
+BAD reloc 1400068 at 15037533 kind 3 index -1991061839 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400070 at 15037612 kind 3 index 18158472 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400072 at 15037697 kind 3 index 448602096 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400481 at 15076430 kind 3 index -1991061839 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400483 at 15076574 kind 3 index 18158472 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400485 at 15076718 kind 3 index 448602096 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400572 at 15087886 kind 3 index -1991061839 of 87498/7032633 func -
+  in start_pass_fdctmgr, held 1, table 0
+BAD reloc 1400574 at 15088024 kind 3 index 18158472 of 87498/7032633 func -
+  in start_pass_fdctmgr, held 1, table 0
+BAD reloc 1400576 at 15088162 kind 3 index 448602096 of 87498/7032633 func -
+  in start_pass_fdctmgr, held 1, table 0
+BAD reloc 1608350 at 19101968 kind 3 index -1991061839 of 87498/7032633 func -
+  in qt_convert_rgb888_to_rgb32_ssse3, held 1, table 0
+BAD reloc 1609077 at 19142126 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609078 at 19142135 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609087 at 19142387 kind 3 index 18158472 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609096 at 19142670 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609097 at 19142679 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609110 at 19143077 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD reloc 1609111 at 19143085 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD reloc 1609128 at 19143604 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD reloc 1609129 at 19143612 kind 3 index -1991061839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD relocs: 25 of 8539207
+AT   write: code in one piece 3.079 s
+ftlc: internal compiler error (signal 11) while compiling <qt>/scratch/report/warm/app/src/src/main.cpp, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/CMakeFiles/QWaylandIntegrationPlugin.dir/main.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/main.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/qwaylandxdgdecorationv1.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/qwaylandxdgactivationv1.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/qwaylandxdgshell.cpp.o, <qt>/SERVER: copy done in 3.259 s, status 1024
+SERVER: that build analysed 0 more bodies of the server's files
+AT read C++ files 0.174 s
+AT tail files analysed 0.946 s
+AT    end: begins 0.946 s
+AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 0.953 to 1.098 s
+AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 1.098 to 1.107 s
+AT    end: bodies settled 1.110 s
+AT    end: bodies drained 1.256 s
+AT    end: before exceptions 1.346 s
+AT    exc: first part 1.348 s
+AT    exc: which type a clause takes 1.348 s
+AT    exc: end of a handler 1.348 s
+AT    exc: before the call graph 1.428 s
+AT    exc: call graph 1.456 s
+AT    exc: callers 1.456 s
+AT    end: exceptions 1.472 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.497 to 1.508 s
+AT    end: main and start-up code 1.511 s
+AT    end: gates 1.511 s
+AT   parser: end of program done 1.531 s
+MEM parsed 9673 MB, at 1.53 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 8125 MB, at 1.54 s; own pages 0 MB
+AT    lower: variables 1.612 s
+AT    lower: new functions 0.291 s; kept ones: found 0.060, made 0.076, taken 0.175
+AT    lower: functions 2.250 s
+AT    lower: reached 2.266 s
+MEM lowered 9043 MB, at 2.27 s; own pages 0 MB
+MEM trees freed 9043 MB, at 2.27 s; own pages 0 MB
+AT   opt: first clean-up 2.315 s
+AT   opt: inlined 2.598 s
+AT   opt: before code lookup 2.610 s
+AT   opt: code looked up 2.610 s
+AT    slow: __ftl_fnptr_call<void(unsigned char*,unsigned char*,void*)> 0.050 s, 6045 instructions
+AT    slow: __ftl_fnptr_call<void(sqlite3_vfs*,int,char*)> 0.055 s, 6039 instructions
+AT    slow: QIcc::parseMabData 0.071 s, 6422 instructions
+AT    slow: __ftl_fnptr_call<void(void*,void*,void*)> 0.055 s, 6038 instructions
+AT    slow: QIcc::fromIccProfile 0.080 s, 5773 instructions
+AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.080 s, 5690 instructions
+AT    slow: main.user 0.119 s, 10596 instructions
+AT    slow: MainWindow::InitializeUi 0.099 s, 5853 instructions
+AT    slow: MainWindow::OnExportCurrency 0.070 s, 3526 instructions
+AT    slow: (anonymous491)::read_payload<poe::CharacterPayload,poe::Character,json::raw::CharacterWrapper> 0.074 s, 3963 instructions
+AT    slow: MainWindow::OnTradeLink 0.081 s, 3904 instructions
+AT    slow: (anonymous491)::read_payload<poe::StashPayload,poe::StashTab,json::raw::StashWrapper> 0.091 s, 4718 instructions
+AT    slow: MainWindow::MainWindow 0.092 s, 3936 instructions
+AT    slow: MainWindow::LoadSettings 0.089 s, 2815 instructions
+AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.095 s, 3699 instructions
+AT    slow: glz::visit<unsigned long:5,glz::__lambda12745> 0.055 s, 1426 instructions
+AT   opt: functions done 2.852 s
+AT   kept code joined 2.911 s
+MEM optimized 10110 MB, at 2.91 s; own pages 0 MB
+BAD reloc 864895 at 9490219 kind 3 index -2026106839 of 87498/7032633 func -
+  in blake2b_int_init, held 1, table 0
+BAD reloc 1400068 at 15037533 kind 3 index -2026106839 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400070 at 15037612 kind 3 index 18158472 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400072 at 15037697 kind 3 index 448602096 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400481 at 15076430 kind 3 index -2026106839 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400483 at 15076574 kind 3 index 18158472 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400485 at 15076718 kind 3 index 448602096 of 87498/7032633 func -
+  in start_pass, held 1, table 0
+BAD reloc 1400572 at 15087886 kind 3 index -2026106839 of 87498/7032633 func -
+  in start_pass_fdctmgr, held 1, table 0
+BAD reloc 1400574 at 15088024 kind 3 index 18158472 of 87498/7032633 func -
+  in start_pass_fdctmgr, held 1, table 0
+BAD reloc 1400576 at 15088162 kind 3 index 448602096 of 87498/7032633 func -
+  in start_pass_fdctmgr, held 1, table 0
+BAD reloc 1608350 at 19101968 kind 3 index -2026106839 of 87498/7032633 func -
+  in qt_convert_rgb888_to_rgb32_ssse3, held 1, table 0
+BAD reloc 1609077 at 19142126 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609078 at 19142135 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609087 at 19142387 kind 3 index 18158472 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609096 at 19142670 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609097 at 19142679 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:1>, held 1, table 0
+BAD reloc 1609110 at 19143077 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD reloc 1609111 at 19143085 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD reloc 1609128 at 19143604 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD reloc 1609129 at 19143612 kind 3 index -2026106839 of 87498/7032633 func -
+  in convertARGBToARGB32PM_avx2<bool:0>, held 1, table 0
+BAD relocs: 25 of 8539207
+AT   write: code in one piece 3.185 s
+ftlc: internal compiler error (signal 11) while compiling <qt>/scratch/report/warm/app/src/src/main.cpp, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/CMakeFiles/QWaylandIntegrationPlugin.dir/main.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/main.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/qwaylandxdgdecorationv1.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/qwaylandxdgactivationv1.cpp.o, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/plugins/shellintegration/xdg-shell/CMakeFiles/QWaylandXdgShellIntegrationPlugin.dir/qwaylandxdgshell.cpp.o, <qt>/SERVER: copy done in 3.361 s, status 1024
+SERVER: that build analysed 0 more bodies of the server's files

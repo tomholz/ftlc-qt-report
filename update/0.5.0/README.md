@@ -25,7 +25,27 @@ Both came out on the same day, after the measurements on this page. Checked with
 - **The patches for 0.5.2** are the 0.5.0 ones without the hunks for #169 and #211 ([`../../kit/patches/`](../../kit/patches/) `baseline-0.5.2.patch`, `six-fixes-0.5.2.patch`); `everything-on-baseline-0.5.0.patch` applies on top unchanged. `kit/build_compilers.sh` takes the source of any of the three releases.
 - **Not done on 0.5.1 or 0.5.2:** the whole application, the QtCore tests, the application's tests. The first hunk of the #169 patch (a helper that is now unused) is still in `baseline-0.5.2.patch`.
 
-The marks in the two `RECHECK` files there are timing noise from other builds running at the same time: every first output line is the same.
+## 0.5.3
+
+Released later the same day (2026-12-28 22:11 UTC). Checked the same way, against 0.5.2:
+
+- **0.5.3 has four of our speed changes itself**, in nearly the code of the reference patches in the issues: #864 (`operator co_await`), #863 (`constexpr auto` variable templates), #867 (friend access check) and #869 (enum scan). It also repairs the examples of **#862** and **#404**. None of the six issues was closed; we commented on each with 0.5.2 beside 0.5.3.
+
+  | Example | 0.5.2 | 0.5.3 |
+  |---|---|---|
+  | #864, 800 `operator co_await` | 7.77 s | 0.08 s |
+  | #863, chain of 400 | 0.61 s, 732 MB | 0.01 s, 30 MB |
+  | #867, 12,000 classes | 75 s | 1.13 s (what is left is the operator lookup of #493) |
+  | #869, 16,000 enums | 10.0 s | 0.06 s |
+
+- **Unchanged:** #865, #866, #868, the example in our comment on #391, #885, #890, the examples in our comment on #386, the limit of #202, and all 18 reproducers of what Qt needs.
+- **The Widgets program with 0.5.3:** the released compiler stops with the same 403 errors. With the kit: `sixfix` 54.2 s and 8.84 GiB; baseline 59.8 / 57.4 s and 6.44 / 6.47 GiB; everything on 13.3 / 12.4 s and 3.79 / 3.77 GiB; all print the two lines. Other builds were running. In two alternating pairs the 0.5.2 baseline took 56.9 and 58.8 s and the 0.5.3 baseline 62.8 and 58.4 s; everything on with 0.5.2 took 12.7 s in the same session. So for this program 0.5.3 costs what 0.5.2 costs: the four changes it took over are small ones for Qt.
+- **The patches for 0.5.3:** `baseline-0.5.2.patch` and `six-fixes-0.5.2.patch` apply unchanged. `everything-on-baseline-0.5.3.patch` is the 0.5.0 one without the seven hunks that 0.5.3 has itself; the switches `FTLC_FAST_COAWAIT`, `FTLC_AUTO_MEMO` and `FTLC_FAST_ACCESS` do nothing there. `kit/build_compilers.sh` takes the 0.5.3 source; its baseline and everything compilers are byte for byte the ones measured here.
+- **Not done on 0.5.3:** the whole application, the QtCore tests, the application's tests.
+
+In `RECHECK-0.5.2-to-0.5.3.md` the marks on #865, #866 and the #391 example are timing noise from other builds; the second run of the issue examples (`...-issues-second-run.md`) shows them equal.
+
+The marks in the two older `RECHECK` files there are timing noise from other builds running at the same time: every first output line is the same.
 
 ## Result
 
@@ -187,6 +207,6 @@ each program prints its two lines. The `baseline` and `everything` compilers bui
 | `*/scripts/`, `*/raw/` | the scripts as we ran them (they expect our local build folders) and their output |
 | `*/repro/` | small examples without Qt |
 | `kit-run/` | output of the kit with the three 0.5.0 compilers, and their checksums |
-| `later-releases/` | 0.5.1 and 0.5.2: every issue example with the three releases, and the Widgets program with 0.5.2 |
+| `later-releases/` | 0.5.1, 0.5.2 and 0.5.3: every issue example with each release, and the Widgets program with 0.5.2 and 0.5.3 |
 
 The pack-element change (patch 14) has no switch: a compiler with that patch always has it.

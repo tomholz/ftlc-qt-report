@@ -1,0 +1,61 @@
+w8: server up in 8.53 s; holds 3623 MB, highest on the way 3623 MB (cgroup peak 3974 MB)
+  a1: 4.89 s, status 0, server 3623 MB + child 3683 MB = 7306 MB, md5 1d5e34103de9
+      AT read C++ files 0.032 s
+      AT tail files analysed 0.081 s
+      AT   parser: end of program done 0.750 s
+      MEM parsed 3738 MB, at 0.75 s
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3246 MB, at 0.75 s
+      MEM lowered 3265 MB, at 1.48 s
+      MEM trees freed 3265 MB, at 1.48 s
+      AT   opt: first clean-up 1.631 s
+      AT   opt: inlined 2.885 s
+      AT   opt: before code lookup 3.118 s
+      AT   opt: code looked up 3.187 s
+      AT   opt: functions done 4.702 s
+      MEM optimized 5221 MB, at 4.70 s
+      AT program written 4.873 s; code: 0 reused, 43640 generated
+      SERVER: copy done in 4.998 s, status 0
+      SERVER code of 41672 functions, 45 MB
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them
+  a2: 3.19 s, status 0, server 3696 MB + child 3512 MB = 7208 MB, md5 f787e3bc7fcf
+      AT read C++ files 0.031 s
+      AT tail files analysed 0.047 s
+      AT   parser: end of program done 0.457 s
+      MEM parsed 3783 MB, at 0.46 s
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3291 MB, at 0.46 s
+      MEM lowered 3307 MB, at 1.20 s
+      MEM trees freed 3307 MB, at 1.20 s
+      AT   opt: first clean-up 1.347 s
+      AT   opt: inlined 2.627 s
+      AT   opt: before code lookup 2.856 s
+      AT   opt: code looked up 2.931 s
+      AT   opt: functions done 3.018 s
+      MEM optimized 5140 MB, at 3.02 s
+      AT program written 3.175 s; code: 43268 reused, 372 generated
+      SERVER: copy done in 3.310 s, status 0
+      SERVER code of 41672 functions, 45 MB
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them
+  a3: 3.14 s, status 0, server 3698 MB + child 3475 MB = 7173 MB, md5 f787e3bc7fcf
+      AT read C++ files 0.030 s
+      AT tail files analysed 0.043 s
+      AT   parser: end of program done 0.508 s
+      MEM parsed 3785 MB, at 0.51 s
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3293 MB, at 0.51 s
+      MEM lowered 3313 MB, at 1.22 s
+      MEM trees freed 3313 MB, at 1.22 s
+      AT   opt: first clean-up 1.352 s
+      AT   opt: inlined 2.638 s
+      AT   opt: before code lookup 2.860 s
+      AT   opt: code looked up 2.941 s
+      AT   opt: functions done 2.969 s
+      MEM optimized 5111 MB, at 2.97 s
+      AT program written 3.129 s; code: 43357 reused, 283 generated
+      SERVER: copy done in 3.269 s, status 0
+      SERVER code of 41672 functions, 45 MB
+      SERVER: that build analysed 1870 more bodies of the server's files
+      SERVER: learnt them

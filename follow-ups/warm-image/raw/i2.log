@@ -1,0 +1,328 @@
+AT server: later files looked at 699278.539 s
+MEM lexed 1234 MB, at 699279.26 s; own pages 0 MB
+AT server: files analysed 699286.632 s
+SERVER: start-up code of 95 statements, 0 of them for variables without a use so far
+AT server: ready 699286.678 s
+AT    exc: before the call graph 699286.705 s
+AT    exc: call graph 699286.844 s
+AT    exc: callers 699286.860 s
+AT read C++ files 0.074 s
+AT tail files analysed 0.087 s
+AT    end: begins 0.087 s
+AT    dispatchers of function pointers: 24 rebuilt, 4883 cases, from 0.237 to 0.244 s
+AT    end: bodies settled 0.246 s
+AT    end: 510769 functions, 50720 variables
+AT    end: a1 0.323 s
+AT    end: a2 0.326 s
+AT    end: a3 0.326 s
+AT    end: bodies drained 0.328 s
+AT    end: b1 0.342 s
+AT    end: b2 0.342 s
+AT    end: before exceptions 0.343 s
+AT    exc: first part 0.347 s
+AT    exc: which type a clause takes 0.347 s
+AT    exc: end of a handler 0.347 s
+AT    exc: before the call graph 0.350 s
+AT    exc: call graph 0.351 s
+AT    exc: callers 0.351 s
+AT    end: exceptions 0.351 s
+AT    end: main and start-up code 0.358 s
+AT    end: gates 0.358 s
+AT   parser: end of program done 0.360 s
+MEM parsed 3742 MB, at 0.36 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3250 MB, at 0.36 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 0.382 s, status 0
+SERVER: bodies the changing files need (1852) 0.38 s
+AT    exc: before the call graph 0.555 s
+AT    exc: call graph 0.659 s
+AT    exc: callers 0.672 s
+AT read C++ files 0.072 s
+AT tail files analysed 0.086 s
+AT    end: begins 0.086 s
+AT    end: bodies settled 0.089 s
+AT    end: 510769 functions, 50720 variables
+AT    end: a1 0.107 s
+AT    end: a2 0.110 s
+AT    end: a3 0.110 s
+AT    end: bodies drained 0.112 s
+AT    end: b1 0.125 s
+AT    end: b2 0.125 s
+AT    end: before exceptions 0.125 s
+AT    exc: first part 0.126 s
+AT    exc: which type a clause takes 0.126 s
+AT    exc: end of a handler 0.126 s
+AT    exc: before the call graph 0.129 s
+AT    exc: call graph 0.129 s
+AT    exc: callers 0.129 s
+AT    end: exceptions 0.129 s
+AT    end: main and start-up code 0.138 s
+AT    end: gates 0.138 s
+AT   parser: end of program done 0.139 s
+MEM parsed 3748 MB, at 0.14 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3257 MB, at 0.14 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 0.159 s, status 0
+SERVER: bodies the changing files need (1852) 0.85 s
+AT read C++ files 0.032 s
+AT tail files analysed 0.083 s
+AT    end: begins 0.083 s
+AT    end: bodies settled 0.087 s
+AT    end: 510769 functions, 50720 variables
+AT    end: a1 0.105 s
+AT    end: a2 0.107 s
+AT    end: a3 0.107 s
+AT    end: bodies drained 0.109 s
+AT    end: b1 0.122 s
+AT    end: b2 0.122 s
+AT    end: before exceptions 0.123 s
+AT    exc: first part 0.124 s
+AT    exc: which type a clause takes 0.124 s
+AT    exc: end of a handler 0.124 s
+AT    exc: before the call graph 0.126 s
+AT    exc: call graph 0.127 s
+AT    exc: callers 0.127 s
+AT    end: exceptions 0.127 s
+AT    end: main and start-up code 0.135 s
+AT    end: gates 0.135 s
+AT   parser: end of program done 0.137 s
+MEM parsed 3748 MB, at 0.14 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3257 MB, at 0.14 s; own pages 0 MB
+SERVER: 143634 functions to compile ahead, found at 0.265 s
+AT    lower: variables 0.059 s
+AT    lower: v1 0.059 s
+AT    lower: v2 0.107 s
+AT    lower: new functions 0.227 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.432 s
+AT    lower: reached 0.437 s
+MEM lowered 3701 MB, at 0.44 s; own pages 0 MB
+MEM trees freed 3701 MB, at 0.44 s; own pages 0 MB
+AT   opt: first clean-up 0.511 s
+AT   opt: inlined 1.242 s
+AT   opt: before code lookup 1.314 s
+AT   opt: code looked up 1.314 s
+AT   opt: functions done 2.115 s
+AT   kept code joined 2.144 s
+MEM optimized 4711 MB, at 2.14 s; own pages 0 MB
+SERVER: code of 45695 functions kept, 35 MB sent
+SERVER: part 1 of 3 done at 2.231 s, status 0
+AT    lower: variables 0.061 s
+AT    lower: v1 0.061 s
+AT    lower: v2 0.109 s
+AT    lower: new functions 0.266 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.459 s
+AT    lower: reached 0.466 s
+MEM lowered 3712 MB, at 0.47 s; own pages 0 MB
+MEM trees freed 3712 MB, at 0.47 s; own pages 0 MB
+AT   opt: first clean-up 0.524 s
+AT   opt: inlined 1.194 s
+AT   opt: before code lookup 1.256 s
+AT   opt: code looked up 1.256 s
+AT   opt: functions done 1.997 s
+NOTKEPT refs QUtf16::convertToUnicode
+NOTKEPT refs QUtf16::convertFromUnicode
+NOTKEPT refs qFromBigEndian<char16_t>
+NOTKEPT refs qFromBigEndian<unsigned int>
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT refs qFromBigEndian<unsigned short>
+NOTKEPT refs qt_memfill24_ssse3
+NOTKEPT refs bswapLoop<unsigned int>
+NOTKEPT refs simdSwapLoop<unsigned int>
+NOTKEPT refs bswapLoop<unsigned short>
+NOTKEPT refs simdSwapLoop<unsigned short>
+NOTKEPT refs (anonymous59)::QResourceRoot::name
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT refs getMessage
+NOTKEPT refs qToBigEndian<char16_t>
+AT   kept code joined 2.004 s
+MEM optimized 4621 MB, at 2.00 s; own pages 0 MB
+SERVER: code of 88340 functions kept, 27 MB sent
+SERVER: part 2 of 3 done at 2.120 s, status 0
+AT    lower: variables 0.132 s
+AT    lower: v1 0.132 s
+AT    lower: v2 0.180 s
+AT    lower: new functions 0.262 s; kept ones: found 0.000, made 0.000, taken 0.000
+AT    lower: functions 0.498 s
+AT    lower: reached 0.506 s
+MEM lowered 3752 MB, at 0.51 s; own pages 0 MB
+MEM trees freed 3752 MB, at 0.51 s; own pages 0 MB
+AT   opt: first clean-up 0.574 s
+AT   opt: inlined 1.110 s
+AT   opt: before code lookup 1.160 s
+AT   opt: code looked up 1.160 s
+AT    slow: match 0.096 s, 24773 instructions
+AT    slow: __ftl_fnptr_wide_base 0.133 s, 37051 instructions
+AT   opt: functions done 1.709 s
+AT   kept code joined 1.716 s
+MEM optimized 4490 MB, at 1.72 s; own pages 0 MB
+SERVER: code of 130576 functions kept, 16 MB sent
+SERVER: part 3 of 3 done at 1.791 s, status 0
+AT    lower: variables 1.879 s
+AT    lower: v1 1.879 s
+AT    lower: v2 1.879 s
+AT    lower: new functions 0.005 s; kept ones: found 0.004, made 0.004, taken 0.035
+AT    lower: functions 1.928 s
+AT    lower: reached 1.930 s
+MEM lowered 3552 MB, at 1.93 s; own pages 0 MB
+MEM trees freed 3552 MB, at 1.93 s; own pages 0 MB
+AT   opt: first clean-up 1.932 s
+AT   opt: inlined 1.942 s
+AT   opt: before code lookup 1.943 s
+AT   opt: code looked up 1.943 s
+AT    slow: qt_detectRTLLanguage 0.076 s, 58 instructions
+AT   opt: functions done 2.052 s
+NOTKEPT new main
+NOTKEPT machinery __ftl_sig_tramp
+NOTKEPT machinery memset
+NOTKEPT machinery memcpy
+NOTKEPT machinery memmove
+NOTKEPT machinery setjmp
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT newbody __ftl_fnptr_call<void()>
+NOTKEPT machinery __ftl_fnptr_raw
+NOTKEPT nobody __ftl_exc_current
+NOTKEPT new __ftl_exc_what
+NOTKEPT newbody __ftl_fnptr_wide
+NOTKEPT new main.statics
+NOTKEPT machinery longjmp
+NOTKEPT nobody __ftl_exc_end
+NOTKEPT nobody __ftl_exc_isa
+NOTKEPT refs QUtf16::convertFromUnicode
+NOTKEPT refs qt_memfill24_ssse3
+NOTKEPT machinery __ftl_clone
+NOTKEPT nobody __ftl_tls_init
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT machinery __ftl_tls_lazy
+NOTKEPT refs QUtf16::convertToUnicode
+NOTKEPT nobody __ftl_exc_free
+NOTKEPT nobody __ftl_exc_type_info
+NOTKEPT newbody __ftl_function_call<void()>
+NOTKEPT nobody __ftl_tls_fini
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT machinery __ftl_vdso_call
+NOTKEPT new __ftl_run_atexit_from
+NOTKEPT new main.statics.fnptr.387
+NOTKEPT new __ftl_run_atexit.fnptr.388
+NOTKEPT new main.user
+AT   kept code joined 2.060 s
+MEM optimized 3696 MB, at 2.06 s; own pages 0 MB
+SERVER: code of 130861 functions kept, 78 MB sent
+SERVER: copy done in 6.791 s, status 0
+SERVER: functions compiled ahead (130861) 7.64 s
+SERVER 0: ready
+AT read C++ files 0.025 s
+AT tail files analysed 0.034 s
+AT    end: begins 0.034 s
+AT    end: bodies settled 0.040 s
+AT    end: 510785 functions, 50720 variables
+AT    end: a1 0.096 s
+AT    end: a2 0.100 s
+AT    end: a3 0.100 s
+AT    end: bodies drained 0.102 s
+AT    end: b1 0.103 s
+AT    end: b2 0.103 s
+AT    end: before exceptions 0.103 s
+AT    exc: first part 0.104 s
+AT    exc: which type a clause takes 0.104 s
+AT    exc: end of a handler 0.104 s
+AT    exc: before the call graph 0.107 s
+AT    exc: call graph 0.107 s
+AT    exc: callers 0.107 s
+AT    end: exceptions 0.107 s
+AT    end: main and start-up code 0.116 s
+AT    end: gates 0.116 s
+AT   parser: end of program done 0.117 s
+MEM parsed 3808 MB, at 0.12 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3317 MB, at 0.12 s; own pages 0 MB
+AT    lower: variables 0.159 s
+AT    lower: v1 0.159 s
+AT    lower: v2 0.159 s
+AT    lower: new functions 0.005 s; kept ones: found 0.005, made 0.004, taken 0.053
+AT    lower: functions 0.226 s
+AT    lower: reached 0.228 s
+MEM lowered 3442 MB, at 0.23 s; own pages 0 MB
+MEM trees freed 3442 MB, at 0.23 s; own pages 0 MB
+AT   opt: first clean-up 0.230 s
+AT   opt: inlined 0.238 s
+AT   opt: before code lookup 0.238 s
+AT   opt: code looked up 0.238 s
+AT   opt: functions done 0.281 s
+NOTKEPT new main
+NOTKEPT machinery __ftl_sig_tramp
+NOTKEPT machinery memset
+NOTKEPT machinery memcpy
+NOTKEPT machinery memmove
+NOTKEPT newbody __ftl_fnptr_call<void()>
+NOTKEPT machinery __ftl_fnptr_raw
+NOTKEPT nobody __ftl_exc_current
+NOTKEPT newbody __ftl_fnptr_wide
+NOTKEPT new main.statics
+NOTKEPT machinery longjmp
+NOTKEPT nobody __ftl_exc_end
+NOTKEPT nobody __ftl_exc_isa
+NOTKEPT refs QUtf16::convertFromUnicode
+NOTKEPT refs qt_memfill24_ssse3
+NOTKEPT machinery __ftl_clone
+NOTKEPT nobody __ftl_tls_init
+NOTKEPT nobody __ftl_tls_fini
+NOTKEPT refs (anonymous59)::QResourceRoot::children
+NOTKEPT machinery __ftl_tls_lazy
+NOTKEPT refs QUtf16::convertToUnicode
+NOTKEPT nobody __ftl_exc_free
+NOTKEPT nobody __ftl_exc_type_info
+NOTKEPT machinery setjmp
+NOTKEPT refs QIcc::parseDesc
+NOTKEPT refs QIcc::parseTRC
+NOTKEPT refs QIcc::parseMabData
+NOTKEPT refs QIcc::parseLutData<QIcc::Lut16TagData>
+NOTKEPT newbody __ftl_function_call<void()>
+NOTKEPT refs QTranslatorPrivate::do_translate
+NOTKEPT machinery __ftl_vdso_call
+NOTKEPT new __ftl_run_atexit_from
+NOTKEPT new main.statics.fnptr.387
+NOTKEPT new __ftl_run_atexit.fnptr.388
+NOTKEPT new main.user
+NOTKEPT new QHash<QString,int>::tryEmplace_impl
+AT   kept code joined 0.289 s
+MEM optimized 3571 MB, at 0.29 s; own pages 0 MB
+AT    write: room reserved 0.305 s
+AT    write: hashed 0.308 s
+AT    write: places given 0.310 s
+AT    write: room for code 0.312 s
+AT    write: room for references 0.363 s
+AT   write: code in one piece 0.366 s
+AT   write: live data found 0.370 s
+AT   write: data laid out 0.375 s
+AT   write: addresses filled in 0.379 s
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1151213.2 us    6.7%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 80917.0 us
+  parse + sema       15747964.1 us   91.7%  ██████████████████████
+    3 parallel loops, 3 threaded: work 153235.6 us, took 61361.1 us
+  lower to IR         110384.0 us    0.6%  
+    74 parallel loops, 34 threaded: work 143722.5 us, took 65507.1 us
+  optimize + codegen   60988.0 us    0.4%  
+    39 parallel loops, 29 threaded: work 20680.2 us, took 47979.1 us
+  write object         93617.0 us    0.5%  
+    4 parallel loops, 4 threaded: work 168280.5 us, took 19732.7 us
+  total              17164166.3 us
+AT kept code: 38915 functions reused, 0 made to keep, 36 made for this build, 0 differ
+AT program written 0.383 s; code: 0 reused, 0 generated
+SERVER: code of 130861 functions kept, 0 MB sent
+SERVER: copy done in 0.412 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+AT    exc: before the call graph 0.475 s
+AT    exc: call graph 0.581 s
+AT    exc: callers 0.593 s
+SERVER: learnt them

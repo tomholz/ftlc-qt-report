@@ -1,0 +1,359 @@
+AT server: later files looked at 692365.071 s
+MEM lexed 3228 MB, at 692370.03 s
+AT server: files analysed 692385.009 s
+AT server: ready 692385.982 s
+SERVER 0: ready
+AT read C++ files 0.143 s
+AT tail files analysed 0.912 s
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1369:22: error: call to 'qt_safe_close' is ambiguous
+ 1369 │         qt_safe_close(startedPipe[0]);
+      │                      ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1370:22: error: call to 'qt_safe_close' is ambiguous
+ 1370 │         qt_safe_close(pidPipe[0]);
+      │                      ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1377:22: error: call to 'qt_safe_write' is ambiguous
+ 1377 │         qt_safe_write(pidPipe[1], &doubleForkPid, sizeof(pid_t));
+      │                      ^
+      note: candidate 'qt_safe_write(int fd, const void *data, qint64 len)': argument 2 'int*' to 'const void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  280 │ static inline qint64 qt_safe_write(int fd, const void *data, qint64 len)
+      │                      -------------
+      note: candidate 'qt_safe_write(int fd, const void *data, qint64 len)': argument 2 'int*' to 'const void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  280 │ static inline qint64 qt_safe_write(int fd, const void *data, qint64 len)
+      │                      -------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<const void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1392:18: error: call to 'qt_safe_close' is ambiguous
+ 1392 │     qt_safe_close(pidPipe[1]);
+      │                  ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1393:18: error: call to 'qt_safe_close' is ambiguous
+ 1393 │     qt_safe_close(startedPipe[1]);
+      │                  ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1402:39: error: call to 'qt_safe_read' is ambiguous
+ 1402 │     ssize_t startResult = qt_safe_read(startedPipe[0], &childStatus, sizeof(childStatus));
+      │                                       ^
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 '{anonymous}::ChildError*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 '{anonymous}::ChildError*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1406:20: error: call to 'qt_safe_waitpid' is ambiguous
+ 1406 │     qt_safe_waitpid(childPid, &result, 0);
+      │                    ^
+      note: candidate 'qt_safe_waitpid(pid_t pid, int *status, int options)'
+  328 │ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
+      │                     ---------------
+      note: candidate 'qt_safe_waitpid(pid_t pid, int *status, int options)'
+  328 │ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
+      │                     ---------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1411:25: error: call to 'qt_safe_read' is ambiguous
+ 1411 │         if (qt_safe_read(pidPipe[0], &actualPid, sizeof(pid_t)) != sizeof(pid_t))
+      │                         ^
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 'int*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 'int*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:179:30: error: call to 'qt_safe_close' is ambiguous
+ 179 │                 qt_safe_close(fd);
+     │                              ^
+     note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+ 295 │ static inline int qt_safe_close(int fd)
+     │                   -------------
+     note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+ 295 │ static inline int qt_safe_close(int fd)
+     │                   -------------
+     note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:173:21: error: call to 'qt_safe_pipe' is ambiguous
+ 173 │         qt_safe_pipe(pipe, flags);
+     │                     ^
+     note: candidate 'qt_safe_pipe(int pipefd[2], int flags = 0)'
+ 203 │ static inline int qt_safe_pipe(int pipefd[2], int flags = 0)
+     │                   ------------
+     note: candidate 'qt_safe_pipe(int pipefd[2], int flags = 0)'
+ 203 │ static inline int qt_safe_pipe(int pipefd[2], int flags = 0)
+     │                   ------------
+     note: neither candidate is better for any argument
+
+10 errors
+SERVER: copy done in 2.421 s, status 256
+SERVER: that build analysed 0 more bodies of the server's files
+AT read C++ files 0.146 s
+AT tail files analysed 0.876 s
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1369:22: error: call to 'qt_safe_close' is ambiguous
+ 1369 │         qt_safe_close(startedPipe[0]);
+      │                      ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1370:22: error: call to 'qt_safe_close' is ambiguous
+ 1370 │         qt_safe_close(pidPipe[0]);
+      │                      ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1377:22: error: call to 'qt_safe_write' is ambiguous
+ 1377 │         qt_safe_write(pidPipe[1], &doubleForkPid, sizeof(pid_t));
+      │                      ^
+      note: candidate 'qt_safe_write(int fd, const void *data, qint64 len)': argument 2 'int*' to 'const void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  280 │ static inline qint64 qt_safe_write(int fd, const void *data, qint64 len)
+      │                      -------------
+      note: candidate 'qt_safe_write(int fd, const void *data, qint64 len)': argument 2 'int*' to 'const void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  280 │ static inline qint64 qt_safe_write(int fd, const void *data, qint64 len)
+      │                      -------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<const void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1392:18: error: call to 'qt_safe_close' is ambiguous
+ 1392 │     qt_safe_close(pidPipe[1]);
+      │                  ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1393:18: error: call to 'qt_safe_close' is ambiguous
+ 1393 │     qt_safe_close(startedPipe[1]);
+      │                  ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1402:39: error: call to 'qt_safe_read' is ambiguous
+ 1402 │     ssize_t startResult = qt_safe_read(startedPipe[0], &childStatus, sizeof(childStatus));
+      │                                       ^
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 '{anonymous}::ChildError*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 '{anonymous}::ChildError*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1406:20: error: call to 'qt_safe_waitpid' is ambiguous
+ 1406 │     qt_safe_waitpid(childPid, &result, 0);
+      │                    ^
+      note: candidate 'qt_safe_waitpid(pid_t pid, int *status, int options)'
+  328 │ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
+      │                     ---------------
+      note: candidate 'qt_safe_waitpid(pid_t pid, int *status, int options)'
+  328 │ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
+      │                     ---------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1411:25: error: call to 'qt_safe_read' is ambiguous
+ 1411 │         if (qt_safe_read(pidPipe[0], &actualPid, sizeof(pid_t)) != sizeof(pid_t))
+      │                         ^
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 'int*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 'int*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:179:30: error: call to 'qt_safe_close' is ambiguous
+ 179 │                 qt_safe_close(fd);
+     │                              ^
+     note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+ 295 │ static inline int qt_safe_close(int fd)
+     │                   -------------
+     note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+ 295 │ static inline int qt_safe_close(int fd)
+     │                   -------------
+     note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:173:21: error: call to 'qt_safe_pipe' is ambiguous
+ 173 │         qt_safe_pipe(pipe, flags);
+     │                     ^
+     note: candidate 'qt_safe_pipe(int pipefd[2], int flags = 0)'
+ 203 │ static inline int qt_safe_pipe(int pipefd[2], int flags = 0)
+     │                   ------------
+     note: candidate 'qt_safe_pipe(int pipefd[2], int flags = 0)'
+ 203 │ static inline int qt_safe_pipe(int pipefd[2], int flags = 0)
+     │                   ------------
+     note: neither candidate is better for any argument
+
+10 errors
+SERVER: copy done in 2.267 s, status 256
+SERVER: that build analysed 0 more bodies of the server's files
+AT read C++ files 0.139 s
+AT tail files analysed 0.848 s
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1369:22: error: call to 'qt_safe_close' is ambiguous
+ 1369 │         qt_safe_close(startedPipe[0]);
+      │                      ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1370:22: error: call to 'qt_safe_close' is ambiguous
+ 1370 │         qt_safe_close(pidPipe[0]);
+      │                      ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1377:22: error: call to 'qt_safe_write' is ambiguous
+ 1377 │         qt_safe_write(pidPipe[1], &doubleForkPid, sizeof(pid_t));
+      │                      ^
+      note: candidate 'qt_safe_write(int fd, const void *data, qint64 len)': argument 2 'int*' to 'const void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  280 │ static inline qint64 qt_safe_write(int fd, const void *data, qint64 len)
+      │                      -------------
+      note: candidate 'qt_safe_write(int fd, const void *data, qint64 len)': argument 2 'int*' to 'const void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  280 │ static inline qint64 qt_safe_write(int fd, const void *data, qint64 len)
+      │                      -------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<const void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1392:18: error: call to 'qt_safe_close' is ambiguous
+ 1392 │     qt_safe_close(pidPipe[1]);
+      │                  ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1393:18: error: call to 'qt_safe_close' is ambiguous
+ 1393 │     qt_safe_close(startedPipe[1]);
+      │                  ^
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+  295 │ static inline int qt_safe_close(int fd)
+      │                   -------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1402:39: error: call to 'qt_safe_read' is ambiguous
+ 1402 │     ssize_t startResult = qt_safe_read(startedPipe[0], &childStatus, sizeof(childStatus));
+      │                                       ^
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 '{anonymous}::ChildError*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 '{anonymous}::ChildError*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1406:20: error: call to 'qt_safe_waitpid' is ambiguous
+ 1406 │     qt_safe_waitpid(childPid, &result, 0);
+      │                    ^
+      note: candidate 'qt_safe_waitpid(pid_t pid, int *status, int options)'
+  328 │ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
+      │                     ---------------
+      note: candidate 'qt_safe_waitpid(pid_t pid, int *status, int options)'
+  328 │ static inline pid_t qt_safe_waitpid(pid_t pid, int *status, int options)
+      │                     ---------------
+      note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:1411:25: error: call to 'qt_safe_read' is ambiguous
+ 1411 │         if (qt_safe_read(pidPipe[0], &actualPid, sizeof(pid_t)) != sizeof(pid_t))
+      │                         ^
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 'int*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: candidate 'qt_safe_read(int fd, void *data, qint64 maxlen)': argument 2 'int*' to 'void*' is a conversion; argument 3 'unsigned long' to 'long long' is a conversion
+  271 │ static inline qint64 qt_safe_read(int fd, void *data, qint64 maxlen)
+      │                      ------------
+      note: neither candidate is better for any argument
+      help: convert the argument to the parameter type you mean, e.g. 'static_cast<void*>(...)' for argument 2
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:179:30: error: call to 'qt_safe_close' is ambiguous
+ 179 │                 qt_safe_close(fd);
+     │                              ^
+     note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+ 295 │ static inline int qt_safe_close(int fd)
+     │                   -------------
+     note: candidate 'qt_safe_close(int fd)': argument 1 'int' to 'int' is an exact match
+ 295 │ static inline int qt_safe_close(int fd)
+     │                   -------------
+     note: neither candidate is better for any argument
+
+<qt>/qtbase/src/corelib/io/qprocess_unix.cpp:173:21: error: call to 'qt_safe_pipe' is ambiguous
+ 173 │         qt_safe_pipe(pipe, flags);
+     │                     ^
+     note: candidate 'qt_safe_pipe(int pipefd[2], int flags = 0)'
+ 203 │ static inline int qt_safe_pipe(int pipefd[2], int flags = 0)
+     │                   ------------
+     note: candidate 'qt_safe_pipe(int pipefd[2], int flags = 0)'
+ 203 │ static inline int qt_safe_pipe(int pipefd[2], int flags = 0)
+     │                   ------------
+     note: neither candidate is better for any argument
+
+10 errors
+SERVER: copy done in 2.277 s, status 256
+SERVER: that build analysed 0 more bodies of the server's files

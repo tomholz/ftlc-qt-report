@@ -37,7 +37,7 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `reproducers/4-dispatchers/` | 1 | 3.0 kB | |
 | `reproducers/extra/` | 16 | 2.5 kB | |
 | `reproducers/raw/` | 4 | 0.11 MB | |
-| **`issues`** | 52 | 85.0 kB | Issue drafts 73 to 86 with reproducers and reference patches |
+| **`issues`** | 52 | 85.9 kB | Issue drafts 73 to 86 with reproducers and reference patches |
 | `issues/raw/` | 4 | 9.7 kB | |
 | `issues/repro-73/` | 2 | 2.1 kB | |
 | `issues/repro-74/` | 3 | 3.0 kB | |
@@ -54,19 +54,20 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `issues/repro-85/` | 1 | 0.5 kB | |
 | `issues/repro-86/` | 1 | 0.4 kB | |
 | `issues/scripts/` | 5 | 6.8 kB | |
-| **`kit`** | 49 | 1.59 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout; transcript of a from-scratch run |
-| **`update`** | 307 | 13.96 MB | Re-check script and plan for a new ftlc release; reference output for 0.4.28; the 0.5.0 update |
+| **`kit`** | 50 | 1.72 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout; transcript of a from-scratch run |
+| **`update`** | 322 | 13.99 MB | Re-check script and plan for a new ftlc release; reference output for 0.4.28; the 0.5.0 update |
 | `update/0.5.0/baseline/` | 114 | 4.72 MB | 0.5.0 baseline: patches, scripts, small examples, raw output |
 | `update/0.5.0/changes/` | 166 | 9.16 MB | Speed and memory changes on 0.5.0: patches, scripts, small examples, raw output |
-| `update/0.5.0/kit-run/` | 8 | 5 kB | The kit with the 0.5.0 compilers |
-| `update/0.5.0/later-releases/` | 10 | 25 kB | 0.5.1 and 0.5.2: issue examples and the Widgets program |
+| `update/0.5.0/kit-run/` | 8 | 4.9 kB | The kit with the 0.5.0 compilers |
+| `update/0.5.0/later-releases/` | 25 | 50.3 kB | 0.5.1, 0.5.2 and 0.5.3: issue examples and the Widgets program |
 | **`verify`** | 32 | 46.2 kB | Running without network, comparing results, measuring; the folder layout that local scripts expect |
 | `verify/measuring/` | 5 | 3.9 kB | |
 | `verify/qtcore-tests/` | 19 | 7.2 kB | |
-| **`follow-ups`** | 518 | 5.98 MB | Two later questions: the fork with separate compilation, and plugins |
-| `follow-ups/fork/` | 416 | 4.97 MB | The fork `pakompom/ftlc` on the application and the Widgets program: findings, patches, reproducer, scripts, raw output |
+| **`follow-ups`** | 756 | 8.49 MB | Three later questions: the fork with separate compilation, plugins, and a compiler that stays alive |
+| `follow-ups/fork/` | 418 | 4.97 MB | The fork `pakompom/ftlc` on the application and the Widgets program: findings, patches, reproducer, scripts, raw output |
 | `follow-ups/plugins/` | 101 | 1.00 MB | Plugins: findings, prototypes, Qt header edits, raw output |
-| **Total** | **1771** | **34.62 MB** | |
+| `follow-ups/warm-image/` | 236 | 2.51 MB | A compile server that keeps the analysed program and forks for each build: findings, patch, scripts, raw output |
+| **Total** | **2025** | **37.29 MB** | |
 
 ## What was left out
 

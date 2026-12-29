@@ -1,0 +1,19 @@
+c2: server up in 26.23 s; holds 8695 MB, highest on the way 9153 MB (cgroup peak 9882 MB)
+  a1: 1.06 s, status 256, server 8695 MB + child 458 MB = 9153 MB, md5 None
+      AT read C++ files 0.232 s
+      <qt>/app-libs/qcoro/qcoro/qcorotask.h:339:19: error: expected an operator after 'operator'
+      1 error
+      SERVER: copy done in 1.031 s, status 256
+      SERVER: that build analysed 0 more bodies of the server's files
+  a2: 1.04 s, status 256, server 8695 MB + child 463 MB = 9158 MB, md5 None
+      AT read C++ files 0.229 s
+      <qt>/app-libs/qcoro/qcoro/qcorotask.h:339:19: error: expected an operator after 'operator'
+      1 error
+      SERVER: copy done in 1.007 s, status 256
+      SERVER: that build analysed 0 more bodies of the server's files
+  a3: 1.07 s, status 256, server 8695 MB + child 458 MB = 9153 MB, md5 None
+      AT read C++ files 0.257 s
+      <qt>/app-libs/qcoro/qcoro/qcorotask.h:339:19: error: expected an operator after 'operator'
+      1 error
+      SERVER: copy done in 1.036 s, status 256
+      SERVER: that build analysed 0 more bodies of the server's files

@@ -1,0 +1,129 @@
+AT server: later files looked at 693223.914 s
+MEM lexed 1239 MB, at 693224.63 s; own pages 0 MB
+AT server: files analysed 693231.578 s
+AT server: ready 693231.624 s
+SERVER 0: ready
+AT read C++ files 0.032 s
+AT tail files analysed 0.045 s
+AT   parser: end of program done 0.690 s
+MEM parsed 3747 MB, at 0.69 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3255 MB, at 0.69 s; own pages 0 MB
+MEM lowered 4174 MB, at 1.24 s; own pages 0 MB
+MEM trees freed 4174 MB, at 1.24 s; own pages 0 MB
+AT   opt: first clean-up 1.395 s
+AT   opt: inlined 2.618 s
+AT   opt: before code lookup 2.730 s
+AT   opt: code looked up 2.730 s
+AT   opt: functions done 4.285 s
+MEM optimized 6147 MB, at 4.31 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1112995.3 us    8.6%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59421.6 us
+  parse + sema       8045113.4 us   62.5%  ███████████████
+  lower to IR         551081.6 us    4.3%  █
+    69 parallel loops, 57 threaded: work 1147056.0 us, took 491733.3 us
+  optimize + codegen 3070078.0 us   23.8%  ██████
+    183 parallel loops, 177 threaded: work 6753032.4 us, took 2832034.8 us
+  write object        100047.1 us    0.8%  
+    1 parallel loops, 1 threaded: work 17157.3 us, took 1719.3 us
+  total              12879315.4 us
+AT kept code: 0 functions reused, 23078 made to keep, 12852 made for this build, 0 differ
+AT program written 4.412 s; code: 0 reused, 0 generated
+SERVER: code of 23078 functions kept, 11 MB sent
+SERVER: copy done in 4.520 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.030 s
+AT tail files analysed 0.043 s
+AT   parser: end of program done 0.486 s
+MEM parsed 3755 MB, at 0.49 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3263 MB, at 0.49 s; own pages 0 MB
+MEM lowered 3982 MB, at 0.95 s; own pages 0 MB
+MEM trees freed 3982 MB, at 0.95 s; own pages 0 MB
+AT   opt: first clean-up 1.047 s
+AT   opt: inlined 1.887 s
+AT   opt: before code lookup 1.961 s
+AT   opt: code looked up 1.961 s
+AT   opt: functions done 2.981 s
+MEM optimized 5372 MB, at 3.00 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1112995.3 us    6.7%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59421.6 us
+  parse + sema       12914202.6 us   77.5%  ███████████████████
+  lower to IR         459508.4 us    2.8%  █
+    69 parallel loops, 33 threaded: work 1006896.0 us, took 401655.4 us
+  optimize + codegen 2054983.4 us   12.3%  ███
+    141 parallel loops, 138 threaded: work 4537945.0 us, took 1879686.5 us
+  write object        117393.3 us    0.7%  
+    1 parallel loops, 1 threaded: work 15455.2 us, took 26979.0 us
+  total              16659083.1 us
+AT kept code: 23073 functions reused, 746 made to keep, 12154 made for this build, 0 differ
+AT program written 3.119 s; code: 0 reused, 0 generated
+SERVER: code of 23824 functions kept, 0 MB sent
+SERVER: copy done in 3.199 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.030 s
+AT tail files analysed 0.066 s
+AT   parser: end of program done 0.547 s
+MEM parsed 3758 MB, at 0.55 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3266 MB, at 0.55 s; own pages 0 MB
+MEM lowered 3964 MB, at 0.99 s; own pages 0 MB
+MEM trees freed 3964 MB, at 0.99 s; own pages 0 MB
+AT   opt: first clean-up 1.113 s
+AT   opt: inlined 1.900 s
+AT   opt: before code lookup 1.977 s
+AT   opt: code looked up 1.977 s
+AT   opt: functions done 2.990 s
+MEM optimized 5332 MB, at 3.01 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1112995.3 us    5.4%  █
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59421.6 us
+  parse + sema       16753349.8 us   82.0%  ████████████████████
+  lower to IR         445130.6 us    2.2%  █
+    69 parallel loops, 33 threaded: work 979768.0 us, took 378448.9 us
+  optimize + codegen 2016573.9 us    9.9%  ██
+    141 parallel loops, 137 threaded: work 4433765.5 us, took 1864872.2 us
+  write object        102798.6 us    0.5%  
+    1 parallel loops, 1 threaded: work 15465.7 us, took 13312.8 us
+  total              20430848.3 us
+AT kept code: 23812 functions reused, 2 made to keep, 12158 made for this build, 0 differ
+AT program written 3.113 s; code: 0 reused, 0 generated
+SERVER: code of 23826 functions kept, 0 MB sent
+SERVER: copy done in 3.191 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them
+AT read C++ files 0.030 s
+AT tail files analysed 0.046 s
+AT   parser: end of program done 0.493 s
+MEM parsed 3760 MB, at 0.49 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3268 MB, at 0.49 s; own pages 0 MB
+MEM lowered 3968 MB, at 0.93 s; own pages 0 MB
+MEM trees freed 3968 MB, at 0.93 s; own pages 0 MB
+AT   opt: first clean-up 1.030 s
+AT   opt: inlined 1.890 s
+AT   opt: before code lookup 1.972 s
+AT   opt: code looked up 1.972 s
+AT   opt: functions done 2.979 s
+MEM optimized 5335 MB, at 3.00 s; own pages 0 MB
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1112995.3 us    4.6%  █
+    18 parallel loops, 18 threaded: work 706614.7 us, took 59421.6 us
+  parse + sema       20472005.8 us   84.6%  ████████████████████
+  lower to IR         439015.1 us    1.8%  
+    69 parallel loops, 33 threaded: work 979784.0 us, took 381525.6 us
+  optimize + codegen 2066403.9 us    8.5%  ██
+    141 parallel loops, 137 threaded: work 4433741.4 us, took 1922526.8 us
+  write object        103793.2 us    0.4%  
+    1 parallel loops, 1 threaded: work 15465.7 us, took 14382.4 us
+  total              24194213.3 us
+AT kept code: 23814 functions reused, 0 made to keep, 12158 made for this build, 0 differ
+AT program written 3.103 s; code: 0 reused, 0 generated
+SERVER: code of 23826 functions kept, 0 MB sent
+SERVER: copy done in 3.180 s, status 0
+SERVER: that build analysed 1870 more bodies of the server's files
+SERVER: learnt them

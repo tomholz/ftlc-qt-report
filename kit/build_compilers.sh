@@ -1,7 +1,8 @@
 #!/bin/bash
 # build_compilers.sh <ftlc source> <ftlc binary> <output folder> [sixfix] [baseline] [everything]
-# For ftlc 0.4.28, 0.5.0, 0.5.1 or 0.5.2: source and binary of the same release. The patches are chosen by the version in src/version.h.
-# 0.5.2 repairs #169 and #211 itself, so its patches leave those two out and `sixfix` has five fixes there.
+# For ftlc 0.4.28 or 0.5.0 to 0.5.3: source and binary of the same release. The patches are chosen by the version in src/version.h.
+# 0.5.2 repairs #169 and #211 itself, so from there on the patches leave those two out and `sixfix` has five fixes.
+# 0.5.3 has four of our speed changes itself (#863, #864, #867, #869), so its `everything` patch leaves those out.
 # Copies the clean source, applies our patches and builds the compilers as ftlc's docs/build.md describes, up to stage 1
 # (no precompiled runtime cache, which only saves a little time on small programs). Default: sixfix baseline.
 #   sixfix      the six fixes this program needs
@@ -16,7 +17,8 @@ case $ver in
   0.4.28) pv=0.4.28 every=everything-on-baseline.patch;;
   0.5.0|0.5.1) pv=0.5.0 every=everything-on-baseline-0.5.0.patch;;
   0.5.2) pv=0.5.2 every=everything-on-baseline-0.5.0.patch;;
-  *) echo "no patches for ftlc '$ver' (0.4.28 and 0.5.0 to 0.5.2 only)"; exit 2;;
+  0.5.3) pv=0.5.2 every=everything-on-baseline-0.5.3.patch;;
+  *) echo "no patches for ftlc '$ver' (0.4.28 and 0.5.0 to 0.5.3 only)"; exit 2;;
 esac
 export FTLC_NOCACHE=1
 for name; do

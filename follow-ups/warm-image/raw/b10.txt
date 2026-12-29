@@ -1,0 +1,107 @@
+b10: server up in 51.54 s; holds 9429 MB, highest on the way 12855 MB (cgroup peak 13699 MB)
+  a1: 3.67 s, status 1024, server 9429 MB + child 3090 MB = 12519 MB, md5 None
+      AT read C++ files 0.120 s
+      AT tail files analysed 1.220 s
+      AT    end: begins 1.220 s
+      AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 1.227 to 1.374 s
+      AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 1.374 to 1.383 s
+      AT    end: bodies settled 1.386 s
+      AT    end: bodies drained 1.531 s
+      AT    end: before exceptions 1.623 s
+      AT    exc: first part 1.625 s
+      AT    exc: which type a clause takes 1.625 s
+      AT    exc: end of a handler 1.625 s
+      AT    exc: before the call graph 1.705 s
+      AT    exc: call graph 1.732 s
+      AT    exc: callers 1.732 s
+      AT    end: exceptions 1.748 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.772 to 1.784 s
+      AT    end: main and start-up code 1.786 s
+      AT    end: gates 1.786 s
+      AT   parser: end of program done 1.806 s
+      MEM parsed 9644 MB, at 1.81 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+      MEM tokens freed 8094 MB, at 1.82 s; own pages 0 MB
+      AT    lower: variables 1.899 s
+      AT    lower: new functions 0.350 s; kept ones: found 0.026, made 0.072, taken 0.133
+      AT    lower: functions 2.514 s
+      AT    lower: reached 2.537 s
+      MEM lowered 9015 MB, at 2.54 s; own pages 0 MB
+      MEM trees freed 9015 MB, at 2.54 s; own pages 0 MB
+      AT   opt: first clean-up 2.581 s
+      AT   opt: inlined 2.854 s
+      AT   opt: before code lookup 2.865 s
+      AT   opt: code looked up 2.865 s
+      AT    slow: __ftl_fnptr_call<void(QtPrivate::QMetaTypeInterface~k*,void*,void~k*)> 0.064 s, 6045 instructions
+      AT    slow: main.user 0.081 s, 10596 instructions
+      AT    slow: __ftl_fnptr_call<void(void*,char*,unsigned long long)> 0.050 s, 6045 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.074 s, 5690 instructions
+      AT    slow: QIcc::fromIccProfile 0.084 s, 5773 instructions
+      AT    slow: MainWindow::InitializeUi 0.068 s, 5853 instructions
+      AT    slow: QIcc::parseMabData 0.143 s, 6422 instructions
+      AT    slow: (anonymous491)::read_payload<poe::StashPayload,poe::StashTab,json::raw::StashWrapper> 0.072 s, 4718 instructions
+      AT    slow: QIcc::parseTRC 0.059 s, 3280 instructions
+      AT    slow: MainWindow::OnExportTradeLink 0.093 s, 4796 instructions
+      AT    slow: MainWindow::MainWindow 0.085 s, 3936 instructions
+      AT    slow: MainWindow::LoadSettings 0.073 s, 2815 instructions
+      AT    slow: (anonymous491)::read_payload<poe::CharacterPayload,poe::Character,json::raw::CharacterWrapper> 0.093 s, 3963 instructions
+      AT    slow: MainWindow::OnRefreshSelected 0.059 s, 1975 instructions
+      AT   opt: functions done 3.089 s
+      AT   kept code joined 3.161 s
+      MEM optimized 10073 MB, at 3.16 s; own pages 0 MB
+      AT   write: code in one piece 3.482 s
+      ftlc: internal compiler error (signal 11) while compiling <qt>/scratch/report/warm/app/src/src/main.cpp, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/CM
+      SERVER: that build analysed 0 more bodies of the server's files
+  a2: 3.68 s, status 1024, server 9429 MB + child 3091 MB = 12520 MB, md5 None
+      AT read C++ files 0.116 s
+      AT tail files analysed 1.088 s
+      AT    end: begins 1.088 s
+      AT    dispatchers of function pointers: 156 rebuilt, 192803 cases, from 1.095 to 1.242 s
+      AT    dispatchers of function pointers: 0 rebuilt, 0 cases, from 1.243 to 1.251 s
+      AT    end: bodies settled 1.253 s
+      AT    end: bodies drained 1.402 s
+      AT    end: before exceptions 1.499 s
+      AT    exc: first part 1.502 s
+      AT    exc: which type a clause takes 1.502 s
+      AT    exc: end of a handler 1.502 s
+      AT    exc: before the call graph 1.585 s
+      AT    exc: call graph 1.614 s
+      AT    exc: callers 1.615 s
+      AT    end: exceptions 1.630 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 1.656 to 1.667 s
+      AT    end: main and start-up code 1.670 s
+      AT    end: gates 1.670 s
+      AT   parser: end of program done 1.690 s
+      MEM parsed 9645 MB, at 1.69 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+      MEM tokens freed 8097 MB, at 1.70 s; own pages 0 MB
+      AT    lower: variables 1.841 s
+      AT    lower: new functions 0.311 s; kept ones: found 0.019, made 0.083, taken 0.142
+      AT    lower: functions 2.432 s
+      AT    lower: reached 2.451 s
+      MEM lowered 9015 MB, at 2.45 s; own pages 0 MB
+      MEM trees freed 9015 MB, at 2.45 s; own pages 0 MB
+      AT   opt: first clean-up 2.498 s
+      AT   opt: inlined 2.741 s
+      AT   opt: before code lookup 2.763 s
+      AT   opt: code looked up 2.763 s
+      AT    slow: __ftl_fnptr_call<void(unsigned char*,unsigned char*,void*)> 0.051 s, 6045 instructions
+      AT    slow: QIcc::parseMabData 0.084 s, 6422 instructions
+      AT    slow: __ftl_fnptr_call<void(unsigned long,void*,void*)> 0.069 s, 6038 instructions
+      AT    slow: main.user 0.093 s, 10596 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.073 s, 5690 instructions
+      AT    slow: QIcc::fromIccProfile 0.098 s, 5773 instructions
+      AT    slow: MainWindow::InitializeUi 0.114 s, 5853 instructions
+      AT    slow: MainWindow::OnExportTradeLink 0.083 s, 4796 instructions
+      AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.077 s, 3699 instructions
+      AT    slow: MainWindow::OnExportCurrency 0.085 s, 3526 instructions
+      AT    slow: MainWindow::OnTradeLink 0.098 s, 3904 instructions
+      AT    slow: (anonymous491)::read_payload<poe::CharacterPayload,poe::Character,json::raw::CharacterWrapper> 0.101 s, 3963 instructions
+      AT    slow: TlsReport 0.095 s, 2981 instructions
+      AT    slow: glz::visit<unsigned long:7,glz::__lambda12098> 0.081 s, 2060 instructions
+      AT   opt: functions done 2.999 s
+      AT   kept code joined 3.075 s
+      MEM optimized 10076 MB, at 3.08 s; own pages 0 MB
+      AT   write: code in one piece 3.428 s
+      ftlc: internal compiler error (signal 11) while compiling <qt>/scratch/report/warm/app/src/src/main.cpp, <qt>/scratch/onecmd-cache/57b7419ceef7/src/plugins/platforms/wayland/CM
+      SERVER: that build analysed 0 more bodies of the server's files

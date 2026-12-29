@@ -1,0 +1,33 @@
+== h1-bench
+timeout: the monitored command dumped core
+bash: line 1: 201828 Segmentation fault         QT_QPA_PLATFORM=offscreen timeout 100 taskset -c 4 out/$p
+== hb
+QFontDatabase: Cannot find font directory /usr/local/Qt-6.12.1/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+strings 8.93 ms 155236
+hash+sort 10.00 ms 76186
+regex 2.52 ms 60000
+widgets 3.65 ms 16000
+paint 9.13 ms 4262718298
+== h1-bench
+timeout: the monitored command dumped core
+bash: line 1: 201865 Segmentation fault         QT_QPA_PLATFORM=offscreen timeout 100 taskset -c 4 out/$p
+== hb
+QFontDatabase: Cannot find font directory /usr/local/Qt-6.12.1/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+strings 9.14 ms 155236
+hash+sort 9.96 ms 76186
+regex 2.55 ms 60000
+widgets 3.64 ms 16000
+paint 9.09 ms 4262718298
+== h1-bench
+timeout: the monitored command dumped core
+bash: line 1: 201890 Segmentation fault         QT_QPA_PLATFORM=offscreen timeout 100 taskset -c 4 out/$p
+== hb
+QFontDatabase: Cannot find font directory /usr/local/Qt-6.12.1/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+strings 9.05 ms 155236
+hash+sort 9.93 ms 76186
+regex 2.54 ms 60000
+widgets 3.65 ms 16000
+paint 9.08 ms 4262718298

@@ -1,0 +1,296 @@
+chk2-fieldvalidity: server up in 43.93 s; holds 9619 MB, highest on the way 13584 MB (cgroup peak 14315 MB)
+  a0: 1.47 s, status 0, server 9619 MB + child 2141 MB = 11760 MB, md5 e878f8aa09ce
+      AT read C++ files 0.255 s
+      AT tail files analysed 0.268 s
+      AT    end: begins 0.268 s
+      AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.279 to 0.295 s
+      AT    end: bodies settled 0.298 s
+      AT    end: 2052602 functions, 86214 variables
+      AT    end: a1 0.341 s
+      AT    end: a2 0.357 s
+      AT    end: a3 0.357 s
+      AT    end: bodies drained 0.365 s
+      AT    end: b1 0.366 s
+      AT    end: b2 0.366 s
+      AT    end: before exceptions 0.367 s
+      AT    exc: first part 0.369 s
+      AT    exc: which type a clause takes 0.369 s
+      AT    exc: end of a handler 0.369 s
+      AT    exc: before the call graph 0.388 s
+      AT    exc: call graph 0.392 s
+      AT    exc: callers 0.392 s
+      AT    end: exceptions 0.402 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.415 to 0.426 s
+      AT    end: main and start-up code 0.427 s
+      AT    end: gates 0.427 s
+      AT   parser: end of program done 0.436 s
+      MEM parsed 9673 MB, at 0.44 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+      MEM tokens freed 8119 MB, at 0.45 s; own pages 0 MB
+      AT    lower: variables 0.520 s
+      AT    lower: v1 0.520 s
+      AT    lower: v2 0.520 s
+      AT    lower: new functions 0.081 s; kept ones: found 0.017, made 0.054, taken 0.083
+      AT    lower: functions 0.757 s
+      AT    lower: reached 0.768 s
+      MEM lowered 8759 MB, at 0.77 s; own pages 0 MB
+      MEM trees freed 8759 MB, at 0.77 s; own pages 0 MB
+      AT   opt: first clean-up 0.793 s
+      AT   opt: inlined 0.861 s
+      AT   opt: before code lookup 0.863 s
+      AT   opt: code looked up 0.863 s
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.059 s, 5690 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda13996> 0.061 s, 3207 instructions
+      AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.061 s, 3715 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1175> 0.066 s, 4039 instructions
+      AT    slow: QIcc::fromIccProfile 0.068 s, 5778 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14009> 0.069 s, 4919 instructions
+      AT    slow: QIcc::parseTRC 0.064 s, 3280 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1191> 0.087 s, 4603 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1208> 0.092 s, 4044 instructions
+      AT    slow: QIcc::parseMabData 0.092 s, 6422 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14013> 0.096 s, 10835 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1184> 0.113 s, 5079 instructions
+      AT   opt: functions done 0.980 s
+      AT   kept code joined 1.020 s
+      MEM optimized 9526 MB, at 1.02 s; own pages 0 MB
+      AT    write: room reserved 1.045 s
+      AT    write: hashed 1.058 s
+      AT    write: places given 1.074 s
+      AT    write: room for code 1.114 s
+      AT    write: room for references 1.352 s
+      AT   write: code in one piece 1.367 s
+      AT   write: live data found 1.383 s
+      AT   write: data laid out 1.392 s
+      AT   write: addresses filled in 1.417 s
+      AT kept code: 217671 functions reused, 0 made to keep, 523 made for this build, 0 differ
+      AT program written 1.429 s; code: 0 reused, 0 generated
+      SERVER: code of 338660 functions kept, 0 MB sent
+      SERVER: copy done in 1.550 s, status 0
+      SERVER: that build analysed 21 more bodies of the server's files
+      SERVER: 573 functions belong to coroutines
+      AT    exc: before the call graph 1.842 s
+      AT    exc: call graph 2.071 s
+      AT    exc: callers 2.094 s
+      SERVER: learnt them
+  e1: 1.41 s, status 0, server 9629 MB + child 2175 MB = 11804 MB, md5 e878f8aa09ce
+      AT read C++ files 0.082 s
+      AT tail files analysed 0.105 s
+      AT    end: begins 0.105 s
+      AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.117 to 0.133 s
+      AT    end: bodies settled 0.136 s
+      AT    end: 2052603 functions, 86214 variables
+      AT    end: a1 0.255 s
+      AT    end: a2 0.272 s
+      AT    end: a3 0.272 s
+      AT    end: bodies drained 0.279 s
+      AT    end: b1 0.280 s
+      AT    end: b2 0.280 s
+      AT    end: before exceptions 0.281 s
+      AT    exc: first part 0.283 s
+      AT    exc: which type a clause takes 0.283 s
+      AT    exc: end of a handler 0.283 s
+      AT    exc: before the call graph 0.303 s
+      AT    exc: call graph 0.307 s
+      AT    exc: callers 0.307 s
+      AT    end: exceptions 0.318 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.330 to 0.342 s
+      AT    end: main and start-up code 0.343 s
+      AT    end: gates 0.343 s
+      AT   parser: end of program done 0.352 s
+      MEM parsed 9685 MB, at 0.35 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+      MEM tokens freed 8130 MB, at 0.36 s; own pages 0 MB
+      AT    lower: variables 0.437 s
+      AT    lower: v1 0.437 s
+      AT    lower: v2 0.438 s
+      AT    lower: new functions 0.049 s; kept ones: found 0.044, made 0.034, taken 0.110
+      AT    lower: functions 0.676 s
+      AT    lower: reached 0.687 s
+      MEM lowered 8773 MB, at 0.69 s; own pages 0 MB
+      MEM trees freed 8773 MB, at 0.69 s; own pages 0 MB
+      AT   opt: first clean-up 0.712 s
+      AT   opt: inlined 0.796 s
+      AT   opt: before code lookup 0.798 s
+      AT   opt: code looked up 0.798 s
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1208> 0.058 s, 4044 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1191> 0.060 s, 4603 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.069 s, 5690 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1175> 0.072 s, 4039 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda13996> 0.072 s, 3207 instructions
+      AT    slow: QIcc::parseTRC 0.051 s, 3280 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1184> 0.076 s, 5079 instructions
+      AT    slow: QIcc::fromIccProfile 0.076 s, 5778 instructions
+      AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.087 s, 3715 instructions
+      AT    slow: QIcc::parseMabData 0.095 s, 6422 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14009> 0.096 s, 4919 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14013> 0.128 s, 10835 instructions
+      AT   opt: functions done 0.926 s
+      AT   kept code joined 0.966 s
+      MEM optimized 9560 MB, at 0.97 s; own pages 0 MB
+      AT    write: room reserved 0.989 s
+      AT    write: hashed 1.002 s
+      AT    write: places given 1.018 s
+      AT    write: room for code 1.058 s
+      AT    write: room for references 1.289 s
+      AT   write: code in one piece 1.305 s
+      AT   write: live data found 1.319 s
+      AT   write: data laid out 1.351 s
+      AT   write: addresses filled in 1.376 s
+      AT kept code: 217671 functions reused, 0 made to keep, 523 made for this build, 0 differ
+      AT program written 1.387 s; code: 0 reused, 0 generated
+      SERVER: code of 338660 functions kept, 0 MB sent
+      SERVER: copy done in 1.538 s, status 0
+      SERVER: that build analysed 21 more bodies of the server's files
+      SERVER: 573 functions belong to coroutines
+      AT    exc: before the call graph 1.832 s
+      AT    exc: call graph 2.063 s
+      AT    exc: callers 2.086 s
+  e2: 1.44 s, status 0, server 9631 MB + child 2171 MB = 11802 MB, md5 e878f8aa09ce
+      SERVER: learnt them
+      AT read C++ files 0.086 s
+      AT tail files analysed 0.110 s
+      AT    end: begins 0.110 s
+      AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.122 to 0.138 s
+      AT    end: bodies settled 0.141 s
+      AT    end: 2052603 functions, 86214 variables
+      AT    end: a1 0.248 s
+      AT    end: a2 0.267 s
+      AT    end: a3 0.267 s
+      AT    end: bodies drained 0.275 s
+      AT    end: b1 0.276 s
+      AT    end: b2 0.276 s
+      AT    end: before exceptions 0.277 s
+      AT    exc: first part 0.279 s
+      AT    exc: which type a clause takes 0.279 s
+      AT    exc: end of a handler 0.279 s
+      AT    exc: before the call graph 0.301 s
+      AT    exc: call graph 0.305 s
+      AT    exc: callers 0.305 s
+      AT    end: exceptions 0.316 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.329 to 0.339 s
+      AT    end: main and start-up code 0.341 s
+      AT    end: gates 0.341 s
+      AT   parser: end of program done 0.350 s
+      MEM parsed 9687 MB, at 0.35 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+      MEM tokens freed 8132 MB, at 0.36 s; own pages 0 MB
+      AT    lower: variables 0.433 s
+      AT    lower: v1 0.433 s
+      AT    lower: v2 0.433 s
+      AT    lower: new functions 0.078 s; kept ones: found 0.016, made 0.035, taken 0.108
+      AT    lower: functions 0.672 s
+      AT    lower: reached 0.683 s
+      MEM lowered 8776 MB, at 0.68 s; own pages 0 MB
+      MEM trees freed 8776 MB, at 0.68 s; own pages 0 MB
+      AT   opt: first clean-up 0.716 s
+      AT   opt: inlined 0.826 s
+      AT   opt: before code lookup 0.828 s
+      AT   opt: code looked up 0.828 s
+      AT    slow: QIcc::parseMabData 0.071 s, 6422 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1184> 0.072 s, 5079 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1191> 0.080 s, 4603 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1175> 0.083 s, 4039 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1208> 0.083 s, 4044 instructions
+      AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.087 s, 3715 instructions
+      AT    slow: QIcc::parseTRC 0.068 s, 3280 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.090 s, 5690 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda13996> 0.096 s, 3207 instructions
+      AT    slow: QIcc::fromIccProfile 0.097 s, 5778 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14013> 0.111 s, 10835 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14009> 0.112 s, 4919 instructions
+      AT   opt: functions done 0.947 s
+      AT   kept code joined 1.006 s
+      MEM optimized 9560 MB, at 1.01 s; own pages 0 MB
+      AT    write: room reserved 1.028 s
+      AT    write: hashed 1.041 s
+      AT    write: places given 1.057 s
+      AT    write: room for code 1.093 s
+      AT    write: room for references 1.331 s
+      AT   write: code in one piece 1.347 s
+      AT   write: live data found 1.361 s
+      AT   write: data laid out 1.371 s
+      AT   write: addresses filled in 1.396 s
+      AT kept code: 217671 functions reused, 0 made to keep, 523 made for this build, 0 differ
+      AT program written 1.408 s; code: 0 reused, 0 generated
+      SERVER: code of 338660 functions kept, 0 MB sent
+      SERVER: copy done in 1.552 s, status 0
+      SERVER: that build analysed 21 more bodies of the server's files
+      SERVER: 573 functions belong to coroutines
+      AT    exc: before the call graph 1.849 s
+      AT    exc: call graph 2.078 s
+      AT    exc: callers 2.101 s
+  a1: 1.38 s, status 0, server 9633 MB + child 2154 MB = 11787 MB, md5 e878f8aa09ce
+      SERVER: learnt them
+      AT read C++ files 0.171 s
+      AT tail files analysed 0.184 s
+      AT    end: begins 0.184 s
+      AT    dispatchers of function pointers: 12 rebuilt, 9303 cases, from 0.196 to 0.212 s
+      AT    end: bodies settled 0.215 s
+      AT    end: 2052602 functions, 86214 variables
+      AT    end: a1 0.252 s
+      AT    end: a2 0.268 s
+      AT    end: a3 0.268 s
+      AT    end: bodies drained 0.275 s
+      AT    end: b1 0.276 s
+      AT    end: b2 0.276 s
+      AT    end: before exceptions 0.277 s
+      AT    exc: first part 0.279 s
+      AT    exc: which type a clause takes 0.279 s
+      AT    exc: end of a handler 0.279 s
+      AT    exc: before the call graph 0.299 s
+      AT    exc: call graph 0.303 s
+      AT    exc: callers 0.303 s
+      AT    end: exceptions 0.314 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 0.326 to 0.337 s
+      AT    end: main and start-up code 0.339 s
+      AT    end: gates 0.339 s
+      AT   parser: end of program done 0.347 s
+      MEM parsed 9677 MB, at 0.35 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 425 MB
+      MEM tokens freed 8123 MB, at 0.36 s; own pages 0 MB
+      AT    lower: variables 0.437 s
+      AT    lower: v1 0.437 s
+      AT    lower: v2 0.438 s
+      AT    lower: new functions 0.114 s; kept ones: found 0.019, made 0.027, taken 0.106
+      AT    lower: functions 0.707 s
+      AT    lower: reached 0.718 s
+      MEM lowered 8762 MB, at 0.72 s; own pages 0 MB
+      MEM trees freed 8762 MB, at 0.72 s; own pages 0 MB
+      AT   opt: first clean-up 0.742 s
+      AT   opt: inlined 0.796 s
+      AT   opt: before code lookup 0.798 s
+      AT   opt: code looked up 0.798 s
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1208> 0.063 s, 4044 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1184> 0.068 s, 5079 instructions
+      AT    slow: QIcc::parseMabData 0.075 s, 6422 instructions
+      AT    slow: __ftl_fnptr_call<long long(void~k*)> 0.078 s, 3715 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda13996> 0.086 s, 3207 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1175> 0.096 s, 4039 instructions
+      AT    slow: QIcc::parseLutData<QIcc::Lut16TagData> 0.096 s, 5690 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14013> 0.097 s, 10835 instructions
+      AT    slow: QIcc::fromIccProfile 0.097 s, 5778 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda1191> 0.098 s, 4603 instructions
+      AT    slow: QIcc::parseTRC 0.066 s, 3280 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14009> 0.120 s, 4919 instructions
+      AT   opt: functions done 0.934 s
+      AT   kept code joined 0.973 s
+      MEM optimized 9545 MB, at 0.97 s; own pages 0 MB
+      AT    write: room reserved 0.988 s
+      AT    write: hashed 1.001 s
+      AT    write: places given 1.017 s
+      AT    write: room for code 1.054 s
+      AT    write: room for references 1.271 s
+      AT   write: code in one piece 1.286 s
+      AT   write: live data found 1.301 s
+      AT   write: data laid out 1.310 s
+      AT   write: addresses filled in 1.334 s
+      AT kept code: 217671 functions reused, 0 made to keep, 523 made for this build, 0 differ
+      AT program written 1.346 s; code: 0 reused, 0 generated
+      SERVER: code of 338660 functions kept, 0 MB sent
+      SERVER: copy done in 1.503 s, status 0
+      SERVER: that build analysed 21 more bodies of the server's files
+      SERVER: 573 functions belong to coroutines
+      AT    exc: before the call graph 1.797 s
+      AT    exc: call graph 2.027 s
+      AT    exc: callers 2.050 s

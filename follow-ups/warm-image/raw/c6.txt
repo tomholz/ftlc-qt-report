@@ -1,0 +1,280 @@
+c6: server up in 54.11 s; holds 8737 MB, highest on the way 14298 MB (cgroup peak 14976 MB)
+  a1: 7.23 s, status 0, server 8737 MB + child 5606 MB = 14343 MB, md5 86a864e48c00
+      AT read C++ files 0.754 s
+      AT tail files analysed 2.659 s
+      AT    end: begins 2.659 s
+      AT    dispatchers of virtual calls: from 2.979 to 2.986 s
+      AT    dispatchers of function pointers: 433 rebuilt, 628919 cases, from 3.079 to 3.309 s
+      AT    dispatchers of function pointers: 56 rebuilt, 101647 cases, from 3.319 to 3.335 s
+      AT    end: bodies settled 3.343 s
+      AT    end: 2042813 functions, 85577 variables
+      AT    end: a1 3.459 s
+      AT    end: a2 3.471 s
+      AT    end: a3 3.471 s
+      AT    end: bodies drained 3.478 s
+      AT    end: b1 3.670 s
+      AT    end: b2 3.670 s
+      AT    end: before exceptions 3.673 s
+      AT    exc: first part 3.676 s
+      AT    exc: which type a clause takes 3.676 s
+      AT    exc: end of a handler 3.676 s
+      AT    exc: before the call graph 3.751 s
+      AT    exc: call graph 3.782 s
+      AT    exc: callers 3.783 s
+      AT    end: exceptions 3.799 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 3.822 to 3.832 s
+      AT    end: main and start-up code 3.834 s
+      AT    end: gates 3.834 s
+      AT   parser: end of program done 3.853 s
+      MEM parsed 9537 MB, at 3.85 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 429 MB
+      MEM tokens freed 8047 MB, at 3.86 s; own pages 0 MB
+      AT    lower: variables 3.916 s
+      AT    lower: v1 3.916 s
+      AT    lower: v2 3.942 s
+      AT    lower: new functions 0.861 s; kept ones: found 0.012, made 0.014, taken 0.051
+      AT    lower: functions 4.921 s
+      AT    lower: reached 4.953 s
+      MEM lowered 9743 MB, at 4.96 s; own pages 0 MB
+      MEM trees freed 9743 MB, at 4.96 s; own pages 0 MB
+      AT   opt: first clean-up 5.250 s
+      AT   opt: inlined 6.014 s
+      AT   opt: before code lookup 6.058 s
+      AT   opt: code looked up 6.058 s
+      AT    slow: MatchesAltart 0.057 s, 13161 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14284> 0.058 s, 12292 instructions
+      AT    slow: main.user 0.060 s, 10596 instructions
+      AT    slow: Item::GameText 0.069 s, 15766 instructions
+      AT    slow: BuildSpecs 0.080 s, 15514 instructions
+      AT    slow: Item::Item 0.080 s, 11377 instructions
+      AT    slow: BuyoutRepo::saveImportBatch 0.090 s, 8598 instructions
+      AT    slow: LegacyBuyoutImporter::applyPlan 0.106 s, 25653 instructions
+      AT    slow: ItemCategories 0.108 s, 49087 instructions
+      AT    slow: CurrencyTable::Default 0.115 s, 37509 instructions
+      AT    slow: RateLimitPolicy::Parse 0.141 s, 9083 instructions
+      AT    slow: __ftl_global_init 0.419 s, 238253 instructions
+      AT   opt: functions done 6.598 s
+      AT   kept code joined 6.687 s
+      MEM optimized 11703 MB, at 6.69 s; own pages 0 MB
+      AT   write: code in one piece 6.968 s
+      AT   write: live data found 6.982 s
+      AT   write: data laid out 7.162 s
+      AT   write: addresses filled in 7.187 s
+      AT kept code: 218212 functions reused, 0 made to keep, 11402 made for this build, 0 differ
+      AT program written 7.200 s; code: 0 reused, 0 generated
+      SERVER: code of 317735 functions kept, 0 MB sent
+      SERVER: copy done in 7.402 s, status 0
+      SERVER: that build analysed 6499 more bodies of the server's files
+      SERVER: 6 functions belong to coroutines
+      AT    exc: before the call graph 7.672 s
+  a2: 8.13 s, status 0, server 8741 MB + child 5620 MB = 14361 MB, md5 761f250979d6
+      AT    exc: call graph 8.632 s
+      AT    exc: callers 8.653 s
+      SERVER: learnt them
+      AT read C++ files 0.545 s
+      AT tail files analysed 2.539 s
+      AT    end: begins 2.539 s
+      AT    dispatchers of virtual calls: from 2.868 to 2.875 s
+      AT    dispatchers of function pointers: 433 rebuilt, 628919 cases, from 2.969 to 3.202 s
+      AT    dispatchers of function pointers: 56 rebuilt, 101647 cases, from 3.212 to 3.229 s
+      AT    end: bodies settled 3.236 s
+      AT    end: 2042814 functions, 85577 variables
+      AT    end: a1 3.353 s
+      AT    end: a2 3.365 s
+      AT    end: a3 3.365 s
+      AT    end: bodies drained 3.373 s
+      AT    end: b1 3.566 s
+      AT    end: b2 3.566 s
+      AT    end: before exceptions 3.569 s
+      AT    exc: first part 3.572 s
+      AT    exc: which type a clause takes 3.572 s
+      AT    exc: end of a handler 3.572 s
+      AT    exc: before the call graph 3.644 s
+      AT    exc: call graph 3.676 s
+      AT    exc: callers 3.676 s
+      AT    end: exceptions 3.692 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 3.716 to 3.726 s
+      AT    end: main and start-up code 3.728 s
+      AT    end: gates 3.728 s
+      AT   parser: end of program done 3.746 s
+      MEM parsed 9545 MB, at 3.75 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 429 MB
+      MEM tokens freed 8055 MB, at 3.76 s; own pages 0 MB
+      AT    lower: variables 3.852 s
+      AT    lower: v1 3.852 s
+      AT    lower: v2 3.879 s
+      AT    lower: new functions 0.864 s; kept ones: found 0.012, made 0.004, taken 0.069
+      AT    lower: functions 4.866 s
+      AT    lower: reached 4.890 s
+      MEM lowered 9746 MB, at 4.90 s; own pages 0 MB
+      MEM trees freed 9746 MB, at 4.90 s; own pages 0 MB
+      AT   opt: first clean-up 5.188 s
+      AT   opt: inlined 5.983 s
+      AT   opt: before code lookup 6.029 s
+      AT   opt: code looked up 6.029 s
+      AT    slow: main.user 0.072 s, 10596 instructions
+      AT    slow: MatchesAltart 0.073 s, 13161 instructions
+      AT    slow: BuyoutRepo::saveImportBatch 0.084 s, 8598 instructions
+      AT    slow: Item::Item 0.085 s, 11377 instructions
+      AT    slow: CurrencyTable::Default 0.098 s, 37509 instructions
+      AT    slow: ItemCategories 0.102 s, 49087 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14284> 0.102 s, 12292 instructions
+      AT    slow: RateLimitPolicy::Parse 0.113 s, 9083 instructions
+      AT    slow: LegacyBuyoutImporter::applyPlan 0.119 s, 25653 instructions
+      AT    slow: Item::GameText 0.146 s, 15766 instructions
+      AT    slow: __ftl_fnptr_call<void(unsigned char*,unsigned char*,void*)> 0.050 s, 6045 instructions
+      AT    slow: __ftl_global_init 0.409 s, 238253 instructions
+      AT   opt: functions done 6.553 s
+      AT   kept code joined 6.612 s
+      MEM optimized 11720 MB, at 6.61 s; own pages 0 MB
+      AT   write: code in one piece 7.286 s
+      AT   write: live data found 7.301 s
+      AT   write: data laid out 7.312 s
+      AT   write: addresses filled in 7.338 s
+      AT kept code: 218212 functions reused, 0 made to keep, 11402 made for this build, 0 differ
+      AT program written 7.350 s; code: 0 reused, 0 generated
+      SERVER: code of 317735 functions kept, 0 MB sent
+      SERVER: copy done in 7.551 s, status 0
+      SERVER: that build analysed 6499 more bodies of the server's files
+      SERVER: 6 functions belong to coroutines
+      AT    exc: before the call graph 7.820 s
+  a3: 7.44 s, status 0, server 8759 MB + child 5599 MB = 14358 MB, md5 375a081be028
+      AT    exc: call graph 8.280 s
+      AT    exc: callers 8.301 s
+      SERVER: learnt them
+      AT read C++ files 0.744 s
+      AT tail files analysed 2.743 s
+      AT    end: begins 2.743 s
+      AT    dispatchers of virtual calls: from 3.068 to 3.075 s
+      AT    dispatchers of function pointers: 433 rebuilt, 628919 cases, from 3.168 to 3.403 s
+      AT    dispatchers of function pointers: 56 rebuilt, 101647 cases, from 3.413 to 3.430 s
+      AT    end: bodies settled 3.438 s
+      AT    end: 2042814 functions, 85577 variables
+      AT    end: a1 3.554 s
+      AT    end: a2 3.566 s
+      AT    end: a3 3.566 s
+      AT    end: bodies drained 3.573 s
+      AT    end: b1 3.765 s
+      AT    end: b2 3.765 s
+      AT    end: before exceptions 3.768 s
+      AT    exc: first part 3.772 s
+      AT    exc: which type a clause takes 3.772 s
+      AT    exc: end of a handler 3.772 s
+      AT    exc: before the call graph 3.843 s
+      AT    exc: call graph 3.875 s
+      AT    exc: callers 3.875 s
+      AT    end: exceptions 3.892 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 3.915 to 3.925 s
+      AT    end: main and start-up code 3.927 s
+      AT    end: gates 3.927 s
+      AT   parser: end of program done 3.945 s
+      MEM parsed 9547 MB, at 3.95 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 429 MB
+      MEM tokens freed 8057 MB, at 3.96 s; own pages 0 MB
+      AT    lower: variables 4.016 s
+      AT    lower: v1 4.016 s
+      AT    lower: v2 4.043 s
+      AT    lower: new functions 0.788 s; kept ones: found 0.014, made 0.021, taken 0.054
+      AT    lower: functions 4.927 s
+      AT    lower: reached 4.952 s
+      MEM lowered 9734 MB, at 4.96 s; own pages 0 MB
+      MEM trees freed 9734 MB, at 4.96 s; own pages 0 MB
+      AT   opt: first clean-up 5.246 s
+      AT   opt: inlined 6.001 s
+      AT   opt: before code lookup 6.061 s
+      AT   opt: code looked up 6.062 s
+      AT    slow: main.user 0.054 s, 10596 instructions
+      AT    slow: BuildSpecs 0.074 s, 15514 instructions
+      AT    slow: BuyoutRepo::saveImportBatch 0.088 s, 8598 instructions
+      AT    slow: ItemCategories 0.103 s, 49087 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14284> 0.110 s, 12292 instructions
+      AT    slow: MatchesAltart 0.111 s, 13161 instructions
+      AT    slow: LegacyBuyoutImporter::applyPlan 0.122 s, 25653 instructions
+      AT    slow: RateLimitPolicy::Parse 0.149 s, 9083 instructions
+      AT    slow: Item::GameText 0.180 s, 15766 instructions
+      AT    slow: __ftl_global_init 0.457 s, 238253 instructions
+      AT   opt: functions done 6.607 s
+      AT   kept code joined 6.669 s
+      MEM optimized 11711 MB, at 6.67 s; own pages 0 MB
+      AT   write: code in one piece 7.072 s
+      AT   write: live data found 7.086 s
+      AT   write: data laid out 7.120 s
+      AT   write: addresses filled in 7.146 s
+      AT kept code: 218212 functions reused, 0 made to keep, 11402 made for this build, 0 differ
+      AT program written 7.158 s; code: 0 reused, 0 generated
+      SERVER: code of 317735 functions kept, 0 MB sent
+      SERVER: copy done in 7.389 s, status 0
+      SERVER: that build analysed 6499 more bodies of the server's files
+      SERVER: 6 functions belong to coroutines
+      AT    exc: before the call graph 7.661 s
+      AT    exc: call graph 7.871 s
+      AT    exc: callers 7.892 s
+  a4: 7.05 s, status 0, server 8764 MB + child 5596 MB = 14360 MB, md5 1d591acd4f3b
+      SERVER: learnt them
+      AT read C++ files 0.705 s
+      AT tail files analysed 2.563 s
+      AT    end: begins 2.563 s
+      AT    dispatchers of virtual calls: from 2.902 to 2.909 s
+      AT    dispatchers of function pointers: 433 rebuilt, 628919 cases, from 3.016 to 3.248 s
+      AT    dispatchers of function pointers: 56 rebuilt, 101647 cases, from 3.258 to 3.275 s
+      AT    end: bodies settled 3.282 s
+      AT    end: 2042815 functions, 85577 variables
+      AT    end: a1 3.398 s
+      AT    end: a2 3.410 s
+      AT    end: a3 3.410 s
+      AT    end: bodies drained 3.417 s
+      AT    end: b1 3.609 s
+      AT    end: b2 3.609 s
+      AT    end: before exceptions 3.612 s
+      AT    exc: first part 3.615 s
+      AT    exc: which type a clause takes 3.615 s
+      AT    exc: end of a handler 3.615 s
+      AT    exc: before the call graph 3.687 s
+      AT    exc: call graph 3.719 s
+      AT    exc: callers 3.720 s
+      AT    end: exceptions 3.736 s
+      AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 3.759 to 3.769 s
+      AT    end: main and start-up code 3.771 s
+      AT    end: gates 3.771 s
+      AT   parser: end of program done 3.790 s
+      MEM parsed 9549 MB, at 3.79 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 17 MB, function pointers 429 MB
+      MEM tokens freed 8059 MB, at 3.80 s; own pages 0 MB
+      AT    lower: variables 3.852 s
+      AT    lower: v1 3.852 s
+      AT    lower: v2 3.885 s
+      AT    lower: new functions 0.833 s; kept ones: found 0.011, made 0.027, taken 0.062
+      AT    lower: functions 4.826 s
+      AT    lower: reached 4.850 s
+      MEM lowered 9740 MB, at 4.86 s; own pages 0 MB
+      MEM trees freed 9740 MB, at 4.86 s; own pages 0 MB
+      AT   opt: first clean-up 5.126 s
+      AT   opt: inlined 5.866 s
+      AT   opt: before code lookup 5.924 s
+      AT   opt: code looked up 5.924 s
+      AT    slow: BuildSpecs 0.082 s, 15514 instructions
+      AT    slow: Item::Item 0.086 s, 11377 instructions
+      AT    slow: __ftl_co_entry<QCoro::detail::TaskPromise<void>,__lambda14284> 0.090 s, 12292 instructions
+      AT    slow: BuyoutRepo::saveImportBatch 0.091 s, 8598 instructions
+      AT    slow: main.user 0.092 s, 10596 instructions
+      AT    slow: CurrencyTable::Default 0.108 s, 37509 instructions
+      AT    slow: MatchesAltart 0.112 s, 13161 instructions
+      AT    slow: LegacyBuyoutImporter::applyPlan 0.128 s, 25653 instructions
+      AT    slow: Item::GameText 0.147 s, 15766 instructions
+      AT    slow: ItemCategories 0.153 s, 49087 instructions
+      AT    slow: RateLimitPolicy::Parse 0.176 s, 9083 instructions
+      AT    slow: __ftl_global_init 0.427 s, 238253 instructions
+      AT   opt: functions done 6.488 s
+      AT   kept code joined 6.569 s
+      MEM optimized 11719 MB, at 6.57 s; own pages 0 MB
+      AT   write: code in one piece 6.897 s
+      AT   write: live data found 6.911 s
+      AT   write: data laid out 6.946 s
+      AT   write: addresses filled in 6.971 s
+      AT kept code: 218212 functions reused, 0 made to keep, 11402 made for this build, 0 differ
+      AT program written 6.984 s; code: 0 reused, 0 generated
+      SERVER: code of 317735 functions kept, 0 MB sent
+      SERVER: copy done in 7.190 s, status 0
+      SERVER: that build analysed 6499 more bodies of the server's files
+      SERVER: 6 functions belong to coroutines
+      AT    exc: before the call graph 7.464 s

@@ -1,0 +1,139 @@
+k10: server up in 16.03 s; holds 3764 MB, highest on the way 5542 MB (cgroup peak 5991 MB)
+  a1: 0.65 s, status 0, server 3764 MB + child 513 MB = 4277 MB, md5 62687f9b2852
+      AT read C++ files 0.241 s
+      AT tail files analysed 0.254 s
+      AT    end: begins 0.254 s
+      AT    end: bodies settled 0.257 s
+      AT    end: bodies drained 0.285 s
+      AT    end: before exceptions 0.316 s
+      AT    exc: first part 0.317 s
+      AT    exc: which type a clause takes 0.317 s
+      AT    exc: end of a handler 0.317 s
+      AT    exc: before the call graph 0.334 s
+      AT    exc: call graph 0.345 s
+      AT    exc: callers 0.345 s
+      AT    end: exceptions 0.347 s
+      AT    end: main and start-up code 0.361 s
+      AT    end: gates 0.361 s
+      AT   parser: end of program done 0.367 s
+      MEM parsed 3792 MB, at 0.37 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3300 MB, at 0.37 s; own pages 0 MB
+      AT    lower: variables 0.409 s
+      AT    lower: new functions 0.004 s; kept ones: found 0.007, made 0.017, taken 0.046
+      AT    lower: functions 0.493 s
+      AT    lower: reached 0.495 s
+      MEM lowered 3432 MB, at 0.50 s; own pages 0 MB
+      MEM trees freed 3432 MB, at 0.50 s; own pages 0 MB
+      AT   opt: first clean-up 0.497 s
+      AT   opt: inlined 0.505 s
+      AT   opt: before code lookup 0.505 s
+      AT   opt: code looked up 0.505 s
+      AT   opt: functions done 0.549 s
+      AT   kept code joined 0.557 s
+      MEM optimized 3559 MB, at 0.56 s; own pages 0 MB
+      AT   write: code in one piece 0.616 s
+      AT   write: live data found 0.620 s
+      AT   write: data laid out 0.625 s
+      AT   write: addresses filled in 0.629 s
+      AT kept code: 39061 functions reused, 0 made to keep, 35 made for this build, 0 differ
+      AT program written 0.632 s; code: 0 reused, 0 generated
+      SERVER: code of 130861 functions kept, 0 MB sent
+      SERVER: copy done in 0.664 s, status 0
+      SERVER: that build analysed 1852 more bodies of the server's files
+      AT    exc: before the call graph 0.718 s
+      AT    exc: call graph 0.825 s
+      AT    exc: callers 0.838 s
+      SERVER: learnt them
+  a2: 0.56 s, status 0, server 3771 MB + child 511 MB = 4282 MB, md5 b98b40d14a25
+      AT read C++ files 0.043 s
+      AT tail files analysed 0.070 s
+      AT    end: begins 0.070 s
+      AT    end: bodies settled 0.073 s
+      AT    end: bodies drained 0.101 s
+      AT    end: before exceptions 0.132 s
+      AT    exc: first part 0.133 s
+      AT    exc: which type a clause takes 0.133 s
+      AT    exc: end of a handler 0.133 s
+      AT    exc: before the call graph 0.150 s
+      AT    exc: call graph 0.161 s
+      AT    exc: callers 0.161 s
+      AT    end: exceptions 0.164 s
+      AT    end: main and start-up code 0.178 s
+      AT    end: gates 0.178 s
+      AT   parser: end of program done 0.183 s
+      MEM parsed 3799 MB, at 0.18 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3307 MB, at 0.18 s; own pages 0 MB
+      AT    lower: variables 0.231 s
+      AT    lower: new functions 0.004 s; kept ones: found 0.021, made 0.009, taken 0.034
+      AT    lower: functions 0.309 s
+      AT    lower: reached 0.311 s
+      MEM lowered 3434 MB, at 0.31 s; own pages 0 MB
+      MEM trees freed 3434 MB, at 0.31 s; own pages 0 MB
+      AT   opt: first clean-up 0.313 s
+      AT   opt: inlined 0.320 s
+      AT   opt: before code lookup 0.320 s
+      AT   opt: code looked up 0.320 s
+      AT   opt: functions done 0.366 s
+      AT   kept code joined 0.409 s
+      MEM optimized 3562 MB, at 0.41 s; own pages 0 MB
+      AT   write: code in one piece 0.530 s
+      AT   write: live data found 0.534 s
+      AT   write: data laid out 0.539 s
+      AT   write: addresses filled in 0.543 s
+      AT kept code: 39061 functions reused, 0 made to keep, 35 made for this build, 0 differ
+      AT program written 0.547 s; code: 0 reused, 0 generated
+      SERVER: code of 130861 functions kept, 0 MB sent
+      SERVER: copy done in 0.578 s, status 0
+      SERVER: that build analysed 1852 more bodies of the server's files
+      AT    exc: before the call graph 0.632 s
+      AT    exc: call graph 0.736 s
+      AT    exc: callers 0.750 s
+      SERVER: learnt them
+  a3: 0.48 s, status 0, server 3775 MB + child 506 MB = 4281 MB, md5 b98b40d14a25
+      AT read C++ files 0.035 s
+      AT tail files analysed 0.048 s
+      AT    end: begins 0.048 s
+      AT    end: bodies settled 0.051 s
+      AT    end: bodies drained 0.079 s
+      AT    end: before exceptions 0.110 s
+      AT    exc: first part 0.111 s
+      AT    exc: which type a clause takes 0.111 s
+      AT    exc: end of a handler 0.111 s
+      AT    exc: before the call graph 0.128 s
+      AT    exc: call graph 0.139 s
+      AT    exc: callers 0.139 s
+      AT    end: exceptions 0.141 s
+      AT    end: main and start-up code 0.155 s
+      AT    end: gates 0.155 s
+      AT   parser: end of program done 0.161 s
+      MEM parsed 3802 MB, at 0.16 s; own pages 0 MB
+      MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+      MEM tokens freed 3310 MB, at 0.16 s; own pages 0 MB
+      AT    lower: variables 0.205 s
+      AT    lower: new functions 0.014 s; kept ones: found 0.007, made 0.007, taken 0.022
+      AT    lower: functions 0.265 s
+      AT    lower: reached 0.268 s
+      MEM lowered 3438 MB, at 0.27 s; own pages 0 MB
+      MEM trees freed 3438 MB, at 0.27 s; own pages 0 MB
+      AT   opt: first clean-up 0.273 s
+      AT   opt: inlined 0.289 s
+      AT   opt: before code lookup 0.289 s
+      AT   opt: code looked up 0.289 s
+      AT   opt: functions done 0.325 s
+      AT   kept code joined 0.333 s
+      MEM optimized 3569 MB, at 0.33 s; own pages 0 MB
+      AT   write: code in one piece 0.446 s
+      AT   write: live data found 0.450 s
+      AT   write: data laid out 0.455 s
+      AT   write: addresses filled in 0.459 s
+      AT kept code: 39061 functions reused, 0 made to keep, 35 made for this build, 0 differ
+      AT program written 0.463 s; code: 0 reused, 0 generated
+      SERVER: code of 130861 functions kept, 0 MB sent
+      SERVER: copy done in 0.498 s, status 0
+      SERVER: that build analysed 1852 more bodies of the server's files
+      AT    exc: before the call graph 0.552 s
+      AT    exc: call graph 0.654 s
+      AT    exc: callers 0.667 s
+      SERVER: learnt them

@@ -1,0 +1,11 @@
+ftlc --time  <qt>/scratch/report/warm/work/w/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   1355509.5 us   10.7%  ███
+    17 parallel loops, 17 threaded: work 701173.0 us, took 60093.0 us
+  parse + sema       7788618.5 us   61.5%  ███████████████
+  lower to IR         366046.7 us    2.9%  █
+    1 parallel loops, 1 threaded: work 307262.1 us, took 150330.3 us
+  optimize + codegen 2988063.5 us   23.6%  ██████
+    142 parallel loops, 105 threaded: work 7952391.9 us, took 2692611.2 us
+  write object        170306.6 us    1.3%  
+    1 parallel loops, 1 threaded: work 15693.9 us, took 1540.0 us
+  total              12668544.8 us

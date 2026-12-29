@@ -1,0 +1,17 @@
+AT server: later files looked at 692421.259 s
+MEM lexed 3237 MB, at 692427.04 s
+AT server: files analysed 692442.126 s
+AT server: ready 692443.215 s
+SERVER 0: ready
+AT read C++ files 0.154 s
+AT tail files analysed 0.978 s
+AT   parser: end of program done 4.406 s
+MEM parsed 9478 MB, at 4.41 s
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7930 MB, at 4.42 s
+MEM lowered 8584 MB, at 5.63 s
+MEM trees freed 8584 MB, at 5.63 s
+AT   opt: first clean-up 6.147 s
+AT   opt: inlined 8.249 s
+AT   opt: before code lookup 8.732 s
+AT   opt: code looked up 9.042 s

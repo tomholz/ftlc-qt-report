@@ -1,0 +1,41 @@
+w2: server up in 8.12 s; holds 3587 MB, highest on the way 3587 MB (cgroup peak 3944 MB)
+  a1: 0.25 s, status 256, server 3587 MB + child 110 MB = 3697 MB, md5 None
+      AT   read main.cpp 0.011 s
+      <qt>/qtbase/src/corelib/text/qstring.h:1250:1: error: no declaration of 'compare' const in 'QLatin1String' matches this definition
+          note: 1 follow-on error suppressed
+      <qt>/qtbase/src/gui/image/qpixmap.h:166:1: error: no declaration of 'loadFromData' in 'QPixmap' matches this definition
+          note: 1 follow-on error suppressed
+      <qt>/qtbase/src/gui/text/qrawfont.h:134:1: error: no declaration of 'advancesForGlyphIndexes' const in 'QRawFont' matches this definition
+      <qt>/qtbase/src/gui/text/qtextoption.h:110:1: error: no declaration of 'setAlignment' in 'QTextOption' matches this definition
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/gui/painting/qpainter.h:483:1: error: no declaration of 'drawLines' in 'QPainter' matches this definition
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/gui/painting/qpainter.h:549:1: error: no declaration of 'drawRects' in 'QPainter' matches this definition
+          note: 4 follow-on errors suppressed
+      <qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:242:1: error: no declaration of 'setTextAlignment' in 'QStandardItem' matches this definition
+      <qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:263:1: error: no declaration of 'appendRow' in 'QStandardItem' matches this definition
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/widgets/widgets/qlabel.h:39:85: error: no matching constructor for initialization of 'QtPrivate::QFlagsStorage<Qt::WindowType>' (none takes 1 argument)
+      <qt>/qtbase/src/widgets/kernel/qwidget.h:356:55: error: use of undeclared identifier 'QRect'
+      10 errors
+      SERVER 0: child done in 0.236 s, status 256
+  a2: 0.25 s, status 256, server 3587 MB + child 110 MB = 3697 MB, md5 None
+      AT   read main.cpp 0.009 s
+      <qt>/qtbase/src/corelib/text/qstring.h:1250:1: error: no declaration of 'compare' const in 'QLatin1String' matches this definition
+          note: 1 follow-on error suppressed
+      <qt>/qtbase/src/gui/image/qpixmap.h:166:1: error: no declaration of 'loadFromData' in 'QPixmap' matches this definition
+          note: 1 follow-on error suppressed
+      <qt>/qtbase/src/gui/text/qrawfont.h:134:1: error: no declaration of 'advancesForGlyphIndexes' const in 'QRawFont' matches this definition
+      <qt>/qtbase/src/gui/text/qtextoption.h:110:1: error: no declaration of 'setAlignment' in 'QTextOption' matches this definition
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/gui/painting/qpainter.h:483:1: error: no declaration of 'drawLines' in 'QPainter' matches this definition
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/gui/painting/qpainter.h:549:1: error: no declaration of 'drawRects' in 'QPainter' matches this definition
+          note: 4 follow-on errors suppressed
+      <qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:242:1: error: no declaration of 'setTextAlignment' in 'QStandardItem' matches this definition
+      <qt>/qtbase/src/gui/itemmodels/qstandarditemmodel.h:263:1: error: no declaration of 'appendRow' in 'QStandardItem' matches this definition
+          note: 3 follow-on errors suppressed
+      <qt>/qtbase/src/widgets/widgets/qlabel.h:39:85: error: no matching constructor for initialization of 'QtPrivate::QFlagsStorage<Qt::WindowType>' (none takes 1 argument)
+      <qt>/qtbase/src/widgets/kernel/qwidget.h:356:55: error: use of undeclared identifier 'QRect'
+      10 errors
+      SERVER 0: child done in 0.237 s, status 256

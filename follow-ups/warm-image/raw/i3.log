@@ -1,0 +1,66 @@
+AT server: later files looked at 699368.296 s
+MEM lexed 1225 MB, at 699369.01 s; own pages 0 MB
+AT server: files analysed 699376.490 s
+AT server: ready 699376.565 s
+AT    exc: before the call graph 699376.592 s
+AT    exc: call graph 699376.779 s
+AT    exc: callers 699376.795 s
+SERVER 0: ready
+AT read C++ files 0.026 s
+AT tail files analysed 0.038 s
+AT    end: begins 0.038 s
+AT    end: bodies settled 0.045 s
+AT    end: a2 0.120 s
+AT    end: a3 0.120 s
+AT    end: bodies drained 0.122 s
+AT    end: b1 0.123 s
+AT    end: b2 0.123 s
+AT    end: before exceptions 0.124 s
+AT    exc: first part 0.231 s
+AT    exc: which type a clause takes 0.231 s
+AT    exc: end of a handler 0.231 s
+AT    exc: before the call graph 0.231 s
+AT    exc: call graph 0.319 s
+AT    exc: callers 0.330 s
+AT    end: exceptions 0.335 s
+AT    end: main and start-up code 0.349 s
+AT    end: gates 0.351 s
+AT   parser: end of program done 0.356 s
+MEM parsed 3699 MB, at 0.36 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 11 MB, function pointers 21 MB
+MEM tokens freed 3207 MB, at 0.36 s; own pages 0 MB
+AT    lower: variables 0.397 s
+AT    lower: v1 0.397 s
+AT    lower: v2 0.404 s
+AT    lower: functions 0.404 s
+AT    lower: reached 1.276 s
+MEM lowered 3282 MB, at 1.28 s; own pages 0 MB
+MEM trees freed 3282 MB, at 1.28 s; own pages 0 MB
+AT   opt: first clean-up 1.430 s
+AT   opt: inlined 2.704 s
+AT   opt: before code lookup 2.951 s
+AT   opt: code looked up 2.951 s
+AT   opt: functions done 4.405 s
+MEM optimized 5124 MB, at 4.41 s; own pages 0 MB
+AT   write: live data found 4.594 s
+AT   write: data laid out 4.597 s
+AT   write: addresses filled in 4.602 s
+ftlc --time  <qt>/build-ftlc24/src/widgets/Widgets_autogen/mocs_compilation.cpp, -O3, library from image (embedded)
+  lex + preprocess   1140808.9 us    8.2%  ██
+    18 parallel loops, 18 threaded: work 706614.7 us, took 65321.3 us
+  parse + sema       8509175.7 us   61.2%  ███████████████
+  lower to IR         921947.8 us    6.6%  ██
+    1 parallel loops, 1 threaded: work 300897.0 us, took 389326.2 us
+  optimize + codegen 3126465.0 us   22.5%  █████
+    123 parallel loops, 98 threaded: work 8065653.2 us, took 2811317.3 us
+  write object        199818.5 us    1.4%  
+    1 parallel loops, 1 threaded: work 16155.4 us, took 28027.1 us
+  total              13898215.8 us
+AT program written 4.605 s; code: 0 reused, 0 generated
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 4.697 s, status 0
+SERVER: that build analysed 49 more bodies of the server's files
+AT    exc: before the call graph 4.761 s
+AT    exc: call graph 4.864 s
+AT    exc: callers 4.877 s
+SERVER: learnt them

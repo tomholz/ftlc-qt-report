@@ -1,0 +1,46 @@
+AT server: later files looked at 697462.632 s
+MEM lexed 3180 MB, at 697467.88 s; own pages 0 MB
+AT server: files analysed 697482.753 s
+SERVER: start-up code of 159 statements, 0 of them for variables without a use so far
+AT server: ready 697484.026 s
+SERVER: 0 functions belong to coroutines
+AT    exc: before the call graph 697484.447 s
+AT    exc: call graph 697484.741 s
+AT    exc: callers 697484.796 s
+AT read C++ files 0.273 s
+AT tail files analysed 1.829 s
+AT    end: begins 1.829 s
+AT    dispatchers of virtual calls: from 2.366 to 2.374 s
+AT    dispatchers of function pointers: 436 rebuilt, 626923 cases, from 2.683 to 2.903 s
+AT    dispatchers of function pointers: 56 rebuilt, 101647 cases, from 2.914 to 2.931 s
+AT    end: bodies settled 2.939 s
+AT    end: 2053421 functions, 87013 variables
+AT    end: a1 3.055 s
+AT    end: a2 3.067 s
+AT    end: a3 3.067 s
+AT    end: bodies drained 3.074 s
+AT    end: b1 3.291 s
+AT    end: b2 3.291 s
+AT    end: before exceptions 3.294 s
+AT    exc: first part 3.312 s
+AT    exc: which type a clause takes 3.312 s
+AT    exc: end of a handler 3.312 s
+AT    exc: before the call graph 3.383 s
+AT    exc: call graph 3.415 s
+AT    exc: callers 3.416 s
+AT    end: exceptions 3.432 s
+AT    dispatchers of function pointers: 38 rebuilt, 6274 cases, from 3.455 to 3.465 s
+AT    end: main and start-up code 3.467 s
+AT    end: gates 3.467 s
+AT   parser: end of program done 3.485 s
+MEM parsed 9436 MB, at 3.49 s; own pages 0 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 427 MB
+MEM tokens freed 7893 MB, at 3.50 s; own pages 0 MB
+SERVER: code of 0 functions kept, 0 MB sent
+SERVER: copy done in 3.592 s, status 0
+SERVER: bodies the changing files need (4690) 3.59 s
+../src/openssl-3.5.10/ssl/record/methods/tls_pad.c:311:1: error: invalid use of incomplete type 'poe::StashTab' in a new-expression
+     note: the error is in 'optional<poe::StashTab>::optional<poe::StashTab>' in the standard library
+     note: failing library code: 'if (__has) new (std::addressof(__v)) T(static_cast<T&&>(o.__v))'
+
+1 error

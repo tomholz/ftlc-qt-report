@@ -1,0 +1,2842 @@
+diff -ruN src.orig/arch/x64/codegen.cpp t/src/arch/x64/codegen.cpp
+--- src.orig/arch/x64/codegen.cpp	2026-12-28 15:45:48.613602624 -0600
++++ t/src/arch/x64/codegen.cpp	2026-12-28 17:54:55.328904133 -0600
+@@ -7,6 +7,7 @@
+ #include "backend/funcalloc.h"
+ #include "ir/alias.h"
+ #include "ir/cfg.h"
++#include "ir/kept.h"
+ #include "ir/passes.h"
+ #include "ir/util.h"
+ #include "ir/x86_vops.h"
+@@ -217,6 +218,119 @@
+         }
+     }
+ 
++    // Compile server: the same for all functions at once. Hashing and copying are done in parallel, places are given in order.
++    // Two functions with the same bytes and references are one here too, but only if their references are the very same.
++    void append_all(const Vec<Function*>& funcs) {
++        struct Place {
++            u64 hash = 0;
++            usize relocs = 0, base = 0, first = 0, table = 0;
++            Function* same = nullptr;
++            Vec<i32> pooled;
++        };
++        auto code_of = [](const Function* f) -> FuncCode& { return *static_cast<FuncCode*>(f->code); };
++        Vec<Place> at(funcs.size());
++        auto each = [&](auto&& body) {
++            parallel_runs(funcs.size(), 256, funcs.size() * 2000, [&](usize, usize begin, usize end) {
++                for (usize k = begin; k < end; ++k) body(funcs[k], code_of(funcs[k]), at[k]);
++            });
++        };
++        auto foldable = [&](const Function* f, const FuncCode& fc) { return f->fnptr_table.empty() && f->align <= 16 && fc.asm_calls.empty(); };
++        auto words = [](const Function* f, const FuncCode& fc, const Vec<i32>& pooled, auto&& put) {
++            put(fc.a.code.size()), put(fc.entry), put(fc.line_aligned);
++            for (const SymReloc& r : fc.abs) {
++                put(r.at), put(u64(r.pool ? pooled[r.index] : r.local ? f->local_const_globals[r.index] : r.index)), put(u64(r.addend));
++                put(u64(r.is_string) | u64(r.tls) << 1 | u64(r.pool || r.local) << 2 | u64(r.code) << 3 | u64(r.rel) << 4);
++            }
++            for (const CallFix& c : fc.calls) put(c.at), put(c.target == f ? 0 : reinterpret_cast<u64>(c.target)), put(c.table);
++        };
++        for (usize k = 0; k < funcs.size(); ++k)
++            for (PoolReq r : code_of(funcs[k]).pool) at[k].pooled.push_back(pool_global(r));
++        each([&](Function* f, FuncCode& fc, Place& p) {
++            for (const SymReloc& r : fc.abs) p.relocs += !(r.code && r.rel);
++            p.relocs += fc.calls.size() + fc.asm_calls.size();
++            if (!foldable(f, fc)) return;
++            u64 h = fc.code_hash;
++            words(f, fc, p.pooled, [&](u64 v) { h = std::rotl((h ^ v) * 0x9e3779b97f4a7c15ull, 29); });
++            p.hash = h | 1;
++        });
++        auto equal = [&](usize i, usize j) {
++            const FuncCode &x = code_of(funcs[i]), &y = code_of(funcs[j]);
++            if (x.a.code.size() != y.a.code.size() || x.abs.size() != y.abs.size() || x.calls.size() != y.calls.size()) return false;
++            Vec<u64> a, b;
++            words(funcs[i], x, at[i].pooled, [&](u64 v) { a.push_back(v); });
++            words(funcs[j], y, at[j].pooled, [&](u64 v) { b.push_back(v); });
++            return a == b && (x.a.code.empty() || std::memcmp(x.a.code.data(), y.a.code.data(), x.a.code.size()) == 0);
++        };
++        stamp("   write: hashed");
++        UnorderedMap<u64, u32> twins;
++        twins.reserve(funcs.size());
++        usize pos = a.pos(), relocs = link.relocs.size();
++        for (usize k = 0; k < funcs.size(); ++k) {
++            Function* f = funcs[k];
++            FuncCode& fc = code_of(f);
++            Place& p = at[k];
++            if (p.hash) {
++                auto [it, fresh] = twins.try_emplace(p.hash, u32(k));
++                if (!fresh && equal(k, it->second)) {
++                    p.same = funcs[it->second], f->text_pos = p.same->text_pos;
++                    continue;
++                }
++            }
++            if (!f->fnptr_table.empty()) {
++                p.table = pos = (pos + 7) & ~usize(7);
++                f->table_pos = i64(pos), pos += 8 * f->fnptr_table.size(), relocs += f->fnptr_table.size();
++            }
++            const usize align = fc.line_aligned ? 64 : optimize && !fc.never ? 16 : 1;
++            pos = (pos + align - 1) & ~(align - 1);
++            if (fc.line_aligned) link.code_align = max<u32>(link.code_align, 64);
++            if (f->align > 16) {
++                while ((pos + fc.entry) % f->align) ++pos;
++                link.code_align = max(link.code_align, f->align);
++            }
++            p.base = pos, p.first = relocs;
++            f->text_pos = i64(pos + fc.entry);
++            pos += fc.a.code.size(), relocs += p.relocs;
++        }
++        stamp("   write: places given");
++        usize from = a.pos();
++        a.code.resize(pos);
++        stamp("   write: room for code");
++        parallel_runs((pos - from) >> 12, 64, (pos - from) / 16, [&](usize, usize begin, usize end) {
++            usize last = end == (pos - from) >> 12 ? pos : from + (end << 12);
++            std::memset(a.code.data() + from + (begin << 12), 0x90, last - from - (begin << 12));
++        });
++        link.relocs.resize(relocs);
++        stamp("   write: room for references");
++        each([&](Function* f, FuncCode& fc, Place& p) {
++            if (p.same) return;
++            usize to = p.first - f->fnptr_table.size();
++            for (usize k = 0; k < f->fnptr_table.size(); ++k) {
++                u32 slot = u32(p.table + 8 * k);
++                std::memset(a.code.data() + slot, 0, 8);
++                link.relocs[to++] = {slot, link.pie ? RelocKind::FuncTable64 : RelocKind::FuncAbs32, false, -1, f->table_pos, f->fnptr_table[k]};
++            }
++            if (!fc.a.code.empty()) std::memcpy(a.code.data() + p.base, fc.a.code.data(), fc.a.code.size());
++            for (SymReloc r : fc.abs) {
++                r.at += u32(p.base);
++                if (r.code) r.addend += i64(p.base);
++                if (r.code && r.rel) {
++                    a.patch32(r.at, u32(r.addend - i64(r.at) - 4));
++                    continue;
++                }
++                if (r.pool) r.index = p.pooled[r.index];
++                if (r.local) r.index = f->local_const_globals[r.index];
++                Reloc& out = link.relocs[to++];
++                if (r.image) out = {r.at, r.index < 0 ? RelocKind::ImageMark : RelocKind::ImageOff32, r.is_string, max(r.index, 0), r.addend};
++                else out = {r.at, r.code ? RelocKind::Abs32Code : r.tls ? RelocKind::TpOff32 : r.rel ? RelocKind::Rel32 : RelocKind::Abs32,
++                            r.is_string, r.index, r.addend};
++            }
++            for (const CallFix& c : fc.calls)
++                link.relocs[to++] = {u32(c.at + p.base), !c.table ? RelocKind::CallRel32 : link.pie ? RelocKind::TableRel32 : RelocKind::TableAbs32,
++                                     false, -1, 0, c.target};
++            for (Reloc r : fc.asm_calls) r.at += u32(p.base), link.relocs[to++] = r;
++        });
++    }
++
+     void add_abs(const SymReloc& r) {
+         if (r.image) [[unlikely]]
+             return add_image(r);
+@@ -9073,6 +9187,29 @@
+     }
+ }
+ 
++// The constants a function made while it was optimised go before its code in the pack.
++static String encode_consts(const Function& f) {
++    String s;
++    auto num = [&](u32 v) { s.append(reinterpret_cast<const char*>(&v), 4); };
++    num(u32(f.local_consts.size()));
++    for (const Vec<u8>& c : f.local_consts) num(u32(c.size())), s.append(reinterpret_cast<const char*>(c.data()), c.size());
++    return s;
++}
++static StringView decode_consts(StringView s, Vec<Vec<u8>>& out) {
++    auto num = [&] {
++        u32 v;
++        std::memcpy(&v, s.data(), 4);
++        s.remove_prefix(4);
++        return v;
++    };
++    for (u32 n = num(); n; --n) {
++        u32 z = num();
++        out.emplace_back(reinterpret_cast<const u8*>(s.data()), reinterpret_cast<const u8*>(s.data()) + z);
++        s.remove_prefix(z);
++    }
++    return s;
++}
++
+ bool Executable::memo(IR::Function& f, int level) {
+     FuncMemo* fm = func_memo;
+     FuncCodeCache* cc = func_code_cache;
+@@ -9193,14 +9330,23 @@
+         std::memcpy(p->pack_key.data(), &k.lo, 8);
+         std::memcpy(p->pack_key.data() + 8, &k.hi, 8);
+         auto it = cc->old.find(p->pack_key);
+-        auto* out = it == cc->old.end() ? nullptr : new FuncCode;
+-        if (out && !decode_code(it->second, p->refs, *out)) {
++        auto* out = it == cc->old.end() || it->second.size() < 4 ? nullptr : new FuncCode;
++        Vec<Vec<u8>> consts;
++        StringView code_bytes = out ? decode_consts(it->second, consts) : StringView();
++        CodeRefs refs;
++        if (out) {
++            refs = p->refs;
++            for (const Function* g : s_->memo_calls) refs.callees.ordinal(const_cast<Function*>(g));
++            if (opts_.stack_chk_fail) refs.callees.ordinal(opts_.stack_chk_fail);
++        }
++        if (out && !decode_code(code_bytes, refs, *out)) {
+             delete out;
+         } else if (out && !cc->verify) {
+             ++cc->hits;
+             out->code_hash
+                 = std::hash<StringView>{}({reinterpret_cast<const char*>(out->a.code.data()), out->a.code.size()});
+             out->cached = {std::move(p->pack_key), {}, it->second};
++            f.local_consts = std::move(consts);
+             f.code = out;
+             delete p;
+             return true;
+@@ -9269,7 +9415,128 @@
+     out.cached = {std::move(key), encode_code(out, refs), {}};
+ }
+ 
++}
++
++namespace Ftl::Backend {
++void* decode_kept(IR::Function& f, const KeptCode& k, const Vec<IR::Function*>& callees) {
++    CodeRefs refs;
++    refs.callees.list = callees, refs.strings.list = k.strings;
++    for (const Var* v : k.globals) {
++        if (v->id < 0 || usize(v->id) >= kept.globals.size() || kept.globals[v->id] != v)
++            fatal("restart the compile server: '{}' is no longer a variable of the program", interner().name(v->name));
++        refs.globals.list.push_back(v->id);
++    }
++    auto* out = new FuncCode;
++    if (!decode_code(decode_consts(k.rest, f.local_consts), refs, *out)) fatal("internal: kept code of '{}'", f.name);
++    out->code_hash = std::hash<StringView>{}({reinterpret_cast<const char*>(out->a.code.data()), out->a.code.size()});
++    return out;
++}
++
++static String encode_kept(const Function& f, const FuncCode& fc) {
++    if (!f.keepable || !fc.asm_calls.empty() || f.asm_impossible_at) return {};
++    CodeRefs refs;
++    for (const SymReloc& r : fc.abs) {
++        if (r.image) return {};
++        if (r.pool || r.local || r.code) continue;
++        if (r.is_string ? usize(r.index) >= kept.strings
++                        : usize(r.index) >= kept.globals.size() || !kept.old(kept.globals[r.index]))
++            return {};
++        (r.is_string ? refs.strings : refs.globals).ordinal(r.index);
++    }
++    for (const CallFix& c : fc.calls) {
++        if (!c.target->src || !kept.old(c.target->src)) return {};
++        refs.callees.ordinal(c.target);
++    }
++    String code = encode_code(fc, refs), out;
++    if (code.empty()) return {};
++    auto raw = [&](const void* p, usize n) { out.append(static_cast<const char*>(p), n); };
++    for (usize n : {refs.callees.size(), refs.globals.size(), refs.strings.size()}) {
++        u32 v = u32(n);
++        raw(&v, 4);
++    }
++    for (const Function* c : refs.callees.list) raw(&c->src, 8);
++    for (i32 g : refs.globals.list) raw(&kept.globals[g], 8);
++    for (i32 s : refs.strings.list) raw(&s, 4);
++    return out + encode_consts(f) + code;
++}
++
++// After code generation: hands the new code of unchanged functions back and makes the list of all functions of the program.
++void Executable::join_kept(IR::Module& m) {
++    auto code_of = [](const Function* f) { return static_cast<FuncCode*>(f->code); };
++    for (Function* f : m.funcs)
++        for (CallFix& c : code_of(f)->calls)
++            while (c.target->alias) c.target = c.target->alias;
++    for (Function* f : m.funcs)
++        for (Function*& t : f->fnptr_table)
++            while (t->alias) t = t->alias;
++    kept.fresh.resize(m.funcs.size());
++    parallel_runs(m.funcs.size(), 64, m.funcs.size() * 2000, [&](usize, usize begin, usize end) {
++        for (usize k = begin; k < end; ++k) {
++            const Function& f = *m.funcs[k];
++            String s = encode_kept(f, *code_of(&f));
++            ++(s.empty() ? kept.dropped : kept.made);
++            static const bool say = std::getenv("FTLC_KEEP_LOG") != nullptr;
++            if (say && s.empty()) [[unlikely]] {
++                const Func* src = static_cast<const Func*>(f.src);
++                const Kept::Tree* t = src ? kept.tree(src) : nullptr;
++                std::fprintf(stderr, "NOTKEPT %s %s\n", !src ? "nosrc" : f.keepable ? "refs" : !t ? (kept.old(src) ? "nobody" : "new") : t->open > 1 ? "machinery" : t->body != src->body ? "newbody" : "items", f.name.c_str());
++            }
++            if (s.empty()) continue;
++            if (kept.verify)
++                if (const Kept::Tree* it = kept.tree(static_cast<const Func*>(f.src)); it && !it->code.empty()) {
++                    if (it->code != s) {
++                        usize at = 0;
++                        while (at < s.size() && at < it->code.size() && s[at] == it->code[at]) ++at;
++                        ++kept.differ, std::fprintf(stderr, "DIFFER %s: %zu, was %zu bytes, from %zu\n", f.name.c_str(), s.size(),
++                                                    it->code.size(), at);
++                        if (const char* d = std::getenv("FTLC_KEEP_DUMP"))
++                            for (auto [end, what] : {Pair<const char*, StringView>{".new", s}, {".old", it->code}})
++                                if (FILE* o = std::fopen((String(d) + "/" + f.name + end).c_str(), "w"))
++                                    std::fwrite(what.data(), 1, what.size(), o), std::fclose(o);
++                    }
++                    continue;
++                }
++            u64 head[2] = {reinterpret_cast<u64>(f.src), s.size()};
++            kept.fresh[k] = String(reinterpret_cast<const char*>(head), 16) + s;
++        }
++    });
++    if (kept.parts) return;
++    UnorderedSet<const Function*> reached;
++    Vec<Function*> work;
++    auto visit = [&](Function* f) {
++        while (f->alias) f = f->alias;
++        if (reached.insert(f).second && f->code) work.push_back(f);
++    };
++    for (Function* f : m.funcs)
++        if (f == m.main || f->name == "__ftl_exit" || f->name == "__stack_chk_fail" || f->name == "__ftl_ssp_init") visit(f);
++    for (Function* f : m.layout)
++        if (f->held && f->src && static_cast<const Func*>(f->src)->runtime
++            && (f->name == "__ftl_exit" || f->name == "__stack_chk_fail" || f->name == "__ftl_ssp_init"))
++            visit(f);
++    while (!work.empty()) {
++        Function* f = work.back();
++        work.pop_back();
++        for (const CallFix& c : code_of(f)->calls) visit(c.target);
++        for (Function* t : f->fnptr_table) visit(t);
++        for (const Reloc& r : code_of(f)->asm_calls)
++            if (r.func) visit(r.func);
++    }
++    UnorderedSet<const Function*> listed(m.layout.begin(), m.layout.end());
++    Vec<Function*> all;
++    for (Function* f : m.layout)
++        if (f->code && reached.contains(f)) all.push_back(f);
++    for (Function* f : m.funcs)
++        if (!listed.contains(f) && reached.contains(f)) all.push_back(f);
++    m.funcs = std::move(all);
++}
++
+ void Executable::take(IR::Function& f) {
++    static const bool say = std::getenv("FTLC_MISSLOG") != nullptr;
++    if (say) [[unlikely]] {
++        usize n = 0;
++        for (const Block* b : f.blocks) n += b->insts.size();
++        std::fprintf(stderr, "MISS %zu %s %s\n", n, !f.memo ? "nokey" : "key", f.name.c_str());
++    }
+     auto* code = new FuncCode;
+     FuncCode& out = *code;
+     f.code = code;
+@@ -9278,8 +9545,19 @@
+     if (p && !p->pack_key.empty()) {
+         ++func_code_cache->misses;
+         generate(&f, *m_, opts_, out);
+-        bool keep = f.local_consts.empty() && !f.asm_impossible_at;
+-        out.cached = {std::move(p->pack_key), keep ? encode_code(out, p->refs) : String(), {}};
++        CodeRefs refs = p->refs;
++        for (const Function* g : s_->memo_calls) refs.callees.ordinal(const_cast<Function*>(g));
++        if (opts_.stack_chk_fail) refs.callees.ordinal(opts_.stack_chk_fail);
++        String enc = f.asm_impossible_at ? String() : encode_code(out, refs);
++        static const bool say2 = std::getenv("FTLC_MISSLOG") != nullptr;
++        if (say2 && enc.empty()) {
++            for (SymReloc r : out.abs)
++                if (!r.pool && !r.local && !r.code && (r.is_string ? refs.strings : refs.globals).find(r.index) < 0)
++                    std::fprintf(stderr, "NOENC %s: %s %s\n", f.name.c_str(), r.is_string ? "string" : "global", r.is_string ? "" : m_->globals[r.index].name.c_str());
++            for (const CallFix& c : out.calls)
++                if (refs.callees.find(c.target) < 0) std::fprintf(stderr, "NOENC %s: call %s\n", f.name.c_str(), c.target->name.c_str());
++        }
++        out.cached = {std::move(p->pack_key), enc.empty() ? String() : encode_consts(f) + enc, {}};
+     } else {
+         code_of(f, *m_, opts_, out);
+     }
+@@ -9346,7 +9624,11 @@
+         order = m.funcs;
+         std::stable_partition(order.begin(), order.end(), [&](const Function* f) { return code_of(f).ran; });
+     }
++    if (kept.on) stamp("   write: room reserved");
++    const bool at_once = kept.on && !ran_ && !opts_.debug && !opts_.symbols && !func_code_cache;
++    if (at_once) img.append_all(m.funcs);
+     for (Function* f : ran_ ? order : m.funcs) {
++        if (at_once) break;
+         img.append(f, code_of(f));
+         if (func_code_cache) func_code_cache->fresh.push_back(std::move(code_of(f).cached));
+         delete &code_of(f);
+@@ -9355,6 +9637,7 @@
+ #if defined(FTL_OS_WINDOWS)
+     append_host_thunks(img, m);
+ #endif
++    if (kept.on) stamp("  write: code in one piece");
+     if (img.link.pie) emit_relocate(img);
+     img.link.code = img.a.code.data(), img.link.code_size = img.a.code.size();
+     write_executable(path, img.link, m);
+diff -ruN src.orig/backend/backend.h t/src/backend/backend.h
+--- src.orig/backend/backend.h	2026-12-28 15:45:48.614101173 -0600
++++ t/src/backend/backend.h	2026-12-28 17:54:55.329002110 -0600
+@@ -56,6 +56,7 @@
+     bool memo(IR::Function& f, int level) override;
+ #if defined(FTL_ARCH_X64)
+     bool take_copy(IR::Function& dup, const IR::Function& rep) override;
++    void join_kept(IR::Module& m) override;
+     bool same_code(const IR::Function& a, const IR::Function& b) override;
+ #endif
+     void write(const char* path);
+@@ -160,7 +161,7 @@
+ );
+ 
+ inline i32 add_tcb_global(IR::Module& m) {
+-    if (target_os_unix && none_of(m.funcs, [](const auto* f) { return f->name == "__ftl_clone"; }))
++    if (target_os_unix && !m.parts_unknown && none_of(m.funcs, [](const auto* f) { return f->name == "__ftl_clone"; }))
+         for (auto& g : m.globals) g.tls = false;
+     IR::Global tcb;
+     tcb.name = "__ftl_tcb";
+diff -ruN src.orig/driver/main.cpp t/src/driver/main.cpp
+--- src.orig/driver/main.cpp	2026-12-28 15:45:48.614527508 -0600
++++ t/src/driver/main.cpp	2026-12-28 17:54:55.329098988 -0600
+@@ -20,6 +20,7 @@
+ #include "plugin/load.h"
+ #include "front/parser.h"
+ #include "ir/lower.h"
++#include "ir/kept.h"
+ #include "support/parallel.h"
+ #include "support/scan.h"
+ #include "support/track.h"
+@@ -2356,13 +2357,13 @@
+         q = forced.find('\n', q) + 1;
+     }
+ }
+-bool pull_units(const Vec<Unit>& units, IncludePlan& plan, Vec<u8>& main_lines) {
++bool pull_units(const Vec<Unit>& units, usize n_units, IncludePlan& plan, Vec<u8>& main_lines) {
+     auto cxx_units = usize(count_if(units, [](const Unit& u) { return u.cxx; }));
+     Vec<String> own(units.size()), targets;
+     Vec<Ftl::ProgramFiles::UnitFiles> us;
+     Vec<Pair<StringView, StringView>> roots;
+     Vec<u32> unit_search;
+-    for (usize k = 0; k < units.size(); ++k) {
++    for (usize k = 0; k < n_units; ++k) {
+         const Unit& u = units[k];
+         own[k] = u.predefs;
+         Pair<Vec<String>, usize> search{u.include_dirs, u.quote_count};
+@@ -2381,16 +2382,266 @@
+                       may_include_intrinsics(u.src, u.scan.includes, !u.include_dirs.empty(), u.predefs), u.shown.empty() ? u.path : u.shown,
+                       !u.fresh && !u.shown.empty() && canonical_path(u.shown) != u.path ? u.path : String()});
+     }
+-    for (usize k = 0; k < units.size(); ++k) {
++    for (usize k = n_units; k < units.size(); ++k)
++        if (String target = isa_predefs(pragma_target_isa(units[k].src, units[k].isa, units[k].scan.pragmas)); !contains(targets, target))
++            targets.push_back(std::move(target));
++    for (usize k = 0; k < n_units; ++k) {
+         us[k].root = u32(targets.size() + k);
+         roots.push_back({own[k], units[k].src});
+     }
+     plan.main_lines = &main_lines;
+     plan.share = cxx_units > 1;
+     std::tie(plan.lib_image, plan.lib_image_size) = library_image();
++    plan.late_defs |= n_units < units.size();  // a later file may define any macro: blank nothing
++    plan.targets = targets;
+     return plan.build_units(targets, us, roots, unit_search);
+ }
+ 
++
++// Compile server (FTLC_SERVE=<fifo>, FTLC_TAIL=<path>[:<path>...]). The files named in FTLC_TAIL go last. The compiler reads
++// and analyses the others, then waits. Each line written to the fifo ("<output> <reply file>") starts a fork that reads
++// the tail files as they are now and finishes the build.
++struct Tail {
++    Vec<Unit>* units = nullptr;
++    IncludePlan* plan = nullptr;
++    Ftl::LexResult* lx = nullptr;
++    Options* opt = nullptr;
++    usize next = 0, first = 0, n_tail = 0;
++    bool intrinsics = false, serving = false;
++    static inline int report_to = -1;
++    Vec<Pair<String, struct stat>> prefix_files;
++    static inline String reply_path, pack_path, pack;
++    // Machine code of the last build, per function, keyed by the function's IR and what it depends on (as for --cache).
++    static inline Ftl::Backend::FuncCodeCache code;
++
++    // Forks a copy that goes on compiling and later sends `needed` through a pipe. Returns the process id, 0 in the copy.
++    int fork_reporting(int& from) {
++        int ends[2];
++        if (pipe(ends) != 0) Ftl::fatal("FTLC_SERVE: no pipe");
++        int pid = Ftl::fork_compiler();
++        close(ends[pid ? 1 : 0]);
++        if (pid) from = ends[0];
++        else report_to = ends[1];
++        return pid;
++    }
++    static void receive(int from, Vec<void*>& needed) {
++        String got;
++        char part[65536];
++        for (ssize_t n; (n = read(from, part, sizeof part)) > 0;) got.append(part, usize(n));
++        close(from);
++        if (got.size() < 8) return;
++        StringView in = Ftl::kept.store.emplace_back(std::move(got));
++        auto num = [&] {
++            u64 v;
++            std::memcpy(&v, in.data(), 8);
++            in.remove_prefix(8);
++            return v;
++        };
++        for (u64 n = num(); n; --n) needed.push_back(reinterpret_cast<void*>(num()));
++        while (!in.empty()) {
++            auto* f = reinterpret_cast<const Ftl::Func*>(num());
++            usize n = num();
++            StringView& code = Ftl::kept.trees[f->kept_at - 1].code;
++            Ftl::kept.coded += code.empty();
++            code = in.substr(0, n);
++            in.remove_prefix(n);
++        }
++        std::fprintf(stderr, "SERVER: code of %zu functions kept, %zu MB sent\n", Ftl::kept.coded, Ftl::kept.store.back().size() >> 20);
++    }
++    static void report() {
++        if (report_to < 0) return;
++        auto send = [](const void* from, usize left) {
++            for (auto* p = static_cast<const char*>(from); left;) {
++                ssize_t n = write(report_to, p, left);
++                if (n <= 0) return;
++                p += n, left -= usize(n);
++            }
++        };
++        u64 n = Ftl::kept.needed.size();
++        send(&n, 8), send(Ftl::kept.needed.data(), n * 8);
++        for (const String& s : Ftl::kept.filled) send(s.data(), s.size());
++        for (const String& s : Ftl::kept.fresh) send(s.data(), s.size());
++        close(exchange(report_to, -1));
++    }
++
++    // In a copy that has analysed the whole program: further copies of it make the code to keep, part after part.
++    static void fill(Ftl::Program& prog) {
++        using Ftl::kept;
++        const char* n = std::getenv("FTLC_KEEP_PART");
++        Ftl::IR::divide_kept(prog, n ? usize(std::atoi(n)) : 50000);
++        usize parts = exchange(kept.parts, 0);
++        std::fprintf(stderr, "SERVER: %zu functions to compile ahead, found at %.3f s\n", kept.part_of.size(), Ftl::since_fork());
++        int own = exchange(report_to, -1);
++        Vec<String> got;
++        for (usize k = 1; k <= parts; ++k) {
++            int ends[2];
++            if (pipe(ends) != 0) Ftl::fatal("FTLC_SERVE: no pipe");
++            int pid = Ftl::fork_compiler();
++            close(ends[pid ? 1 : 0]);
++            if (!pid) {
++                report_to = ends[1], kept.part = k, kept.parts = parts, kept.needed.clear();
++                return;
++            }
++            Vec<void*> none;
++            usize before = kept.store.size();
++            receive(ends[0], none);
++            if (kept.store.size() > before) got.push_back(kept.store.back().substr(8));
++            int status = 0;
++            waitpid(pid, &status, 0);
++            std::fprintf(stderr, "SERVER: part %zu of %zu done at %.3f s, status %d\n", k, parts, Ftl::since_fork(), status);
++            if (status) _exit(1);
++        }
++        kept.filled = std::move(got);
++        report_to = own;
++    }
++
++    void wait_for(int pid) {
++        int status = 0;
++        waitpid(pid, &status, 0);
++        std::fprintf(stderr, "SERVER: copy done in %.3f s, status %d\n", Ftl::since_fork(), status);
++        if (status && !reply_path.empty())
++            if (FILE* r = std::fopen(reply_path.c_str(), "w")) std::fprintf(r, "%d\n", status), std::fclose(r);
++        struct stat st;
++        if (!pack_path.empty() && stat(pack_path.c_str(), &st) == 0) load_pack();
++    }
++
++    void serve(void (*learn)(void*, const Vec<void*>&), void* parser) {
++        const char* fifo = std::getenv("FTLC_SERVE");
++        if (!fifo) Ftl::fatal("FTLC_TAIL without FTLC_SERVE");
++        auto note = [&](const String& p) {
++            struct stat st;
++            if (stat(p.c_str(), &st) == 0) prefix_files.push_back({p, st});
++        };
++        for (u32 f : plan->pushed) note(plan->paths[f]);
++        for (usize k = 0; k < next; ++k) note((*units)[k].path);
++        first = next;
++        if (std::getenv("FTLC_SERVE_CODE")) pack_path = String(fifo) + ".pack", code.salt = "server";
++        if (const char* k = std::getenv("FTLC_KEEP"); k && *k != '0') {
++            // What builds of these files need: first the trees they use (copies that stop there), then all code.
++            auto start = std::chrono::steady_clock::now();
++            auto say = [&](const char* what, usize n) {
++                std::fprintf(stderr, "SERVER: %s (%zu) %.2f s\n", what, n,
++                             std::chrono::duration<f64>(std::chrono::steady_clock::now() - start).count());
++            };
++            usize last = 0;
++            for (int round = 0; round < 5; ++round) {
++                int from = -1, pid = fork_reporting(from);
++                if (pid == 0) return void(serving = Ftl::kept.on = Ftl::kept.learning = true);
++                Vec<void*> needed;
++                receive(from, needed);
++                wait_for(pid);
++                say("bodies the changing files need", needed.size());
++                if (needed.empty() || needed.size() == last) break;
++                last = needed.size();
++                learn(parser, needed);
++            }
++            int from = -1, pid = fork_reporting(from);
++            if (pid == 0) return void(serving = Ftl::kept.on = Ftl::kept.filling = true);
++            Vec<void*> needed;
++            receive(from, needed);
++            wait_for(pid);
++            say("functions compiled ahead", Ftl::kept.coded);
++        }
++        std::fprintf(stderr, "SERVER 0: ready\n");
++        for (;;) {
++            FILE* in = std::fopen(fifo, "r");
++            if (!in) Ftl::fatal("FTLC_SERVE: cannot open '%s'", fifo);
++            char out[4096], reply[4096], more_env[4096] = "";
++            int n = std::fscanf(in, "%4095s %4095s %4095s", out, reply, more_env);
++            std::fclose(in);
++            if (n >= 1 && StringView(out) == "quit") _exit(0);
++            if (n < 2) continue;
++            for (auto& [path, was] : prefix_files) {
++                struct stat st;
++                if (stat(path.c_str(), &st) != 0 || st.st_size != was.st_size || st.st_mtim.tv_sec != was.st_mtim.tv_sec
++                    || st.st_mtim.tv_nsec != was.st_mtim.tv_nsec) {
++                    std::fprintf(stderr, "SERVER: '%s' changed: restart\n", path.c_str());
++                    if (FILE* r = std::fopen(reply, "w")) std::fprintf(r, "restart\n"), std::fclose(r);
++                    _exit(3);
++                }
++            }
++            reply_path = reply;
++            int from = -1, pid = fork_reporting(from);
++            if (pid == 0) {
++                serving = true;
++                opt->output = out;
++                for (char* kv = std::strtok(more_env, ","); kv; kv = std::strtok(nullptr, ",")) putenv(strdup(kv));
++                if (!pack_path.empty()) Ftl::Backend::func_code_cache = &code;
++                if (const char* k = std::getenv("FTLC_KEEP")) Ftl::kept.on = *k != '0', Ftl::kept.verify = *k == 'v';
++                if (const char* k = std::getenv("FTLC_KEEP_INLINE")) Ftl::kept.inline_limit = usize(std::atoi(k));
++                if (const char* j = std::getenv("FTLC_CHILD_JOBS")) Ftl::set_jobs(std::atoi(j));
++                return;
++            }
++            Vec<void*> needed;
++            receive(from, needed);
++            wait_for(pid);
++            std::fprintf(stderr, "SERVER: that build analysed %zu more bodies of the server's files\n", needed.size());
++            if (!needed.empty()) learn(parser, needed), std::fprintf(stderr, "SERVER: learnt them\n");
++        }
++    }
++
++    void load_pack() {
++        code.old.clear(), pack.clear();
++        if (Ftl::read_regular_file(pack_path, pack) && !Ftl::BuildCache::decode_pack(pack, code.old)) code.old.clear();
++        std::fprintf(stderr, "SERVER code of %zu functions, %zu MB\n", code.old.size(), pack.size() >> 20);
++    }
++    static void finished() {
++        if (Ftl::kept.on)
++            std::fprintf(stderr, "AT kept code: %zu functions reused, %zu made to keep, %zu made for this build, %zu differ\n",
++                         Ftl::kept.reused.load(), Ftl::kept.made.load(), Ftl::kept.dropped.load(), Ftl::kept.differ.load());
++        struct After {
++            ~After() { report(); }
++        } after;
++        if (reply_path.empty() && pack_path.empty()) return;
++        std::fprintf(stderr, "AT program written %.3f s; code: %zu reused, %zu generated\n", Ftl::since_fork(), code.hits.load(), code.misses.load());
++        if (!reply_path.empty())
++            if (FILE* r = std::fopen(reply_path.c_str(), "w")) std::fprintf(r, "0\n"), std::fclose(r);
++        if (!pack_path.empty() && (code.misses.load() || code.old.empty()))
++            Ftl::BuildCache::put_atomic(pack_path, Ftl::BuildCache::encode_pack(code.fresh));
++    }
++
++    void add_unit(Unit& u) {
++        if (u.fresh) {
++            String owned;
++            StringView body = read_included(u.path.c_str(), owned);
++            u.src = owned.empty() ? String(body) : std::move(owned);
++        }
++        u.scan = scan_text(u.src, false);
++        String own = u.predefs, forced = take_forced_includes(own);
++        IncludeFiles inc{u.include_dirs, u.quote_count};
++        resolve_forced(forced, inc, u.cxx);
++        own += forced;
++        auto t = std::ranges::find(plan->targets, isa_predefs(pragma_target_isa(u.src, u.isa, u.scan.pragmas)));
++        if (t == plan->targets.end()) Ftl::fatal("restart the compile server: '%s' has new instruction set options", u.path.c_str());
++        usize s = 0;
++        Pair<Vec<String>, usize> search{u.include_dirs, u.quote_count};
++        while (s < plan->searches.size() && (plan->searches[s] != search || plan->search_cxx[s] != u.cxx)) ++s;
++        if (s == plan->searches.size()) plan->searches.push_back(std::move(search)), plan->search_cxx.push_back(u.cxx);
++        plan->add_late_unit({u32(t - plan->targets.begin()), 0, 0,
++                             intrinsics && may_include_intrinsics(u.src, u.scan.includes, !u.include_dirs.empty(), u.predefs),
++                             u.shown.empty() ? u.path : u.shown,
++                             !u.fresh && !u.shown.empty() && canonical_path(u.shown) != u.path ? u.path : String()},
++                            own, u.src, u32(s));
++    }
++    bool more(Vec<Ftl::Token>& toks) {
++        if (next == units->size()) return false;
++        // The tail one language run at a time
++        usize to = next + 1;
++        while (to < units->size() && (*units)[to].cxx == (*units)[next].cxx) ++to;
++        bool cxx = (*units)[next].cxx;
++        for (; next < to; ++next) add_unit((*units)[next]);
++        UnorderedSet<String> had;
++        if (serving) had.insert(lx->includes.begin(), lx->includes.end());
++        Ftl::lex_more(*lx, plan, next == units->size(), toks);
++        if (serving)
++            for (const String& h : lx->includes)
++                if (!had.contains(h) && Ftl::builtin_header(h, cxx, true))
++                    Ftl::fatal("restart the compile server: the changed files are the first to include <%s>", h.c_str());
++        Ftl::stamp(cxx ? "read C++ files" : "read C files");
++        return true;
++    }
++};
++
+ struct ProviderPass {
+     IncludeFiles* x = nullptr;
+     Vec<String>* deps = nullptr;
+@@ -2901,17 +3152,37 @@
+     String main_text;
+     bool hygiene = false;
+     bool every_header = false;
++    usize n_front = units ? units->size() : 0;
++    Tail tail;
+     Ftl::unit_base_files.clear();
+     if (front_units) {
+         opt.isa = 0;
+         for (const Unit& u : *units) mixed |= u.cxx != (*units)[0].cxx;
+-        if (mixed) {
++        String tail_names = std::getenv("FTLC_TAIL") ? ":" + String(std::getenv("FTLC_TAIL")) + ":" : String();
++        auto in_tail = [&](const Unit& u) { return !tail_names.empty() && tail_names.contains(":" + u.path + ":"); };
++        n_front = usize(count_if(*units, [&](const Unit& u) { return !in_tail(u); }));
++        if (n_front == units->size() && mixed) {
+             Vec<Unit> by_lang;
+             for (int c = 1; c >= 0; --c)
+                 for (Unit& u : *units)
+                     if (u.cxx == (c == 1)) by_lang.push_back(std::move(u));
+             units->swap(by_lang);
++        } else if (n_front < units->size()) {
++            // Compile server: C++ files, C files, then the tail in the order of FTLC_TAIL.
++            Vec<Pair<Pair<int, usize>, usize>> at;
++            for (usize k = 0; k < units->size(); ++k) {
++                const Unit& u = (*units)[k];
++                int group = in_tail(u) ? 2 : u.cxx ? 0 : 1;
++                at.push_back({{group, group == 2 ? tail_names.find(":" + u.path + ":") : k}, k});
++            }
++            sort(at);
++            Vec<Unit> by_lang;
++            for (auto& [key, k] : at) by_lang.push_back(std::move((*units)[k]));
++            n_front = usize(count_if(at, [](const auto& p) { return p.first.first < 2; }));
++            tail.n_tail = units->size() - n_front;
++            units->swap(by_lang);
+         }
++        if (n_front == units->size() || std::getenv("FTLC_TAIL_ORDER_ONLY")) n_front = units->size();
+         const Unit* first_c = nullptr;
+         for (const Unit& u : *units)
+             if (!u.cxx && !first_c) first_c = &u;
+@@ -2947,7 +3218,7 @@
+         }
+         code_flags(opt);
+         opt.input = (u0.shown.empty() ? u0.path : u0.shown).c_str();
+-        every_header = !pull_units(*units, plan, main_lines);
++        every_header = !pull_units(*units, n_front, plan, main_lines);
+         bool may = any_of(plan.units, [](const auto& u) { return u.intrinsics; });
+         if (may && !every_header) spliced = scan_text(plan.text), spliced_known = true;
+         if (may && (every_header || includes_intrinsics(plan.text, spliced.includes))) {
+@@ -3040,8 +3311,9 @@
+     if (!Ftl::target_is_x64 && x87_long_double) Ftl::fatal("-fx87-long-double: the x87 80-bit type exists on x86-64 only");
+ 
+     LexResult lx;
++    Ftl::hold_program_files = front_units && n_front < units->size();
+     PreludeSelection sel = prelude_selection(src, spliced_known ? &spliced : nullptr, cxx || mixed);
+-    sel.all |= every_header;
++    sel.all |= every_header || (front_units && n_front < units->size() && !std::getenv("FTLC_LATE_EXACT"));
+     auto [img, img_size] = library_image();
+     const char* lib_from = Ftl::debug_env().libimage ? "image (FTLC_LIBIMAGE)" : "image (embedded)";
+     LibraryLoad load;
+@@ -3116,6 +3388,40 @@
+         explicit LineMarks(const Vec<Ftl::LineMark>* m) { Ftl::diag_set_line_marks(m); }
+         ~LineMarks() { Ftl::diag_set_line_marks(nullptr); }
+     } line_marks_guard(&lx.line_marks);
++    if (Ftl::hold_program_files) {
++        // The preprocessor and the parser want to know every standard header of the program before they start: read the
++        // later files once as they are now, just for these names.
++        Vec<Unit> later(units->begin() + n_front, units->end());
++        IncludePlan look;
++        IncludeFiles look_files{opt.include_dirs, opt.quote_count};
++        look.files = &look_files;
++        Vec<u8> look_lines;
++        pull_units(later, later.size(), look, look_lines);
++        for (usize a = 0, n = look.text.size(); a < n; ++a) {
++            auto ident = [&](char c) { return std::isalnum(u8(c)) || c == '_'; };
++            if (!ident(look.text[a])) continue;
++            usize b = a;
++            while (b < n && ident(look.text[b])) ++b;
++            Ftl::later_names.emplace(look.text.substr(a, b - a));
++            a = b;
++        }
++        for (usize at : scan_text(look.text).includes) {
++            usize a = look.text.find_first_of("<\"\n", at + 8);
++            if (a == String::npos || look.text[a] == '\n') continue;
++            usize b = look.text.find_first_of(">\"\n", a + 1);
++            if (b == String::npos) break;
++            StringView h = StringView(look.text).substr(a + 1, b - a - 1);
++            if (Ftl::builtin_header(h, true, true) || Ftl::builtin_header(h, false, true))
++                if (!contains(lx.includes, h)) lx.includes.emplace_back(h);
++        }
++        tail.units = units, tail.plan = &plan, tail.lx = &lx, tail.opt = &opt, tail.intrinsics = deferred, tail.next = n_front;
++        parse_setup.more = [](void* t, Vec<Token>& toks) { return static_cast<Tail*>(t)->more(toks); };
++        parse_setup.serve = [](void* t, void (*learn)(void*, const Vec<void*>&), void* p) { static_cast<Tail*>(t)->serve(learn, p); };
++        parse_setup.report = [](void*, const Vec<void*>&) {};
++        parse_setup.more_arg = &tail;
++        parse_setup.more_room = usize{1} << 22;
++        Ftl::stamp("server: later files looked at");
++    }
+     if (mixed && from_image) lex(src, lx, false, place_mixed_library, &mixed_lib);
+     else lex(src, lx, false, from_image ? place_library_tokens : nullptr, &load);
+     if (lex_options.files) {
+@@ -3205,10 +3511,18 @@
+         if (!memlog) return;
+         long a = 0, b = 0;
+         if (FILE* f = std::fopen("/proc/self/statm", "r")) std::fscanf(f, "%ld %ld", &a, &b), std::fclose(f);
+-        std::fprintf(stderr, "MEM %s %ld MB\n", what, b / 256);
++        long own = 0;
++        static const bool detail = std::getenv("FTLC_MEMLOG")[0] == '2';
++        if (detail)
++            if (FILE* f = std::fopen("/proc/self/smaps_rollup", "r")) {
++                char line[256];
++                while (std::fgets(line, sizeof line, f)) std::sscanf(line, "Private_Dirty: %ld", &own);
++                std::fclose(f);
++            }
++        std::fprintf(stderr, "MEM %s %ld MB, at %.2f s; own pages %ld MB\n", what, b / 256, Ftl::since_fork(), own / 1024);
+     };
+     mem("lexed");
+-    Ftl::free_parser = (units && units->size() > 64) || std::getenv("FTLC_TEARDOWN");
++    Ftl::free_parser = !parse_setup.more && (units && units->size() > 64) || std::getenv("FTLC_TEARDOWN");
+     Program prog = parse(lx, user_start, cxx);
+     mem("parsed");
+     if (memlog) std::fprintf(stderr, "MEM rebuilt: virtual dispatch %zu MB, function pointers %zu MB\n", Ftl::rebuild_stats[0] >> 20, Ftl::rebuild_stats[1] >> 20);
+@@ -3306,6 +3620,11 @@
+     Vec<IR::UndefinedUse> undefined_uses;
+     lo.undefined = &undefined_uses;
+     lo.link = !opt.assembly;
++    if (Ftl::kept.learning) Tail::report(), _exit(0);
++    if (Ftl::kept.filling) {
++        // Then a whole build, for the functions that turn out to be missing; it writes no program.
++        Tail::fill(prog);
++    }
+     usize front_end = arena().mark();
+     IR::Module mod = IR::lower(prog, lo);
+     mem("lowered");
+@@ -3345,8 +3664,8 @@
+         }
+     }
+     if (lo.reached) report_unused_functions(prog, reached);
+-    if (undefined_uses.empty()) release_ast();
+-    if (undefined_uses.empty() && Ftl::free_parser && !opt.link.debug && opt.facts.empty() && !opt.emit_ir) {
++    if (undefined_uses.empty() && !Ftl::kept.on) release_ast();
++    if (undefined_uses.empty() && Ftl::free_parser && !Ftl::kept.on && !opt.link.debug && opt.facts.empty() && !opt.emit_ir) {
+         prog = Program();
+         arena().release_before(front_end);
+     }
+@@ -3391,6 +3710,7 @@
+     if (facts) IR::Facts::on = true, IR::Facts::begin(mod);
+     IR::optimize(mod, opt.opt_level, opt.emit_ir ? nullptr : &exe);
+     mem("optimized");
++    if (Ftl::kept.parts || Ftl::kept.filling) Tail::report(), _exit(0);
+     if (exe.memo_on && memo.verify)
+         std::fprintf(stderr, "ftlc: runtime memo: %zu functions verified\n", memo.hits.load());
+     if (facts) IR::Facts::write(opt.facts, mod, opt.opt_level);
+@@ -3536,6 +3856,7 @@
+         std::fprintf(stderr, "  %s%-18s %9.1f us%s\n", B, "total", total, R);
+     }
+     diag_summary();
++    Tail::finished();
+     if (skip_teardown && !cache_session && !std::getenv("FTLC_PROFILE")) {
+         std::fflush(nullptr);
+         _exit(0);
+diff -ruN src.orig/front/ast.h t/src/front/ast.h
+--- src.orig/front/ast.h	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/ast.h	2026-12-28 17:54:55.329219065 -0600
+@@ -689,6 +689,15 @@
+     u8 default_cmp_ok = 0;
+     u8 lib_nodiscard = 0;
+     bool may_throw = false, exc_checks = false;
++    // Compile server: 1 + the function's place in Kept::trees. A function made as a copy of another one is not that function.
++    struct KeptAt {
++        u32 at = 0;
++        KeptAt() = default;
++        KeptAt(const KeptAt&) {}
++        KeptAt& operator=(const KeptAt&) { return *this; }
++        void set(usize k) { at = u32(k); }
++        operator u32() const { return at; }
++    } kept_at;
+     bool runtime : 1 = false, user_def : 1 = false, c_runtime : 1 = false, hides_rt : 1 = false;
+     bool referenced : 1 = false, extern_c : 1 = false, body_errors : 1 = false, own_entry : 1 = false;
+     bool view_kept : 1 = false, view_exact : 1 = false, exact_older : 1 = false, probe_from : 1 = false;
+@@ -765,7 +774,7 @@
+     }
+ };
+ 
+-static_assert(sizeof(void*) != 8 || sizeof(Func) == 264);
++static_assert(sizeof(void*) != 8 || sizeof(Func) <= 272);
+ 
+ inline MethodList::AllIter& MethodList::AllIter::operator++() {
+     for (m = m ? m->next_overload : nullptr; !m && !(++it == End{});) m = *it;
+diff -ruN src.orig/front/include_expand.cpp t/src/front/include_expand.cpp
+--- src.orig/front/include_expand.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/include_expand.cpp	2026-12-28 17:54:55.329219065 -0600
+@@ -565,6 +565,21 @@
+     Vec<u8> search_cxx;
+     Vec<u32> search_of;
+     u32 search_now = 0;
++    Vec<String> targets;
++    // A unit that joins after the program's files were laid out: its text is a late file.
++    void add_late_unit(UnitFiles u, const String& predefs, const String& src, u32 s) {
++        u32 head = u32(std::ranges::count(predefs, '\n'));
++        u.root = u32(paths.size()), u.main_line = next_line + head;
++        if (!u.home.empty()) homes[u.root] = u.home;
++        own_file(u.base, s);
++        String& owned = *late_owned.emplace_back(std::make_unique<String>(predefs + src));
++        late_files.push_back({owned, next_line});
++        if (head) map.push_back({.file = "<command line>", .first = next_line, .orig_line = 1});
++        map.push_back({.file = u.base, .first = next_line + head, .orig_line = 1});
++        next_line += u32(std::ranges::count(owned, '\n')) + 2;
++        late_end.push_back(next_line);
++        units.push_back(std::move(u));
++    }
+     IncludeFiles& search(u32 f) {
+         if (searches.size() > 1 && search_of[f] != search_now)
+             search_now = search_of[f], std::tie(files->dirs, files->quote_dirs) = searches[search_now];
+diff -ruN src.orig/front/lexer.cpp t/src/front/lexer.cpp
+--- src.orig/front/lexer.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/lexer.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -821,6 +821,44 @@
+     return true;
+ }
+ 
++struct LexHold {
++    Vec<Token> raw;
++    Vec<TokenBytes> store;
++    Unique<Preprocessor> pp;
++    String spliced;
++};
++static LexHold* lex_hold = nullptr;
++bool hold_program_files = false;
++UnorderedSet<String> later_names;
++
++static void order_program_files(LexResult& out, ProgramFiles* pf) {
++    stable_sort(out.line_marks,
++                [](const LexResult::LineMark& a, const LexResult::LineMark& b) { return a.from < b.from; });
++    auto by_line = [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first < b.first; };
++    stable_sort(pf->order, by_line);
++    pf->order.erase(std::unique(pf->order.begin(), pf->order.end(),
++                                [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first == b.first; }),
++                    pf->order.end());
++}
++
++// Lexes the units added to `pf` since the last call into `toks` (which ends in Eof).
++void lex_more(LexResult& out, ProgramFiles* pf, bool last, Vec<Token>& toks) {
++    Preprocessor& pp = *lex_hold->pp;
++    LexOptions saved = lex_options;
++    lex_options.files = pf, lex_options.line_map = &pf->map, lex_options.spellings = true;
++    auto strings_from = u32(out.strings.size());
++    out.tokens.swap(toks);
++    out.tokens.clear();
++    auto targets = exchange(out.pragma_targets, {});
++    pp.run_more(last);
++    order_program_files(out, pf);
++    pp.order_unit_strings(0, strings_from);
++    finish_tokens(out.tokens, out, 0, true);
++    out.pragma_targets = std::move(targets);
++    out.tokens.swap(toks);
++    lex_options = saved;
++}
++
+ void lex(StringView src, LexResult& out, bool lazy_bodies,
+          void (*before_output)(void*, const Token*, usize, LexResult&), void* hook_arg) {
+     bool keep_raw = src.data() == diag_source_all().data()
+@@ -935,8 +973,11 @@
+     bool have_marks = false;
+     if (has_directives) {
+         auto lexed_strings = u32(out.strings.size());
+-        Preprocessor pp(in, out.tokens, out);
+-        if (in.size() >= 8192) {
++        bool hold = hold_program_files && lex_options.files && !lazy_bodies;
++        auto owned = std::make_unique<Preprocessor>(in, out.tokens, out);
++        Preprocessor& pp = *owned;
++        pp.hold = hold;
++        if (in.size() >= 8192 && !hold) {
+             usize room = in.size() + in.size() / 2;
+             marks.reset(static_cast<u32*>(std::malloc(room * sizeof(u32))));
+             pp.marks = pp.mark_end = marks.get(), pp.noted = base;
+@@ -950,13 +991,7 @@
+         if (pp.apart) marks.reset(pp.marks);
+         if (pp.marks) marked = {pp.marks, usize(pp.mark_end - pp.marks)}, have_marks = true;
+         if (ProgramFiles* pf = pp.program_files) {
+-            stable_sort(out.line_marks,
+-                             [](const LexResult::LineMark& a, const LexResult::LineMark& b) { return a.from < b.from; });
+-            auto by_line = [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first < b.first; };
+-            stable_sort(pf->order, by_line);
+-            pf->order.erase(std::unique(pf->order.begin(), pf->order.end(),
+-                                        [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first == b.first; }),
+-                            pf->order.end());
++            order_program_files(out, pf);
+             if (!pp.apart) pp.order_unit_strings(base, lexed_strings);
+             for (auto& [table, at] : out.collect_uses) {
+                 u32 from = *std::prev(std::ranges::upper_bound(pf->first_line, at.line));
+@@ -968,6 +1003,7 @@
+             out.exc_coro_words = pp.exc_lib_body || out.exc_coro_words % 2 == 0 ? 2 : 3;
+         if (lazy_bodies) out.lazy_macros = pp.table;
+         if (out.preprocessed) out.final_macros = pp.table;
++        if (hold) lex_hold = new LexHold{std::move(raw), std::move(store), std::move(owned), {}};
+     } else {
+         out.tokens.insert(out.tokens.end(), in.p, in.p + in.size());
+     }
+diff -ruN src.orig/front/lexer.h t/src/front/lexer.h
+--- src.orig/front/lexer.h	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/lexer.h	2026-12-28 17:54:55.330648901 -0600
+@@ -419,6 +419,9 @@
+ extern Vec<Pair<u32, String>> unit_base_files;
+ void lex(StringView src, LexResult& out, bool lazy_bodies = false,
+          void (*before_output)(void*, const Token*, usize, LexResult&) = nullptr, void* hook_arg = nullptr);
++extern bool hold_program_files;
++extern UnorderedSet<String> later_names;
++void lex_more(LexResult& out, ProgramFiles* pf, bool last, Vec<Token>& toks);
+ void lex_plugin_support(StringView text, Vec<Token>& toks, Vec<String>& strs);
+ void lex_code(const StringView& code, SrcLoc at, LexResult& out, Vec<Token>& toks);
+ void lex_source(const char* b, const char* e, SrcLoc at, LexResult& out, Vec<Token>& toks);
+diff -ruN src.orig/front/libimage.cpp t/src/front/libimage.cpp
+--- src.orig/front/libimage.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/libimage.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -2670,6 +2670,15 @@
+     }
+ #endif
+     flt.mark(unit, n);
++    // Files read later may name any library declaration that is not loaded on demand.
++    for (const String& n : later_names) flt.want_name(n);
++    static const bool only_seen = std::getenv("FTLC_LATE_EXACT") != nullptr;
++    if (hold_program_files && !only_seen) {
++        Vec<u8> on_demand(f.nsym, 0);
++        for (u32 k : f.demand) on_demand[k] = 1;
++        for (u32 s = 0; s < f.nsym; ++s)
++            if (!on_demand[s] && each_record(f, s, [](u32, u32) { return true; })) flt.want(s);
++    }
+     flt.load_to_fixpoint();
+ #ifdef FTL_CHECKED
+     if (debug_env().image_records)
+diff -ruN src.orig/front/parse_decls.cpp t/src/front/parse_decls.cpp
+--- src.orig/front/parse_decls.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/parse_decls.cpp	2026-12-28 17:54:55.329219065 -0600
+@@ -6980,6 +6980,35 @@
+     return global_init_;
+ }
+ 
++// Compile server, before the fork: the start-up code so far goes into a function of its own, whose code can be kept.
++void Parser::split_global_init() {
++    if (!kept.general || !global_init_ || global_init_->body->list().size() < 2) return;
++    Vec<Stmt*>& list = global_init_->body->list();
++    if (!init_prio_code_.empty()) {
++        std::ranges::stable_sort(init_prio_code_, {}, &PrioCode::prio);
++        Vec<Stmt*> order;
++        Vec<bool> moved(list.size());
++        for (const PrioCode& pc : init_prio_code_)
++            for (usize k = pc.begin; k < pc.end; ++k) order.push_back(list[k]), moved[k] = true;
++        for (usize k = 0; k < list.size(); ++k)
++            if (!moved[k]) order.push_back(list[k]);
++        list = std::move(order), init_prio_code_.clear();
++    }
++    usize unused = 0;
++    for (const LazyStatic& ls : lazy_statics_)
++        if (ls.fn == global_init_) unused += !ls.var->referenced, ls.var->referenced = true;
++    std::erase_if(lazy_statics_, [&](const LazyStatic& ls) { return ls.fn == global_init_; });
++    Func* g = arena().make<Func>();
++    *g = *global_init_;
++    g->name = interner().intern("__ftl_global_init_base");
++    prog_.funcs.push_back(g);
++    std::fprintf(stderr, "SERVER: start-up code of %zu statements, %zu of them for variables without a use so far\n", list.size(), unused);
++    global_init_->body = mk_stmt(StmtKind::Block, {});
++    global_init_->locals.clear();
++    Override in_init(fn_, global_init_);
++    global_init_->body->list().push_back(expr_stmt(call_func(g, {}, SrcLoc{}), SrcLoc{}));
++}
++
+ void Parser::static_member_definition(Var* g, SrcLoc dloc, bool lazy) {
+     g->undefined = false;
+     bool was_ref = g->referenced;
+diff -ruN src.orig/front/parser.cpp t/src/front/parser.cpp
+--- src.orig/front/parser.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/parser.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -1,6 +1,7 @@
+ // MIT License, see LICENSE
+ // Copyright (c) 2026 Rysana, Inc.
+ 
++#include "ir/kept.h"
+ #include "front/parser_impl.h"
+ 
+ namespace Ftl {
+@@ -9,7 +10,7 @@
+     if (tu_main_lines_ && !parse_setup.main_optional) lazy_all_ = lazy_all_set_ & 1;  // an object file needs all its functions
+     if (has_exc_) init_exceptions();
+     install_diag_context();
+-    while (peek().kind != Tok::Eof) {
++    while (peek().kind != Tok::Eof || more_files()) {
+         if (tu_main_lines_) {
+             if (peek().kind == Tok::Ident && peek().sym == sym_tu_end_) {
+                 next();
+@@ -41,7 +42,9 @@
+     }
+     if (lazy_all_) {
+         for (auto [af, tf] : alias_to_) use(tf);
++        stamp("   end: begins");
+         settle_bodies();
++        stamp("   end: bodies settled");
+         settling_ = true;
+     }
+     finish_noproto_calls(true);
+@@ -65,13 +68,14 @@
+             for (auto& [g, off, f] : prog_.weak_inits)
+                 if (f == wf) std::memcpy(g->data().data() + off, &id, target_ptr_size);
+         }
+-    for (Func* f : prog_.funcs)
++    for (Func* f : kept.on ? Vec<Func*>(active_funcs()) : prog_.funcs)
+         if (!f->body && !f->runtime && !f->link && f->referenced && !f->cls
+             && (unit_langs_ ? f->c_linkage == 1 : !cxx()))
+             if (Func* r = runtime_func(interner().name(f->name)); r && r != f && r->c_runtime
+                 && none_of(prog_.funcs,
+                                         [&](const Func* d) { return d->name == f->name && d->body && !d->runtime; }))
+                 alias_thunk(f, r);
++    if (kept.on) std::fprintf(stderr, "AT    end: %zu functions, %zu variables\n", prog_.funcs.size(), prog_.globals.size()), stamp("   end: a1");
+     for (auto [f, first] : asm_same_func_) link_to(first, f, true);
+     for (auto [f, first] : asm_same_func_) {
+         while (first->link) first = first->link;
+@@ -79,12 +83,13 @@
+     }
+     if (unit_langs_) set_lang(lib_cxx_);
+     if (unit_langs_ || !c_view_first_.empty())
+-        for (Func* f : prog_.funcs)
++        for (Func* f : active_funcs())
+             if (f->link && f->body) {
+                 Func* r = f;
+                 while (r->link) r = r->link;
+                 if (!r->body) f->link = nullptr, r->link = f;
+             }
++    stamp("   end: a2");
+     if (user_malloc_ && runtime_func("__ftl_um_all"))
+         for (auto [from, to] : {Pair<const char*, const char*>{"alloc", "alloc"}, {"node_take", "alloc"},
+                  {"node_alloc", "alloc"}, {"node_free", "node_free"}, {"", "calloc"}, {"alloc_exc", "alloc_exc"},
+@@ -99,6 +104,7 @@
+         if (auto it = find(prog_.globals, g); it != prog_.globals.end())
+             prog_.globals.erase(it), prog_.globals.push_back(g);
+     if (diag_errors()) diag_finish();
++    stamp("   end: a3");
+     prog_.roots.push_back(rt(HookId::rt_exit));
+     if (!target_start_hook.empty() && runtime_func(target_start_hook))
+         prog_.roots.push_back(rt(target_start_hook));
+@@ -126,25 +132,30 @@
+         prog_.roots.push_back(rt(HookId::rt_sincos2));
+         drain_lazy();
+     }
++    stamp("   end: bodies drained");
+     if (cxx() || unit_langs_) check_template_names();
+     if (diag_errors()) diag_finish();
++    stamp("   end: b1");
+     lint_end();
+     if (!pad_classes_.empty()) check_padding();
+     if (!nx_classes_.empty()) check_noexcept_moves();
++    stamp("   end: b2");
+     if (exc_active_) {
+         if (const Entry* e = hook_entry(HookId::rt_uncaught); e && e->kind == EntryKind::Func) {
+             prog_.uncaught = static_cast<Func*>(e->p);
+             use(prog_.uncaught);
+             drain_lazy();
+         }
++        stamp("   end: before exceptions");
+         finish_exceptions();
++        stamp("   end: exceptions");
+     }
+     exc_current_body();
+     if (sanitize.checks) {
+         prog_.ubsan = rt(HookId::rt_ubsan);
+         drain_lazy();
+     }
+-    for (Func* f : prog_.funcs)
++    for (Func* f : kept.on ? active_ : prog_.funcs)
+         if (!f->runtime && f->body && interner().name(f->name) == "main") prog_.main = f;
+     if (Func* m = prog_.main; m && (unit_langs_ ? m->c_linkage != 1 : cxx()) && !m->cls && !m->ns
+         && m->ty->base->kind != TypeKind::Int)
+@@ -156,7 +167,7 @@
+     wrap_main_for_statics();
+     if (Func* f = runtime_func(HookId::rt_tls_init); f && !f->body)
+         f->body = mk_stmt(StmtKind::Block, {});
+-    if (tls_lazy_ && tls_lazy_->body->list().size() == 1
++    if (tls_lazy_ && !kept.on && tls_lazy_->body->list().size() == 1
+         && none_of(prog_.globals, [](const Var* g) { return g && g->tls_undef; })) {
+         tls_lazy_->body->list()[0] = mk_stmt(StmtKind::Empty, tls_lazy_->loc);
+         tls_flag_->tls = tls_flag_->lazy_guard = false;
+@@ -234,7 +245,9 @@
+         list = std::move(order);
+     }
+     drain_lazy();
++    stamp("   end: main and start-up code");
+     finish_gates();
++    stamp("   end: gates");
+     if (!fp_cast_sites_.empty()) [[unlikely]]
+         warn_fp_casts();
+     if (global_init_ && !global_init_->body->list().empty() && prog_.main) {
+@@ -249,11 +262,13 @@
+         } else b->list() = {init, prog_.main->body};
+         prog_.main->body = b;
+     }
+-    for (Func* f : prog_.funcs)
++    for (Func* f : kept.on ? active_ : prog_.funcs)
+         if (!f->runtime && f->body && interner().name(f->name) == "main") prog_.main = f;
+     if (!prog_.main && !tu_main_lines_ && !parse_setup.main_optional) fatal("no definition of 'main'");
+     if constexpr (target_has_host_names)
+         if (!prog_.main && global_init_ && !global_init_->body->list().empty()) prog_.roots.push_back(global_init_);
++    stamp("  parser: end of program done");
++    if (parse_setup.report) kept.needed = bodies_done_;
+     std::erase(prog_.globals, nullptr);
+     prog_.vec_layout = hook(HookId::vec_layout);
+     prog_.str_layout = hook(HookId::str_layout);
+@@ -1594,6 +1609,11 @@
+             // While the names of the C++ headers are still there: everything the program needs so far.
+             tu_local_.clear(), tu_tags_.clear(), tu_enums_.clear();
+             settle_bodies();
++            if (parse_setup.serve)
++                for (Func* f : prog_.funcs)
++                    if (f->c_linkage == 2 && !f->runtime && !f->ns && f->name < table_.size())
++                        for (const Entry& e : table_[f->name])
++                            if (e.depth == 0 && e.kind == EntryKind::Func && e.p == f) cxx_c_funcs_.push_back({f->name, f});
+             group_views_.push_back({}), leave_unit_tables(group_views_.back(), true);
+         }
+     } else {
+@@ -1791,7 +1811,8 @@
+         };
+         if (f->own_entry) {  // the `static` functions of this name share an entry of their own
+             for (Entry& x : st)
+-                if (x.depth == 0 && x.ns == n.e.ns && x.kind == EntryKind::Func && static_cast<Func*>(x.p)->own_entry)
++                if (x.depth == 0 && x.ns == n.e.ns && x.kind == EntryKind::Func && static_cast<Func*>(x.p)->own_entry
++                    && (!parse_setup.serve || x.seq == n.e.seq))  // each reading of the header made its own copies
+                     return append(&x.p);
+         } else if (fe) {
+             fe->seq = min(fe->seq, n.e.seq);
+@@ -2267,7 +2288,7 @@
+             if (auto it = copies.find(r.target); it != copies.end()) r.target = it->second;
+ }
+ 
+-void Parser::c_names() {
++void Parser::c_names(usize from, usize to) {
+     auto included = [&](const char* h) { return contains(lx_.includes, h); };
+     bool c17 = c_before_c23, stdbool = included("stdbool.h");
+     bool complex_kw = included("complex.h") || included("tgmath.h");
+@@ -2279,11 +2300,11 @@
+         name[u8(k)] = 1;
+     name[u8(Tok::KwNullptr)] = name[u8(Tok::KwConstexpr)] = c17;
+     for (Tok k : {Tok::KwBool, Tok::KwTrue, Tok::KwFalse}) name[u8(k)] = c17 && !stdbool;
+-    for (usize i = user_start_; i < prog_end_; ++i) {
++    for (usize i = from; i < to; ++i) {
+         Token& t = toks_[i];
+         if (t.kind == Tok::Ident) {
+-            u32 to = t.sym == sym_complex && complex_kw ? sym_complex_kw : t.sym == sym_tls && tls_kw ? sym_tls_kw : 0;
+-            if (to && !(unit_langs_ && lang_at(i))) t.sym = to;
++            u32 as = t.sym == sym_complex && complex_kw ? sym_complex_kw : t.sym == sym_tls && tls_kw ? sym_tls_kw : 0;
++            if (as && !(unit_langs_ && lang_at(i))) t.sym = as;
+             continue;
+         }
+         if (!name[u8(t.kind)] || (unit_langs_ && lang_at(i))) continue;
+@@ -2328,6 +2349,157 @@
+ }
+ 
+ 
++// Compile server: C++ files follow after the C files. The names of the C++ headers, put away when the first C file began,
++// come back for good, as if that group of files had never ended.
++void Parser::reopen_group() {
++    if (!lazy_all_ || !unit_langs_ || group_views_.empty() || !lang_at(pos_)) return;
++    UnitView v = std::move(group_views_.back());
++    group_views_.pop_back();
++    set_lang(true);
++    header_statics_ = std::move(v.header_statics);
++    open_view(v);
++    // A C file's declaration has taken the place of the C++ one, and C types do not say which pointers are to const.
++    for (auto [sym, f] : exchange(cxx_c_funcs_, {}))
++        for (Entry& e : table_[sym])
++            if (e.depth == 0 && e.kind == EntryKind::Func && e.p != f && static_cast<Func*>(e.p)->c_linkage == 1) {
++                e.p = f, chain_cut(sym);
++                break;
++            }
++    forget_all_lookups();
++    // The template instances whose bodies waited are done; what is left of the group now counts as the files' own again.
++    for (const UnitView::Name& n : v.names) group_local_.push_back({n.sym, n.p});
++    group_tags_ = std::move(v.tags);
++}
++
++// Before a fork: which functions are complete, and which of them the changed files may still change.
++// The functions the passes over the whole program can do something with. In a copy of the compile server these are few: not the
++// ones that are whole, nor the ones that were only declared. Looked for with all threads (there are millions of functions).
++const Vec<Func*>& Parser::active_funcs() {
++    if (!kept.on) return prog_.funcs;
++    const u32 co_destroy = interner().intern("__ftl_co_destroy"), main = interner().intern("main");
++    const Vec<Func*>& all = prog_.funcs;
++    Vec<Vec<Func*>> found(all.size() / 4096 + 1);
++    parallel_runs(found.size(), 1, all.size() * 100, [&](usize, usize begin, usize end) {
++        for (usize part = begin; part < end; ++part)
++            for (usize k = part * 4096; k < min(all.size(), part * 4096 + 4096); ++k) {
++                Func* f = all[k];
++                const bool take = f->link || f->name == main || f->name == co_destroy
++                    || (f->body ? !f->kept_at || !kept.trees[f->kept_at - 1].settled || !kept.whole(f)
++                                : !f->runtime && !f->cls && f->referenced);
++                if (take) found[part].push_back(f);
++            }
++    });
++    active_.clear();
++    for (const Vec<Func*>& v : found) active_.insert(active_.end(), v.begin(), v.end());
++    return active_;
++}
++
++void Parser::note_trees() {
++    kept.memory = arena().chunks_before(fork_mark_), kept.strings = lx_.strings.size();
++    usize out = 0;
++    auto note = [&](Func* f, u8 how) {
++        usize items = f->body->clist().size();
++        if (!f->kept_at) kept.trees.push_back({f->body, items, how}), f->kept_at.set(kept.trees.size());
++        Kept::Tree& t = kept.trees[f->kept_at - 1];
++        if (!t.code.empty() && (t.body != f->body || t.items != items)) t.code = {}, --kept.coded, ++out;
++        t.body = f->body, t.items = items, t.open = how;
++    };
++    for (Func* f : prog_.funcs)
++        if (f->body) note(f, u8(f->dispatcher || f->dispatch_of()));
++    auto open = [&](Func* f, u8 how) {
++        if (f && f->body) note(f, how);
++    };
++    for (auto& [k, info] : fp_dispatchers_) open(info.fn, 1);
++    for (auto& [f, d] : dispatchers_) open(d, 1);
++    for (auto& [f, n] : ids_built_) open(f, 1);
++    for (Func* f : {dyn_typeid_, callable_mgr_, fp_wide_[0], fp_wide_[1]}) open(f, 1);
++    for (Func* f : {exc_isa_, exc_end_, exc_free_, global_init_, tls_lazy_, statics_main_}) open(f, 2);
++    // Their code is made by hand and names other functions.
++    for (const char* n : {"setjmp", "longjmp", "sigsetjmp", "__ftl_host_entry", "__ftl_fnptr_raw", "__ftl_sig_tramp", "__ftl_clone",
++                          "__ftl_spawn_clone", "__ftl_vdso_call", "memset", "memcpy", "memmove"})
++        open(runtime_func(n), 2);
++    for (HookId h : {HookId::rt_tls_init, HookId::rt_tls_fini}) open(runtime_func(h), 2);
++    note_coroutines();
++    settle_exceptions();
++    if (out) std::fprintf(stderr, "SERVER: kept code of %zu functions is out of date\n", out);
++}
++
++void Parser::learn(void* self, const Vec<void*>& needed) {
++    auto* p = static_cast<Parser*>(self);
++    for (void* f : needed) p->use(static_cast<Func*>(f));
++    if (p->lazy_all_) p->settle_bodies();
++    else p->drain_lazy();
++    p->split_global_init();
++    p->fork_mark_ = arena().mark();
++    p->note_trees();
++}
++
++bool Parser::more_files() {
++    if (!parse_setup.more) return false;
++    if (!fork_mark_) {
++        stamp("server: files analysed");
++        if (lazy_all_) settle_bodies();
++        reopen_group();
++        // What the end of every program asks for
++        rt(HookId::rt_exit);
++        if (stack_protector)
++            for (const char* f : {"__ftl_ssp_init", "__stack_chk_fail"}) rt(f);
++        if (lazy_all_) settle_bodies();
++        split_global_init();
++        stamp("server: ready");
++        fork_pos_ = pos_;
++        fork_mark_ = arena().mark();
++        note_trees();
++        parse_setup.serve(parse_setup.more_arg, &Parser::learn, this);
++    }
++    Vec<Token> t;
++    if (!parse_setup.more(parse_setup.more_arg, t)) {
++        parse_setup.more = nullptr;
++        stamp("tail files analysed");
++        return false;
++    }
++    auto attrs = exchange(lx_.attrs, {});
++    auto hosts = exchange(lx_.host_attrs, {});
++    lx_.tokens.swap(t);
++    strip_attributes(lx_, 0, true);
++    lx_.tokens.swap(t);
++    if (pos_ + t.size() >= prog_end_) fatal("internal: the last files need more token room (%zu)", t.size());
++    // `operator co_await` is one name, as for the first files
++    Vec<usize> drop;
++    for (usize i = 1; i < t.size(); ++i)
++        if (t[i].kind == Tok::Ident && t[i].sym == sym_co_await_ && sym_co_await_ && t[i - 1].kind == Tok::Ident && t[i - 1].sym == S_operator)
++            t[i - 1].sym = interner().intern("__ftl_op_co_await"), has_op_co_await_ = true, drop.push_back(i);
++    if (!drop.empty()) {
++        auto moved = [&](auto& r) { r.at -= u32(std::ranges::lower_bound(drop, usize(r.at)) - drop.begin()); };
++        for (LexResult::AttrRec& r : lx_.attrs) moved(r);
++        for (LexResult::HostAttr& h : lx_.host_attrs) moved(h);
++        usize to = drop[0], k = 0;
++        for (usize i = to; i < t.size(); ++i)
++            if (k < drop.size() && drop[k] == i) ++k;
++            else t[to++] = t[i];
++        t.resize(to);
++    }
++    for (LexResult::AttrRec& r : lx_.attrs) r.at += u32(pos_);
++    for (LexResult::HostAttr& h : lx_.host_attrs) h.at += u32(pos_);
++    attrs.insert(std::ranges::lower_bound(attrs, u32(pos_), {}, &LexResult::AttrRec::at), lx_.attrs.begin(), lx_.attrs.end());
++    hosts.insert(hosts.end(), lx_.host_attrs.begin(), lx_.host_attrs.end());
++    lx_.attrs = std::move(attrs), lx_.host_attrs = std::move(hosts);
++    for (Token& k : t) {
++        if (k.kind != Tok::Ident) continue;
++        if (!has_exc_ && (k.sym == S_throw || k.sym == S_try)) fatal(k.loc(), "restart the compile server: first use of exceptions");
++        if (!has_coro_ && interner().name(k.sym).starts_with("co_")) fatal(k.loc(), "restart the compile server: first use of a coroutine");
++        if (library_left_out(lx_.lib_load, k.sym) && !pending(k.sym) && std::getenv("FTLC_MEMLOG"))
++            std::fprintf(stderr, "LEFTOUT %s\n", String(interner().name(k.sym)).c_str());
++    }
++    std::ranges::copy(t, toks_.begin() + pos_);
++    if (unit_langs_)
++        for (usize i = 0; i < t.size(); ++i)
++            if (t[i].kind == Tok::Ident && t[i].sym == sym_tu_end_) unit_starts_.push_back(pos_ + i + 1);
++    if (!cxx() || unit_langs_) c_names(pos_, pos_ + t.size());
++    peek_lim_ = 0;
++    return peek().kind != Tok::Eof;
++}
++
+ Program parse(LexResult& lx, usize user_start, bool cxx) {
+     Types::init();
+     if (!lx.marks.covers(user_start, lx.tokens.size())) lx.marks.words = LexResult::WordsAll;
+diff -ruN src.orig/front/parser.h t/src/front/parser.h
+--- src.orig/front/parser.h	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/parser.h	2026-12-28 17:54:55.330648901 -0600
+@@ -21,6 +21,13 @@
+     const Vec<u8>* unit_langs = nullptr;
+     usize c_lib_begin = 0, c_lib_end = 0;
+     bool main_optional = false;
++    // The program's last files come later: called at the end of the tokens, it returns the next file's (ending in Eof).
++    bool (*more)(void*, Vec<Token>&) = nullptr;
++    void* more_arg = nullptr;
++    // Compile server. Called before the files that may change. It returns in a new copy for each build, and gives `learn` what a build needed.
++    void (*serve)(void*, void (*learn)(void*, const Vec<void*>&), void* parser) = nullptr;
++    void (*report)(void*, const Vec<void*>& needed) = nullptr;
++    usize more_room = 0;
+ };
+ extern ParseSetup parse_setup;
+ 
+diff -ruN src.orig/front/parser_impl.h t/src/front/parser_impl.h
+--- src.orig/front/parser_impl.h	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/parser_impl.h	2026-12-28 17:54:55.333649048 -0600
+@@ -3,6 +3,7 @@
+ 
+ #pragma once
+ 
++#include "ir/kept.h"
+ #include "arch/x64/att_asm.h"
+ #include "front/hooks.h"
+ #include "front/conversion_sequence.h"
+@@ -640,7 +641,13 @@
+         token_room_ += max<usize>(usize{1} << 22, 4 * (toks_.size() - user_start));
+         usize room = toks_.size() + token_room_ + min<usize>(lx.plugin_attrs.size() * 16384, usize{1} << 22);
+         if (room > UINT32_MAX) fatal("too many tokens: a compile holds at most 4G (token positions are 32-bit)");
+-        toks_.reserve(room);
++        toks_.reserve(room + (parse_setup.more ? parse_setup.more_room : 0));
++        if (parse_setup.more) {
++            Token eof = toks_.back();
++            usize at = toks_.size();
++            toks_.resize(at + parse_setup.more_room);
++            std::fill(toks_.begin() + isize(at), toks_.begin() + isize(toks_.size()), eof);
++        }
+         prog_end_ = toks_.size();
+         if (unit_langs_) {
+             lib_cxx_ = cxx;
+@@ -656,7 +663,7 @@
+             if (exchange(past_end.kind, Tok::Eof) != Tok::Eof) toks_.push_back(past_end);
+             toks_.push_back(past_end);
+         }
+-        if (!cxx || unit_langs_) c_names();
++        if (!cxx || unit_langs_) c_names(user_start_, prog_end_);
+         for (i32& o : hook_off_) o = -1;
+         auto_ret_ = arena().make<Type>();
+         auto_ret_->kind = TypeKind::Void;
+@@ -669,6 +676,16 @@
+     Program run();
+ 
+    private:
++    bool more_files();
++    void reopen_group();
++    void note_trees();
++    usize fork_pos_ = 0;        // position in the tokens at the fork
++    Vec<Func*> active_;
++    const Vec<Func*>& active_funcs();
++    Vec<Pair<u32, Func*>> cxx_c_funcs_;  // compile server: C functions as the C++ files declare them
++    static void learn(void* self, const Vec<void*>& needed);
++    usize fork_mark_ = 0;       // arena mark at the fork; 0: not in a copy
++    Vec<void*> bodies_done_;    // functions of the original whose bodies this copy analysed
+     LexResult& lx_;
+     usize user_start_;
+     usize user_pos_ = 0;
+@@ -1961,15 +1978,19 @@
+     Stmt* fp_raw_test(Func* raw, Func* in, Type* rt, SrcLoc loc);
+     bool build_fp_wide();
+     Func* fp_wide_[2] = {nullptr, nullptr};
++    // Compile server: the cases known before the fork, a function with kept code; a copy adds the cases of its own files before it.
++    Func* fp_wide_base_[2] = {nullptr, nullptr};
+     Vec<Func*> fp_wide_fns_, fp_data_fns_;
+     usize fp_wide_built_ = 0;
+     struct FpWideArm {
+         const Type* ty = nullptr;
+         bool body = false, cxx = false;
+         Stmt *cs = nullptr, *ret = nullptr;
++        bool own = false;  // not in fp_wide_base_
+     };
+     UnorderedMap<Func*, FpWideArm> fp_wide_arms_[2];
+     Stmt* fp_wide_sw_[2] = {};
++    bool fp_wide_own_[2] = {};
+     u64 fp_wide_inputs_ = 0;
+     UnorderedMap<Func*, Type*> fp_wide_reach_;
+     struct FpCastSite {
+@@ -3076,7 +3097,7 @@
+     const Vec<u8>* tu_foreign_lines_ = parse_setup.foreign_lines;
+     const Vec<u8>* unit_langs_ = parse_setup.unit_langs;
+     Vec<usize> unit_starts_;
+-    void c_names();
++    void c_names(usize from, usize to);
+     usize user_end_ = 0;
+     bool lib_cxx_ = false, units_started_ = false;
+     bool no_static_pick_ = false;
+@@ -3460,6 +3481,11 @@
+     );
+     Vec<Stmt*> fn_try_prefix_;
+     void finish_exceptions();
++    void spread_exceptions(const struct ThrowFilter& tf, Vec<Expr*>& rewritten, bool settle);
++    void settle_exceptions();
++    bool exc_catches(Type* thrown, Type* caught);
++    void note_caught();
++    void note_coroutines();
+     String exc_type_name(Type* t);
+     Expr* throw_to_terminate(Expr* e, SrcLoc loc);
+     void exc_current_body();
+@@ -4440,7 +4466,7 @@
+     Vec<Stmt*> thr_used_ifs_;
+     Vec<Func*> thr_gated_;
+     Vec<Expr*> thr_printfs_;
+-    int thr_known_ = -1;
++    int thr_known_ = kept.general ? 1 : -1;
+     Var* wr_seen_ = nullptr;
+     Vec<Var*> wr_gate_;
+     struct WrIf {
+@@ -6051,6 +6077,7 @@
+     }
+     void leave_bodies(usize n);
+     Func* global_init_func();
++    void split_global_init();
+     void static_member_definition(Var* g, SrcLoc dloc, bool lazy = false);
+     void global_temps(usize mark, SrcLoc loc);
+     void static_dtor_only(Var* g, usize n_objs, SrcLoc loc, bool lazy = false, bool was_ref = false);
+diff -ruN src.orig/front/parse_stmts.cpp t/src/front/parse_stmts.cpp
+--- src.orig/front/parse_stmts.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/parse_stmts.cpp	2026-12-28 17:54:55.329219065 -0600
+@@ -3666,6 +3666,7 @@
+             bool hard_gate = hard_off_seen_ && fn_ && fn_->c_runtime;
+             ld_used_seen_ = thr_used_seen_ = hard_off_seen_ = false;
+             wr_seen_ = nullptr;
++            if (kept.general) ld_gate = thr_gate = false, wr_gate = nullptr;
+             if (ld_gate) ld_used_ifs_.push_back(s);
+             if (thr_gate) thr_used_ifs_.push_back(s);
+             if (wr_gate) wr_ifs_.push_back({s, wr_gate});
+diff -ruN src.orig/front/preprocess.cpp t/src/front/preprocess.cpp
+--- src.orig/front/preprocess.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/preprocess.cpp	2026-12-28 17:54:55.333649048 -0600
+@@ -4124,8 +4124,12 @@
+         for (u32& t : to)
+             if (t == ~0u) t = next++;
+         Vec<String> moved(n);
+-        for (usize j = 0; j < n; ++j) moved[to[j] - strings_from] = std::move(lx.strings[strings_from + j]);
+-        for (usize j = 0; j < n; ++j) lx.strings[strings_from + j] = std::move(moved[j]);
++        // Kept macros and later units still name the strings by their old numbers: leave those, order a copy.
++        if (hold) for (u32& t : to) t += u32(n);
++        u32 to_base = strings_from + (hold ? u32(n) : 0);
++        for (usize j = 0; j < n; ++j) moved[to[j] - to_base] = hold ? lx.strings[strings_from + j] : std::move(lx.strings[strings_from + j]);
++        if (hold) lx.strings.resize(lx.strings.size() + n);
++        for (usize j = 0; j < n; ++j) lx.strings[to_base + j] = std::move(moved[j]);
+         for (Token *p = dst->data() + base, *e = dst->data() + dst->size(); p < e; ++p) {
+             Token& t = *p;
+             if (t.spelling > strings_from) t.spelling = to[t.spelling - 1 - strings_from] + 1;
+@@ -4149,6 +4153,25 @@
+         next_rank(0);
+     }
+     usize unit_at = 0;
++    bool hold = false;
++    usize rank_next = 0;
++    void push_tu_end() {
++        static const u32 sym_tu_end = interner().intern("__ftl_tu_end");
++        Token end = in[i];
++        end.kind = Tok::Ident, end.sym = sym_tu_end, end.line_start = true, end.space = false;
++        dst->push_back(end);
++    }
++    // The units before unit_at are done; program_files->units has grown: go on with the new ones.
++    void run_more(bool last) {
++        copied_strings.clear();
++        program_files->out_at.clear();
++        once.resize(max(once.size(), program_files->id_file.size())), guards.resize(max(guards.size(), program_files->id.size()), ~u32{0});
++        if (unit_langs && (*unit_langs)[unit] != (*unit_langs)[unit + 1]) end_sharing();
++        if (unit_langs) lex_options.cxx = lib_cxx, switch_language((*unit_langs)[++unit]);
++        begin_unit();
++        hold = !last;
++        run();
++    }
+     u32 cur_target = ~0u;
+     bool saving_target = false;
+     void begin_unit() {
+@@ -4201,7 +4224,8 @@
+     }
+ 
+     void next_rank(u32 line) const {
+-        program_files->order.push_back({line, u32(program_files->order.size())});
++        const_cast<Preprocessor*>(this)->rank_next = max(rank_next, program_files->order.size());
++        program_files->order.push_back({line, u32(const_cast<Preprocessor*>(this)->rank_next++)});
+         program_files->out_at.push_back(u32(dst->size()));
+     }
+     u32 guard_of(u32 f) {
+@@ -4304,6 +4328,7 @@
+         if (!open_ifs.empty()) end_of_input_in_group(open_ifs.back());
+         if (marks && use_filter) note_output(dst->size(), 0);
+         else marks = nullptr;
++        if (hold) push_tu_end();
+         dst->push_back(in[i]);
+         if (unit_langs) switch_language(lib_cxx);
+     }
+@@ -5667,6 +5692,7 @@
+     }
+     bool sharing() const { return share && (!unit_langs || (*unit_langs)[unit]); }
+     void end_sharing() {
++        if (hold_program_files) return;  // a compile server reads C++ files again after the C files
+         file_reads.clear(), read_deps.clear(), read_nested.clear(), reads_inside.clear(), read_guards.clear();
+         read_order.clear();
+         traces.clear();
+diff -ruN src.orig/front/sema_arith_ext.cpp t/src/front/sema_arith_ext.cpp
+--- src.orig/front/sema_arith_ext.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/sema_arith_ext.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -68,7 +68,7 @@
+                 for (Stmt* s : thr_used_ifs_) empty_if(s);
+             for (Expr* e : thr_printfs_) *e = threads ? *e->b : *e->c;
+             thr_printfs_.clear();
+-            thr_known_ = threads;
++            if (!kept.general) thr_known_ = threads;
+             if (!ld_used_)
+                 for (Stmt* s : ld_used_ifs_) empty_if(s);
+             return;
+diff -ruN src.orig/front/sema_exceptions.cpp t/src/front/sema_exceptions.cpp
+--- src.orig/front/sema_exceptions.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/sema_exceptions.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -1,6 +1,7 @@
+ // MIT License, see LICENSE
+ // Copyright (c) 2026 Rysana, Inc.
+ 
++#include "ir/kept.h"
+ #include "front/parser_impl.h"
+ 
+ namespace Ftl {
+@@ -526,9 +527,55 @@
+     }
+ }
+ 
++bool Parser::exc_catches(Type* ta, Type* tb) {
++    auto fnptr_conv = [&](Type* f, Type* g) {
++        if (f->kind != TypeKind::Func || g->kind != TypeKind::Func || !f->nx || g->nx || f->variadic != g->variadic
++            || f->params.size() != g->params.size() || !same_type(f->base, g->base))
++            return false;
++        for (usize i = 0; i < f->params.size(); ++i)
++            if (!same_type(f->params[i], g->params[i])) return false;
++        return true;
++    };
++
++    bool ptrs = ta->is_ptr() && tb->is_ptr() && !tb->nullp;
++    return (tb->is_struct() && ta->is_struct() && catchable_base(tb, ta))
++        || (ptrs && ta->nullp)
++        || (ta->is_ptr() && ta->nullp && tb->mem_of)
++        || (ta->mem_of && tb->mem_of && !ta->is_ptr() && qual_converts(ta, tb))
++        || (ptrs && !ta->nullp && qual_converts(ta, tb))
++        || class_ptr_catch(ta, tb)
++        || (ptrs && fnptr_conv(ta->base, tb->base));
++}
++
++// The answers for the types known so far; the copies of a compile server only add those of their own types.
++void Parser::note_caught() {
++    for (usize a = 0; a < exc_types_.size(); ++a)
++        for (usize b = a < kept.caught_types ? kept.caught_types : 0; b < exc_types_.size(); ++b) {
++            Type *ta = exc_types_[a], *tb = exc_types_[b];
++            if (a != b && !exc_catches(ta, tb)) continue;
++            u32 off = 0;
++            if (a != b && tb->is_struct() && !is_base_of(tb, ta, &off)) off = 0;
++            bool via_vbase = false;
++            if (a != b && class_ptr_catch(ta, tb)) {
++                if (!is_base_of(tb->base, ta->base, &off)) off = 0;
++                if (ta->base->is_struct())
++                    for (const VBase& v : ta->base->sd->vbases)
++                        if (v.ty->sd == tb->base->sd) off = v.ptr_offset, via_vbase = true;
++            }
++            kept.caught.push_back({u32(a), u32(b), via_vbase ? -1 - i64(off) : off ? i64(off) + 1 : 0});
++        }
++    kept.caught_types = exc_types_.size();
++}
++
+ void Parser::finish_exceptions() {
+     if (!exc_active_) return;
+-    for (usize k = 0, a = 0; k < static_objs_.size() || a < exc_types_.size();) {
++    bool drained = false;  // a copy of a compile server looks through its (few) new bodies once, not after every type
++    for (usize k = 0, a = 0; k < static_objs_.size() || a < exc_types_.size() || (kept.on && !drained);) {
++        if (k == static_objs_.size() && a == exc_types_.size()) {
++            drain_lazy(), drained = true;
++            continue;
++        }
++        drained = false;
+         if (k < static_objs_.size()) {
+             if (Func* d = full_dtor(static_objs_[k++].obj->ty->elem())) use(d);
+         } else if (Type* t = exc_types_[a++]; t->is_owning() || (t->is_struct() && full_dtor(t))) {
+@@ -536,53 +583,22 @@
+             Override no_check(no_exc_check_, true);
+             (void)destroy_any(deref(cast(var_ref(exc_free_->params[0], SrcLoc{}), ptr(t)), SrcLoc{}));
+         }
+-        drain_lazy();
++        if (!kept.on || !lazy_queue_.empty()) drain_lazy();
+     }
+-    auto fnptr_conv = [&](Type* f, Type* g) {
+-        if (f->kind != TypeKind::Func || g->kind != TypeKind::Func || !f->nx || g->nx || f->variadic != g->variadic
+-            || f->params.size() != g->params.size() || !same_type(f->base, g->base))
+-            return false;
+-        for (usize i = 0; i < f->params.size(); ++i)
+-            if (!same_type(f->params[i], g->params[i])) return false;
+-        return true;
+-    };
+-    auto catches = [&](usize a, usize b) {
+-        Type* ta = exc_types_[a];
+-        Type* tb = exc_types_[b];
+-        bool ptrs = ta->is_ptr() && tb->is_ptr() && !tb->nullp;
+-        return a == b
+-            || (tb->is_struct() && ta->is_struct() && catchable_base(tb, ta))
+-            || (ptrs && ta->nullp)
+-            || (ta->is_ptr() && ta->nullp && tb->mem_of)
+-            || (ta->mem_of && tb->mem_of && !ta->is_ptr() && qual_converts(ta, tb))
+-            || (ptrs && !ta->nullp && qual_converts(ta, tb))
+-            || class_ptr_catch(ta, tb)
+-            || (ptrs && fnptr_conv(ta->base, tb->base));
+-    };
+     SrcLoc loc{};
+     Expr* r = int_lit(0, int_type, loc);
+     Var* tv = exc_isa_->params[0];
+     Var* cv = exc_isa_->params[1];
+     Vec<Pair<Expr*, i64>> offset_terms;
+-    for (usize a = 0; a < exc_types_.size(); ++a)
+-        for (usize b = 0; b < exc_types_.size(); ++b) {
+-            if (!catches(a, b)) continue;
+-            u32 off = 0;
+-            if (a != b && exc_types_[b]->is_struct() && !is_base_of(exc_types_[b], exc_types_[a], &off)) off = 0;
+-            bool via_vbase = false;
+-            if (a != b && class_ptr_catch(exc_types_[a], exc_types_[b])) {
+-                if (!is_base_of(exc_types_[b]->base, exc_types_[a]->base, &off)) off = 0;
+-                if (exc_types_[a]->base->is_struct())
+-                    for (const VBase& v : exc_types_[a]->base->sd->vbases)
+-                        if (v.ty->sd == exc_types_[b]->base->sd) off = v.ptr_offset, via_vbase = true;
+-            }
+-            Expr* term =
+-                bin(ExprKind::LogAnd, int_type,
+-                    bin(ExprKind::Eq, int_type, var_ref(tv, loc), int_lit(i64(a) + 1, int_type)),
+-                    bin(ExprKind::Eq, int_type, var_ref(cv, loc), int_lit(i64(b) + 1, int_type)));
+-            if (off == 0 && !via_vbase) r = bin(ExprKind::LogOr, int_type, r, term);
+-            else offset_terms.push_back({term, via_vbase ? -1 - i64(off) : i64(off) + 1});
+-        }
++    stamp("   exc: first part");
++    note_caught();
++    stamp("   exc: which type a clause takes");
++    for (auto [a, b, code] : kept.caught) {
++        Expr* term = bin(ExprKind::LogAnd, int_type, bin(ExprKind::Eq, int_type, var_ref(tv, loc), int_lit(i64(a) + 1, int_type)),
++                         bin(ExprKind::Eq, int_type, var_ref(cv, loc), int_lit(i64(b) + 1, int_type)));
++        if (!code) r = bin(ExprKind::LogOr, int_type, r, term);
++        else offset_terms.push_back({term, code});
++    }
+     for (auto& [term, code] : offset_terms)
+         r = cond_of({int_type, term, int_lit(code, int_type, loc), r}, loc);
+     exc_isa_->body = block_of({return_of(r, loc)}, loc);
+@@ -640,20 +656,92 @@
+     Vec<u8> catchable(exc_types_.size() + 1, 1);
+     Vec<Expr*> rewritten;
+     ThrowFilter tf;
+-    if (prog_.uncaught && !catch_all_ && !has_coro_) {
++    stamp("   exc: end of a handler");
++    if (kept.on) {
++        // Code kept for later builds: types that nothing catches yet may be caught then, and an open function may throw.
++        prog_.has_handlers = true;
++        for (Func* f : active_funcs())
++            if (!f->may_throw && f->body && !f->strict_noexcept && f != exc_isa_ && f != exc_end_ && f != exc_free_
++                && (!f->runtime || f->dispatcher || f->dispatch_of() || f == callable_mgr_ || f == tls_lazy_) && kept.open(f))
++                f->may_throw = true;
++    } else if (prog_.uncaught && !catch_all_ && !has_coro_) {
+         for (usize a = 0; a < exc_types_.size(); ++a) {
+             catchable[a + 1] =
+-                any_of(caught_types_, [&](int c) { return catches(a, usize(c) - 1); });
++                any_of(caught_types_, [&](int c) { return usize(c) - 1 == a || exc_catches(exc_types_[a], exc_types_[usize(c) - 1]); });
+         }
+         tf = {throw_point_, prog_.uncaught, &catchable, &rewritten};
+     }
++    spread_exceptions(tf, rewritten, false);
++}
++
++// Compile server, before the first copy and after bodies were added: the exception flags of the functions that are whole are the
++// same in every program, because an open function counts as one that throws. The copies need not read their trees again.
++void Parser::settle_exceptions() {
++    if (!exc_active_) return;
++    for (auto [f, throws, checks] : kept.flags) f->may_throw = throws, f->exc_checks = checks;
++    kept.flags.clear();
++    for (Func* f : prog_.funcs) {
++        if (has_coro_ && f->strict_noexcept) f->strict_noexcept = false;
++        kept.flags.push_back({f, f->may_throw, f->exc_checks});
++        if (f->strict_noexcept || f->link || f == exc_isa_ || f == exc_end_ || f == exc_free_) continue;
++        if (!f->runtime || f->dispatcher || f->dispatch_of() || f == callable_mgr_ || f == tls_lazy_)
++            if (kept.open(f)) f->may_throw = true;
++    }
++    Vec<Expr*> none;
++    spread_exceptions({}, none, true);
++    for (Func* f : prog_.funcs)
++        if (f->kept_at) kept.trees[f->kept_at - 1].settled = !kept.open(f);
++    note_caught();
++}
++
++// A coroutine is cut at its suspend points after everything between them and it has been inlined, and its frame size is a function
++// of its own: these stay together in the program's own code.
++void Parser::note_coroutines() {
++    if (!has_coro_) return;
++    auto named = [](const Func* f, StringView what) { return interner().name(f->name).starts_with(what); };
++    auto tree = [](Func* f) -> Kept::Tree* { return f->kept_at ? &kept.trees[f->kept_at - 1] : nullptr; };
++    for (bool more = true, first = true; more; first = false) {
++        more = false;
++        if (!first)  // their callers may have been looked at before them
++            for (Kept::Tree& t : kept.trees) t.suspends = t.suspends == 1 ? 0 : t.suspends;
++        for (Func* f : prog_.funcs) {
++            Kept::Tree* t = tree(f);
++            if (!t || t->suspends) continue;
++            t->suspends = 1;
++            if (t->open) continue;  // a dispatcher calls whatever there is
++            if (named(f, "__ftl_co_")) {
++                t->suspends = 2;
++                continue;
++            }
++            Vec<Func*> calls;
++            collect_calls(f->body, calls, ThrowFilter{});
++            for (Func* c : calls) {
++                while (c->link) c = c->link;
++                const Kept::Tree* u = tree(c);
++                if (named(c, "__ftl_co_suspend_") || named(c, "__ftl_co_wait") || named(c, "__ftl_co_initial") || (u && u->suspends == 2 && !named(c, "__ftl_co_"))) {
++                    t->suspends = 2, more = true;
++                    if (std::getenv("FTLC_KEEP_LOG")) std::fprintf(stderr, "SUSPENDS %s calls %s\n", String(interner().name(f->name)).c_str(), String(interner().name(c->name)).c_str());
++                    break;
++                }
++            }
++        }
++    }
++    usize n = 0;
++    for (Func* f : prog_.funcs)
++        if (Kept::Tree* t = tree(f); t && t->suspends == 2) t->open = 2, ++n;
++    std::fprintf(stderr, "SERVER: %zu functions belong to coroutines\n", n);
++}
++
++void Parser::spread_exceptions(const ThrowFilter& tf, Vec<Expr*>& rewritten, bool settle) {
++    const Vec<Func*>& funcs = kept.on && !settle && !kept.verify ? active_ : prog_.funcs;
+     if (has_coro_) {
+         u32 co_destroy = interner().intern("__ftl_co_destroy");
+-        for (Func* f : prog_.funcs) {
+-            f->strict_noexcept = false;
++        for (Func* f : funcs) {
++            if (f->strict_noexcept) f->strict_noexcept = false;
+             if (f->name == co_destroy && !f->body) f->exc_checks = true;
+         }
+     }
++    stamp("   exc: before the call graph");
+     Vec<Pair<Func*, Vec<Func*>>> graph;
+     Vec<Pair<u32, Vec<TryCalls>>> tries;
+     auto collect = [&](u32 i, const ThrowFilter& filter) {
+@@ -661,11 +749,24 @@
+         collect_calls(graph[i].first->body, graph[i].second, filter, has_coro_ ? nullptr : &t);
+         if (!t.empty()) tries.push_back({i, std::move(t)});
+     };
+-    for (Func* f : prog_.funcs)
+-        if (f->body && !f->may_throw) {
++    usize changed = 0;
++    Vec<std::tuple<Func*, bool, bool>> before;
++    if (kept.verify && !settle)
++        for (Func* f : funcs)
++            if (const Kept::Tree* t = kept.tree(f); t && t->settled) before.push_back({f, f->may_throw, f->exc_checks});
++    for (Func* f : funcs)
++        if (f->body && (kept.verify || !f->may_throw)) {
++            if (kept.on && !settle)
++                if (const Kept::Tree* t = kept.tree(f); t && t->settled) {
++                    if (!kept.whole(f) && ++changed < 20)
++                        std::fprintf(stderr, "SERVER: changed: %s (open %d, throws %d, body %d, items %zu %zu)\n", String(interner().name(f->name)).c_str(), t->open, f->may_throw, t->body == f->body, t->items, f->body->clist().size());
++                    if (!kept.verify) continue;
++                }
++            if (f->may_throw) continue;
+             graph.push_back({f, {}});
+             collect(u32(graph.size() - 1), tf);
+         }
++    stamp("   exc: call graph");
+     UnorderedMap<Func*, Vec<u32>> callers;
+     auto add_callers = [&](u32 i) {
+         for (Func* c : graph[i].second)
+@@ -698,6 +799,7 @@
+             }
+         }
+     }
++    stamp("   exc: callers");
+     auto spread = [&](bool Func::*flag, auto seed, auto stop) {
+         Vec<Func*> work;
+         for (auto& [c, _] : callers)
+@@ -731,12 +833,18 @@
+     }
+     spread(&Func::exc_checks, [](Func* c) { return c->may_throw || c->exc_checks; },
+            [](Func* f) { return f->may_throw; });
+-    for (Func* f : prog_.funcs)
++    for (Func* f : funcs)
+         if (Func* t = f->link) {
+             while (t->link) t = t->link;
+-            f->may_throw |= t->may_throw;
+-            f->exc_checks |= t->exc_checks;
++            if (t->may_throw && !f->may_throw) f->may_throw = true;
++            if (t->exc_checks && !f->exc_checks) f->exc_checks = true;
+         }
++    if (changed) std::fprintf(stderr, "SERVER: %zu functions changed after the copy was made\n", changed);
++    if (kept.verify && !settle)
++        for (auto [f, throws, checks] : before)
++            if (f->may_throw != throws || f->exc_checks != checks)
++                std::fprintf(stderr, "DIFFER flags %d%d now %d%d %s\n", throws, checks, f->may_throw, f->exc_checks,
++                             String(interner().name(f->name)).c_str());
+ }
+ 
+ }
+diff -ruN src.orig/front/sema_funcptr.cpp t/src/front/sema_funcptr.cpp
+--- src.orig/front/sema_funcptr.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/sema_funcptr.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -1541,8 +1541,17 @@
+     for (int sse = 0; sse < 2; ++sse) {
+         Func* w = fp_wide_[sse];
+         if (!w) continue;
++        Func* const outside = w;
++        Func*& base = fp_wide_base_[sse];
++        const bool make_base = kept.general && !kept.on, delta = kept.on && base;
++        if (make_base && !base) {
++            Vec<Type*> ps(w->ty->params.begin(), w->ty->params.end());
++            base = internal_func(interner().intern(String(interner().name(w->name)) + "_base"), w->ty->base, ps);
++        }
++        if (make_base) w = base;
+         Override in_w(fn_, w);
+         Stmt*& sw = fp_wide_sw_[sse];
++        if (delta && !fp_wide_own_[sse]) fp_wide_own_[sse] = true, sw = nullptr;
+         if (!sw) {
+             sw = mk_stmt(StmtKind::Switch, loc);
+             sw->expr = var_node(w->params[0], long_type, loc);
+@@ -1553,6 +1562,7 @@
+         for (Func* f : fp_wide_fns_) {
+             FpWideArm& arm = fp_wide_arms_[sse][f];
+             if (arm.cs && arm.ty == f->ty && arm.body == (f->body != nullptr) && arm.cxx == cxx()) {
++                if (delta && !arm.own) continue;
+                 sw->list().push_back(arm.cs);
+                 body->list().push_back(arm.cs);
+                 body->list().push_back(arm.ret);
+@@ -1575,11 +1585,18 @@
+             }
+             Stmt* ret = return_of(abi_result(call_func(f, a, loc), w->ty->base, loc), loc);
+             body->list().push_back(ret);
+-            if (w->locals.size() == n_locals) fp_wide_arms_[sse][f] = {f->ty, f->body != nullptr, cxx(), cs, ret};
++            if (w->locals.size() == n_locals) fp_wide_arms_[sse][f] = {f->ty, f->body != nullptr, cxx(), cs, ret, delta};
+         }
++        auto to_base = [&] {
++            fn_ = outside;
++            Vec<Expr*> a;
++            for (Var* p : outside->params) a.push_back(var_ref(p, loc));
++            return return_of(call_func(base, a, loc), loc);
++        };
+         Stmt* outer = block_of({sw}, loc);
+-        outer->list().push_back(return_of(cast(int_lit(0, int_type, loc), w->ty->base), loc));
++        outer->list().push_back(delta ? to_base() : return_of(cast(int_lit(0, int_type, loc), w->ty->base), loc));
+         w->body = outer;
++        if (make_base) outside->body = block_of({to_base()}, loc);
+     }
+     return true;
+ }
+@@ -1782,6 +1799,7 @@
+         info.built_cls = cls.size();
+         info.built_raw = from_data;
+         changed = true;
++        ++dispatch_stats[0], dispatch_stats[1] += all->size();
+         Func* d = info.fn;
+         for (Stmt* old : {info.last_sw, info.last_body})
+             if (old) Vec<Stmt*>().swap(old->list());
+diff -ruN src.orig/front/sema_templates.cpp t/src/front/sema_templates.cpp
+--- src.orig/front/sema_templates.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/sema_templates.cpp	2026-12-28 17:54:55.330648901 -0600
+@@ -9719,6 +9719,7 @@
+ }
+ 
+ void Parser::parse_lazy_body(Func* f) {
++    if (fork_mark_ && arena().before(fork_mark_, f)) bodies_done_.push_back(f);
+     settle_nx(f);
+     if (auto it = late_lambdas_.find(f); it != late_lambdas_.end()) {
+         Function<void()> body = std::move(it->second);
+@@ -9824,7 +9825,10 @@
+             }
+         }
+         usize b0 = ast_bytes();
++        f64 t0 = since_fork();
+         finish_polymorphism();
++        if (fork_mark_ && since_fork() - t0 > 0.005)
++            std::fprintf(stderr, "AT    dispatchers of virtual calls: from %.3f to %.3f s\n", t0, since_fork());
+         rebuild_stats[0] += ast_bytes() - b0;
+         if (big_zero_fill_ && !prog_.memset) prog_.memset = rt("memset");
+     } while (!lazy_queue_.empty() || dispatchers_counted() || run_static_inits() || use_crtp_members());
+@@ -9832,7 +9836,12 @@
+ bool Parser::dispatchers_counted() {
+     if (defer_dispatchers_ || (lazy_all_ && !settling_)) return false;
+     usize b0 = ast_bytes();
++    f64 t0 = since_fork();
++    dispatch_stats[0] = dispatch_stats[1] = 0;
+     bool r = build_fn_dispatchers();
++    if (fork_mark_ && since_fork() - t0 > 0.005)
++        std::fprintf(stderr, "AT    dispatchers of function pointers: %zu rebuilt, %zu cases, from %.3f to %.3f s\n", dispatch_stats[0],
++                     dispatch_stats[1], t0, since_fork());
+     rebuild_stats[1] += ast_bytes() - b0;
+     return r;
+ }
+diff -ruN src.orig/front/warnings.cpp t/src/front/warnings.cpp
+--- src.orig/front/warnings.cpp	2026-12-28 15:45:48.614792278 -0600
++++ t/src/front/warnings.cpp	2026-12-28 17:54:55.333649048 -0600
+@@ -1279,6 +1279,7 @@
+     usize end = prog_end_, done = 0;
+     stable_sort(tmpl_at_, [](auto& a, auto& b) { return a.first < b.first; });
+     for (auto [i, owner] : tmpl_at_) {
++        if (i < fork_pos_) continue;
+         if (i < done || i + 1 >= end || toks_[i + 1].kind != Tok::Lt || (unit_langs_ && !lang_at(i))) continue;
+         usize j = i + 2;
+         for (int angle = 1; j < end && angle > 0; j = top_next(j)) angle += angle_nesting(toks_[j].kind);
+diff -ruN src.orig/ir/constants.cpp t/src/ir/constants.cpp
+--- src.orig/ir/constants.cpp	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/constants.cpp	2026-12-28 17:54:55.335019552 -0600
+@@ -1,6 +1,7 @@
+ // MIT License, see LICENSE
+ // Copyright (c) 2026 Rysana, Inc.
+ 
++#include "ir/kept.h"
+ #include "ir/passes.h"
+ 
+ #include <cstring>
+@@ -503,6 +504,8 @@
+         if (m.globals[g].readonly) written[g] = 0;
+         if (m.globals[g].tls) taken[g] = 1;
+     }
++    if (kept.on)  // a later build of this server may write any of them
++        for (usize g = 0; g < n; ++g) written[g] = !m.globals[g].readonly, taken[g] = 1;
+     m.address_taken_globals = std::move(taken);
+     m.written_globals = std::move(written);
+     for_each_function(m, m.funcs, [&](Function& f) {
+diff -ruN src.orig/ir/inline.cpp t/src/ir/inline.cpp
+--- src.orig/ir/inline.cpp	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/inline.cpp	2026-12-28 17:54:55.335019552 -0600
+@@ -3,6 +3,7 @@
+ 
+ #include "ir/cfg.h"
+ #include "ir/facts.h"
++#include "ir/kept.h"
+ #include "ir/passes.h"
+ #include "ir/util.h"
+ #include "ir/x86_vops.h"
+@@ -2919,13 +2920,14 @@
+     const FuncPositions& pos = known_pos ? *known_pos : own;
+     Vec<Function*> work;
+     for (Function* f : m.funcs) {
+-        f->reachable = f == m.main || f->name == "__ftl_exit"
++        f->reachable = f->anchored || f == m.main || f->name == "__ftl_exit"
+             || (!target_start_hook.empty() && f->name == target_start_hook)
+             || (stack_protector && (f->name == "__stack_chk_fail" || f->name == "__ftl_ssp_init"))
+             || (!m.main && !f->is_runtime && !(f->attrs & FnAttr::Internal));
+         if (f->reachable) work.push_back(f);
+     }
+     auto visit = [&](Function* g) {
++        if (g->alias && !g->alias->reachable) g->alias->reachable = true, work.push_back(g->alias);
+         if (g->reachable) return;
+         g->reachable = true;
+         work.push_back(g);
+diff -ruN src.orig/ir/ir.h t/src/ir/ir.h
+--- src.orig/ir/ir.h	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/ir.h	2026-12-28 17:54:55.335019552 -0600
+@@ -445,6 +445,10 @@
+     ThinVec<u8> no_capture;
+     void* code = nullptr;
+     void* memo = nullptr;
++    // Compile server (kept.h): `alias` is the function a call really reaches, `src` the front end's function.
++    Function* alias = nullptr;
++    const void* src = nullptr;
++    bool held = false, anchored = false, keepable = false, bare = false;
+     i64 text_pos = -1, table_pos = -1;
+     u64 written_params = ~u64{0};
+     u64 target_isa = 0;
+@@ -580,7 +584,7 @@
+     }
+ };
+ #ifndef FTL_CHECKED
+-static_assert(sizeof(void*) != 8 || sizeof(Function) == 480 + sizeof(String), "Function: 504 bytes (ftlc)");
++static_assert(sizeof(void*) != 8 || sizeof(Function) == 504 + sizeof(String), "Function: 504 bytes (ftlc)");
+ #endif
+ [[nodiscard, gnu::always_inline]] inline usize id_count(const Function& f, const Inst*) { return usize(f.next_id); }
+ [[nodiscard, gnu::always_inline]] inline usize id_count(const Function& f, const Block*) { return f.blocks.size(); }
+@@ -842,6 +846,8 @@
+ 
+ struct Module {
+     Vec<Function*> funcs;
++    bool parts_unknown = false;  // compile server: code of this module is used in other programs
++    Vec<Function*> layout;
+     Unique<UnorderedMap<const Function*, Vec<AsmFix>>> asm_fixes;
+     Vec<Global> globals;
+     Vec<String> strings;
+@@ -922,6 +928,9 @@
+             found = f;
+             if constexpr (!edit_stamps) break;
+         }
++    if (!found)
++        for (Function* f : m.layout)
++            if (f->name == name) return f;
+     return found;
+ }
+ void print(const Module& m, FILE* out);
+diff -ruN src.orig/ir/kept.h t/src/ir/kept.h
+--- src.orig/ir/kept.h	1969-12-31 18:00:00.000000000 -0600
++++ t/src/ir/kept.h	2026-12-28 17:54:55.335019552 -0600
+@@ -0,0 +1,108 @@
++// MIT License, see LICENSE
++// Copyright (c) 2026 Rysana, Inc.
++#pragma once
++
++#include "front/ast.h"
++#include "ir/ir.h"
++
++namespace Ftl {
++
++// Compile server: machine code of functions of the files read before the fork, kept from one build to the next.
++//
++// A function whose tree was complete at the fork and has not changed since is `whole`. Its code is generated so that it holds for
++// every program made from this server: it calls anything that may differ between builds ("open": the dispatchers of virtual
++// calls and function pointers, functions of the changed files) through a stub, a function without a body, about which the
++// optimiser assumes nothing. So later copies take the code as it is and need neither lower nor optimise the function.
++struct Kept {
++    struct Tree {
++        const Stmt* body;
++        usize items;
++        u8 open;  // 1: others call it through a stub; 2: it is also never kept
++        bool settled = false;  // its exception flags are final
++        u8 suspends = 0;       // part of a coroutine that is split with others of its module? 0: not looked at, 1: no, 2: yes
++        StringView code;       // its kept code, if any
++    };
++    bool on = false;      // this process is a copy that builds a program with `serve`d code
++    // Set in the server and its copies: functions take the form that holds in every program ("are there threads?": yes).
++    bool general = std::getenv("FTLC_SERVE") && std::getenv("FTLC_KEEP") && *std::getenv("FTLC_KEEP") != '0';
++    bool verify = false;  // generate all code again and compare it with the kept code
++    usize strings = 0, inline_limit = 300;
++    // A copy that only makes code to keep, for the functions `part` of `parts` (0: none of this; the parts save memory).
++    usize part = 0, parts = 0;
++    bool learning = false, filling = false;
++    UnorderedMap<const Func*, usize> part_of;
++    bool in_part(const Func* f) const {
++        auto it = part_of.find(f);
++        return it != part_of.end() && it->second == part;
++    }
++    Vec<Tree> trees;
++    usize coded = 0;       // functions with code
++    // Which thrown types which catch clauses take, for the first `caught_types` types: `code` as __ftl_exc_isa gives it (0: 1).
++    struct Caught {
++        u32 a, b;
++        i64 code;
++    };
++    Vec<Caught> caught;
++    usize caught_types = 0;
++    Vec<std::tuple<Func*, bool, bool>> flags;  // the exception flags as the analysis of the bodies left them
++    std::deque<String> store;
++    Vec<Var*> globals;     // of the program being built, by number
++    Vec<String> fresh, filled;  // code to hand back: from this copy, from its copies
++    Vec<void*> needed;     // functions of the original whose bodies this copy analysed
++    Atomic<usize> reused{0}, made{0}, dropped{0}, differ{0};
++
++    Vec<Pair<usize, usize>> memory;  // the original's objects lie in these chunks (each thread has its own arena)
++    bool old(const void* p) const {
++        auto at = reinterpret_cast<usize>(p);
++        usize lo = 0, hi = memory.size();
++        while (lo < hi)
++            if (usize mid = (lo + hi) / 2; memory[mid].first <= at) lo = mid + 1;
++            else hi = mid;
++        return lo && at < memory[lo - 1].first + memory[lo - 1].second;
++    }
++    const Tree* tree(const Func* f) const {
++        return f->kept_at ? &trees[f->kept_at - 1] : nullptr;
++    }
++    bool whole(const Func* f) const {
++        const Tree* t = tree(f);
++        return t && t->open < 2 && f->body == t->body && f->body->clist().size() == t->items;
++    }
++    bool open(const Func* f) const {
++        const Tree* t = tree(f);
++        return !t || t->open || !whole(f);
++    }
++    StringView find(const Func* f) const {
++        const Tree* t = verify ? nullptr : tree(f);
++        return !t || t->code.empty() || !whole(f) ? StringView() : t->code;
++    }
++};
++extern Kept kept;
++
++// The parts of a kept function: what its code refers to, then constants and code as in the code pack.
++struct KeptCode {
++    Vec<Func*> callees;
++    Vec<Var*> globals;
++    Vec<i32> strings;
++    StringView rest;
++    explicit KeptCode(StringView s) {
++        auto num = [&] {
++            u32 v;
++            std::memcpy(&v, s.data(), 4);
++            s.remove_prefix(4);
++            return v;
++        };
++        auto list = [&](auto& v, u32 n) {
++            v.resize(n);
++            if (n) std::memcpy(static_cast<void*>(v.data()), s.data(), n * sizeof(v[0]));
++            s.remove_prefix(n * sizeof(v[0]));
++        };
++        u32 a = num(), b = num(), c = num();
++        list(callees, a), list(globals, b), list(strings, c);
++        rest = s;
++    }
++};
++namespace Backend {
++void* decode_kept(IR::Function& f, const KeptCode& k, const Vec<IR::Function*>& callees);
++}
++
++}
+diff -ruN src.orig/ir/lower.cpp t/src/ir/lower.cpp
+--- src.orig/ir/lower.cpp	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/lower.cpp	2026-12-28 17:54:55.335019552 -0600
+@@ -5,6 +5,7 @@
+ 
+ #include "front/unsupported.h"
+ #include "ir/alias.h"
++#include "ir/kept.h"
+ #include "ir/passes.h"
+ #include "ir/x86_vops.h"
+ 
+@@ -279,13 +280,25 @@
+         Func* f;
+         Function* irf;
+         LoweredRefs* refs;
++        u32 stub = 0, copy = 0;  // other nodes that stand for this function
+     };
++    struct Work {
++        Func* f;
++        Function* irf;
++        LoweredRefs* refs;
++    };
++    Vec<Work> work{};
+     Vec<NodeInfo> node{};
+     Vec<Func*> created{};
+     std::deque<LoweredRefs> ref_store{};
+     UnorderedMap<Function*, Vec<Pair<Inst*, String>>> ub_sites{};
+     Atomic<TaskQueue*> helpers{nullptr};
+-    static const Node& node_of(const Func* f) { return *static_cast<const Node*>(f->lower_node); }
++    // Compile server: a copy keeps the nodes of the functions it was made with here; writing to them would copy their pages.
++    inline static Vec<void*> kept_nodes;
++    static void*& node_slot(const Func* f) {
++        return f->kept_at && !kept_nodes.empty() ? kept_nodes[f->kept_at - 1] : const_cast<Func*>(f)->lower_node;
++    }
++    static const Node& node_of(const Func* f) { return *static_cast<const Node*>(node_slot(f)); }
+     LoweredRefs* new_refs(Func* f) {
+         LoweredRefs* r = &ref_store.emplace_back();
+         node[node_of(f).index].refs = r;
+@@ -430,6 +443,7 @@
+             if (weak_undef(f)) std::fill_n(g->data().begin() + off, target_ptr_size, 0);
+         Vec<Pair<Var*, u32>> bounds = prog.section_vars.empty() ? Vec<Pair<Var*, u32>>{} : section_bounds(prog);
+         mod.globals.reserve(prog.globals.size());
++        mod.parts_unknown = kept.on;
+         for (Var* g : prog.globals) {
+             Global& gl = mod.globals.emplace_back();
+             gl.name = String(interner().name(g->name));
+@@ -456,18 +470,62 @@
+             }
+         }
+         if (!prog.section_vars.empty()) place_sections(sh, bounds);
++        stamp("   lower: variables");
+         LoweredRefs top;
++        stamp("   lower: v1");
++        if (kept.on) LowerShared::kept_nodes.assign(kept.trees.size(), nullptr);
+         u64 bodies = 0;
+-        for (Func* f : prog.funcs) bodies += f->body ? (16 + 8 * f->locals.size()) * work_ns : 0;
++        if (kept.on && !kept.parts) bodies = 200000000;
++        else for (Func* f : prog.funcs) bodies += f->body ? (16 + 8 * f->locals.size()) * work_ns : 0;
+         state_program(bodies);
++        stamp("   lower: v2");
+         {
+             Lowerer l(sh, top);
+-            if (prog.main) l.func_of(prog.main);
+-            for (Func* r : prog.roots) l.func_of(r);
++            if (kept.parts) {
++                for (Func* f : prog.funcs)
++                    if (kept.in_part(f)) l.func_of(f);
++                for (Func* r : prog.roots) l.func_of(r);
++            } else {
++                if (prog.main) l.func_of(prog.main);
++                for (Func* r : prog.roots) l.func_of(r);
++            }
++        }
++        const bool drop_trees = mem_lower && !kept.on;
++        if (kept.on) {
++            kept.globals = prog.globals;
++            u64 found = 0, made = 0, taken = 0, fresh = 0;
++            for (usize done = 0; done < sh.work.size();) {
++                Vec<LowerShared::Work> wave(sh.work.begin() + done, sh.work.end());
++                done = sh.work.size();
++                Vec<LowerShared::Work> held;
++                std::erase_if(wave, [&](const LowerShared::Work& w) { return w.irf->held && !w.irf->alias && (held.push_back(w), true); });
++                u64 t0 = loop_clock();
++                parallel_for(iota_order(wave.size()), wave.size() * 200 * work_ns, [&](u32 k) {
++                    Lowerer l(sh, *wave[k].refs);
++                    l.lower_func(wave[k].f, wave[k].irf);
++                });
++                fresh += loop_clock() - t0;
++                if (held.empty()) continue;
++                if (!kept.parts) {
++                    t0 = loop_clock();
++                    Vec<Func*> more = kept_closure(held);
++                    found += loop_clock() - t0, t0 = loop_clock();
++                    add_kept(sh, more, held);
++                    made += loop_clock() - t0;
++                }
++                t0 = loop_clock();
++                parallel_runs(held.size(), 64, held.size() * 2000, [&](usize, usize begin, usize end) {
++                    for (usize k = begin; k < end; ++k) Lowerer(sh, *held[k].refs).take_kept(held[k].f, held[k].irf);
++                });
++                taken += loop_clock() - t0;
++            }
++            std::fprintf(stderr, "AT    lower: new functions %.3f s; kept ones: found %.3f, made %.3f, taken %.3f\n", f64(fresh) / 1e9, f64(found) / 1e9,
++                         f64(made) / 1e9, f64(taken) / 1e9);
+         }
++        stamp("   lower: functions");
+         LowerTrees trees;
+-        if (mem_lower) trees.plan(sh, prog);
+-        if (mem_lower) {
++        if (drop_trees) trees.plan(sh, prog);
++        if (drop_trees) {
+             // Every function that a tree reached from the roots names, in the order their trees lie in memory: chunks fall free steadily.
+             Vec<Func*> all(sh.created.begin(), sh.created.end());
+             std::ranges::stable_sort(all, {}, [&](Func* f) { return trees.first_at(f); });
+@@ -481,7 +539,7 @@
+                 trees.lowered(all[k]);
+             });
+         }
+-        for (usize done = mem_lower ? trees.planned : 0; done < sh.created.size();) {
++        for (usize done = drop_trees ? trees.planned : 0; done < sh.created.size();) {
+             Vec<Func*> wave(sh.created.begin() + done, sh.created.end());
+             Vec<LoweredRefs*> out;
+             Vec<Function*> irf;
+@@ -515,7 +573,11 @@
+                     undefined.push_back({sh.node[nd].f, user});
+                     continue;
+                 }
+-                mod.funcs.push_back(sh.node[nd].irf);
++                Function* irf = sh.node[nd].irf;
++                if (kept.on && !(irf->alias && irf->blocks.empty())) {
++                    if (!irf->alias) mod.layout.push_back(irf);
++                    if (!irf->held) mod.funcs.push_back(irf);
++                } else if (!kept.on) mod.funcs.push_back(irf);
+                 work.push_back(nd);
+             }
+             for (i32 k : r.strings) mod.string_used[k] = true;
+@@ -528,7 +590,7 @@
+         }
+ #if !defined(FTL_OS_LINUX)
+         lower_host_names(prog, mod,
+-                         [](const Func* f) { return f->lower_node ? LowerShared::node_of(f).irf : nullptr; });
++                         [](const Func* f) { return LowerShared::node_slot(f) ? LowerShared::node_of(f).irf : nullptr; });
+ #endif
+         if (prog.large_strings) [[unlikely]]
+             for (usize k = 0; k < mod.strings.size(); ++k)
+@@ -567,11 +629,12 @@
+                         mod.string_used.push_back(true);
+                     }
+                 }
+-        mod.main = prog.main ? LowerShared::node_of(prog.main).irf : nullptr;
++        mod.main = prog.main && !kept.parts ? LowerShared::node_of(prog.main).irf : nullptr;
+         if (prog.exc_active) mod.exc_flag = prog.exc_active->id;
+         mod.fn_ids = prog.fn_ids;
+         mod.coroutines = prog.has_coroutines;
+         mod.gnu_vectors = prog.gnu_vectors;
++        stamp("   lower: reached");
+         if (opts.reached)
+             for (const LowerShared::NodeInfo& n : sh.node) opts.reached->insert(n.f);
+         return std::move(mod);
+@@ -800,9 +863,179 @@
+         }
+         return irf;
+     }
++    bool whole_ = false;  // the function being lowered is the same in every build of this server
++
++    // Its code from an earlier build.
++    // The kept functions that `from` and what they reach call, without those that have a node already.
++    static Vec<Func*> kept_closure(const Vec<LowerShared::Work>& from) {
++        static Vec<u8> seen;
++        if (seen.empty()) seen.assign(kept.trees.size(), 0);
++        Vec<Func*> all, wave;
++        for (const LowerShared::Work& w : from) wave.push_back(w.f), seen[w.f->kept_at - 1] = 1;
++        while (!wave.empty()) {
++            Vec<Vec<Func*>> next(wave.size() / 256 + 1);
++            parallel_runs(next.size(), 1, wave.size() * 300, [&](usize, usize begin, usize end) {
++                for (usize part = begin; part < end; ++part) {
++                    auto visit = [&](Func* c) {
++                        while (c->link) c = c->link;
++                        if (!c->kept_at || std::atomic_ref<u8>(seen[c->kept_at - 1]).exchange(1, std::memory_order_relaxed)) return;
++                        if (!LowerShared::node_slot(c) && !kept.find(c).empty()) next[part].push_back(c);
++                    };
++                    for (usize k = part * 256; k < min(wave.size(), part * 256 + 256); ++k) {
++                        StringView s = kept.find(wave[k]);
++                        u32 n;
++                        std::memcpy(&n, s.data(), 4);
++                        for (u32 i = 0; i < n; ++i) {
++                            Func* c;
++                            std::memcpy(&c, s.data() + 12 + 8 * i, 8);
++                            visit(c);
++                        }
++                        for (auto [id, t] : wave[k]->rare.get().fp_table) visit(t);
++                    }
++                }
++            });
++            wave.clear();
++            for (Vec<Func*>& v : next) wave.insert(wave.end(), v.begin(), v.end());
++            all.insert(all.end(), wave.begin(), wave.end());
++        }
++        return all;
++    }
++    // Gives them nodes, all at once: nothing else is running. The functions stay `bare` until new code calls them.
++    static void add_kept(LowerShared& sh, const Vec<Func*>& more, Vec<LowerShared::Work>& held) {
++        usize base = sh.node.size(), was = held.size();
++        sh.node.resize(base + more.size()), held.resize(was + more.size());
++        auto* refs = new LoweredRefs[more.size() + 1];
++        parallel_runs(more.size(), 256, more.size() * 1000, [&](usize, usize begin, usize end) {
++            for (usize k = begin; k < end; ++k) {
++                Func* f = more[k];
++                Function* irf = arena().make<Function>();
++                irf->name = String(interner().name(f->name));
++                irf->is_runtime = f->runtime, irf->c_runtime = f->c_runtime;
++                if (!sh.prog.fn_align.empty())
++                    if (auto it = sh.prog.fn_align.find(f); it != sh.prog.fn_align.end()) irf->align = it->second;
++                irf->src = f, irf->held = irf->undefined = irf->bare = true;
++                sh.node[base + k] = {f, irf, refs + k};
++                held[was + k] = {f, irf, refs + k};
++                LowerShared::node_slot(f) = arena().make<LowerShared::Node>(LowerShared::Node{irf, u32(base + k)});
++            }
++        });
++    }
++    void complete(Func* f, Function* irf) {
++        if (!std::atomic_ref<bool>(irf->bare).load(std::memory_order_acquire)) return;
++        Function* full = serve_ir_function(f);
++        full->held = full->undefined = full->bare = true;
++        Guard lock(sh_.mu);
++        if (!irf->bare) return;
++        full->anchored = irf->anchored, full->code = irf->code;
++        std::swap(full->fnptr_table, irf->fnptr_table), std::swap(full->local_consts, irf->local_consts);
++        *irf = std::move(*full);
++        std::atomic_ref<bool>(irf->bare).store(false, std::memory_order_release);
++    }
++    void take_kept(Func* f, Function* irf) {
++        if (kept.parts) return;
++        KeptCode k(kept.find(f));
++        Vec<Function*> to;
++        for (Func* c : k.callees) {
++            Function* t = main_node(c);
++            std::atomic_ref<bool>(t->anchored).store(true, std::memory_order_relaxed);
++            to.push_back(t);
++        }
++        for (i32 s : k.strings) refs_.strings.push_back(s);
++        if (!f->rare.get().fp_table.empty()) {
++            i64 top = 0;
++            for (auto [id, t] : f->rare.get().fp_table) top = max(top, id);
++            irf->fnptr_table.assign(usize(top) + 1, main_node(f->rare.get().fp_table[0].second));
++            for (auto [id, t] : f->rare.get().fp_table) irf->fnptr_table[id] = main_node(t);
++            for (Function* t : irf->fnptr_table) std::atomic_ref<bool>(t->anchored).store(true, std::memory_order_relaxed);
++        }
++        irf->code = Backend::decode_kept(*irf, k, to);
++        kept.reused.fetch_add(1, std::memory_order_relaxed);
++    }
++    Function* serve_ir_function(Func* f) {
++        Function* irf = make_ir_function(f);
++        irf->src = f;
++        if (irf->attrs & (FnAttr::Pure | FnAttr::Const)) irf->reg_ret = false;
++        return irf;
++    }
++    Function* main_node(Func* f, u32* at = nullptr) {
++        while (f->link) f = f->link;
++        std::atomic_ref<void*> slot(LowerShared::node_slot(f));
++        auto* n = static_cast<const LowerShared::Node*>(slot.load(std::memory_order_acquire));
++        if (!n) {
++            Function* irf = serve_ir_function(f);
++            if (f->body && (kept.parts ? !kept.in_part(f) : !kept.find(f).empty())) irf->held = irf->undefined = true;
++            irf->anchored = kept.parts && f->body && !small(f);
++            std::unique_lock<Mutex> lock(sh_.mu);
++            n = static_cast<const LowerShared::Node*>(slot.load(std::memory_order_relaxed));
++            if (!n) {
++                u32 index = u32(sh_.node.size());
++                LoweredRefs* r = &sh_.ref_store.emplace_back();
++                sh_.node.push_back({f, irf, r});
++                if (f->body) sh_.work.push_back({f, irf, r});
++                n = arena().make<LowerShared::Node>(LowerShared::Node{irf, index});
++                slot.store(const_cast<LowerShared::Node*>(n), std::memory_order_release);
++            }
++        }
++        refs_.nodes.push_back(n->index);
++        if (at) *at = n->index;
++        return n->irf;
++    }
++    static bool count(const Stmt* s, int& left) {
++        if (!s) return true;
++        if (--left < 0) return false;
++        for (const Expr* e : {s->expr, s->step_expr()})
++            if (!count(e, left)) return false;
++        for (const Stmt* c : {s->init, s->body, s->else_stmt()})
++            if (!count(c, left)) return false;
++        for (const Stmt* c : s->clist())
++            if (!count(c, left)) return false;
++        return true;
++    }
++    static bool count(const Expr* e, int& left) {
++        if (!e) return true;
++        if (--left < 0) return false;
++        for (const Expr* c : {e->a, e->b, e->third()})
++            if (!count(c, left)) return false;
++        for (const Expr* c : e->cargs())
++            if (!count(c, left)) return false;
++        return count(e->body_stmt(), left);
++    }
++    static bool small(const Func* f) {
++        int left = f->always_inline ? 1000 : 100;
++        return count(f->body, left);
++    }
++    // What the function being lowered may know of `f`: a stub nothing, a copy the body of a function whose code is kept.
++    Function* served(Func* f) {
++        while (f->link) f = f->link;
++        u32 at = 0;
++        Function* g = main_node(f, &at);
++        complete(f, g);
++        if (!src_ || !f->body) return g;
++        bool stub = whole_ && kept.open(f), copy = !stub && g->held && (kept.parts ? small(f) : kept.find(f).size() <= kept.inline_limit);
++        if (!stub && !copy) return g;
++        Function* s = nullptr;
++        for (bool made = false;; made = true) {
++            Guard lock(sh_.mu);
++            u32& slot = stub ? sh_.node[at].stub : sh_.node[at].copy;
++            if (!slot && made) {
++                slot = u32(sh_.node.size());
++                LoweredRefs* r = &sh_.ref_store.emplace_back();
++                r->nodes.push_back(at);
++                u32 index = slot;
++                sh_.node.push_back({f, s, r});
++                if (copy) sh_.work.push_back({f, s, r});
++                return refs_.nodes.push_back(index), s;
++            }
++            if (slot) return refs_.nodes.push_back(slot), sh_.node[slot].irf;
++            s = serve_ir_function(f);
++            s->alias = g;
++            if (stub) s->undefined = true, s->dispatch_arg = -1, s->dispatch_targets = 0, s->fnptr_thunk = s->always_inline = false;
++        }
++    }
+     Function* func_of(Func* f) {
++        if (kept.on) [[unlikely]] return served(f);
+         while (f->link) f = f->link;
+-        std::atomic_ref<void*> slot(f->lower_node);
++        std::atomic_ref<void*> slot(LowerShared::node_slot(f));
+         if (auto* n = static_cast<const LowerShared::Node*>(slot.load(std::memory_order_acquire))) {
+             refs_.nodes.push_back(n->index);
+             return n->irf;
+@@ -1126,6 +1359,7 @@
+     void lower_func(Func* src, Function* f) {
+         f_ = f;
+         src_ = src;
++        if (kept.on) whole_ = kept.whole(src), f->keepable = whole_ && !f->alias;
+         ub_ = prog_.ubsan && !src->runtime;
+         dbg_ = opts_.debug && !src->runtime;
+         if (dbg_) [[unlikely]] {
+@@ -3541,6 +3775,33 @@
+ 
+ }
+ 
++void divide_kept(Program& prog, usize each) {
++    LowerTrees walk;
++    UnorderedSet<const Func*> seen;
++    Vec<Func*> work, whole;
++    auto visit = [&](Func* f) {
++        while (f->link) f = f->link;
++        if (f->body && seen.insert(f).second) work.push_back(f);
++    };
++    for (Func* f : {prog.main, prog.uncaught, prog.alloca_mark, prog.alloca_release, prog.memset, prog.ubsan})
++        if (f) visit(f);
++    for (Func* f : prog.roots) visit(f);
++    for (auto& [at, refs] : prog.asm_refs)
++        for (const Program::AsmRef& r : refs)
++            if (r.fn) visit(r.fn);
++    while (!work.empty()) {
++        Func* f = work.back();
++        work.pop_back();
++        walk.calls.clear(), walk.stmt(f->body);
++        for (auto [id, g] : f->rare.get().fp_table) visit(g);
++        for (Func* g : walk.calls) visit(g);
++    }
++    for (Func* f : prog.funcs)
++        if (seen.contains(f) && kept.whole(f)) whole.push_back(f);
++    kept.parts = whole.size() / each + 1;
++    for (usize k = 0; k < whole.size(); ++k) kept.part_of[whole[k]] = k * kept.parts / whole.size() + 1;
++}
++
+ Module lower(Program& prog, const LowerOptions& opts) { return Lowerer::run(prog, opts); }
+ 
+ void report_undefined(Program& prog, const Vec<UndefinedUse>& undefined, const Vec<String>* units) {
+diff -ruN src.orig/ir/lower.h t/src/ir/lower.h
+--- src.orig/ir/lower.h	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/lower.h	2026-12-28 17:54:55.335019552 -0600
+@@ -28,6 +28,7 @@
+ 
+ [[noreturn]] void report_undefined(Program& prog, const Vec<UndefinedUse>& undefined, const Vec<String>* units);
+ 
++void divide_kept(Program& prog, usize each);  // compile server: the functions the program uses, in parts of about `each`
+ [[nodiscard]] Module lower(Program& prog, const LowerOptions& opts);
+ 
+ }
+diff -ruN src.orig/ir/passes.h t/src/ir/passes.h
+--- src.orig/ir/passes.h	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/passes.h	2026-12-28 17:54:55.335019552 -0600
+@@ -15,6 +15,7 @@
+     virtual bool memo(Function&, int ) { return false; }
+     bool copies = false;
+     virtual bool take_copy(Function& , const Function& ) { return false; }
++    virtual void join_kept(Module&) {}
+     virtual bool same_code(const Function& , const Function& ) { return true; }
+ };
+ 
+diff -ruN src.orig/ir/pipeline.cpp t/src/ir/pipeline.cpp
+--- src.orig/ir/pipeline.cpp	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/pipeline.cpp	2026-12-28 17:54:55.335019552 -0600
+@@ -11,8 +11,13 @@
+ #include "ir/alias.h"
+ #include "ir/cfg.h"
+ #include "ir/facts.h"
++#include "ir/kept.h"
+ #include "ir/util.h"
+ 
++namespace Ftl {
++Kept kept;
++}
++
+ namespace Ftl::IR {
+ 
+ u64 function_size(const Function& f) {
+@@ -1098,6 +1103,7 @@
+         if (combine_sincos(f, sincos)) eliminate_dead_code(f);
+         list_calls(f);
+     });
++    stamp("  opt: first clean-up");
+     if (level >= 2) {
+         Vec<Function*> candidates;
+         compute_write_summaries(m, &candidates);
+@@ -1115,8 +1121,19 @@
+         mark_allocators();
+         fold_unwritten_globals(m);
+     }
+-    if (level >= 2) propagate_constant_arguments(m);
+-    pass_in_registers(m);
++    stamp("  opt: inlined");
++    if (kept.on) {
++        // The copies have been inlined where they fit; the other calls reach the kept code.
++        for (Function* f : m.funcs) {
++            check_calls(*f);
++            for (Inst* i : f->calls)
++                if (Function* g = i->callee; g && g->alias && g->alias->held) i->callee = g->alias;
++        }
++        std::erase_if(m.funcs, [](const Function* f) { return f->alias != nullptr; });
++        m.function_sizes = {};
++    }
++    if (level >= 2 && !kept.on) propagate_constant_arguments(m);
++    if (!kept.on) pass_in_registers(m);
+     if constexpr (target_has_two_word_return) return_in_registers(m);
+     else
+         for (Function* f : m.funcs) f->reg_ret = false;
+@@ -1132,7 +1149,9 @@
+                 if (f->name == "memmove") memmove_fn = f;
+             }
+     if (sink) sink->begin(m);
++    stamp("  opt: before code lookup");
+     memo_lookup(m, sink, level);
++    stamp("  opt: code looked up");
+     Vec<i32> rep_of = sink && sink->copies && !Facts::on ? identical_functions(m) : Vec<i32>(m.funcs.size(), -1);
+     bool verify = verify_memos();
+     auto phase = [&](Function& f) {
+@@ -1143,7 +1162,12 @@
+     };
+     for_each_function(m, m.funcs, [&](Function& f, usize k) {
+         if (f.code || (rep_of[k] >= 0 && !verify)) return;
++        u64 t0 = kept.on ? loop_clock() : 0;
++        usize insts = 0;
++        if (t0) for (Block* b : f.blocks) insts += b->insts.size();
+         phase(f);
++        if (t0 && loop_clock() - t0 > 50'000'000)
++            std::fprintf(stderr, "AT    slow: %s %.3f s, %zu instructions\n", f.name.c_str(), f64(loop_clock() - t0) / 1e9, insts);
+     }, false);
+     for (usize k = 0; k < m.funcs.size(); ++k)
+         if (rep_of[k] >= 0) {
+@@ -1158,6 +1182,9 @@
+                 release_body(f);
+             } else phase(f);
+         }
++    stamp("  opt: functions done");
++    if (kept.on && sink) sink->join_kept(m);
++    if (kept.on) stamp("  kept code joined");
+     resolve_local_constants(m);
+ }
+ 
+diff -ruN src.orig/ir/register_args.cpp t/src/ir/register_args.cpp
+--- src.orig/ir/register_args.cpp	2026-12-28 15:45:48.615952043 -0600
++++ t/src/ir/register_args.cpp	2026-12-28 17:54:55.367847673 -0600
+@@ -1,6 +1,7 @@
+ // MIT License, see LICENSE
+ // Copyright (c) 2026 Rysana, Inc.
+ 
++#include "ir/kept.h"
+ #include "ir/passes.h"
+ 
+ #include "ir/util.h"
+@@ -378,7 +379,7 @@
+         if (f->attrs & (FnAttr::Pure | FnAttr::Const)) f->reg_ret = false;
+         any |= f->reg_ret;
+     }
+-    if (!any) return;
++    if (!any && !kept.on) return;  // a kept function may return in registers, though none made for this program does
+     for_each_function(m, m.funcs, [&](Function& f) {
+         Ty wty[4];
+         bool pair[4];
+diff -ruN src.orig/os/linux/elf.cpp t/src/os/linux/elf.cpp
+--- src.orig/os/linux/elf.cpp	2026-12-28 15:45:48.616979578 -0600
++++ t/src/os/linux/elf.cpp	2026-12-28 17:54:55.335706525 -0600
+@@ -255,6 +255,7 @@
+         data.reserve(bytes);
+         prefault(data.data(), bytes);
+     }
++    stamp("  write: live data found");
+     Vec<u64> str_addr(m.strings.size(), 0), glob_addr(m.globals.size(), 0);
+     UnorderedMap<StringView, u64> pooled;
+     for (usize i = 0; i < m.strings.size(); ++i) {
+@@ -319,6 +320,7 @@
+     std::memcpy(data.data() + (tcb_addr - data_addr), &tcb_addr, 8);
+     u64 tls_image = data_addr + data.size() - (tls_size - tls_init);
+     data.resize(data.size() + tls_init, 0);
++    stamp("  write: data laid out");
+     const bool syms = img.debug || img.symbols || debug_env().syms != nullptr;
+     Relative relative;
+     u64 relr_addr = 0, rela_addr = 0, dynamic_addr = 0;
+@@ -552,6 +554,7 @@
+         append_symbols(out, tail, data_off + data.size(), img, m,
+                        {image_base, text_off, data_off, data.size(), max<usize>(bss, data.size()), data_addr, ro_off,
+                         ro.size(), ro_addr, relro_off, relro.size(), relro_addr, dynamic_size, &glob_addr, &glob_live});
++    stamp("  write: addresses filled in");
+     const u8 pad[16] = {};
+     auto bytes = [](const void* p, usize n) { return StringView(static_cast<const char*>(p), n); };
+     write_output_file(path,
+diff -ruN src.orig/support/common.h t/src/support/common.h
+--- src.orig/support/common.h	2026-12-28 15:45:48.619196733 -0600
++++ t/src/support/common.h	2026-12-28 17:54:55.336743017 -0600
+@@ -94,7 +94,7 @@
+ #endif
+ inline bool free_parser = false;
+ inline usize kept_objects = 0;  // counts what can outlive the statement being read: every arena object but types, and bodies parsed late
+-inline usize rebuild_stats[2];
++inline usize rebuild_stats[2], dispatch_stats[2];
+ 
+ inline constexpr usize arena_chunk_size = usize{2} << 20;
+ void* new_arena_chunk(usize size = arena_chunk_size);
+@@ -132,6 +132,20 @@
+         cur_ = end_ = 0;
+         return chunks_.size();
+     }
++    bool before(usize mark, const void* p) const {
++        auto at = reinterpret_cast<usize>(p);
++        if (mark != sorted_for_) {
++            sorted_for_ = mark;
++            sorted_.assign(chunks_.begin(), chunks_.begin() + mark);
++            std::sort(sorted_.begin(), sorted_.end());
++        }
++        usize lo = 0, hi = sorted_.size();
++        while (lo < hi)
++            if (usize mid = (lo + hi) / 2; sorted_[mid].first <= at) lo = mid + 1;
++            else hi = mid;
++        return lo && at < sorted_[lo - 1].first + sorted_[lo - 1].second;
++    }
++    const Vec<Pair<usize, usize>>& chunks_before(usize mark) const { return (void)before(mark, nullptr), sorted_; }
+     void release_before(usize mark) {
+         for (usize k = 0; k < mark; ++k) release_arena_chunk(reinterpret_cast<void*>(chunks_[k].first), chunks_[k].second);
+         chunks_.erase(chunks_.begin(), chunks_.begin() + mark);
+@@ -141,6 +155,8 @@
+     static constexpr usize chunk_size = arena_chunk_size;
+     usize cur_ = 0, end_ = 0;
+     Vec<Pair<usize, usize>> chunks_;
++    mutable Vec<Pair<usize, usize>> sorted_;
++    mutable usize sorted_for_ = 0;
+ };
+ 
+ Arena& arena();
+diff -ruN src.orig/support/parallel.h t/src/support/parallel.h
+--- src.orig/support/parallel.h	2026-12-28 15:45:48.619196733 -0600
++++ t/src/support/parallel.h	2026-12-28 17:54:55.336743017 -0600
+@@ -54,6 +54,10 @@
+ }
+ void front_end_cache_group(bool on);
+ 
++// Fork a copy that can go on compiling: the pool's threads do not exist in the child, so it gets a new pool.
++int fork_compiler(bool restart_clock = true);
++f64 since_fork();
++void stamp(const char* what);
+ void run_on_workers(usize extra, const Function<void()>& job);
+ [[nodiscard]] bool in_parallel_job();
+ 
+diff -ruN src.orig/support/support.cpp t/src/support/support.cpp
+--- src.orig/support/support.cpp	2026-12-28 15:45:48.619196733 -0600
++++ t/src/support/support.cpp	2026-12-28 17:54:55.336743017 -0600
+@@ -63,10 +63,11 @@
+     Mutex mu;
+     bool started = false;
+ };
+-ChunkPrefetch& chunk_prefetch() {
++ChunkPrefetch*& chunk_prefetch_slot() {
+     static ChunkPrefetch* c = new ChunkPrefetch;
+-    return *c;
++    return c;
+ }
++ChunkPrefetch& chunk_prefetch() { return *chunk_prefetch_slot(); }
+ int job_request = 0, job_count = 0;
+ thread_local bool prefetching = false;
+ void* chunk_prefetcher(void*) {
+@@ -126,10 +127,11 @@
+     Mutex mu;
+     u32 placed = 0;
+ };
+-Pool& pool() {
++Pool*& pool_slot() {
+     static Pool* p = new Pool;
+-    return *p;
++    return p;
+ }
++Pool& pool() { return *pool_slot(); }
+ thread_local u32 worker_placed = 0;
+ void pin_thread(const CpuMask& m) {
+ #if defined(__linux__)
+@@ -209,6 +211,31 @@
+         front_group = 0;
+     }
+ }
++static u64 fork_clock = 0;
++f64 since_fork() { return f64(loop_clock() - fork_clock) / 1e9; }
++void stamp(const char* what) {
++    static const bool on = std::getenv("FTLC_MEMLOG") != nullptr;
++    if (on) std::fprintf(stderr, "AT %s %.3f s\n", what, since_fork());
++}
++int fork_compiler(bool restart_clock) {
++    Pool& p = pool();
++    ChunkPrefetch& c = chunk_prefetch();
++    p.mu.lock();
++    c.mu.lock();
++    std::fflush(nullptr);
++    if (restart_clock) fork_clock = loop_clock();
++    int pid = fork();
++    c.mu.unlock();
++    p.mu.unlock();
++    if (pid) return pid;
++    Pool* np = new Pool;
++    np->place = p.place, np->placed = p.placed;
++    pool_slot() = np;
++    auto* nc = new ChunkPrefetch;
++    nc->ready = c.ready;
++    chunk_prefetch_slot() = nc;
++    return 0;
++}
+ bool in_parallel_job() { return in_job; }
+ thread_local jmp_buf* worker_fatal_jmp = nullptr;
+ template <class F>

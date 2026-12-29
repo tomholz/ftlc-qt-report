@@ -1,0 +1,27 @@
+w4: server up in 7.72 s; holds 3595 MB, highest on the way 3595 MB (cgroup peak 3934 MB)
+  a1: 0.26 s, status 256, server 3595 MB + child 149 MB = 3744 MB, md5 None
+      AT   read main.cpp 0.011 s
+      AT tail files analysed 0.041 s
+      <qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:217:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+       217 │             error = FT_New_Memory_Face(library, (const FT_Byte *)fontData.constData(), fontData.size(), index, &face);
+      <qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:219:46: error: invalid conversion from 'const char*' to 'const char*'
+       219 │             error = FT_New_Face(library, file.constData(), index, &face);
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:288:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:303:82: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:310:52: error: cannot convert 'const QByteArray' to 'const char*'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:320:59: error: cannot convert 'const QByteArray' to 'const char*'
+      6 errors
+      SERVER 0: child done in 0.240 s, status 256
+  a2: 0.25 s, status 256, server 3595 MB + child 149 MB = 3744 MB, md5 None
+      AT   read main.cpp 0.008 s
+      AT tail files analysed 0.038 s
+      <qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:217:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+       217 │             error = FT_New_Memory_Face(library, (const FT_Byte *)fontData.constData(), fontData.size(), index, &face);
+      <qt>/qtbase/src/gui/text/freetype/qfreetypefontdatabase.cpp:219:46: error: invalid conversion from 'const char*' to 'const char*'
+       219 │             error = FT_New_Face(library, file.constData(), index, &face);
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:288:74: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:303:82: error: invalid conversion from 'const unsigned char*' to 'const unsigned char*'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:310:52: error: cannot convert 'const QByteArray' to 'const char*'
+      <qt>/qtbase/src/gui/text/freetype/qfontengine_ft.cpp:320:59: error: cannot convert 'const QByteArray' to 'const char*'
+      6 errors
+      SERVER 0: child done in 0.237 s, status 256
