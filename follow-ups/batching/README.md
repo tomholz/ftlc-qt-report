@@ -31,7 +31,7 @@ A second pass over this work, after the measurements below:
   The program of the first unity build was started without network: its first window is the same picture file as the baseline's.
 - **The two files that fail inside a unity file are compiler bugs, checked with our own baseline compilers** (upstream plus correctness fixes, no fork):
   - `'hash' is not a class template` (group with `qstandarditemmodel.cpp`) is [#404](https://github.com/rysana-os/ftlc/issues/404): the 0.5.2 baseline gives the same error on that unity file, the 0.5.3 baseline compiles it. 0.5.3 repairs #404.
-  - `no matching constructor ... QFlagsStorage<QSsl::SslOption>` (`qsslconfiguration.cpp` after `qlocalsocket_unix.cpp`) is still there with the 0.5.2 and the 0.5.3 baseline. Not reduced, not reported.
+  - `no matching constructor ... QFlagsStorage<QSsl::SslOption>` (`qsslconfiguration.cpp` after `qlocalsocket_unix.cpp`) is still there with the 0.5.2 and the 0.5.3 baseline. Reduced afterwards and filed as [#958](https://github.com/rysana-os/ftlc/issues/958): after `using namespace Qt::StringLiterals;` (an inline namespace of `Qt`) a call finds only `Qt`'s `operator|`, not the global one for `QSsl`'s flags. Nine lines without Qt in `repro-958/`: prints 2 instead of 0 on 0.4.28 to 0.5.3.
 - The picture files of all unity and in-compiler builds named under "Checks" are byte for byte the baseline's.
 
 ## Every configuration of the application
