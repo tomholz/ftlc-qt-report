@@ -5,6 +5,11 @@ The main report stays pinned to 0.4.28; this page says what the release changed 
 **Baseline** again means a release plus our correctness fixes, and **everything on** the baseline plus our speed and memory changes, carried over to 0.5.0.
 For 0.5.4 and 0.5.5 see [`../0.5.5/`](../0.5.5/README.md).
 
+**This page is a record (since 2026-12-29).** Only the latest release is maintained. The kit patches for 0.5.0 to 0.5.3 that this
+page names are no longer in `kit/patches/`: they are in the tag [`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit/patches), together with the
+kit script that used them. They contain the first version of our fix for #119, which rejects valid programs
+([`../0.5.5/fix119/`](../0.5.5/fix119/README.md)).
+
 ## In short
 
 - **Released 0.5.0 still cannot build either workload**, and needs the same fixes as 0.4.28 plus one new one (#885). The Widgets program stops with 403 errors (0.4.28: 283); the causes are the same, in more places.
@@ -23,7 +28,7 @@ Both came out on the same day, after the measurements on this page. Checked with
 - **0.5.2** repairs the examples of **#169** and **#211**, two of the fixes in our baseline. Every other example behaves as on 0.5.0, among them #862 to #869, #386, #389, the first example of #388, #885, #890 (`src/front/preprocess.cpp` is the same file in all three releases) and the limit of #202.
 - **The Widgets program with 0.5.2**, one run each: the released compiler stops with the same 403 errors; with **five fixes** (the six without #211) it builds and prints its two lines; baseline 56.5 s and 6.48 GiB; everything on 12.0 s and 3.77 GiB.
   In the same session the 0.5.0 baseline took 55.8 s and 6.47 GiB. So for this program 0.5.2 costs what 0.5.0 costs.
-- **The patches for 0.5.2** are the 0.5.0 ones without the hunks for #169 and #211 ([`../../kit/patches/`](../../kit/patches/) `baseline-0.5.2.patch`, `six-fixes-0.5.2.patch`); `everything-on-baseline-0.5.0.patch` applies on top unchanged. `kit/build_compilers.sh` takes the source of any of the three releases.
+- **The patches for 0.5.2** are the 0.5.0 ones without the hunks for #169 and #211 ([`kit/patches/` of the tag `with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit/patches) `baseline-0.5.2.patch`, `six-fixes-0.5.2.patch`); `everything-on-baseline-0.5.0.patch` applies on top unchanged. `kit/build_compilers.sh` takes the source of any of the three releases.
 - **Not done on 0.5.1 or 0.5.2:** the whole application, the QtCore tests, the application's tests. The first hunk of the #169 patch (a helper that is now unused) is still in `baseline-0.5.2.patch`.
 
 ## 0.5.3
@@ -179,7 +184,7 @@ The same checks as in the main report, with the same limits.
 
 ## Build these compilers yourself
 
-The kit builds them from the 0.5.0 source and binary, and the Widgets program with them, as for 0.4.28 ([`../../kit/`](../../kit/README.md)):
+The kit of the tag [`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit) builds them from the 0.5.0 source and binary, and the Widgets program with them (the kit on the main branch takes 0.5.5 only):
 
 ```sh
 kit/build_compilers.sh <ftlc 0.5.0 source> <ftlc 0.5.0 binary> compilers sixfix baseline everything

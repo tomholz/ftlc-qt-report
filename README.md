@@ -37,6 +37,13 @@ release does not ship one. Treat the patches as evidence and as a starting point
 > plugin system (no saving for this workload), and at a compiler that stays alive and forks for each build (rebuilds
 > in 1.3 to 2.4 s after an edit, at 9 GiB held; the fork does better), and at grouping Qt's sources into unity files
 > (the fork's clean build of the application in 14 s instead of 25 to 28 s, with no compiler change).
+>
+> **Only the latest release is maintained, since 2026-12-29.** ftlc releases come several a day and none is long-term, so our
+> patches are carried forward to the newest release we measured (now 0.5.5) and not ported back. [`kit/`](kit/README.md) builds
+> compilers for that release only. This page, [`patches/`](patches/), [`final/`](final/) and [`blockers/`](blockers/) stay as the
+> record of 0.4.28: their patches are frozen, and those that contain our fix for #119 have its first version, which rejects
+> valid programs ([`update/0.5.5/fix119/`](update/0.5.5/fix119/README.md)). The kit patches for 0.4.28 to 0.5.4 are in the tag
+> [`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases).
 
 ## The workload
 
@@ -260,7 +267,7 @@ indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (
 | [`blockers/`](blockers/) | What the released compiler needs to compile Qt; our Qt-side changes; the #190 regression |
 | [`reproducers/`](reproducers/) | Generators that show each cost on the released compiler without Qt |
 | [`issues/`](issues/) | The text of the focused issues and comments filed with this report, with reproducers and reference patches |
-| [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout, with a transcript of a from-scratch run |
+| [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout with ftlc 0.5.5 (the latest release we measured), and a transcript of a from-scratch run with 0.4.28 |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
 | [`update/`](update/) | A script and a plan for repeating this on a new ftlc release, with its output for 0.4.28 as reference |
 | [`follow-ups/`](follow-ups/README.md) | Two later questions: the fork with separate compilation, and plugins |

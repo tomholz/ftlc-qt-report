@@ -18,6 +18,8 @@ correctness changes ([`../patches/series/01-correctness-fixes.patch`](../patches
 | a real application (993 sources) | those 6, then #121/#147, #122, #184, #188, #202, #203 for its own files; not known whether that is all | partly measured, see section 6 |
 
 - The six fixes are one patch, `patches/six-fixes-0.4.28.patch`. It applies to the 0.4.28 source with `patch -p1`.
+  **`patches/issue-119.patch` and this patch contain the first version of our fix for #119, which rejects valid programs that the
+  released compiler builds** (found 2026-12-29; corrected for 0.5.5 only: [`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)).
 - **Five of the six are compile errors. The sixth, #211, is silent wrong code**: without it the Widgets program compiles
   with no message and crashes at start (exit 139).
 - "Our patched Qt sources" matters. The Qt we compile carries 113 changed files (+588 -240 lines) and a force-included

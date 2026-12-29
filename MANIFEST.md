@@ -4,7 +4,7 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 
 | Folder | Files | Size | Contents |
 |---|---:|---:|---|
-| **`(top)`** | 2 | 22.0 kB | `README.md`, `LICENSE`, `MANIFEST.md` |
+| **`(top)`** | 2 | 22.8 kB | `README.md`, `LICENSE`, `MANIFEST.md` |
 | **`final`** | 118 | 8.37 MB | All changes together: result table, savings per change, checks, GCC comparison, combined patches |
 | `final/patches/` | 7 | 0.33 MB | |
 | `final/raw/` | 98 | 8.00 MB | |
@@ -54,7 +54,7 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `issues/repro-85/` | 1 | 0.5 kB | |
 | `issues/repro-86/` | 1 | 0.4 kB | |
 | `issues/scripts/` | 5 | 6.8 kB | |
-| **`kit`** | 54 | 1.93 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout; transcript of a from-scratch run |
+| **`kit`** | 45 | 0.92 MB | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout with ftlc 0.5.5; transcript of a from-scratch run with 0.4.28 |
 | **`update`** | 652 | 17.46 MB | Re-check script and plan for a new ftlc release; reference output for 0.4.28; the updates for 0.5.0 to 0.5.5 |
 | `update/0.5.0/baseline/` | 114 | 4.72 MB | 0.5.0 baseline: patches, scripts, small examples, raw output |
 | `update/0.5.0/changes/` | 166 | 9.16 MB | Speed and memory changes on 0.5.0: patches, scripts, small examples, raw output |
@@ -69,7 +69,7 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `follow-ups/plugins/` | 101 | 1.00 MB | Plugins: findings, prototypes, Qt header edits, raw output |
 | `follow-ups/warm-image/` | 236 | 2.51 MB | A compile server that keeps the analysed program and forks for each build: findings, patch, scripts, raw output |
 | `follow-ups/batching/` | 623 | 0.39 MB | Unity files of Qt's sources with the fork, batching inside the compiler, trimmed Qt features: findings, patches, scripts, raw output |
-| **Total** | **2982** | **41.36 MB** | |
+| **Total** | **2973** | **40.35 MB** | |
 
 ## What was left out
 

@@ -154,7 +154,7 @@ Widgets, after an edit; application with four listed files. Single sessions, usu
 
 ## Files
 
-- `warm-image.patch`: against the 0.5.0 everything-on source (clean 0.5.0 plus `baseline-0.5.0.patch` and `everything-on-baseline-0.5.0.patch` from [`../../kit/patches/`](../../kit/patches/)), apply with `patch -p1` inside `src`. Built with released 0.5.0 it gives the measured compiler byte for byte (checked twice, see below).
+- `warm-image.patch`: against the 0.5.0 everything-on source (clean 0.5.0 plus `baseline-0.5.0.patch` and `everything-on-baseline-0.5.0.patch` from [`kit/patches/` of the tag `with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit/patches)), apply with `patch -p1` inside `src`. Built with released 0.5.0 it gives the measured compiler byte for byte (checked twice, see below).
 - `scripts/`: `warm.py` (driver), `app.sh`, `widgets.sh`, `onecmd.sh`, `core19-warm.sh`, `start.sh`, `ident.sh`; `port*.py` are the patch's steps in order.
 - `raw/`: final runs `z1`-`z6`, `g1`, `g2`, `j1` (tests), `oa2`-`oa4`, `ow1`, `ow2` (one command); before the last fix `f1`-`f6`; `start/` logs and pictures; `bench.txt` shows the crash.
 - Not published: built compilers and programs, the copy of the application's sources, six raw files over 0.5 MB (`h2`, `k5v`, `k6v`), and the start-up pictures of runs before the last fix.

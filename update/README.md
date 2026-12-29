@@ -3,6 +3,11 @@
 The main report is pinned to ftlc 0.4.28. This folder is what we run when a new release is out, so that the report
 can be updated quickly and so that anyone else can see what a release changed for this workload.
 
+**Only the latest release is maintained (since 2026-12-29).** ftlc releases come several a day and none is long-term. Our
+patches are carried forward to the newest release we measured, now 0.5.5, and not ported back. The kit and step 1 below work
+with that release's patches. The kit patches for 0.4.28 to 0.5.4 are in the tag
+[`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit/patches); the pages about those releases stay here as a record.
+
 **Done for 0.5.0 on 2026-12-28: [`0.5.0/`](0.5.0/README.md).** What we learned doing it:
 
 - Step 1 took 2 minutes and was right about everything except one issue: it compares the first line of each command's
@@ -31,7 +36,7 @@ can be updated quickly and so that anyone else can see what a release changed fo
 ## Step 1: what changed (about 2 minutes, no Qt build folders needed)
 
 ```sh
-update/recheck.py --old-bin <0.4.28 folder with ftlc> --old-src <0.4.28 source> \
+update/recheck.py --old-bin <0.5.5 folder with ftlc> --old-src <0.5.5 source> \
                   --new-bin <new folder with ftlc>   --new-src <new source> --out out \
                   --qtbase <qtbase at v6.12.1> --work w
 ```
@@ -41,28 +46,31 @@ It writes `out/RECHECK.md` with five parts:
 1. **Issues:** every command of every text in [`../issues/`](../issues/), as written, with both compilers: what it
    printed, time and peak memory. Rows whose result changed, or whose time or memory changed by more than 30%, are marked.
 2. **Blockers:** the reproducers in [`../blockers/repros/`](../blockers/repros/) with both compilers.
-3. **Patches:** which of our patches still apply to the new source (dry runs only).
+3. **Patches:** which of our patches for 0.5.5 still apply to the new source (dry runs only): the five parts of the Widgets
+   fixes one by one, then the kit's patches.
 4. **Earlier cost issues:** the commands of #493 (operator lookup) and #675 (rebuild with `--cache`), from
    [`earlier/`](earlier/), with both compilers. #391 and #393 are covered in part 1 by the comments on them.
 5. **Widgets:** the Widgets program of [`../kit/`](../kit/) with the new released compiler: error count by kind of
    message, or time and peak memory if it builds. This part needs about 8 GB and is capped at 12 GB.
 
-[`ref-0.4.28/RECHECK.md`](ref-0.4.28/RECHECK.md) is the output with 0.4.28 on both sides: nothing is marked, every
-patch applies, and the Widgets program stops with 283 errors of four kinds.
+[`ref-0.4.28/RECHECK.md`](ref-0.4.28/RECHECK.md) is the output of the first version of this script with 0.4.28 on both sides:
+nothing is marked, every patch of that time applies, and the Widgets program stops with 283 errors of four kinds. The outputs for
+0.5.4 and 0.5.5 are in [`0.5.5/`](0.5.5/).
 
 ## Step 2: a new baseline
 
-- **If the Widgets program builds and prints its two lines with the released compiler,** the six fixes are no longer
+- **If the Widgets program builds and prints its two lines with the released compiler,** the Widgets fixes are no longer
   needed and the released compiler is the baseline for it.
 - **Otherwise** leave out the patches of fixed issues (parts 1, 2 and 4 show which) and carry the others over:
-  [`../blockers/patches/`](../blockers/patches/) has one patch per issue for this. `../kit/build_compilers.sh` builds a
-  compiler from a source folder and a list of patches.
-- The speed and memory changes ([`../patches/series/`](../patches/series/) 04 to 15, and
-  [`../final/patches/`](../final/patches/)) are only worth carrying over where part 1 shows the cost is still there.
+  [`0.5.5/patches/`](0.5.5/patches/) has the five Widgets fixes one by one; the baseline exists as one patch only, so a
+  three-way merge of the whole tree is the practical route (see the lessons above). `../kit/build_compilers.sh` builds the
+  compilers from a source folder; it accepts one release, so change `pv` there and add the new patch files.
+- The speed and memory changes (`../kit/patches/everything-on-baseline-0.5.5.patch`; one change per file, against 0.4.28,
+  in [`../patches/series/`](../patches/series/) 04 to 15) are only worth carrying over where part 1 shows the cost is still there.
 
 ## Step 3: measure again
 
-Times are only comparable between runs made close together (see the main report), so the 0.4.28 rows are run again
+Times are only comparable between runs made close together (see the main report), so the previous release's rows are run again
 on the same day as the new ones.
 
 | What | How | Needs |

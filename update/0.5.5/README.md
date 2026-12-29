@@ -18,7 +18,7 @@ The earlier releases are in [`../0.5.0/`](../0.5.0/README.md).
 
 - 18 source files differ from 0.5.3, about 190 lines. The change that touches our issues: an explicit `-O` on a link of object files is honoured (#392, closed).
 - The example of #392 is repaired. Every issue example that the re-check script runs, and every reproducer, behaves as on 0.5.3 ([`RECHECK-0.5.3-to-0.5.4.md`](RECHECK-0.5.3-to-0.5.4.md)).
-- `kit/build_compilers.sh` takes the 0.5.4 source and uses the 0.5.3 patches. Widgets program with the kit, two runs each, same session as the 0.5.5 runs under "Our re-run" below: released, 403 errors; `sixfix` 61.0 / 55.8 s and 8.85 / 8.83 GiB; baseline 59.1 / 53.5 s and 6.47 / 6.46 GiB; everything on 12.7 / 12.6 s and 3.79 / 3.78 GiB; all three print the two lines.
+- The kit then took the 0.5.4 source and used the 0.5.3 patches (since 2026-12-29 the kit takes 0.5.5 only; that state is the tag `with-older-releases`). Widgets program with the kit, two runs each, same session as the 0.5.5 runs under "Our re-run" below: released, 403 errors; `sixfix` 61.0 / 55.8 s and 8.85 / 8.83 GiB; baseline 59.1 / 53.5 s and 6.47 / 6.46 GiB; everything on 12.7 / 12.6 s and 3.79 / 3.78 GiB; all three print the two lines.
 - **Not done on 0.5.4:** the whole application, the QtCore tests, the application's tests.
 
 ## What 0.5.5 changed in our issues
@@ -171,7 +171,7 @@ Also seen and not reported: the `static operator==` example of #120 (closed as t
 
 The port and the measurements above were made by one agent. The coordinating session then repeated the following from the published files:
 
-- `kit/build_compilers.sh` with the 0.5.5 source builds `baseline` and `everything` compilers that are byte for byte the measured ones.
+- `kit/build_compilers.sh` with the 0.5.5 source built `baseline` and `everything` compilers that were byte for byte the measured ones. The patches have since changed (corrected #119 part): what it builds now is byte for byte what [`fix119/`](fix119/README.md) checked.
 - Widgets program with the kit, two rounds, small jobs running beside them ([`verify/`](verify/)):
 
   | Compiler | Result | Wall, s | Peak, GiB |
