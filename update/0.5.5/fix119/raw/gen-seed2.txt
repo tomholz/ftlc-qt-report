@@ -1,0 +1,119 @@
+9888 valid programs of 10000, seed 2
+not valid: [('ERR redefinition of ‘struct S00’', 55), ('ERR ‘foo0’ conflicts with a previous declaration', 27), ('ERR redefinition of ‘struct S01’', 7), ('ERR redefinition of ‘struct S00<T>’', 5)]
+rel          wrong 3136 (3136 rejected); right with rel but wrong here: 0
+     2-0 | 2 5 6 6 1 5 6 1 2 6 8 5 5 exit 0 | ERR call to 'eq' is ambiguous
+     2-1 | 2 1 5 1 2 4 exit 0 | ERR no matching function for call to 'eq(S03, S03)'
+     2-4 | 2 4 3 1 4 3 1 3 5 4 2 6 exit 0 | ERR invalid operands 'S03' and 'S03' to binary 'operator=='
+     kind 1329 ERR invalid operands _ and _ to binary _ ['2-6846', '2-1565', '2-4510', '2-9800']
+     kind 890 ERR call to _ is ambiguous ['2-2640', '2-1909', '2-1495', '2-458']
+     kind 473 ERR _ is declared but never defined ['2-8055', '2-8909', '2-4289', '2-8061']
+     kind 270 ERR no matching function for call to _ ['2-7820', '2-6644', '2-9722', '2-2994']
+     kind 79 ERR redefinition of _ ['2-9017', '2-5463', '2-8044', '2-2696']
+     kind 59 ERR exit _ ftlc: internal compiler error (signal _) while co ['2-7153', '2-8058', '2-9375', '2-5304']
+     kind 16 ERR cannot convert _ to _ ['2-3169', '2-7748', '2-9554', '2-2278']
+     kind 9 ERR use of undeclared identifier _ ['2-9499', '2-9197', '2-7826', '2-270']
+     kind 9 ERR no overload of _ takes _ arguments ['2-985', '2-6979', '2-3733', '2-811']
+     kind 2 ERR wrong number of arguments to _ ['2-4306', '2-4881']
+oldpart      wrong 2333 (2333 rejected); right with rel but wrong here: 16
+     2-849 | 3 1 3 6 3 4 3 1 3 5 3 1 1 3 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     2-1133 | 2 1 3 1 3 2 3 1 2 5 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     2-1136 | 2 4 2 1 2 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     2-2161 | 2 1 6 7 2 1 1 2 5 3 exit 0 | ERR invalid operands 'S00b' and 'S00b' to binary 'operator=='
+     2-2208 | 2 1 4 2 1 2 5 exit 0 | ERR cannot convert 'S02' to 'S00'
+     2-2383 | 3 12 5 13 3 7 1 3 3 5 7 7 6 1 7 9 3 10 8 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator+'
+     2-4515 | 4 1 1 2 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     2-5754 | 13 8 9 7 1 8 7 3 12 16 6 15 13 7 12 1 8 14 7 8 10 9 11 exit 0 | ERR no matching function for call to 'eq(S04b, S04b)'
+     2-5991 | 4 5 5 2 11 4 5 2 5 7 8 6 2 5 4 5 1 exit 0 | ERR invalid operands 'S03' and 'S03' to binary 'operator+'
+     2-6473 | 6 1 7 5 6 2 5 6 2 1 6 1 2 5 5 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     2-6833 | 3 2 1 5 3 2 1 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator=='
+     2-7358 | 4 2 3 5 1 9 1 3 7 4 2 5 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     2-7764 | 4 3 5 6 2 1 4 3 5 2 5 3 4 8 exit 0 | ERR no matching function for call to '(anonymous3)::eq(S04, S04)'
+     2-8368 | 3 7 1 2 8 3 1 6 2 4 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator+'
+     2-8704 | 1 3 6 4 5 1 8 2 3 7 9 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     2-9313 | 4 1 3 2 4 5 3 2 4 3 1 2 7 exit 0 | ERR invalid operands 'S03' and 'S03' to binary 'operator=='
+     kind 1323 ERR invalid operands _ and _ to binary _ ['2-6846', '2-1565', '2-4510', '2-9800']
+     kind 391 ERR call to _ is ambiguous ['2-2640', '2-6438', '2-3202', '2-9261']
+     kind 274 ERR no matching function for call to _ ['2-7820', '2-6644', '2-4364', '2-2994']
+     kind 181 ERR _ is declared but never defined ['2-7406', '2-6912', '2-4145', '2-5086']
+     kind 72 ERR redefinition of _ ['2-9017', '2-5463', '2-8044', '2-2696']
+     kind 53 ERR exit _ ftlc: internal compiler error (signal _) while co ['2-7153', '2-8058', '2-9375', '2-801']
+     kind 19 ERR cannot convert _ to _ ['2-9722', '2-3169', '2-2208', '2-7748']
+     kind 9 ERR use of undeclared identifier _ ['2-9499', '2-9197', '2-7826', '2-270']
+     kind 9 ERR no overload of _ takes _ arguments ['2-985', '2-6979', '2-3733', '2-811']
+     kind 2 ERR wrong number of arguments to _ ['2-4306', '2-4881']
+newpart      wrong 542 (542 rejected); right with rel but wrong here: 8
+             right with oldpart but wrong here: 10 2-242 2-1762 2-2301 2-2820 2-5276 2-6162 2-6319 2-6980
+     2-1762 | 10 2 9 1 4 3 7 4 1 9 2 3 3 1 8 9 4 2 exit 0 | ERR call to 'operator+' is ambiguous
+     2-2301 | 9 2 2 4 3 7 4 3 9 2 1 10 exit 0 | ERR call to 'eq' is ambiguous
+     2-2820 | 7 6 1 5 3 1 2 4 exit 0 | ERR call to 'eq' is ambiguous
+     2-5276 | 8 4 1 2 5 5 1 4 2 7 1 4 5 5 1 4 2 exit 0 | ERR call to 'operator==' is ambiguous
+     2-6162 | 7 6 5 3 2 1 9 2 1 5 7 8 7 3 exit 0 | ERR call to 'operator+' is ambiguous
+     2-6319 | 3 2 7 1 3 6 7 2 8 7 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     2-6980 | 10 1 11 7 4 5 2 3 4 1 7 2 11 3 5 9 3 8 2 7 11 exit 0 | ERR call to 'operator==' is ambiguous
+     2-7693 | 7 10 11 2 3 9 2 1 10 9 4 3 9 2 9 7 10 exit 0 | ERR call to 'eq' is ambiguous
+     kind 222 ERR invalid operands _ and _ to binary _ ['2-4233', '2-6054', '2-6543', '2-6300']
+     kind 212 ERR call to _ is ambiguous ['2-6438', '2-3202', '2-7629', '2-4362']
+     kind 77 ERR no matching function for call to _ ['2-7820', '2-830', '2-5839', '2-7481']
+     kind 15 ERR _ is declared but never defined ['2-7085', '2-4145', '2-7029', '2-6443']
+     kind 9 ERR cannot convert _ to _ ['2-9722', '2-3169', '2-6385', '2-9554']
+     kind 3 ERR use of undeclared identifier _ ['2-9197', '2-270', '2-1488']
+     kind 3 ERR no overload of _ takes _ arguments ['2-3733', '2-2863', '2-6119']
+     kind 1 ERR wrong number of arguments to _ ['2-4306']
+oldbase      wrong 2240 (2240 rejected); right with rel but wrong here: 16
+             right with oldpart but wrong here: 0
+             right with newpart but wrong here: 1800 2-0 2-1 2-4 2-7 2-17 2-28 2-29 2-35
+     2-849 | 3 1 3 6 3 4 3 1 3 5 3 1 1 3 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     2-1133 | 2 1 3 1 3 2 3 1 2 5 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     2-1136 | 2 4 2 1 2 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     2-2161 | 2 1 6 7 2 1 1 2 5 3 exit 0 | ERR invalid operands 'S00b' and 'S00b' to binary 'operator=='
+     2-2208 | 2 1 4 2 1 2 5 exit 0 | ERR cannot convert 'S02' to 'S00'
+     2-2383 | 3 12 5 13 3 7 1 3 3 5 7 7 6 1 7 9 3 10 8 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator+'
+     2-4515 | 4 1 1 2 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     2-5754 | 13 8 9 7 1 8 7 3 12 16 6 15 13 7 12 1 8 14 7 8 10 9 11 exit 0 | ERR no matching function for call to 'eq(S04b, S04b)'
+     2-5991 | 4 5 5 2 11 4 5 2 5 7 8 6 2 5 4 5 1 exit 0 | ERR invalid operands 'S03' and 'S03' to binary 'operator+'
+     2-6473 | 6 1 7 5 6 2 5 6 2 1 6 1 2 5 5 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     2-6833 | 3 2 1 5 3 2 1 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator=='
+     2-7358 | 4 2 3 5 1 9 1 3 7 4 2 5 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     2-7764 | 4 3 5 6 2 1 4 3 5 2 5 3 4 8 exit 0 | ERR no matching function for call to '(anonymous3)::eq(S04, S04)'
+     2-8368 | 3 7 1 2 8 3 1 6 2 4 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator+'
+     2-8704 | 1 3 6 4 5 1 8 2 3 7 9 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     2-9313 | 4 1 3 2 4 5 3 2 4 3 1 2 7 exit 0 | ERR invalid operands 'S03' and 'S03' to binary 'operator=='
+     kind 1327 ERR invalid operands _ and _ to binary _ ['2-6846', '2-1565', '2-4510', '2-9800']
+     kind 294 ERR call to _ is ambiguous ['2-2640', '2-9261', '2-2356', '2-607']
+     kind 274 ERR no matching function for call to _ ['2-7820', '2-6644', '2-4364', '2-2994']
+     kind 181 ERR _ is declared but never defined ['2-7406', '2-6912', '2-4145', '2-5086']
+     kind 72 ERR redefinition of _ ['2-9017', '2-5463', '2-8044', '2-2696']
+     kind 53 ERR exit _ ftlc: internal compiler error (signal _) while co ['2-7153', '2-8058', '2-9375', '2-801']
+     kind 19 ERR cannot convert _ to _ ['2-9722', '2-3169', '2-2208', '2-7748']
+     kind 9 ERR use of undeclared identifier _ ['2-9499', '2-9197', '2-7826', '2-270']
+     kind 9 ERR no overload of _ takes _ arguments ['2-985', '2-6979', '2-3733', '2-811']
+     kind 2 ERR wrong number of arguments to _ ['2-4306', '2-4881']
+newfive      wrong 409 (409 rejected); right with rel but wrong here: 2
+             right with oldpart but wrong here: 4 2-242 2-2820 2-6319 2-8830
+             right with newpart but wrong here: 0
+             right with oldbase but wrong here: 9 2-242 2-1612 2-2820 2-3217 2-4278 2-5038 2-6319 2-8830
+     2-2820 | 7 6 1 5 3 1 2 4 exit 0 | ERR call to 'eq' is ambiguous
+     2-6319 | 3 2 7 1 3 6 7 2 8 7 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     kind 221 ERR invalid operands _ and _ to binary _ ['2-4233', '2-6054', '2-6543', '2-6300']
+     kind 80 ERR call to _ is ambiguous ['2-405', '2-2820', '2-9001', '2-7719']
+     kind 77 ERR no matching function for call to _ ['2-7820', '2-830', '2-5839', '2-7481']
+     kind 15 ERR _ is declared but never defined ['2-7085', '2-4145', '2-7029', '2-6443']
+     kind 9 ERR cannot convert _ to _ ['2-9722', '2-3169', '2-6385', '2-9554']
+     kind 3 ERR use of undeclared identifier _ ['2-9197', '2-270', '2-1488']
+     kind 3 ERR no overload of _ takes _ arguments ['2-3733', '2-2863', '2-6119']
+     kind 1 ERR wrong number of arguments to _ ['2-4306']
+newbase      wrong 407 (407 rejected); right with rel but wrong here: 2
+             right with oldpart but wrong here: 4 2-242 2-2820 2-6319 2-8830
+             right with newpart but wrong here: 0
+             right with oldbase but wrong here: 7 2-242 2-2820 2-3217 2-4278 2-5038 2-6319 2-8830
+             right with newfive but wrong here: 0
+     2-2820 | 7 6 1 5 3 1 2 4 exit 0 | ERR call to 'eq' is ambiguous
+     2-6319 | 3 2 7 1 3 6 7 2 8 7 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     kind 221 ERR invalid operands _ and _ to binary _ ['2-4233', '2-6054', '2-6543', '2-6300']
+     kind 78 ERR call to _ is ambiguous ['2-405', '2-2820', '2-9001', '2-7719']
+     kind 77 ERR no matching function for call to _ ['2-7820', '2-830', '2-5839', '2-7481']
+     kind 15 ERR _ is declared but never defined ['2-7085', '2-4145', '2-7029', '2-6443']
+     kind 9 ERR cannot convert _ to _ ['2-9722', '2-3169', '2-6385', '2-9554']
+     kind 3 ERR use of undeclared identifier _ ['2-9197', '2-270', '2-1488']
+     kind 3 ERR no overload of _ takes _ arguments ['2-3733', '2-2863', '2-6119']
+     kind 1 ERR wrong number of arguments to _ ['2-4306']

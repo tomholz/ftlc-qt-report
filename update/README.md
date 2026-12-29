@@ -23,6 +23,10 @@ can be updated quickly and so that anyone else can see what a release changed fo
   memory changes. After the merge each baseline part was tested for whether the release still needs it; twelve do not.
 - The release added four bugs of its own, one of them a loop that costs the Widgets program 30 s. Step 3 found it only because it
   profiles before it compares.
+- A patch can pass every check here and still reject valid programs. Our fix for #119 did, in every release we published for.
+  Programs that build are a weak test for a change to name lookup across files: run
+  [`0.5.5/fix119/scripts/fuzz_overload_files.py`](0.5.5/fix119/README.md) with the released compiler as the reference, and
+  count the programs that the release builds and the patched compiler does not.
 
 ## Step 1: what changed (about 2 minutes, no Qt build folders needed)
 

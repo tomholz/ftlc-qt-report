@@ -1,0 +1,13 @@
+## h-base-1; switches: ; before: available 20573 MB, load 2.63
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        23.0 s
+  parse + sema            61.7 s
+  lower to IR              0.4 s
+  optimize + codegen       3.4 s
+  write object             0.2 s
+  total                   88.6 s
+exit code 0, 0 errors, wall 88.9 s, CPU 88.8 user + 18.3 system s, 3.24 million page faults, peak memory 6.48 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-h-base-1.log
+program: <qt>/scratch/report/upd/w055/widgets-h-base-1, 33085888 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

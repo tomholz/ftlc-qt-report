@@ -1,0 +1,18 @@
+887 valid programs of 1000, seed 1
+rel          wrong 175 (76 rejected) [('tmpq33_j9ue', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmpwabup_w6', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpjli0e28l', '1209 3
+oldbase      wrong 175 (76 rejected) [('tmpq33_j9ue', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmpwabup_w6', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpjli0e28l', '1209 3
+newbase      wrong 175 (76 rejected) [('tmpq33_j9ue', '1 4 2 1 6 4 ', "ERR call to 's2' is ambiguous"), ('tmpwabup_w6', '276 186 537 377 216 682 ', '276 186 672 458 216 952 '), ('tmpjli0e28l', '1209 3
+on           wrong 0 (0 rejected) 
+889 valid programs of 1000, seed 1
+rel          wrong 8 (1 rejected) [('tmpeqfcwrla', '20123 6533 493 10293 20168 6578 498 10318 ', '20123 6533 1888 10293 20168 6578 1893 10318 '), ('tmpdub08sa0', '1120 439 5359 709 1570 439 5629 979 '
+oldbase      wrong 7 (0 rejected) [('tmpeqfcwrla', '20123 6533 493 10293 20168 6578 498 10318 ', '20123 6533 1888 10293 20168 6578 1893 10318 '), ('tmpdub08sa0', '1120 439 5359 709 1570 439 5629 979 '
+newbase      wrong 7 (0 rejected) [('tmpeqfcwrla', '20123 6533 493 10293 20168 6578 498 10318 ', '20123 6533 1888 10293 20168 6578 1893 10318 '), ('tmpdub08sa0', '1120 439 5359 709 1570 439 5629 979 '
+on           wrong 0 (0 rejected) 
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 58 (58 rejected) work/fz/tmpsnq_k618 ERR no matching function for call to 'm0(S0,
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  
+1000 valid programs of 1000, seed 1
+ftlc-baseline          wrong 0 (0 rejected)  
+1000 valid programs of 1000, seed 1
+ftlc-everything        wrong 0 (0 rejected)  

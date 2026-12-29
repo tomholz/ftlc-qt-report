@@ -1,0 +1,13 @@
+== f119h-five
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        35.8 s
+  parse + sema           102.8 s
+  lower to IR              0.8 s
+  optimize + codegen       4.5 s
+  write object             0.3 s
+  total                  144.2 s
+exit code 0, 0 errors, wall 144.7 s, CPU 136.7 user + 35.8 system s, 3.81 million page faults, peak memory 8.86 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-f119h-five.log
+program: <qt>/scratch/report/upd/w055/widgets-f119h-five, 32819520 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected

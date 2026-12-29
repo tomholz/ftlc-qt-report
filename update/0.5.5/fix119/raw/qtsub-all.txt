@@ -1,0 +1,3 @@
+664 files 2 errors
+corelib/kernel/qmetaobject.cpp:1375:12: error: no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+corelib/kernel/qmetaobject.cpp:1380:16: error: no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(

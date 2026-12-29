@@ -1,0 +1,67 @@
+9876 valid programs of 10000, seed 21
+not valid: [('ERR redefinition of ‘struct S00’', 65), ('ERR ‘foo0’ conflicts with a previous declaration', 21), ('ERR redefinition of ‘struct S01’', 11), ('ERR redefinition of ‘struct S00<T>’', 6)]
+rel          wrong 3140 (3140 rejected); right with rel but wrong here: 0
+     21-9 | 3 4 1 2 7 4 3 9 9 10 1 2 exit 0 | ERR no matching function for call to 'eq(S04, S04)'
+     21-10 | 1 9 8 2 7 2 3 1 3 6 5 exit 0 | ERR no matching function for call to 'eq(S00<int>, S00<int>)'
+     21-18 | 6 5 5 2 9 7 5 1 6 5 2 10 6 5 2 4 5 exit 0 | ERR invalid operands 'S01b' and 'S01b' to binary 'operator=='
+oldpart      wrong 2415 (2415 rejected); right with rel but wrong here: 32
+     21-137 | 1 3 7 3 5 9 4 1 5 7 3 6 5 6 1 3 4 7 exit 0 | ERR invalid operands 'S02b' and 'S02b' to binary 'operator+'
+     21-291 | 1 8 4 5 4 6 1 3 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator=='
+     21-639 | 1 2 7 1 2 4 2 6 1 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+oldbase      wrong 2340 (2340 rejected); right with rel but wrong here: 32
+             right with oldpart but wrong here: 1 21-8965
+     21-137 | 1 3 7 3 5 9 4 1 5 7 3 6 5 6 1 3 4 7 exit 0 | ERR invalid operands 'S02b' and 'S02b' to binary 'operator+'
+     21-291 | 1 8 4 5 4 6 1 3 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator=='
+     21-639 | 1 2 7 1 2 4 2 6 1 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+newpart      wrong 560 (560 rejected); right with rel but wrong here: 7
+             right with oldpart but wrong here: 10 21-1998 21-3244 21-3988 21-4714 21-5331 21-5810 21-6630 21-6898
+             right with oldbase but wrong here: 86 21-52 21-164 21-319 21-410 21-504 21-679 21-925 21-1013
+     21-3873 | 11 4 3 9 1 7 10 4 10 4 3 7 9 4 1 10 9 4 7 9 4 3 1 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     21-4714 | 2 9 1 5 4 6 3 4 1 2 5 1 4 2 exit 0 | ERR call to 'operator==' is ambiguous
+     21-5810 | 4 11 10 12 5 11 3 15 1 7 4 9 3 15 3 1 11 exit 0 | ERR call to 'operator+' is ambiguous
+newfive      wrong 464 (464 rejected); right with rel but wrong here: 5
+             right with oldpart but wrong here: 5 21-3988 21-4714 21-6630 21-6898 21-8891
+             right with oldbase but wrong here: 8 21-3988 21-4714 21-6058 21-6630 21-6898 21-6915 21-6965 21-8891
+             right with newpart but wrong here: 0
+     21-3873 | 11 4 3 9 1 7 10 4 10 4 3 7 9 4 1 10 9 4 7 9 4 3 1 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     21-4714 | 2 9 1 5 4 6 3 4 1 2 5 1 4 2 exit 0 | ERR call to 'operator==' is ambiguous
+     21-6849 | 1 5 1 2 5 6 5 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+newbase      wrong 461 (461 rejected); right with rel but wrong here: 5
+             right with oldpart but wrong here: 5 21-3988 21-4714 21-6630 21-6898 21-8891
+             right with oldbase but wrong here: 5 21-3988 21-4714 21-6630 21-6898 21-8891
+             right with newpart but wrong here: 0
+             right with newfive but wrong here: 0
+     21-3873 | 11 4 3 9 1 7 10 4 10 4 3 7 9 4 1 10 9 4 7 9 4 3 1 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     21-4714 | 2 9 1 5 4 6 3 4 1 2 5 1 4 2 exit 0 | ERR call to 'operator==' is ambiguous
+     21-6849 | 1 5 1 2 5 6 5 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+9894 valid programs of 10000, seed 22
+not valid: [('ERR redefinition of ‘struct S00’', 64), ('ERR ‘foo0’ conflicts with a previous declaration', 14), ('ERR redefinition of ‘struct S00<T>’', 7), ('ERR redefinition of ‘struct S01’', 7)]
+rel          wrong 3167 (3167 rejected); right with rel but wrong here: 0
+     22-0 | 1 1 4 2 3 exit 0 | ERR use of undeclared identifier 'eq'
+     22-3 | 6 2 1 3 4 exit 0 | ERR cannot convert 'S01<int>' to 'w10::T'
+     22-4 | 6 2 5 1 3 4 2 exit 0 | ERR no matching function for call to '(anonymous2)::eq(L11, L11)'
+oldpart      wrong 2382 (2382 rejected); right with rel but wrong here: 14
+     22-44 | 1 10 3 4 2 9 10 2 9 4 exit 0 | ERR 'eq(S00&, S00&)' is declared but never defined
+     22-204 | 1 2 2 1 3 6 3 1 2 7 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     22-2256 | 2 3 1 2 1 4 5 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+oldbase      wrong 2291 (2291 rejected); right with rel but wrong here: 14
+             right with oldpart but wrong here: 0
+     22-44 | 1 10 3 4 2 9 10 2 9 4 exit 0 | ERR 'eq(S00&, S00&)' is declared but never defined
+     22-204 | 1 2 2 1 3 6 3 1 2 7 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     22-2256 | 2 3 1 2 1 4 5 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+newpart      wrong 565 (565 rejected); right with rel but wrong here: 2
+             right with oldpart but wrong here: 3 22-2590 22-7461 22-7857
+             right with oldbase but wrong here: 94 22-53 22-200 22-210 22-257 22-265 22-365 22-389 22-479
+     22-7461 | 4 8 11 3 1 2 5 5 4 3 2 exit 0 | ERR call to 'operator+' is ambiguous
+     22-7857 | 2 1 4 5 3 2 6 7 exit 0 | ERR cannot convert 'S01' to 'S00'
+newfive      wrong 456 (456 rejected); right with rel but wrong here: 1
+             right with oldpart but wrong here: 2 22-2590 22-7857
+             right with oldbase but wrong here: 2 22-2590 22-7857
+             right with newpart but wrong here: 0
+     22-7857 | 2 1 4 5 3 2 6 7 exit 0 | ERR cannot convert 'S01' to 'S00'
+newbase      wrong 455 (455 rejected); right with rel but wrong here: 1
+             right with oldpart but wrong here: 2 22-2590 22-7857
+             right with oldbase but wrong here: 2 22-2590 22-7857
+             right with newpart but wrong here: 0
+             right with newfive but wrong here: 0
+     22-7857 | 2 1 4 5 3 2 6 7 exit 0 | ERR cannot convert 'S01' to 'S00'

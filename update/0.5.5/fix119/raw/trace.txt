@@ -1,0 +1,58 @@
+## final f main
+[declare line 92 unit 0] entry(tmpl:)
+[declare line 93 unit 0] entry(tmpl: 0x7fd6022254f0)
+[before unit 0] entry(tmpl ns0: 0x7fd6022254f0 0x7fd602225a18(friend)) entry(tmpl ns0: 0x7fd6022254f0 0x7fd602225a18(friend))
+[after unit 0] entry(tmpl ns0: 0x7fd6022254f0 0x7fd602225a18(friend)) entry(func ns0: 0x7fd602225a18(friend))
+[declare line 106 unit 1] entry(tmpl: 0x7fd6022254f0 0x7fd602225a18(friend)) entry(func: 0x7fd602225a18(friend))
+main.cpp:3:32: error: call to 'operator==' is ambiguous
+  3 │ int main() { return f() + (S() == S() ? 0 : 1); }
+    │                                ^^
+    note: candidate 'operator==(S, S)'
+  6 │ inline bool operator==(S, S) { return true; }
+    │             --------
+    note: candidate 'operator==(S, S)'
+  6 │ inline bool operator==(S, S) { return true; }
+    │             --------
+    note: neither candidate is better for any argument
+
+1 error
+## v_nons f main
+[declare line 90 unit 0] entry(tmpl:)
+[declare line 91 unit 0] entry(tmpl: 0x7f30706254f0)
+[before unit 0] entry(tmpl ns0: 0x7f30706254f0 0x7f3070625a18(friend)) entry(tmpl ns0: 0x7f30706254f0 0x7f3070625a18(friend))
+[after unit 0] entry(tmpl ns0: 0x7f30706254f0 0x7f3070625a18(friend)) entry(func ns0: 0x7f3070625a18(friend))
+[declare line 103 unit 1] entry(tmpl: 0x7f30706254f0 0x7f3070625a18(friend)) entry(func: 0x7f3070625a18(friend))
+## i1090 first local main
+[declare line 87 unit 0] entry(tmpl:)
+[declare line 52 unit 0] entry(tmpl: 0x7fbf73225500)
+[before unit 1] entry(tmpl ns0: 0x7fbf73225500 0x7fbf73225a28(friend)) entry(tmpl ns0: 0x7fbf73225500 0x7fbf73225a28(friend))
+[after unit 1] entry(tmpl ns0: 0x7fbf73225500 0x7fbf73225a28(friend)) entry(func ns0: 0x7fbf73225a28(friend))
+[declare line 96 unit 2] entry(tmpl: 0x7fbf73225500 0x7fbf73225a28(friend)) entry(func: 0x7fbf73225a28(friend))
+main.cpp:2:32: error: invalid operands 'Image' and 'Image' to binary 'operator=='
+  2 │ int main() { return !(Image{1} == Image{1}) || Image{1} == Image{2}; }
+    │                                ^^
+    note: the candidate:
+  3 │     friend bool operator==(const Extra&, const Extra&) noexcept { return true; }
+    │                 -------- no conversion from 'Image' to 'const Extra&' for argument 1
+    help: add 'bool operator==(const Image&) const = default;' to 'Image'
+
+1 error
+## t1 f main
+[declare line 89 unit 0] entry(tmpl:)
+[declare line 90 unit 0] entry(tmpl: 0x7f380a6254f0)
+[declare line 93 unit 0] entry(tmpl: 0x7f380a6254f0) entry(func: 0x7f380a625a80) entry(func: 0x7f380a625a80)
+[declare line 105 unit 1] entry(tmpl: 0x7f380a6254f0) entry(func: 0x7f380a625a80) entry(func: 0x7f380a625fb8 0x7f380a625a80)
+[declare line 106 unit 1] entry(tmpl: 0x7f380a6254f0) entry(func: 0x7f380a625a80) entry(func: 0x7f380a625fb8 0x7f380a626d38 0x7f380a625a80)
+[declare line 109 unit 1] entry(tmpl: 0x7f380a6254f0) entry(func: 0x7f380a625a80) entry(func: 0x7f380a625fb8 0x7f380a626d38 0x7f380a625a80) entry(func: 0x7f380a625a80)
+main.cpp:3:33: error: call to 'operator==' is ambiguous
+  3 │ int main() { return f() + (S{1} == S{1} ? 0 : 1); }
+    │                                 ^^
+    note: candidate 'operator==(S a, S b)'
+  5 │ inline bool operator==(S a, S b) { return a.v == b.v; }
+    │             --------
+    note: candidate 'operator==(S a, S b)'
+  5 │ inline bool operator==(S a, S b) { return a.v == b.v; }
+    │             --------
+    note: neither candidate is better for any argument
+
+1 error

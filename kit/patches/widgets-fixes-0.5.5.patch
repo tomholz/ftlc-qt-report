@@ -1,3 +1,77 @@
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1603,6 +1603,10 @@
+     return (*unit_langs_)[k - 1];
+ }
+ 
++static Func* entry_funcs(const Entry& e) {
++    return e.kind == EntryKind::Func ? static_cast<Func*>(e.p) : static_cast<TemplateDef*>(e.p)->plain;
++}
++
+ void Parser::end_translation_unit() {
+     auto constructed = [](Type* c) {
+         bool any = false, used = false;
+@@ -1663,11 +1667,21 @@
+                 Func* kept = nullptr;
+                 bool fn = st[i].kind == EntryKind::Func;
+                 if (fn || st[i].kind == EntryKind::Template) {
++                    // The rest of a template's list can belong to an earlier entry: that part stays as it is.
++                    auto borrowed = [&](const Func* f) {
++                        return std::any_of(st.begin(), st.begin() + i, [&](const Entry& o) {
++                            if (o.depth != 0 || (o.kind != EntryKind::Func && o.kind != EntryKind::Template)) return false;
++                            const Func* g = entry_funcs(o);
++                            while (g && g != f) g = g->next_overload;
++                            return g != nullptr;
++                        });
++                    };
+                     Func** tail = &kept;
+-                    for (Func* f = fn ? static_cast<Func*>(p) : static_cast<TemplateDef*>(p)->plain; f; f = f->next_overload)
+-                        if (f->hidden_in || (fn && !(f->attrs & FnAttr::Internal) && !f->runtime))
++                    Func* f = entry_funcs(st[i]);
++                    for (; f && (fn || !borrowed(f)); f = f->next_overload)
++                        if (f->hidden_in || (!f->runtime && !((f->attrs & FnAttr::Internal) && in_tu_main(f->loc))))
+                             *tail = f, tail = &f->next_overload;
+-                    *tail = nullptr;
++                    if (tail != &kept) *tail = f;
+                 }
+                 if (kept) st[i].p = kept, st[i].kind = EntryKind::Func;
+                 else st.erase(st.begin() + i);
+@@ -1856,14 +1870,16 @@
+             || f->inst_of || f->tmpl_inst)
+             continue;
+         auto& st = table_[sym];
++        bool found = false;
+         for (usize i = st.size(); i-- > 0;) {
+             bool fn = st[i].kind == EntryKind::Func;
+-            if (st[i].depth != 0 || (!fn && (!gone || st[i].kind != EntryKind::Template))) continue;
+-            Func* head = fn ? static_cast<Func*>(st[i].p) : static_cast<TemplateDef*>(st[i].p)->plain;
+-            bool found = false, lib = false;
+-            for (Func* g = head; g; g = g->next_overload) found |= g == f, lib |= g->runtime;
+-            if (!found) continue;
++            if (st[i].depth != 0 || (!fn && st[i].kind != EntryKind::Template)) continue;
++            Func* head = entry_funcs(st[i]);
++            bool here = false, lib = false;
++            for (Func* g = head; g; g = g->next_overload) here |= g == f, lib |= g->runtime;
++            if (!here) continue;
+             if (lib && !gone) break;
++            found = true;
+             if (head == f) head = f->next_overload;
+             else
+                 for (Func* g = head; g; g = g->next_overload)
+@@ -1874,10 +1890,10 @@
+             if (!fn) static_cast<TemplateDef*>(st[i].p)->plain = head;
+             else if (head) st[i].p = head;
+             else st.erase(st.begin() + i);
+-            f->next_overload = nullptr;
+-            if (!gone) unit_hidden_funcs_[sym].push_back(f);
+-            break;
+         }
++        if (!found) continue;
++        f->next_overload = nullptr;
++        if (!gone) unit_hidden_funcs_[sym].push_back(f);
+     }
+     tu_main_funcs_.clear();
+     tu_hdr_redeclared_.clear();
 --- a/src/front/parser_impl.h
 +++ b/src/front/parser_impl.h
 @@ -3302,7 +3302,7 @@
@@ -21,28 +95,33 @@
  
 --- a/src/front/sema_overload.cpp
 +++ b/src/front/sema_overload.cpp
-@@ -793,6 +793,20 @@
-         chain = &td->plain;
-         lib_set = cxx() && td->runtime && !in_runtime() && !cur_ns_ && !in_user_std_;
-     }
-+    if (cxx() && tu_main_lines_ && e && !in_runtime() && !decl_internal_ && depth() == 0 && !force_global_ && !cur_class_
-+        && !block_fn_decl_ && name < table_.size())
-+        for (const Entry& o : table_[name]) {
-+            if (&o == e || o.depth != 0 || (o.kind != EntryKind::Func && o.kind != EntryKind::Template)) continue;
-+            Func* g = o.kind == EntryKind::Func ? static_cast<Func*>(o.p) : static_cast<TemplateDef*>(o.p)->plain;
-+            for (; g; g = g->next_overload)
-+                if (g->ns == cur_ns_ && !g->runtime && !g->own_entry && !g->is_static && !g->hidden_in
-+                    && same_redecl_signature(g) && !cv_differs(g) && same_type(g->ty->base, ty->base)) {
-+                    set_defaults(g, params), tu_funcs_.insert(g);
-+                    if (!in_tu_main(loc)) tu_hdr_redeclared_.insert(g);
-+                    note_fn_view(g, name, loc);
-+                    return g;
-+                }
-+        }
-     Func* f = !decl_internal_ && !unit_hidden_funcs_.empty() ? unhide_func(name, ty, pcv) : nullptr;
-     if (f && block_fn_decl_) {
-         unit_hidden_funcs_[name].push_back(f);
-@@ -819,6 +833,7 @@
+@@ -570,8 +570,10 @@
+         t.params.erase(t.params.begin(), t.params.begin() + (f->hidden - hidden));
+         return same_signature(&t, ty);
+     };
+-    if (e && e->kind == EntryKind::Func && e->depth == 0 && cxx() && !in_runtime() && depth() == 0 && table_[name].size() > 1
+-        && static_cast<Func*>(e->p)->ns != cur_ns_) {
++    const bool file_static = decl_internal_ && in_tu_main(loc);
++    if (e && e->depth == 0 && cxx() && !in_runtime() && depth() == 0 && nss_.size() > 1 && table_[name].size() > 1
++        && (e->kind == EntryKind::Func ? !file_static || static_cast<Func*>(e->p)->ns != cur_ns_
++                                       : e->kind == EntryKind::Template && !file_static)) {
+         auto declares = [&](const Entry& x) {
+             TemplateDef* td = x.kind == EntryKind::Template ? static_cast<TemplateDef*>(x.p) : nullptr;
+             for (Func* f = td ? (td->is_class ? nullptr : td->plain) : static_cast<Func*>(x.p); f; f = f->next_overload)
+@@ -626,7 +628,11 @@
+         for (const Entry& o : table_[name])
+             if (o.kind == EntryKind::Func && o.ns == cur_ns_ && &o != e && o.depth == e->depth)
+                 for (Func* f = static_cast<Func*>(o.p); f; f = f->next_overload)
+-                    if (f->ns == cur_ns_ && same_redecl_signature(f) && !cv_differs(f)) return set_defaults(f, params), f;
++                    if (f->ns == cur_ns_ && same_redecl_signature(f) && !cv_differs(f)) {
++                        set_defaults(f, params);
++                        if (tu_main_lines_) note_fn_view(f, name, loc);
++                        return f;
++                    }
+     Func** chain = nullptr;
+     bool used_chain = false;
+     bool lib_set = false;
+@@ -819,6 +825,7 @@
          }
      }
      if (chain) {
@@ -50,7 +129,23 @@
          if (used_chain && static_cast<Func*>(e->p)->ns != cur_ns_)
              f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
          else if (used_chain) {
-@@ -4707,6 +4722,14 @@
+@@ -830,11 +837,13 @@
+         } else {
+             Func* head = e->kind == EntryKind::Func ? static_cast<Func*>(e->p) : static_cast<TemplateDef*>(e->p)->plain;
+             if (index) overload_index_.erase(head);
+-            bool used = used_decl_funcs_.contains(static_cast<Func*>(e->p)), any = !used_decl_funcs_.empty();
++            bool used = used_decl_funcs_.contains(head), any = !used_decl_funcs_.empty();
+             usize n = 0;
+             for (; *chain; ++n) used |= any && used_decl_funcs_.contains(*chain), chain = &(*chain)->next_overload;
+             if (n >= 32 && !(n & (n - 1)) && !used && cxx()) index_overloads(head, f);
+-            if (used) f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
++            if (used && e->kind == EntryKind::Template)
++                f->next_overload = head, static_cast<TemplateDef*>(e->p)->plain = f, f->own_entry |= file_static;
++            else if (used) f->next_overload = head, const_cast<Entry*>(e)->p = f, forget_lookup(name);
+             else *chain = f;
+         }
+         if (cxx() && depth() == 0 && !in_runtime() && pos_ >= first_pass_end_)
+@@ -4707,6 +4716,14 @@
      };
      if (nss_.size() > 1 || !friend_tmpls_.empty() || in_runtime() || (e && !e->rt && any_of(operands, befriends)))
          adl_cands(sym, operands, e, nullptr, cands);

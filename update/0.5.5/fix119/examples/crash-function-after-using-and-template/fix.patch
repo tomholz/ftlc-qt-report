@@ -1,0 +1,17 @@
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -830,11 +830,12 @@
+         } else {
+             Func* head = e->kind == EntryKind::Func ? static_cast<Func*>(e->p) : static_cast<TemplateDef*>(e->p)->plain;
+             if (index) overload_index_.erase(head);
+-            bool used = used_decl_funcs_.contains(static_cast<Func*>(e->p)), any = !used_decl_funcs_.empty();
++            bool used = used_decl_funcs_.contains(head), any = !used_decl_funcs_.empty();
+             usize n = 0;
+             for (; *chain; ++n) used |= any && used_decl_funcs_.contains(*chain), chain = &(*chain)->next_overload;
+             if (n >= 32 && !(n & (n - 1)) && !used && cxx()) index_overloads(head, f);
+-            if (used) f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
++            if (used && e->kind == EntryKind::Template) f->next_overload = head, static_cast<TemplateDef*>(e->p)->plain = f;
++            else if (used) f->next_overload = head, const_cast<Entry*>(e)->p = f, forget_lookup(name);
+             else *chain = f;
+         }
+         if (cxx() && depth() == 0 && !in_runtime() && pos_ >= first_pass_end_)

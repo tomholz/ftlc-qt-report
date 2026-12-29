@@ -1,0 +1,24 @@
+1500 valid programs of 1500, seed 1
+rel          wrong 502 (502 rejected); right with rel but wrong here: 0
+     1-6 | 2 1 1 3 2 4 1 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     1-11 | 4 1 3 2 5 7 8 3 4 2 1 exit 0 | ERR call to 'operator==' is ambiguous
+     1-13 | 2 1 4 5 3 1 6 1 2 9 8 exit 0 | ERR call to 'eq' is ambiguous
+     1-18 | 1 4 8 2 3 5 4 exit 0 | ERR 'operator==(S10&, S10&)' is declared but never defined
+     1-19 | 4 2 3 14 5 6 1 5 6 7 1 2 5 8 10 6 4 3 1 1 11 3 13 4 6 2 12 5 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator+'
+     1-25 | 6 2 8 1 7 9 3 5 8 7 9 5 6 1 5 6 2 3 9 11 8 10 4 7 5 9 1 8 3 6 12 7 2 4 exit 0 | ERR 'operator+(S10&, S10&)' is declared but never defined
+old          wrong 357 (357 rejected); right with rel but wrong here: 1
+     1-984 | 5 2 1 2 1 3 4 2 exit 0 | ERR no matching function for call to 'eq(S00b, S00b)'
+root         wrong 408 (408 rejected); right with rel but wrong here: 0
+     1-6 | 2 1 1 3 2 4 1 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     1-11 | 4 1 3 2 5 7 8 3 4 2 1 exit 0 | ERR call to 'operator==' is ambiguous
+     1-13 | 2 1 4 5 3 1 6 1 2 9 8 exit 0 | ERR call to 'eq' is ambiguous
+     1-18 | 1 4 8 2 3 5 4 exit 0 | ERR 'operator==(S10&, S10&)' is declared but never defined
+     1-25 | 6 2 8 1 7 9 3 5 8 7 9 5 6 1 5 6 2 3 9 11 8 10 4 7 5 9 1 8 3 6 12 7 2 4 exit 0 | ERR 'operator+(S10&, S10&)' is declared but never defined
+     1-31 | 1 6 2 3 1 5 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+new          wrong 377 (377 rejected); right with rel but wrong here: 0
+     1-6 | 2 1 1 3 2 4 1 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     1-13 | 2 1 4 5 3 1 6 1 2 9 8 exit 0 | ERR call to 'eq' is ambiguous
+     1-25 | 6 2 8 1 7 9 3 5 8 7 9 5 6 1 5 6 2 3 9 11 8 10 4 7 5 9 1 8 3 6 12 7 2 4 exit 0 | ERR 'operator+(S10&, S10&)' is declared but never defined
+     1-31 | 1 6 2 3 1 5 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     1-33 | 2 1 4 2 5 1 3 exit 0 | ERR invalid operands 'L01<int>' and 'L01<int>' to binary 'operator=='
+     1-40 | 11 1 2 5 12 8 6 3 7 2 1 10 6 5 3 8 7 9 exit 0 | ERR call to 'eq' is ambiguous

@@ -60,8 +60,9 @@ export FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC
 Known fault of this compiler: a source file of 0 bytes together with a C object file stops it with `FTLC_TAIL: an empty file`,
 even when that variable is not set. Released, `sixfix` and `baseline` do not have it.
 
-**Known fault of all three compilers, for every release:** our fix for #119 rejects a valid program that the released compilers accept
-([`../update/0.5.5/`](../update/0.5.5/README.md#a-fault-in-our-part-for-119)). The checks here do not show it.
+**Known fault of all three compilers for 0.4.28, 0.5.0 and 0.5.3:** the first version of our fix for #119 rejects valid programs that
+the released compilers accept. The 0.5.5 patches carry a corrected version, which is better and not complete
+([`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)). The checks here do not show the fault.
 
 ## With ftlc 0.5.0
 `build_compilers.sh` reads the version from the source's `src/version.h` and takes the patches for it: 0.5.0 and 0.5.1 use `patches/*-0.5.0.patch`; 0.5.2 uses `baseline-0.5.2.patch` and `six-fixes-0.5.2.patch`, which leave out the fixes for #169 and #211 that 0.5.2 has itself (so `sixfix` is five fixes there). The commands are the same.
@@ -105,7 +106,10 @@ than in the quiet session of [`../update/0.5.5/`](../update/0.5.5/README.md):
 | 0.5.4 `baseline` | runs, output as expected | 59.1 / 53.5 | 6.47 / 6.46 |
 | 0.5.4 `everything`, switches on | runs, output as expected | 12.7 / 12.6 | 3.79 / 3.78 |
 
-The 0.5.5 `baseline` and `everything` compilers built this way are byte for byte the ones measured in `../update/0.5.5/`.
+These rows were measured with the first version of our fix for #119. Since 2026-12-29 the three 0.5.5 patches carry the corrected one
+([`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)). With it, one run each, other work on the machine for part of the time:
+`sixfix` 92.4 s and 8.87 GiB, `baseline` 88.9 s and 6.48 GiB, `scanfix` 58.3 s and 6.51 GiB, `everything` with the switches on 13.5 s and
+3.79 GiB; all four run with the expected output. The compilers built from the current patches are byte for byte the ones checked there.
 
 ## How it works
 1. **Qt's sources.** `src`, `mkspecs` and `cmake` are copied and `patches/qtbase-6.12.1-ftlc.patch` is applied: 113 files, +588 -240 lines,

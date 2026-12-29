@@ -1,0 +1,80 @@
+ftlc-0.5.5/ftlc | final f main | REJECTED: main.cpp:3:32: error: call to 'operator==' is ambiguous
+ftlc-0.5.5/ftlc | v_nons f main | exit 0
+ftlc-0.5.5/ftlc | k1 f mid main | exit 0
+ftlc-0.5.5/ftlc | k1 f midh main | REJECTED: main.cpp:4:39: error: invalid operands 'S' and 'S' to binary 'operator=='
+ftlc-0.5.5/ftlc | k1 f midf main | exit 0
+ftlc-0.5.5/ftlc | k1 f mid2 main | exit 0
+ftlc-0.5.5/ftlc | v_l1 f main | REJECTED: main.cpp:4:35: error: invalid operands 'L<S>' and 'L<S>' to binary 'operator=='
+ftlc-0.5.5/ftlc | t1 f main | REJECTED: main.cpp:3:33: error: call to 'operator==' is ambiguous
+ftlc-0.5.5/ftlc | issue119 f main | exit 0
+ftlc-0.5.5/ftlc | i1090 first local main | REJECTED: main.cpp:2:32: error: invalid operands 'Image' and 'Image' to binary 'operator=='
+scratch/report/v055/reduce2/x119/build/ftlc | final f main | exit 0
+scratch/report/v055/reduce2/x119/build/ftlc | v_nons f main | REJECTED: main.cpp:3:32: error: invalid operands 'S' and 'S' to binary 'operator=='
+scratch/report/v055/reduce2/x119/build/ftlc | k1 f mid main | REJECTED: main.cpp:4:39: error: invalid operands 'S' and 'S' to binary 'operator=='
+scratch/report/v055/reduce2/x119/build/ftlc | k1 f midh main | REJECTED: main.cpp:4:39: error: invalid operands 'S' and 'S' to binary 'operator=='
+scratch/report/v055/reduce2/x119/build/ftlc | k1 f midf main | REJECTED: main.cpp:4:39: error: invalid operands 'S' and 'S' to binary 'operator=='
+scratch/report/v055/reduce2/x119/build/ftlc | k1 f mid2 main | REJECTED: main.cpp:4:39: error: invalid operands 'S' and 'S' to binary 'operator=='
+scratch/report/v055/reduce2/x119/build/ftlc | v_l1 f main | exit 0
+scratch/report/v055/reduce2/x119/build/ftlc | t1 f main | exit 0
+scratch/report/v055/reduce2/x119/build/ftlc | issue119 f main | exit 0
+scratch/report/v055/reduce2/x119/build/ftlc | i1090 first local main | REJECTED: main.cpp:2:32: error: invalid operands 'Image' and 'Image' to binary 'operator=='
+scratch/report/v055/fix119/bin/ftlc-119only | final f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | v_nons f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | k1 f mid main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | k1 f midh main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | k1 f midf main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | k1 f mid2 main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | v_l1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | t1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | issue119 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-119only | i1090 first local main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | final f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | v_nons f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | k1 f mid main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | k1 f midh main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | k1 f midf main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | k1 f mid2 main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | v_l1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | t1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | issue119 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-five | i1090 first local main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | final f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | v_nons f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | k1 f mid main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | k1 f midh main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | k1 f midf main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | k1 f mid2 main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | v_l1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | t1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | issue119 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-baseline | i1090 first local main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | final f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | v_nons f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | k1 f mid main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | k1 f midh main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | k1 f midf main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | k1 f mid2 main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | v_l1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | t1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | issue119 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything | i1090 first local main | exit 0
+g++ | final f main | exit 0
+g++ | v_nons f main | exit 0
+g++ | k1 f mid main | exit 0
+g++ | k1 f midh main | exit 0
+g++ | k1 f midf main | exit 0
+g++ | k1 f mid2 main | exit 0
+g++ | v_l1 f main | exit 0
+g++ | t1 f main | exit 0
+g++ | issue119 f main | exit 0
+g++ | i1090 first local main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | final f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | v_nons f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | k1 f mid main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | k1 f midh main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | k1 f midf main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | k1 f mid2 main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | v_l1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | t1 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | issue119 f main | exit 0
+scratch/report/v055/fix119/bin/ftlc-everything (switches on) | i1090 first local main | exit 0

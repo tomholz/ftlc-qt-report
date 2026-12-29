@@ -1,0 +1,61 @@
+== fin119-five
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        20.1 s
+  parse + sema            59.9 s
+  lower to IR              0.4 s
+  optimize + codegen       3.4 s
+  write object             0.2 s
+  total                   83.9 s
+exit code 0, 0 errors, wall 84.2 s, CPU 87.9 user + 15.0 system s, 3.94 million page faults, peak memory 8.88 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-fin119-five.log
+program: <qt>/scratch/report/upd/w055/widgets-fin119-five, 32819520 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+== fin119-base
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        22.3 s
+  parse + sema            58.2 s
+  lower to IR              0.4 s
+  optimize + codegen       3.7 s
+  write object             0.2 s
+  total                   84.8 s
+exit code 0, 0 errors, wall 85.1 s, CPU 86.4 user + 16.5 system s, 3.26 million page faults, peak memory 6.52 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-fin119-base.log
+program: <qt>/scratch/report/upd/w055/widgets-fin119-base, 33085888 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+== fin119-on
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.2 s
+  parse + sema             8.5 s
+  lower to IR              0.4 s
+  optimize + codegen       3.1 s
+  write object             0.2 s
+  total                   13.3 s
+exit code 0, 0 errors, wall 13.5 s, CPU 23.0 user + 5.6 system s, 1.01 million page faults, peak memory 3.78 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-fin119-on.log
+program: <qt>/scratch/report/upd/w055/widgets-fin119-on, 32012032 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+== fin119-off
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess        20.6 s
+  parse + sema            31.4 s
+  lower to IR              0.4 s
+  optimize + codegen       3.5 s
+  write object             0.2 s
+  total                   56.2 s
+exit code 0, 0 errors, wall 56.4 s, CPU 59.4 user + 15.4 system s, 3.16 million page faults, peak memory 6.51 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-fin119-off.log
+program: <qt>/scratch/report/upd/w055/widgets-fin119-off, 33085888 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+Widgets program: everything (switches off) byte-identical to the baseline's
+WIDGETS DONE
+tests-baseline rc 0 err 0 wall  157.2 lex 34.94 parse 118.00 lower  0.96 opt  1.53 write  1.04 user  145.5 sys  34.7 peak  11.16 GiB Ginstr  1759.6 load 3.31
+tests baseline: 189 of 189 programs ok, 3424 checks passed 
+tests-on  rc 0 err 0 wall   23.9 lex  3.69 parse  16.69 lower  0.90 opt  1.20 write  0.96 user   26.0 sys  14.4 peak   5.99 GiB Ginstr   181.2 load 4.19
+tests on: 189 of 189 programs ok, 3424 checks passed 
+TESTS DONE
+core19: 19 SAME, 0 DIFF
+HEAVY DONE

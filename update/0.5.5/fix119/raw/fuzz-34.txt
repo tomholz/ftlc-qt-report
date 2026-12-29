@@ -1,0 +1,85 @@
+4930 valid programs of 5000, seed 11
+not valid: [('ERR redefinition of ‘struct S00’', 37), ('ERR ‘foo0’ conflicts with a previous declaration', 8), ('ERR redefinition of ‘struct S01’', 7), ('ERR redefinition of ‘struct S00<T>’', 6)]
+rel          wrong 1604 (1604 rejected); right with rel but wrong here: 0
+     11-0 | 3 3 7 10 5 3 6 1 3 3 7 5 8 3 7 1 exit 0 | ERR 'operator==(S00&, S00&)' is declared but never defined
+     11-3 | 8 1 1 4 1 6 exit 0 | ERR invalid operands 'L12<int>' and 'L12<int>' to binary 'operator=='
+     11-4 | 1 2 7 8 3 1 2 3 3 4 2 1 exit 0 | ERR invalid operands 'L10<int>' and 'L10<int>' to binary 'operator+'
+     11-5 | 1 2 4 3 1 2 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     11-11 | 4 1 2 2 1 2 1 exit 0 | ERR call to 'eq' is ambiguous
+     11-14 | 4 5 2 1 1 5 2 6 7 4 5 5 2 5 1 4 1 4 8 2 6 5 exit 0 | ERR call to 'operator+' is ambiguous
+     11-20 | 2 1 2 1 5 5 6 2 5 1 exit 0 | ERR invalid operands 'S01<S00b>' and 'S01<S00b>' to binary 'operator+'
+     11-22 | 2 1 3 5 3 2 4 1 2 6 3 1 exit 0 | ERR 'operator==(S00&, S00&)' is declared but never defined
+     11-23 | 2 4 1 8 7 4 5 1 2 6 4 exit 0 | ERR invalid operands 'S04<q00::T>' and 'S04<q00::T>' to binary 'operator=='
+     11-26 | 2 8 5 5 1 2 6 2 1 5 5 2 7 exit 0 | ERR call to 'operator+' is ambiguous
+     11-27 | 1 4 3 5 4 8 2 3 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     11-29 | 1 3 3 7 7 7 5 3 3 6 1 3 3 7 exit 0 | ERR call to 'operator+' is ambiguous
+fin3         wrong 261 (261 rejected); right with rel but wrong here: 3
+     11-1798 | 9 7 6 8 1 2 3 7 1 7 6 8 2 8 8 1 6 7 3 2 exit 0 | ERR call to 'w01::eq' is ambiguous
+     11-2454 | 3 9 1 3 4 6 3 1 3 8 7 exit 0 | ERR call to 'operator+' is ambiguous
+     11-3025 | 4 8 3 11 1 10 5 7 3 11 1 5 2 8 exit 0 | ERR call to 'operator+' is ambiguous
+fin4         wrong 258 (258 rejected); right with rel but wrong here: 11
+             right with fin3 but wrong here: 14 11-79 11-168 11-191 11-393 11-1086 11-1770 11-1830 11-2182
+     11-1086 | 5 1 2 4 2 5 1 5 exit 0 | ERR call to 'operator==' is ambiguous
+     11-1770 | 5 4 8 1 4 6 4 7 5 1 3 exit 0 | ERR call to 'operator+' is ambiguous
+     11-1798 | 9 7 6 8 1 2 3 7 1 7 6 8 2 8 8 1 6 7 3 2 exit 0 | ERR call to 'w01::eq' is ambiguous
+     11-2182 | 3 1 5 3 4 3 5 1 4 6 3 7 4 8 3 3 5 1 exit 0 | ERR call to 'operator==' is ambiguous
+     11-2454 | 3 9 1 3 4 6 3 1 3 8 7 exit 0 | ERR call to 'operator+' is ambiguous
+     11-2860 | 4 1 3 1 exit 0 | ERR call to 'operator==' is ambiguous
+     11-3025 | 4 8 3 11 1 10 5 7 3 11 1 5 2 8 exit 0 | ERR call to 'operator+' is ambiguous
+     11-3139 | 1 3 10 4 5 6 3 8 exit 0 | ERR call to 'operator==' is ambiguous
+     11-3193 | 1 1 2 2 6 2 8 exit 0 | ERR call to 'operator+' is ambiguous
+     11-3319 | 3 4 1 3 8 6 3 3 4 5 1 3 3 1 7 4 exit 0 | ERR call to 'operator==' is ambiguous
+     11-4131 | 4 9 5 11 1 5 2 1 7 4 5 2 5 4 1 8 exit 0 | ERR call to 'operator==' is ambiguous
+base3        wrong 196 (196 rejected); right with rel but wrong here: 1
+             right with fin3 but wrong here: 1 11-4796
+             right with fin4 but wrong here: 18 11-81 11-239 11-1165 11-1747 11-2369 11-2667 11-2814 11-2886
+     11-1798 | 9 7 6 8 1 2 3 7 1 7 6 8 2 8 8 1 6 7 3 2 exit 0 | ERR call to 'w01::eq' is ambiguous
+base4        wrong 177 (177 rejected); right with rel but wrong here: 2
+             right with fin3 but wrong here: 4 11-393 11-1830 11-3193 11-4796
+             right with fin4 but wrong here: 1 11-4796
+             right with base3 but wrong here: 3 11-393 11-1830 11-3193
+     11-1798 | 9 7 6 8 1 2 3 7 1 7 6 8 2 8 8 1 6 7 3 2 exit 0 | ERR call to 'w01::eq' is ambiguous
+     11-3193 | 1 1 2 2 6 2 8 exit 0 | ERR call to 'operator+' is ambiguous
+4939 valid programs of 5000, seed 31
+not valid: [('ERR redefinition of ‘struct S00’', 33), ('ERR ‘foo0’ conflicts with a previous declaration', 10), ('ERR redefinition of ‘struct S01’', 5), ('ERR redefinition of ‘struct q00::T<U>’', 3)]
+rel          wrong 1566 (1566 rejected); right with rel but wrong here: 0
+     31-0 | 8 1 4 2 3 7 4 1 2 3 3 2 4 1 2 3 1 exit 0 | ERR invalid operands 'S02' and 'S02' to binary 'operator=='
+     31-3 | 3 5 3 6 1 9 6 3 7 8 3 5 exit 0 | ERR invalid operands 'S00b' and 'S00b' to binary 'operator=='
+     31-4 | 1 4 5 2 5 1 5 1 2 4 6 4 1 exit 0 | ERR call to 'operator+' is ambiguous
+     31-5 | 1 4 9 3 5 1 7 2 5 4 3 8 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     31-8 | 2 1 4 7 2 4 4 5 1 6 1 2 exit 0 | ERR invalid operands 'S02<q00::T>' and 'S02<q00::T>' to binary 'operator=='
+     31-10 | 1 4 6 3 5 2 12 11 1 2 6 4 8 3 4 1 5 1 5 6 4 2 9 exit 0 | ERR invalid operands 'S00<int>' and 'S00<int>' to binary 'operator=='
+     31-11 | 1 3 2 5 4 5 3 2 7 6 1 9 4 1 2 5 8 2 10 1 exit 0 | ERR call to 'operator==' is ambiguous
+     31-12 | 12 2 13 1 5 11 10 14 6 5 5 4 7 9 exit 0 | ERR invalid operands 'S12<S10b>' and 'S12<S10b>' to binary 'operator=='
+     31-14 | 2 5 11 1 4 1 7 3 2 8 5 1 10 4 5 2 exit 0 | ERR invalid operands 'S03' and 'S03' to binary 'operator=='
+     31-20 | 4 3 2 2 3 1 4 1 3 5 7 6 8 4 exit 0 | ERR invalid operands 'S10' and 'S10' to binary 'operator=='
+     31-26 | 4 6 9 3 1 2 7 8 9 1 6 2 exit 0 | ERR call to 'operator==' is ambiguous
+     31-28 | 4 11 7 2 5 5 15 9 5 7 10 2 4 1 11 1 4 5 7 2 11 5 15 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+fin3         wrong 257 (257 rejected); right with rel but wrong here: 1
+     31-3156 | 13 12 5 6 11 1 8 5 9 12 6 10 1 5 5 8 12 9 11 exit 0 | ERR no matching function for call to 'eq(S01b, S01b)'
+fin4         wrong 247 (247 rejected); right with rel but wrong here: 11
+             right with fin3 but wrong here: 16 31-15 31-707 31-911 31-1658 31-2060 31-2628 31-2721 31-2831
+     31-15 | 5 1 8 4 2 6 5 5 exit 0 | ERR call to 'operator==' is ambiguous
+     31-2060 | 4 6 1 5 10 2 5 6 7 5 1 4 2 2 5 4 8 6 9 5 exit 0 | ERR call to 'operator==' is ambiguous
+     31-2628 | 3 3 9 4 1 4 3 3 5 1 6 7 3 3 4 1 exit 0 | ERR call to 'operator+' is ambiguous
+     31-2721 | 4 1 2 3 9 6 2 8 4 6 1 7 9 3 9 6 1 10 9 4 2 exit 0 | ERR call to 'operator==' is ambiguous
+     31-2831 | 8 17 7 12 7 11 5 3 10 8 3 5 17 1 7 2 7 11 8 17 3 exit 0 | ERR call to 'operator==' is ambiguous
+     31-3156 | 13 12 5 6 11 1 8 5 9 12 6 10 1 5 5 8 12 9 11 exit 0 | ERR no matching function for call to 'eq(S01b, S01b)'
+     31-3195 | 4 6 3 3 1 3 1 3 4 4 1 3 exit 0 | ERR call to 'operator+' is ambiguous
+     31-3284 | 1 3 6 3 1 5 4 3 exit 0 | ERR call to 'operator==' is ambiguous
+     31-3839 | 5 6 2 4 5 2 4 6 1 exit 0 | ERR call to 'operator==' is ambiguous
+     31-4147 | 1 7 5 6 5 1 4 2 exit 0 | ERR call to 'operator==' is ambiguous
+     31-4396 | 2 9 4 7 1 3 1 9 6 3 2 exit 0 | ERR call to 'operator==' is ambiguous
+base3        wrong 191 (191 rejected); right with rel but wrong here: 2
+             right with fin3 but wrong here: 1 31-874
+             right with fin4 but wrong here: 27 31-115 31-261 31-408 31-479 31-732 31-763 31-874 31-1195
+     31-874 | 3 1 3 3 3 6 5 1 4 1 3 3 4 7 exit 0 | ERR invalid operands 'S01b' and 'S01b' to binary 'operator=='
+     31-3156 | 13 12 5 6 11 1 8 5 9 12 6 10 1 5 5 8 12 9 11 exit 0 | ERR no matching function for call to 'eq(S01b, S01b)'
+base4        wrong 163 (163 rejected); right with rel but wrong here: 4
+             right with fin3 but wrong here: 3 31-874 31-2628 31-3284
+             right with fin4 but wrong here: 1 31-874
+             right with base3 but wrong here: 2 31-2628 31-3284
+     31-874 | 3 1 3 3 3 6 5 1 4 1 3 3 4 7 exit 0 | ERR invalid operands 'S01b' and 'S01b' to binary 'operator=='
+     31-2628 | 3 3 9 4 1 4 3 3 5 1 6 7 3 3 4 1 exit 0 | ERR call to 'operator+' is ambiguous
+     31-3156 | 13 12 5 6 11 1 8 5 9 12 6 10 1 5 5 8 12 9 11 exit 0 | ERR no matching function for call to 'eq(S01b, S01b)'
+     31-3284 | 1 3 6 3 1 5 4 3 exit 0 | ERR call to 'operator==' is ambiguous

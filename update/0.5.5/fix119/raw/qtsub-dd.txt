@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<qt>/scratch/report/v055/fix119/scripts/qtsub.py", line 16, in <module>
+    cc,want,rx=sys.argv[2:5]; k=[x for x in src if re.search(rx,x)]; bad=lambda s:any(want in l for l in go(cc,s)); assert bad(k); n=2
+                                                                                                                           ~~~^^^
+AssertionError

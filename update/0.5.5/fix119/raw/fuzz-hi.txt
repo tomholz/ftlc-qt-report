@@ -1,0 +1,169 @@
+9867 valid programs of 10000, seed 11
+not valid: [('ERR redefinition of ‘struct S00’', 64), ('ERR ‘foo0’ conflicts with a previous declaration', 23), ('ERR redefinition of ‘struct S01’', 15), ('ERR redefinition of ‘struct q00::T<U>’', 9)]
+rel          wrong 3232 (3232 rejected); right with rel but wrong here: 0
+     11-0 | 3 3 7 10 5 3 6 1 3 3 7 5 8 3 7 1 exit 0 | ERR 'operator==(S00&, S00&)' is declared but never defined
+     11-3 | 8 1 1 4 1 6 exit 0 | ERR invalid operands 'L12<int>' and 'L12<int>' to binary 'operator=='
+     11-4 | 1 2 7 8 3 1 2 3 3 4 2 1 exit 0 | ERR invalid operands 'L10<int>' and 'L10<int>' to binary 'operator+'
+     kind 1335 ERR invalid operands _ and _ to binary _ ['11-2539', '11-1547', '11-2812', '11-2436']
+     kind 888 ERR call to _ is ambiguous ['11-3534', '11-588', '11-5644', '11-4069']
+     kind 532 ERR _ is declared but never defined ['11-8790', '11-8374', '11-8384', '11-3076']
+     kind 288 ERR no matching function for call to _ ['11-1152', '11-3684', '11-618', '11-6482']
+     kind 79 ERR exit _ ftlc: internal compiler error (signal _) while co ['11-3936', '11-3881', '11-7596', '11-3465']
+     kind 70 ERR redefinition of _ ['11-8983', '11-5528', '11-4877', '11-6941']
+     kind 14 ERR use of undeclared identifier _ ['11-341', '11-9028', '11-1324', '11-7294']
+     kind 13 ERR no overload of _ takes _ arguments ['11-4699', '11-3118', '11-775', '11-7778']
+     kind 12 ERR cannot convert _ to _ ['11-8108', '11-2164', '11-7919', '11-6447']
+     kind 1 ERR wrong number of arguments to _ ['11-6579']
+old          wrong 2399 (2399 rejected); right with rel but wrong here: 19
+     11-1106 | 1 6 3 3 1 3 4 4 3 3 1 exit 0 | ERR invalid operands 'S01' and 'S01' to binary 'operator=='
+     11-1829 | 2 4 1 6 9 3 6 9 3 5 7 8 10 4 2 1 2 6 1 5 4 exit 0 | ERR no matching function for call to 'eq(S00b, S00b)'
+     11-1999 | 13 3 4 6 1 14 5 1 4 3 6 8 5 2 1 3 6 4 2 10 11 5 3 6 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     kind 1331 ERR invalid operands _ and _ to binary _ ['11-2539', '11-1547', '11-2812', '11-2436']
+     kind 388 ERR call to _ is ambiguous ['11-3534', '11-6402', '11-9055', '11-6212']
+     kind 303 ERR no matching function for call to _ ['11-1152', '11-3684', '11-1324', '11-618']
+     kind 207 ERR _ is declared but never defined ['11-8790', '11-8374', '11-3076', '11-4430']
+     kind 67 ERR redefinition of _ ['11-8983', '11-5528', '11-6941', '11-9910']
+     kind 64 ERR exit _ ftlc: internal compiler error (signal _) while co ['11-7596', '11-3465', '11-519', '11-346']
+     kind 13 ERR cannot convert _ to _ ['11-8108', '11-2164', '11-7919', '11-6447']
+     kind 13 ERR use of undeclared identifier _ ['11-341', '11-9028', '11-7294', '11-5925']
+     kind 12 ERR no overload of _ takes _ arguments ['11-3118', '11-775', '11-7778', '11-9538']
+     kind 1 ERR wrong number of arguments to _ ['11-6579']
+h            wrong 700 (700 rejected); right with rel but wrong here: 6
+             right with old but wrong here: 9 11-57 11-1798 11-2454 11-2658 11-3025 11-6517 11-7719 11-8122
+     11-1798 | 9 7 6 8 1 2 3 7 1 7 6 8 2 8 8 1 6 7 3 2 exit 0 | ERR call to 'w01::eq' is ambiguous
+     11-2454 | 3 9 1 3 4 6 3 1 3 8 7 exit 0 | ERR call to 'operator+' is ambiguous
+     11-2658 | 10 2 9 4 10 1 7 9 1 8 9 4 3 1 3 10 7 9 exit 0 | ERR call to 'eq' is ambiguous
+     kind 330 ERR invalid operands _ and _ to binary _ ['11-1547', '11-4111', '11-9531', '11-5454']
+     kind 230 ERR call to _ is ambiguous ['11-3534', '11-4487', '11-9055', '11-6212']
+     kind 100 ERR no matching function for call to _ ['11-6047', '11-8229', '11-1663', '11-4141']
+     kind 20 ERR _ is declared but never defined ['11-8374', '11-871', '11-5859', '11-8118']
+     kind 8 ERR no overload of _ takes _ arguments ['11-759', '11-4017', '11-1781', '11-4911']
+     kind 6 ERR cannot convert _ to _ ['11-8108', '11-5925', '11-6447', '11-8919']
+     kind 5 ERR use of undeclared identifier _ ['11-341', '11-9028', '11-3476', '11-986']
+     kind 1 ERR wrong number of arguments to _ ['11-6579']
+i            wrong 691 (691 rejected); right with rel but wrong here: 6
+             right with old but wrong here: 9 11-57 11-1798 11-2454 11-2658 11-3025 11-6517 11-7719 11-8122
+             right with h but wrong here: 0
+     11-1798 | 9 7 6 8 1 2 3 7 1 7 6 8 2 8 8 1 6 7 3 2 exit 0 | ERR call to 'w01::eq' is ambiguous
+     11-2454 | 3 9 1 3 4 6 3 1 3 8 7 exit 0 | ERR call to 'operator+' is ambiguous
+     11-2658 | 10 2 9 4 10 1 7 9 1 8 9 4 3 1 3 10 7 9 exit 0 | ERR call to 'eq' is ambiguous
+     kind 330 ERR invalid operands _ and _ to binary _ ['11-1547', '11-4111', '11-9531', '11-5454']
+     kind 221 ERR call to _ is ambiguous ['11-3534', '11-4487', '11-9055', '11-6212']
+     kind 100 ERR no matching function for call to _ ['11-6047', '11-8229', '11-1663', '11-4141']
+     kind 20 ERR _ is declared but never defined ['11-8374', '11-871', '11-5859', '11-8118']
+     kind 8 ERR no overload of _ takes _ arguments ['11-759', '11-4017', '11-1781', '11-4911']
+     kind 6 ERR cannot convert _ to _ ['11-8108', '11-5925', '11-6447', '11-8919']
+     kind 5 ERR use of undeclared identifier _ ['11-341', '11-9028', '11-3476', '11-986']
+     kind 1 ERR wrong number of arguments to _ ['11-6579']
+9889 valid programs of 10000, seed 12
+not valid: [('ERR redefinition of ‘struct S00’', 61), ('ERR ‘foo0’ conflicts with a previous declaration', 19), ('ERR redefinition of ‘struct S01’', 12), ('ERR redefinition of ‘struct S00<T>’', 7)]
+rel          wrong 3102 (3102 rejected); right with rel but wrong here: 0
+     12-7 | 13 1 5 3 11 3 11 4 3 8 1 3 3 9 1 3 5 exit 0 | ERR invalid operands 'S02b' and 'S02b' to binary 'operator=='
+     12-21 | 6 2 3 4 1 5 exit 0 | ERR redefinition of 'operator=='
+     12-26 | 6 12 4 7 11 5 8 2 8 1 4 6 5 2 7 3 4 5 8 10 2 1 exit 0 | ERR call to 'operator==' is ambiguous
+     kind 1335 ERR invalid operands _ and _ to binary _ ['12-2770', '12-8017', '12-8456', '12-4632']
+     kind 833 ERR call to _ is ambiguous ['12-7447', '12-5377', '12-8168', '12-3866']
+     kind 481 ERR _ is declared but never defined ['12-2236', '12-1350', '12-8075', '12-5532']
+     kind 265 ERR no matching function for call to _ ['12-4722', '12-9403', '12-9776', '12-9114']
+     kind 84 ERR redefinition of _ ['12-8064', '12-1853', '12-2117', '12-21']
+     kind 63 ERR exit _ ftlc: internal compiler error (signal _) while co ['12-2774', '12-9298', '12-4986', '12-5720']
+     kind 25 ERR cannot convert _ to _ ['12-6464', '12-312', '12-6608', '12-7089']
+     kind 9 ERR use of undeclared identifier _ ['12-3401', '12-5512', '12-1018', '12-8212']
+     kind 6 ERR no overload of _ takes _ arguments ['12-4619', '12-2406', '12-9147', '12-7371']
+     kind 1 ERR wrong number of arguments to _ ['12-2242']
+old          wrong 2320 (2320 rejected); right with rel but wrong here: 23
+     12-65 | 5 8 6 5 1 2 6 5 1 2 6 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     12-592 | 6 1 5 3 4 1 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     12-705 | 3 4 2 10 1 4 5 2 3 1 3 2 6 4 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     kind 1317 ERR invalid operands _ and _ to binary _ ['12-2770', '12-8017', '12-8456', '12-4632']
+     kind 359 ERR call to _ is ambiguous ['12-7145', '12-5604', '12-5982', '12-2462']
+     kind 274 ERR no matching function for call to _ ['12-4722', '12-3445', '12-9403', '12-9776']
+     kind 191 ERR _ is declared but never defined ['12-2236', '12-1350', '12-8075', '12-5532']
+     kind 79 ERR redefinition of _ ['12-8064', '12-1853', '12-21', '12-1042']
+     kind 57 ERR exit _ ftlc: internal compiler error (signal _) while co ['12-2774', '12-9298', '12-4986', '12-5720']
+     kind 26 ERR cannot convert _ to _ ['12-6464', '12-312', '12-6608', '12-7089']
+     kind 9 ERR use of undeclared identifier _ ['12-3401', '12-5512', '12-1018', '12-8212']
+     kind 7 ERR no overload of _ takes _ arguments ['12-4619', '12-2406', '12-9147', '12-7371']
+     kind 1 ERR wrong number of arguments to _ ['12-2242']
+h            wrong 664 (664 rejected); right with rel but wrong here: 7
+             right with old but wrong here: 8 12-225 12-1865 12-2290 12-4841 12-7310 12-8211 12-8632 12-9569
+     12-225 | 12 1 7 5 2 1 5 2 3 7 7 5 6 1 3 8 2 9 exit 0 | ERR call to 'operator+' is ambiguous
+     12-1865 | 11 4 12 5 3 13 4 6 4 3 4 1 6 1 5 3 4 6 9 10 exit 0 | ERR call to 'operator+' is ambiguous
+     12-3047 | 3 5 4 6 4 1 8 3 6 5 1 4 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     kind 344 ERR invalid operands _ and _ to binary _ ['12-3164', '12-6406', '12-5005', '12-9865']
+     kind 192 ERR call to _ is ambiguous ['12-5604', '12-5982', '12-2462', '12-7950']
+     kind 97 ERR no matching function for call to _ ['12-4722', '12-9403', '12-6608', '12-2492']
+     kind 18 ERR _ is declared but never defined ['12-5532', '12-3445', '12-7418', '12-5085']
+     kind 7 ERR cannot convert _ to _ ['12-6464', '12-7078', '12-1489', '12-2196']
+     kind 3 ERR use of undeclared identifier _ ['12-1018', '12-1586', '12-444']
+     kind 3 ERR no overload of _ takes _ arguments ['12-4619', '12-2406', '12-2242']
+i            wrong 654 (654 rejected); right with rel but wrong here: 7
+             right with old but wrong here: 8 12-225 12-1865 12-2290 12-4841 12-7310 12-8211 12-8632 12-9569
+             right with h but wrong here: 0
+     12-225 | 12 1 7 5 2 1 5 2 3 7 7 5 6 1 3 8 2 9 exit 0 | ERR call to 'operator+' is ambiguous
+     12-1865 | 11 4 12 5 3 13 4 6 4 3 4 1 6 1 5 3 4 6 9 10 exit 0 | ERR call to 'operator+' is ambiguous
+     12-3047 | 3 5 4 6 4 1 8 3 6 5 1 4 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     kind 344 ERR invalid operands _ and _ to binary _ ['12-3164', '12-6406', '12-5005', '12-9865']
+     kind 182 ERR call to _ is ambiguous ['12-5604', '12-5982', '12-2462', '12-7950']
+     kind 97 ERR no matching function for call to _ ['12-4722', '12-9403', '12-6608', '12-2492']
+     kind 18 ERR _ is declared but never defined ['12-5532', '12-3445', '12-7418', '12-5085']
+     kind 7 ERR cannot convert _ to _ ['12-6464', '12-7078', '12-1489', '12-2196']
+     kind 3 ERR use of undeclared identifier _ ['12-1018', '12-1586', '12-444']
+     kind 3 ERR no overload of _ takes _ arguments ['12-4619', '12-2406', '12-2242']
+9878 valid programs of 10000, seed 13
+not valid: [('ERR redefinition of ‘struct S00’', 67), ('ERR ‘foo0’ conflicts with a previous declaration', 18), ('ERR redefinition of ‘struct S01’', 12), ('ERR redefinition of ‘struct q00::T<U>’', 7)]
+rel          wrong 3154 (3154 rejected); right with rel but wrong here: 0
+     13-1 | 2 1 3 2 1 2 6 1 5 4 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     13-2 | 2 1 5 3 9 1 3 4 2 5 4 1 2 7 5 3 8 exit 0 | ERR call to 'eq' is ambiguous
+     13-8 | 3 2 1 4 3 1 7 6 4 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     kind 1335 ERR invalid operands _ and _ to binary _ ['13-5181', '13-5983', '13-3271', '13-4299']
+     kind 872 ERR call to _ is ambiguous ['13-9120', '13-7123', '13-1660', '13-8390']
+     kind 501 ERR _ is declared but never defined ['13-6291', '13-333', '13-8041', '13-6205']
+     kind 240 ERR no matching function for call to _ ['13-6553', '13-7956', '13-7394', '13-4761']
+     kind 83 ERR redefinition of _ ['13-6287', '13-1234', '13-1129', '13-4239']
+     kind 60 ERR exit _ ftlc: internal compiler error (signal _) while co ['13-6308', '13-6116', '13-5987', '13-9424']
+     kind 25 ERR cannot convert _ to _ ['13-8861', '13-5131', '13-3901', '13-5534']
+     kind 21 ERR no overload of _ takes _ arguments ['13-5227', '13-1388', '13-9154', '13-9305']
+     kind 16 ERR use of undeclared identifier _ ['13-5634', '13-2621', '13-8588', '13-3262']
+     kind 1 ERR wrong number of arguments to _ ['13-2652']
+old          wrong 2372 (2372 rejected); right with rel but wrong here: 23
+     13-107 | 10 11 1 3 4 2 7 1 8 1 2 exit 0 | ERR no matching function for call to 'eq(S00, S00)'
+     13-239 | 13 3 1 4 18 17 8 5 12 4 7 11 6 8 1 17 7 5 4 4 3 17 18 5 6 4 8 7 1 exit 0 | ERR no matching function for call to 'eq(S01b, S01b)'
+     13-1608 | 1 8 2 7 6 1 2 3 2 1 5 2 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator=='
+     kind 1322 ERR invalid operands _ and _ to binary _ ['13-5181', '13-5983', '13-3271', '13-4299']
+     kind 387 ERR call to _ is ambiguous ['13-7123', '13-1660', '13-1716', '13-6693']
+     kind 263 ERR no matching function for call to _ ['13-8852', '13-4777', '13-6553', '13-7956']
+     kind 204 ERR _ is declared but never defined ['13-6291', '13-8041', '13-6205', '13-3259']
+     kind 75 ERR redefinition of _ ['13-6287', '13-1129', '13-4239', '13-7289']
+     kind 56 ERR exit _ ftlc: internal compiler error (signal _) while co ['13-6116', '13-5987', '13-9424', '13-567']
+     kind 25 ERR cannot convert _ to _ ['13-8861', '13-5131', '13-3901', '13-5534']
+     kind 22 ERR no overload of _ takes _ arguments ['13-5227', '13-1388', '13-9154', '13-9305']
+     kind 17 ERR use of undeclared identifier _ ['13-5634', '13-2621', '13-8588', '13-3262']
+     kind 1 ERR wrong number of arguments to _ ['13-2652']
+h            wrong 698 (698 rejected); right with rel but wrong here: 3
+             right with old but wrong here: 8 13-814 13-3712 13-3717 13-3731 13-4548 13-5249 13-6104 13-9466
+     13-814 | 3 1 5 10 3 4 5 1 3 6 9 exit 0 | ERR call to 'operator+' is ambiguous
+     13-3717 | 18 7 11 13 17 8 8 6 7 5 11 18 17 6 1 exit 0 | ERR call to '(anonymous1)::eq' is ambiguous
+     13-4548 | 5 4 10 1 2 6 6 4 7 8 3 1 2 5 exit 0 | ERR call to 'operator+' is ambiguous
+     kind 340 ERR invalid operands _ and _ to binary _ ['13-8842', '13-4165', '13-2548', '13-3621']
+     kind 212 ERR call to _ is ambiguous ['13-7841', '13-1755', '13-3731', '13-9656']
+     kind 99 ERR no matching function for call to _ ['13-4761', '13-2929', '13-2362', '13-2740']
+     kind 17 ERR _ is declared but never defined ['13-8041', '13-6205', '13-3259', '13-4798']
+     kind 15 ERR no overload of _ takes _ arguments ['13-2652', '13-7556', '13-5068', '13-9305']
+     kind 9 ERR cannot convert _ to _ ['13-8861', '13-6791', '13-4666', '13-3204']
+     kind 5 ERR use of undeclared identifier _ ['13-5634', '13-2621', '13-8667', '13-4990']
+     kind 1 ERR wrong number of arguments to _ ['13-6000']
+i            wrong 691 (691 rejected); right with rel but wrong here: 3
+             right with old but wrong here: 8 13-814 13-3712 13-3717 13-3731 13-4548 13-5249 13-6104 13-9466
+             right with h but wrong here: 0
+     13-814 | 3 1 5 10 3 4 5 1 3 6 9 exit 0 | ERR call to 'operator+' is ambiguous
+     13-3717 | 18 7 11 13 17 8 8 6 7 5 11 18 17 6 1 exit 0 | ERR call to '(anonymous1)::eq' is ambiguous
+     13-4548 | 5 4 10 1 2 6 6 4 7 8 3 1 2 5 exit 0 | ERR call to 'operator+' is ambiguous
+     kind 340 ERR invalid operands _ and _ to binary _ ['13-8842', '13-4165', '13-2548', '13-3621']
+     kind 205 ERR call to _ is ambiguous ['13-7841', '13-1755', '13-3731', '13-143']
+     kind 99 ERR no matching function for call to _ ['13-4761', '13-2929', '13-2362', '13-2740']
+     kind 17 ERR _ is declared but never defined ['13-8041', '13-6205', '13-3259', '13-4798']
+     kind 15 ERR no overload of _ takes _ arguments ['13-2652', '13-7556', '13-5068', '13-9305']
+     kind 9 ERR cannot convert _ to _ ['13-8861', '13-6791', '13-4666', '13-3204']
+     kind 5 ERR use of undeclared identifier _ ['13-5634', '13-2621', '13-8667', '13-4990']
+     kind 1 ERR wrong number of arguments to _ ['13-6000']

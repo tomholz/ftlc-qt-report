@@ -1,0 +1,42 @@
+== f119-wa
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 122 errors, wall 100.7 s, CPU 87.4 user + 18.2 system s, 3.15 million page faults, peak memory 8.82 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-f119-wa.log
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+     85 no matching constructor for initialization of 'QRgba64' (none takes 1 argument)
+     13 wrong number of arguments to 'blend_pixel'
+     12 wrong number of arguments to 'interpolate_4_pixels'
+      9 cannot convert 'const __m128i' to 'unsigned int'
+      2 cannot convert 'const QWidget*' to 'const QPainter*'
+      1 cannot convert 'const QWidget* const' to 'const QPainter*'
+== f119-wb
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 122 errors, wall 83.5 s, CPU 72.0 user + 16.0 system s, 3.15 million page faults, peak memory 8.82 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-f119-wb.log
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+     85 no matching constructor for initialization of 'QRgba64' (none takes 1 argument)
+     13 wrong number of arguments to 'blend_pixel'
+     12 wrong number of arguments to 'interpolate_4_pixels'
+      9 cannot convert 'const __m128i' to 'unsigned int'
+      2 cannot convert 'const QWidget*' to 'const QPainter*'
+      1 cannot convert 'const QWidget* const' to 'const QPainter*'
+== f119-wtm
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 122 errors, wall 81.8 s, CPU 72.2 user + 13.7 system s, 3.14 million page faults, peak memory 8.82 GiB
+full output: <qt>/scratch/report/upd/w055/widgets-f119-wtm.log
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+  qtbase/src/gui/painting/qdrawhelper_p.h:648:27: error: wrong number of arguments to 'blend_pixel'
+     85 no matching constructor for initialization of 'QRgba64' (none takes 1 argument)
+     13 wrong number of arguments to 'blend_pixel'
+     12 wrong number of arguments to 'interpolate_4_pixels'
+      9 cannot convert 'const __m128i' to 'unsigned int'
+      2 cannot convert 'const QWidget*' to 'const QPainter*'
+      1 cannot convert 'const QWidget* const' to 'const QPainter*'

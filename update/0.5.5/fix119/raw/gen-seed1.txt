@@ -1,0 +1,120 @@
+1475 valid programs of 1500, seed 1
+not valid: [('ERR redefinition of ‘struct S00’', 12), ('ERR ‘foo0’ conflicts with a previous declaration', 7), ('ERR redefinition of ‘struct S01’', 2), ('ERR redefinition of ‘struct q00::T<U>’', 2)]
+rel          wrong 470 (470 rejected); right with rel but wrong here: 0
+     1-2 | 1 12 2 13 5 1 4 7 3 11 8 2 9 10 11 5 3 1 4 2 4 5 1 exit 0 | ERR call to 'operator==' is ambiguous
+     1-4 | 5 1 2 4 1 2 exit 0 | ERR invalid operands 'S01' and 'S01' to binary 'operator=='
+     1-6 | 4 1 3 4 4 5 4 1 3 1 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     kind 186 ERR invalid operands _ and _ to binary _ ['1-1392', '1-1094', '1-523', '1-4']
+     kind 145 ERR call to _ is ambiguous ['1-234', '1-273', '1-1200', '1-221']
+     kind 73 ERR _ is declared but never defined ['1-401', '1-223', '1-316', '1-1367']
+     kind 42 ERR no matching function for call to _ ['1-435', '1-907', '1-767', '1-466']
+     kind 10 ERR exit _ ftlc: internal compiler error (signal _) while co ['1-1148', '1-1128', '1-156', '1-421']
+     kind 8 ERR redefinition of _ ['1-1310', '1-497', '1-387', '1-288']
+     kind 3 ERR cannot convert _ to _ ['1-635', '1-853', '1-760']
+     kind 2 ERR use of undeclared identifier _ ['1-520', '1-41']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
+oldpart      wrong 343 (343 rejected); right with rel but wrong here: 4
+     1-558 | 3 1 5 4 4 7 7 1 4 7 4 3 4 1 5 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     1-664 | 3 1 5 2 1 3 1 2 exit 0 | ERR invalid operands 'S01b' and 'S01b' to binary 'operator=='
+     1-1066 | 2 3 9 1 1 6 3 5 2 2 1 6 3 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     1-1156 | 1 3 4 3 5 4 3 3 1 4 3 1 3 exit 0 | ERR invalid operands 'S01' and 'S01' to binary 'operator=='
+     kind 184 ERR invalid operands _ and _ to binary _ ['1-1392', '1-523', '1-4', '1-524']
+     kind 70 ERR call to _ is ambiguous ['1-234', '1-13', '1-823', '1-1468']
+     kind 44 ERR no matching function for call to _ ['1-435', '1-907', '1-767', '1-466']
+     kind 20 ERR _ is declared but never defined ['1-915', '1-268', '1-1201', '1-182']
+     kind 10 ERR exit _ ftlc: internal compiler error (signal _) while co ['1-1148', '1-1128', '1-156', '1-421']
+     kind 9 ERR redefinition of _ ['1-1310', '1-497', '1-1044', '1-387']
+     kind 3 ERR cannot convert _ to _ ['1-635', '1-853', '1-760']
+     kind 2 ERR use of undeclared identifier _ ['1-520', '1-41']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
+newpart      wrong 81 (81 rejected); right with rel but wrong here: 1
+             right with oldpart but wrong here: 1 1-97
+     1-97 | 6 1 5 5 6 8 7 5 1 2 6 5 6 exit 0 | ERR call to 'eq' is ambiguous
+     kind 34 ERR call to _ is ambiguous ['1-13', '1-1468', '1-149', '1-797']
+     kind 27 ERR invalid operands _ and _ to binary _ ['1-660', '1-1208', '1-244', '1-982']
+     kind 14 ERR no matching function for call to _ ['1-466', '1-1131', '1-1128', '1-211']
+     kind 2 ERR cannot convert _ to _ ['1-635', '1-760']
+     kind 2 ERR _ is declared but never defined ['1-749', '1-1283']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
+     kind 1 ERR use of undeclared identifier _ ['1-520']
+oldbase      wrong 324 (324 rejected); right with rel but wrong here: 4
+             right with oldpart but wrong here: 0
+             right with newpart but wrong here: 263 1-4 1-14 1-20 1-41 1-52 1-60 1-62 1-66
+     1-558 | 3 1 5 4 4 7 7 1 4 7 4 3 4 1 5 exit 0 | ERR no matching function for call to 'eq(S02, S02)'
+     1-664 | 3 1 5 2 1 3 1 2 exit 0 | ERR invalid operands 'S01b' and 'S01b' to binary 'operator=='
+     1-1066 | 2 3 9 1 1 6 3 5 2 2 1 6 3 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     1-1156 | 1 3 4 3 5 4 3 3 1 4 3 1 3 exit 0 | ERR invalid operands 'S01' and 'S01' to binary 'operator=='
+     kind 184 ERR invalid operands _ and _ to binary _ ['1-1392', '1-523', '1-4', '1-524']
+     kind 51 ERR call to _ is ambiguous ['1-234', '1-823', '1-149', '1-1100']
+     kind 44 ERR no matching function for call to _ ['1-435', '1-907', '1-767', '1-466']
+     kind 20 ERR _ is declared but never defined ['1-915', '1-268', '1-1201', '1-182']
+     kind 10 ERR exit _ ftlc: internal compiler error (signal _) while co ['1-1148', '1-1128', '1-156', '1-421']
+     kind 9 ERR redefinition of _ ['1-1310', '1-497', '1-1044', '1-387']
+     kind 3 ERR cannot convert _ to _ ['1-635', '1-853', '1-760']
+     kind 2 ERR use of undeclared identifier _ ['1-520', '1-41']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
+newfive      wrong 61 (61 rejected); right with rel but wrong here: 0
+             right with oldpart but wrong here: 0
+             right with newpart but wrong here: 0
+             right with oldbase but wrong here: 3 1-13 1-845 1-1012
+     1-7 | 5 1 7 8 2 10 6 5 5 5 2 1 9 4 6 8 exit 0 | ERR no matching function for call to 'eq(S03<S02>, S03<S02>)'
+     1-13 | 1 5 3 6 4 4 4 3 5 1 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     1-19 | 2 4 6 9 1 7 8 2 1 3 4 3 2 7 9 6 1 9 exit 0 | ERR invalid operands 'S01' and 'S01' to binary 'operator+'
+     kind 27 ERR invalid operands _ and _ to binary _ ['1-660', '1-1208', '1-244', '1-982']
+     kind 14 ERR no matching function for call to _ ['1-466', '1-1131', '1-1128', '1-211']
+     kind 13 ERR call to _ is ambiguous ['1-700', '1-845', '1-586', '1-1002']
+     kind 3 ERR _ is declared but never defined ['1-13', '1-749', '1-1283']
+     kind 2 ERR cannot convert _ to _ ['1-635', '1-760']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
+     kind 1 ERR use of undeclared identifier _ ['1-520']
+newbase      wrong 60 (60 rejected); right with rel but wrong here: 0
+             right with oldpart but wrong here: 0
+             right with newpart but wrong here: 0
+             right with oldbase but wrong here: 2 1-13 1-845
+             right with newfive but wrong here: 0
+     1-7 | 5 1 7 8 2 10 6 5 5 5 2 1 9 4 6 8 exit 0 | ERR no matching function for call to 'eq(S03<S02>, S03<S02>)'
+     1-13 | 1 5 3 6 4 4 4 3 5 1 exit 0 | ERR 'eq(S01&, S01&)' is declared but never defined
+     1-19 | 2 4 6 9 1 7 8 2 1 3 4 3 2 7 9 6 1 9 exit 0 | ERR invalid operands 'S01' and 'S01' to binary 'operator+'
+     kind 27 ERR invalid operands _ and _ to binary _ ['1-660', '1-1208', '1-244', '1-982']
+     kind 14 ERR no matching function for call to _ ['1-466', '1-1131', '1-1128', '1-211']
+     kind 12 ERR call to _ is ambiguous ['1-700', '1-845', '1-586', '1-1002']
+     kind 3 ERR _ is declared but never defined ['1-13', '1-749', '1-1283']
+     kind 2 ERR cannot convert _ to _ ['1-635', '1-760']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
+     kind 1 ERR use of undeclared identifier _ ['1-520']
+on           wrong 102 (102 rejected); right with rel but wrong here: 32
+             right with oldpart but wrong here: 33 1-5 1-12 1-44 1-126 1-148 1-153 1-232 1-243
+             right with newpart but wrong here: 41 1-5 1-12 1-44 1-126 1-129 1-148 1-153 1-232
+             right with oldbase but wrong here: 36 1-5 1-12 1-13 1-44 1-126 1-148 1-153 1-232
+             right with newfive but wrong here: 42 1-5 1-12 1-44 1-126 1-129 1-148 1-153 1-232
+             right with newbase but wrong here: 42 1-5 1-12 1-44 1-126 1-129 1-148 1-153 1-232
+     1-5 | 10 8 2 1 3 11 9 1 7 8 2 8 3 7 2 8 7 exit 0 | ERR compiler did not finish in 20 s
+     1-12 | 5 12 13 1 4 2 11 5 5 2 5 1 5 4 2 5 2 1 8 4 9 5 10 exit 0 | ERR exit -9 
+     1-44 | 20 12 9 11 5 4 12 8 14 21 22 4 19 3 14 13 5 12 20 4 3 4 11 1 8 12 15 19 19 20 17 13 5 12 4 4 8 9 12 14 3 11 8 5 12 4 20 12 13 1 11 20 19 9 4 exit 0 | ERR no matching function for call to '(anonymous3)::eq(S00b, S00b)'
+     1-126 | 6 12 11 1 5 9 2 5 5 1 12 2 6 12 1 5 8 5 2 6 11 exit 0 | ERR no matching function for call to 'eq(L10<int>, L10<int>)'
+     1-148 | 1 6 7 2 5 4 1 1 exit 0 | ERR invalid operands 'L00<int>' and 'L00<int>' to binary 'operator+'
+     1-153 | 5 2 6 6 5 1 6 9 8 6 1 5 5 10 11 exit 0 | ERR use of undeclared identifier 'eq'
+     1-232 | 1 2 5 5 1 2 1 4 2 5 exit 0 | ERR 'L10' does not name a type
+     1-243 | 14 2 4 3 5 11 7 1 2 3 5 1 8 4 11 7 4 5 3 1 11 1 5 13 7 4 2 12 11 11 exit 0 | ERR compiler did not finish in 20 s
+     1-265 | 7 2 11 3 10 6 4 5 3 7 2 4 5 1 6 4 7 3 exit 0 | ERR compiler did not finish in 20 s
+     1-277 | 2 6 1 1 3 2 2 1 4 5 2 exit 0 | ERR no matching function for call to 'eq(L10<int>, L10<int>)'
+     1-281 | 3 4 1 8 3 6 5 3 4 7 1 exit 0 | ERR invalid operands 'L10<int>' and 'L10<int>' to binary 'operator+'
+     1-283 | 6 1 1 2 2 1 3 exit 0 | ERR use of undeclared identifier 'eq'
+     1-344 | 1 3 3 4 3 1 exit 0 | ERR invalid operands 'S01<S00>' and 'S01<S00>' to binary 'operator=='
+     1-588 | 5 3 3 8 7 1 3 5 1 3 7 3 3 5 1 6 exit 0 | ERR 'L10' does not name a type
+     1-605 | 4 2 3 1 9 2 3 1 5 5 3 1 7 2 4 5 2 3 1 4 exit 0 | ERR no matching function for call to 'eq(q04::T<int>, q04::T<int>)'
+     1-647 | 3 4 1 9 4 3 1 9 2 exit 0 | ERR compiler did not finish in 20 s
+     1-679 | 1 2 2 1 3 2 6 1 4 5 exit 0 | ERR no matching function for call to 'eq(S01, S01)'
+     1-680 | 1 3 10 3 4 6 5 7 exit 0 | ERR use of undeclared identifier 'eq'
+     1-704 | 3 3 6 4 5 exit 0 | ERR invalid operands 'L02<int>' and 'L02<int>' to binary 'operator+'
+     1-770 | 11 10 4 3 9 1 9 10 2 8 4 1 3 exit 0 | ERR no matching function for call to 'eq(S04<S01>, S04<S01>)'
+     kind 37 ERR invalid operands _ and _ to binary _ ['1-344', '1-1205', '1-660', '1-1208']
+     kind 22 ERR no matching function for call to _ ['1-767', '1-466', '1-679', '1-1131']
+     kind 11 ERR call to _ is ambiguous ['1-700', '1-845', '1-1002', '1-673']
+     kind 11 ERR _ does not name a type ['1-1307', '1-232', '1-925', '1-1324']
+     kind 7 ERR use of undeclared identifier _ ['1-879', '1-520', '1-283', '1-946']
+     kind 6 ERR compiler did not finish in _ s ['1-647', '1-1150', '1-1126', '1-5']
+     kind 3 ERR _ is declared but never defined ['1-13', '1-749', '1-1283']
+     kind 2 ERR exit -_  ['1-586', '1-12']
+     kind 2 ERR cannot convert _ to _ ['1-635', '1-760']
+     kind 1 ERR no overload of _ takes _ arguments ['1-21']
