@@ -1,0 +1,1 @@
+{"name": "a-b1", "rc": 0, "wall": 10.005, "cpu": 211.7, "anon_peak_GiB": 8.15, "memory_peak_GiB": 8.2, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc"]}

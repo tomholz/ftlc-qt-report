@@ -1,0 +1,12 @@
+<qt>/qtbase/src/network/ssl/qsslconfiguration.cpp:18:70: error: no matching constructor for initialization of 'const QtPrivate::QFlagsStorage<QSsl::SslOption>' (none takes 1 argument)
+ 18 │ const QSsl::SslOptions QSslConfigurationPrivate::defaultSslOptions = QSsl::SslOptionDisableEmptyFragments
+    │                                                                      ^^^^ called with (int)
+    note: the candidate takes 0:
+    │ QtPrivate::QFlagsStorage<QSsl::SslOption>()
+
+1 error
+<qt>/qtbase/src/corelib/itemmodels/qabstractitemmodel_p.h:63:25: error: 'hash' is not a class template
+ 63 │ template <> struct std::hash<QtPrivate::QModelIndexWrapper>
+    │                         ^^^^
+
+1 error

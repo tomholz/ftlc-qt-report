@@ -1,0 +1,1 @@
+{"name": "a-Z--acc.1-obj", "rc": 0, "wall": 4.403, "cpu": 81.8, "anon_peak_GiB": 3.24, "memory_peak_GiB": 3.32, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbuild/batch/app/objs-Z--acc.1", "24"]}

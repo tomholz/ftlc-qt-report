@@ -1,0 +1,22 @@
+available 19370 MB load 21.19
+rc 0
+MEM lexed 2428 MB
+MEM parsed 8339 MB
+MEM rebuilt: virtual dispatch 17 MB, function pointers 449 MB
+MEM tokens freed 6884 MB
+MEM lowered 7418 MB
+MEM trees freed 5002 MB
+MEM optimized 9286 MB
+ftlc --time  <qt>/app/src/src/main.cpp, -O3, library from image (embedded)
+  lex + preprocess   8368945.3 us   23.4%  ██████
+    19 parallel loops, 19 threaded: work 1113731.6 us, took 122563.5 us
+  parse + sema       20075351.6 us   56.3%  ██████████████
+  lower to IR        1047369.8 us    2.9%  █
+    1 parallel loops, 1 threaded: work 747073.0 us, took 514081.1 us
+  optimize + codegen 5513319.4 us   15.4%  ████
+    164 parallel loops, 131 threaded: work 23186173.5 us, took 4444931.7 us
+  write object        684503.3 us    1.9%  
+    1 parallel loops, 1 threaded: work 52589.0 us, took 26344.1 us
+  total              35689489.5 us
+WALL 36.27 s CPU 62.07 sys 25.98 PEAK 10149796 KB minflt 4995303 majflt 22
+

@@ -1,0 +1,14 @@
+# Qt features the application, its libraries and its tests do not use. Qt's configure switches off what depends on them.
+# widgets
+graphicsview graphicseffect mdiarea wizard textbrowser dockwidget dial lcdnumber keysequenceedit fontdialog colordialog errormessage progressdialog splashscreen
+scroller calendarwidget datawidgetmapper columnview toolbox commandlinkbutton fontcombobox syntaxhighlighter undoview tablewidget
+# gui
+undocommand undostack undogroup whatsthis tabletevent sessionmanager pdf picture movie textodfwriter textmarkdownreader textmarkdownwriter
+systemtrayicon imageformat_ppm imageformat_xbm
+# core
+gestures hijricalendar islamiccivilcalendar jalalicalendar identityproxymodel transposeproxymodel concatenatetablesproxymodel
+# network
+networkdiskcache dtls ocsp
+# accessibility is not in the list: Qt says "This configuration of Qt is unsupported" without it (measured apart)
+# draganddrop stays on: the Wayland plugin includes qplatformdrag.h without a check and does not compile without it (Qt 6.12.1)
+# concurrent, testlib and xml stay on: no source of theirs is in the application, and its tests use QtTest

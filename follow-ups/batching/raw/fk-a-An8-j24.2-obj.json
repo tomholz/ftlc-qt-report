@@ -1,0 +1,1 @@
+{"name": "a-An8-j24.2-obj", "rc": 0, "wall": 4.517, "cpu": 82.0, "anon_peak_GiB": 3.23, "memory_peak_GiB": 3.32, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuild/batch/app/objs-An8-j24.2", "24"]}

@@ -1,0 +1,1 @@
+{"name": "w-unity4", "rc": 0, "wall": 6.82, "cpu": 143.1, "anon_peak_GiB": 4.36, "memory_peak_GiB": 4.46, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-ferror-limit=0"]}

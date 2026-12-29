@@ -1,0 +1,9 @@
+<qt>/app/src/src/ui/buyoutpanel.cpp:107:13: error: no member function named 'setAccessibleDescription' in 'MenuChoiceButton'
+ 107 │     m_type->setAccessibleDescription(tr("Buyout type"));
+     │             ^^^^^^^^^^^^^^^^^^^^^^^^
+
+<qt>/app/src/src/ui/buyoutpanel.cpp:108:17: error: no member function named 'setAccessibleDescription' in 'MenuChoiceButton'
+ 108 │     m_currency->setAccessibleDescription(tr("Currency"));
+     │                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+2 errors

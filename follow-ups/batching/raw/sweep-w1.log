@@ -1,0 +1,136 @@
+available 18328 MB load 4.12
+{"name": "w-s--j24.1", "rc": 0, "wall": 13.685, "cpu": 296.5, "anon_peak_GiB": 3.65, "memory_peak_GiB": 3.75, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 664/808 compiled, scan 0.29 ms, compile 13570.60 ms, load 42.30 ms, link 51.25 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25512000
+n4: 663 sources in 168 groups, 1 alone
+available 19560 MB load 8.72
+{"name": "w-sn4-j24.1", "rc": 0, "wall": 7.685, "cpu": 167.6, "anon_peak_GiB": 4.69, "memory_peak_GiB": 4.75, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn4-j24.1.batch"]}
+ftlc: 169/313 compiled, scan 0.32 ms, compile 7604.08 ms, load 21.86 ms, link 45.08 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25443712
+n8: 663 sources in 85 groups, 1 alone
+available 19316 MB load 9.95
+{"name": "w-sn8-j24.1", "rc": 0, "wall": 6.171, "cpu": 133.0, "anon_peak_GiB": 6.21, "memory_peak_GiB": 6.27, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn8-j24.1.batch"]}
+ftlc: 86/230 compiled, scan 0.26 ms, compile 6098.62 ms, load 14.08 ms, link 44.38 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25476160
+n16: 663 sources in 45 groups, 1 alone
+available 19578 MB load 12.42
+{"name": "w-sn16-j24.1", "rc": 0, "wall": 5.53, "cpu": 110.9, "anon_peak_GiB": 6.94, "memory_peak_GiB": 7.02, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn16-j24.1.batch"]}
+ftlc: 46/190 compiled, scan 0.25 ms, compile 5442.60 ms, load 15.06 ms, link 61.06 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25470976
+n32: 663 sources in 25 groups, 1 alone
+available 19451 MB load 13.35
+{"name": "w-sn32-j24.1", "rc": 0, "wall": 5.77, "cpu": 87.8, "anon_peak_GiB": 7.3, "memory_peak_GiB": 7.37, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn32-j24.1.batch"]}
+ftlc: 26/170 compiled, scan 0.24 ms, compile 5687.98 ms, load 15.65 ms, link 56.37 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25595520
+e24: 663 sources in 24 groups, 1 alone
+available 19527 MB load 13.72
+{"name": "w-se24-j24.1", "rc": 0, "wall": 5.534, "cpu": 95.0, "anon_peak_GiB": 7.88, "memory_peak_GiB": 7.96, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se24-j24.1.batch"]}
+ftlc: 25/169 compiled, scan 0.24 ms, compile 5449.62 ms, load 14.23 ms, link 59.14 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25644672
+e48: 663 sources in 48 groups, 1 alone
+available 19463 MB load 14.55
+{"name": "w-se48-j24.1", "rc": 0, "wall": 5.707, "cpu": 113.6, "anon_peak_GiB": 6.17, "memory_peak_GiB": 6.28, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se48-j24.1.batch"]}
+ftlc: 49/193 compiled, scan 0.25 ms, compile 5622.86 ms, load 15.66 ms, link 56.06 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25399552
+e96: 663 sources in 96 groups, 1 alone
+available 19490 MB load 15.38
+{"name": "w-se96-j24.1", "rc": 0, "wall": 6.622, "cpu": 139.1, "anon_peak_GiB": 4.87, "memory_peak_GiB": 4.92, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se96-j24.1.batch"]}
+ftlc: 97/241 compiled, scan 0.28 ms, compile 6547.40 ms, load 15.09 ms, link 44.91 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25418304
+available 19489 MB load 16.71
+{"name": "w-s--j24.2", "rc": 0, "wall": 12.885, "cpu": 286.0, "anon_peak_GiB": 3.55, "memory_peak_GiB": 3.69, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 664/808 compiled, scan 0.29 ms, compile 12793.95 ms, load 25.15 ms, link 50.33 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25512000
+n4: 663 sources in 168 groups, 1 alone
+available 19060 MB load 17.83
+{"name": "w-sn4-j24.2", "rc": 0, "wall": 7.529, "cpu": 164.2, "anon_peak_GiB": 4.86, "memory_peak_GiB": 4.91, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn4-j24.2.batch"]}
+ftlc: 169/313 compiled, scan 0.32 ms, compile 7448.80 ms, load 21.31 ms, link 45.62 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25443712
+n8: 663 sources in 85 groups, 1 alone
+available 19539 MB load 19.25
+{"name": "w-sn8-j24.2", "rc": 0, "wall": 6.152, "cpu": 132.3, "anon_peak_GiB": 6.11, "memory_peak_GiB": 6.14, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn8-j24.2.batch"]}
+ftlc: 86/230 compiled, scan 0.27 ms, compile 6080.44 ms, load 13.41 ms, link 44.23 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25476160
+n16: 663 sources in 45 groups, 1 alone
+available 19495 MB load 19.63
+{"name": "w-sn16-j24.2", "rc": 0, "wall": 5.508, "cpu": 110.2, "anon_peak_GiB": 6.8, "memory_peak_GiB": 6.92, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn16-j24.2.batch"]}
+ftlc: 46/190 compiled, scan 0.26 ms, compile 5425.56 ms, load 15.01 ms, link 55.75 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25470976
+n32: 663 sources in 25 groups, 1 alone
+available 19495 MB load 20.06
+{"name": "w-sn32-j24.2", "rc": 0, "wall": 5.742, "cpu": 86.9, "anon_peak_GiB": 7.36, "memory_peak_GiB": 7.4, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn32-j24.2.batch"]}
+ftlc: 26/170 compiled, scan 0.23 ms, compile 5659.50 ms, load 16.10 ms, link 56.29 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25595520
+e24: 663 sources in 24 groups, 1 alone
+available 19568 MB load 18.97
+{"name": "w-se24-j24.2", "rc": 0, "wall": 5.257, "cpu": 91.3, "anon_peak_GiB": 7.97, "memory_peak_GiB": 8.04, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se24-j24.2.batch"]}
+ftlc: 25/169 compiled, scan 0.24 ms, compile 5171.45 ms, load 15.90 ms, link 58.14 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25644672
+e48: 663 sources in 48 groups, 1 alone
+available 19483 MB load 17.69
+{"name": "w-se48-j24.2", "rc": 0, "wall": 5.717, "cpu": 113.0, "anon_peak_GiB": 5.93, "memory_peak_GiB": 6.04, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se48-j24.2.batch"]}
+ftlc: 49/193 compiled, scan 0.25 ms, compile 5631.68 ms, load 16.30 ms, link 56.44 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25399552
+e96: 663 sources in 96 groups, 1 alone
+available 19254 MB load 18.04
+{"name": "w-se96-j24.2", "rc": 0, "wall": 6.598, "cpu": 138.0, "anon_peak_GiB": 4.99, "memory_peak_GiB": 5.06, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se96-j24.2.batch"]}
+ftlc: 97/241 compiled, scan 0.28 ms, compile 6527.46 ms, load 14.27 ms, link 45.27 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25418304
+available 19384 MB load 18.68
+{"name": "w-s--j12.1", "rc": 0, "wall": 13.458, "cpu": 153.5, "anon_peak_GiB": 2.04, "memory_peak_GiB": 2.18, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 664/808 compiled, scan 0.29 ms, compile 13369.00 ms, load 22.18 ms, link 53.00 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25512000
+n8: 663 sources in 85 groups, 1 alone
+available 19013 MB load 17.42
+{"name": "w-sn8-j12.1", "rc": 0, "wall": 6.098, "cpu": 68.7, "anon_peak_GiB": 3.26, "memory_peak_GiB": 3.28, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn8-j12.1.batch"]}
+ftlc: 86/230 compiled, scan 0.27 ms, compile 6024.56 ms, load 14.31 ms, link 44.44 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25476160
+n16: 663 sources in 45 groups, 1 alone
+available 19528 MB load 17.07
+{"name": "w-sn16-j12.1", "rc": 0, "wall": 5.603, "cpu": 60.6, "anon_peak_GiB": 4.36, "memory_peak_GiB": 4.39, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn16-j12.1.batch"]}
+ftlc: 46/190 compiled, scan 0.25 ms, compile 5517.76 ms, load 16.76 ms, link 56.87 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25470976
+n32: 663 sources in 25 groups, 1 alone
+available 19572 MB load 16.66
+{"name": "w-sn32-j12.1", "rc": 0, "wall": 5.105, "cpu": 55.5, "anon_peak_GiB": 5.36, "memory_peak_GiB": 5.43, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn32-j12.1.batch"]}
+ftlc: 26/170 compiled, scan 0.23 ms, compile 5021.59 ms, load 16.16 ms, link 56.25 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25595520
+e24: 663 sources in 24 groups, 1 alone
+available 19528 MB load 16.29
+{"name": "w-se24-j12.1", "rc": 0, "wall": 5.513, "cpu": 55.7, "anon_peak_GiB": 5.11, "memory_peak_GiB": 5.15, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se24-j12.1.batch"]}
+ftlc: 25/169 compiled, scan 0.23 ms, compile 5430.96 ms, load 14.32 ms, link 56.28 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25644672
+e48: 663 sources in 48 groups, 1 alone
+available 19506 MB load 14.75
+{"name": "w-se48-j12.1", "rc": 0, "wall": 5.88, "cpu": 62.5, "anon_peak_GiB": 3.71, "memory_peak_GiB": 3.82, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se48-j12.1.batch"]}
+ftlc: 49/193 compiled, scan 0.25 ms, compile 5796.97 ms, load 15.51 ms, link 56.32 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25399552
+available 19603 MB load 15.01
+{"name": "w-s--j12.2", "rc": 0, "wall": 12.875, "cpu": 146.8, "anon_peak_GiB": 2.0, "memory_peak_GiB": 2.14, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 664/808 compiled, scan 0.29 ms, compile 12792.96 ms, load 18.40 ms, link 51.34 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25512000
+n8: 663 sources in 85 groups, 1 alone
+available 19347 MB load 14.54
+{"name": "w-sn8-j12.2", "rc": 0, "wall": 6.096, "cpu": 68.6, "anon_peak_GiB": 3.24, "memory_peak_GiB": 3.29, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn8-j12.2.batch"]}
+ftlc: 86/230 compiled, scan 0.27 ms, compile 6021.46 ms, load 16.72 ms, link 43.78 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25476160
+n16: 663 sources in 45 groups, 1 alone
+available 19578 MB load 14.47
+{"name": "w-sn16-j12.2", "rc": 0, "wall": 5.749, "cpu": 63.1, "anon_peak_GiB": 4.28, "memory_peak_GiB": 4.3, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn16-j12.2.batch"]}
+ftlc: 46/190 compiled, scan 0.25 ms, compile 5665.81 ms, load 16.07 ms, link 55.85 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25470976
+n32: 663 sources in 25 groups, 1 alone
+available 19523 MB load 14.27
+{"name": "w-sn32-j12.2", "rc": 0, "wall": 5.505, "cpu": 59.1, "anon_peak_GiB": 5.5, "memory_peak_GiB": 5.54, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/sn32-j12.2.batch"]}
+ftlc: 26/170 compiled, scan 0.24 ms, compile 5422.23 ms, load 16.35 ms, link 55.82 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25595520
+e24: 663 sources in 24 groups, 1 alone
+available 19563 MB load 14.09
+{"name": "w-se24-j12.2", "rc": 0, "wall": 5.918, "cpu": 59.5, "anon_peak_GiB": 5.04, "memory_peak_GiB": 5.08, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se24-j12.2.batch"]}
+ftlc: 25/169 compiled, scan 0.24 ms, compile 5838.04 ms, load 13.49 ms, link 56.70 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25644672
+e48: 663 sources in 48 groups, 1 alone
+available 19569 MB load 13.92
+{"name": "w-se48-j12.2", "rc": 0, "wall": 5.944, "cpu": 63.2, "anon_peak_GiB": 3.48, "memory_peak_GiB": 3.58, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se48-j12.2.batch"]}
+ftlc: 49/193 compiled, scan 0.24 ms, compile 5859.55 ms, load 15.36 ms, link 56.93 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25399552

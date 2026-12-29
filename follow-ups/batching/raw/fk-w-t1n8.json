@@ -1,0 +1,1 @@
+{"name": "w-t1n8", "rc": 0, "wall": 12.462, "cpu": 263.3, "anon_peak_GiB": 6.4, "memory_peak_GiB": 6.77, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/fb/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/t1n8.batch"]}

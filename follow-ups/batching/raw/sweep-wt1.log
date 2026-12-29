@@ -1,0 +1,53 @@
+available 19286 MB load 3.31
+{"name": "w-WT--full.1", "rc": 0, "wall": 13.264, "cpu": 287.4, "anon_peak_GiB": 3.5, "memory_peak_GiB": 3.62, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 664/808 compiled, scan 1.61 ms, compile 13139.81 ms, load 40.64 ms, link 50.60 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25512000
+available 19394 MB load 5.54
+{"name": "w-WT--trim.1", "rc": 0, "wall": 9.971, "cpu": 217.8, "anon_peak_GiB": 3.6, "memory_peak_GiB": 3.7, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 597/741 compiled, scan 0.27 ms, compile 9875.43 ms, load 28.66 ms, link 47.14 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 22365568
+n32: 663 sources in 25 groups, 1 alone
+available 19396 MB load 6.16
+{"name": "w-WTn32-full.1", "rc": 0, "wall": 5.791, "cpu": 88.4, "anon_peak_GiB": 7.55, "memory_peak_GiB": 7.65, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/WTn32-full.1.batch"]}
+ftlc: 26/170 compiled, scan 0.24 ms, compile 5699.18 ms, load 18.14 ms, link 54.94 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25595520
+n32: 596 sources in 22 groups, 1 alone
+available 19220 MB load 7.10
+{"name": "w-WTn32-trim.1", "rc": 0, "wall": 4.764, "cpu": 68.0, "anon_peak_GiB": 6.45, "memory_peak_GiB": 6.53, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/WTn32-trim.1.batch"]}
+ftlc: 23/167 compiled, scan 0.23 ms, compile 4683.51 ms, load 15.18 ms, link 53.50 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 22520320
+available 19416 MB load 3.66
+{"name": "w-WT-l4-full.1", "rc": 0, "wall": 11.551, "cpu": 40.7, "anon_peak_GiB": 4.44, "memory_peak_GiB": 4.98, "oom_kill": "0", "cmd": ["<qt>/scratch/forkbuild/agent/bin/l4", "--time", "-DQT_ASCII_CAST_WARNINGS", "-DQT_BUILDING_QT", "-DQT_BUILD_WIDGETS_LIB", "-DQT_CORE_LIB"]}
+0 errors 
+prints 'label 1\ncolor #223344\n' size 31978752
+available 19130 MB load 3.33
+{"name": "w-WT-l4-trim.1", "rc": 0, "wall": 10.092, "cpu": 35.5, "anon_peak_GiB": 4.0, "memory_peak_GiB": 4.55, "oom_kill": "0", "cmd": ["<qt>/scratch/forkbuild/agent/bin/l4", "--time", "-DQT_ASCII_CAST_WARNINGS", "-DQT_BUILDING_QT", "-DQT_BUILD_WIDGETS_LIB", "-DQT_CORE_LIB"]}
+0 errors 
+prints 'label 1\ncolor #223344\n' size 27716416
+available 19034 MB load 2.59
+{"name": "w-WT--full.2", "rc": 0, "wall": 12.639, "cpu": 273.0, "anon_peak_GiB": 3.5, "memory_peak_GiB": 3.66, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 664/808 compiled, scan 0.29 ms, compile 12521.10 ms, load 42.77 ms, link 50.50 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25512000
+available 19038 MB load 3.32
+{"name": "w-WT--trim.2", "rc": 0, "wall": 9.828, "cpu": 214.3, "anon_peak_GiB": 3.58, "memory_peak_GiB": 3.68, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}
+ftlc: 597/741 compiled, scan 0.27 ms, compile 9746.53 ms, load 23.08 ms, link 46.22 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 22365568
+n32: 663 sources in 25 groups, 1 alone
+available 19118 MB load 5.52
+{"name": "w-WTn32-full.2", "rc": 0, "wall": 5.735, "cpu": 86.4, "anon_peak_GiB": 7.5, "memory_peak_GiB": 7.62, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/WTn32-full.2.batch"]}
+ftlc: 26/170 compiled, scan 0.23 ms, compile 5634.38 ms, load 26.47 ms, link 55.42 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25595520
+n32: 596 sources in 22 groups, 1 alone
+available 19107 MB load 5.32
+{"name": "w-WTn32-trim.2", "rc": 0, "wall": 4.822, "cpu": 67.4, "anon_peak_GiB": 6.51, "memory_peak_GiB": 6.59, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/WTn32-trim.2.batch"]}
+ftlc: 23/167 compiled, scan 0.23 ms, compile 4746.24 ms, load 13.16 ms, link 51.91 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 22520320
+available 18917 MB load 6.58
+{"name": "w-WT-l4-full.2", "rc": 0, "wall": 11.58, "cpu": 41.7, "anon_peak_GiB": 4.45, "memory_peak_GiB": 5.0, "oom_kill": "0", "cmd": ["<qt>/scratch/forkbuild/agent/bin/l4", "--time", "-DQT_ASCII_CAST_WARNINGS", "-DQT_BUILDING_QT", "-DQT_BUILD_WIDGETS_LIB", "-DQT_CORE_LIB"]}
+0 errors 
+prints 'label 1\ncolor #223344\n' size 31978752
+available 18898 MB load 7.34
+{"name": "w-WT-l4-trim.2", "rc": 0, "wall": 9.925, "cpu": 35.6, "anon_peak_GiB": 3.99, "memory_peak_GiB": 4.46, "oom_kill": "0", "cmd": ["<qt>/scratch/forkbuild/agent/bin/l4", "--time", "-DQT_ASCII_CAST_WARNINGS", "-DQT_BUILDING_QT", "-DQT_BUILD_WIDGETS_LIB", "-DQT_CORE_LIB"]}
+0 errors 
+prints 'label 1\ncolor #223344\n' size 27716416
+SWEEP DONE

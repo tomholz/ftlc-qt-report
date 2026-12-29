@@ -1,0 +1,9 @@
+available 19144 MB load 4.94
+{"name": "w-unity8", "rc": 0, "wall": 5.622, "cpu": 113.5, "anon_peak_GiB": 5.49, "memory_peak_GiB": 5.54, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-ferror-limit=0"]}
+ftlc: 129/273 compiled, scan 0.20 ms, compile 5551.31 ms, load 14.82 ms, link 44.45 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25561600
+available 19117 MB load 3.67
+{"name": "w-unity4", "rc": 0, "wall": 6.82, "cpu": 143.1, "anon_peak_GiB": 4.36, "memory_peak_GiB": 4.46, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-ferror-limit=0"]}
+ftlc: 205/349 compiled, scan 0.22 ms, compile 6745.11 ms, load 16.05 ms, link 45.77 ms 0 errors
+prints 'label 1\ncolor #223344\n' rc 0 size 25549760
+UNITY DONE

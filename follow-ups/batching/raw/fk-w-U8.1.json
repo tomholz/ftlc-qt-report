@@ -1,0 +1,1 @@
+{"name": "w-U8.1", "rc": 0, "wall": 5.659, "cpu": 113.1, "anon_peak_GiB": 5.49, "memory_peak_GiB": 5.57, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "--separate", "--time", "-DQT_ASCII_CAST_WARNINGS"]}

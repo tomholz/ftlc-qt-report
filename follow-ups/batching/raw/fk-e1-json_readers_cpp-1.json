@@ -1,0 +1,1 @@
+{"name": "e1-json_readers_cpp-1", "rc": 0, "wall": 1.171, "cpu": 4.0, "anon_peak_GiB": 0.72, "memory_peak_GiB": 0.74, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "--bind", "<qt>/scratch/forkbuild/batch/app/edit-e1/qabstractitemview.cpp", "<qt>/qtbase/src/widgets/itemviews/qabstractitemview.cpp"]}

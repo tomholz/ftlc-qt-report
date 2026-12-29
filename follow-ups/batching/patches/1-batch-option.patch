@@ -1,0 +1,156 @@
+diff
+--- a/src/driver/main.cpp	2026-12-28 15:35:21.468204833 -0600
++++ b/src/driver/main.cpp	2026-12-28 16:22:38.617165925 -0600
+@@ -279,6 +279,7 @@
+     bool gnu89_inline = false;
+     bool compile_only = false;
+     bool separate = false;
++    String batch_file;
+     bool syntax_only = false;
+     u8 test_crash = 0;
+     bool preprocess = false;
+@@ -970,6 +971,7 @@
+         else if (a.starts_with("-o") && a.size() > 2) o.output = a.substr(2), o.output_set = true;
+         else if (a == "-c") o.compile_only = true;
+         else if (a == "--separate") o.separate = true;
++        else if (a.starts_with("--batch=")) o.batch_file = a.substr(8);
+         else if (a == "-E") o.preprocess = true;
+         else if (a == "-P") o.linemarkers = false;
+         else if (a == "-dM") o.dump_macros = true;
+diff
+--- a/src/driver/separate.cpp	2026-12-28 15:35:21.468204833 -0600
++++ b/src/driver/separate.cpp	2026-12-28 16:22:38.621032008 -0600
+@@ -176,7 +176,7 @@
+     UnorderedSet<const char*> files(opt.inputs.begin(), opt.inputs.end());
+     for (int k = 1; k < argc; ++k) {
+         StringView a(argv[k]);
+-        if (files.contains(argv[k]) || a.starts_with("--time") || a.starts_with("--cache")) continue;
++        if (files.contains(argv[k]) || a.starts_with("--batch=") || a.starts_with("--time") || a.starts_with("--cache")) continue;
+         if (a == "-j") ++k;
+         else if (!a.starts_with("-j")) flags.field(a);
+     }
+@@ -199,10 +199,62 @@
+     return rc;
+ }
+ 
++// --batch=<file>: every line names sources (separated by tabs) that one
++// worker parses together, with the shared parser of a whole-program build,
++// into one object. The object takes the place of its first member. Lines
++// also give the starting order. Sources not named stay on their own.
++struct Batches {
++    UnorderedMap<StringView, Vec<const char*>> members;
++    UnorderedMap<StringView, usize> order;
++    String text;
++
++    void load(Options& opt) {
++        if (opt.batch_file.empty()) return;
++        if (!read_regular_file(opt.batch_file, text)) fatal("cannot read '{}'", opt.batch_file);
++        UnorderedMap<StringView, usize> group;
++        usize lines = 0;
++        for (StringView line : split(text, '\n')) {
++            for (StringView f : split(line, '\t'))
++                if (!f.empty() && !group.emplace(f, lines).second) fatal("--batch: '{}' is named twice", f);
++            ++lines;
++        }
++        Vec<const char*> inputs, first(lines, nullptr);
++        Vec<Options::Lang> langs;
++        Vec<usize> moved;
++        for (usize k = 0; k < opt.inputs.size(); ++k) {
++            const char* in = opt.inputs[k];
++            moved.push_back(inputs.size());
++            auto it = group.find(in);
++            if (it != group.end() && !is_object_path(in)) {
++                const char*& f = first[it->second];
++                bool fresh = !f;
++                if (fresh) f = in, order.emplace(in, it->second);
++                members[f].push_back(in);
++                if (!fresh) continue;
++            }
++            inputs.push_back(in), langs.push_back(opt.input_langs[k]);
++        }
++        moved.push_back(inputs.size());
++        for (auto& lib : opt.libs) lib.at = moved[lib.at];
++        opt.inputs = std::move(inputs), opt.input_langs = std::move(langs);
++    }
++    const Vec<const char*>* of(StringView in) const {
++        auto it = members.find(in);
++        return it == members.end() || it->second.size() < 2 ? nullptr : &it->second;
++    }
++    usize rank(StringView in) const {
++        auto it = order.find(in);
++        return it == order.end() ? ~usize{0} : it->second;
++    }
++};
++
+ // The normal -c format stores source for a whole-program build. Here the
+ // driver's graph ends at machine code. The linker never opens a source file.
+ // Each output owns one object per input, so old edits do not accumulate.
+-static int build(const Options& opt, int argc, char** argv, int cache_flag) {
++static int build(const Options& given, int argc, char** argv, int cache_flag) {
++    Options opt = given;
++    Batches batches;
++    batches.load(opt);
+     auto start = Clock::now();
+     String dir = opt.output + ".ftlc";
+     Vec<String> paths(opt.inputs.size());
+@@ -210,7 +262,7 @@
+     Dependencies inputs;
+     // Avoid a library build for small programs. Explicit -c objects remain
+     // self-contained and never require the cache directory at link time.
+-    usize sources = count_if(opt.inputs, [](const char* s) { return !is_object_path(s); });
++    usize sources = count_if(given.inputs, [](const char* s) { return !is_object_path(s); });
+     bool shared = sources >= 8;
+     // Explicit objects have a stable position just like cached sources.
+     // Archives need member selection and thin members can change separately.
+@@ -222,7 +274,7 @@
+         && opt.rpaths.empty() && Plugin::all().empty();
+     Config cfg = config(cache_flag == 0 ? 0 : 1);
+     // Explicit object links do not consume or update the source graph.
+-    Hash128 key = cfg.enabled && sources ? command_key(opt, argc, argv, shared, standalone) : Hash128{};
++    Hash128 key = cfg.enabled && sources ? command_key(given, argc, argv, shared, standalone) : Hash128{};
+     bool reuse = key != Hash128{};
+     bool owned_link = reuse && fixed_inputs;
+     String index = dir + "/deps";
+@@ -237,7 +289,10 @@
+         // -x applies only to following inputs. The language belongs to
+         // this source's key even if a closed build never writes the .o.
+         String& p = paths[k];
+-        p = dir + "/" + Hasher().field(in).add_u64(u64(input_lang(opt, in, k))).finish().hex() + ".o";
++        Hasher name;
++        name.field(in).add_u64(u64(input_lang(opt, in, k)));
++        if (auto* group = batches.of(in)) for (const char* m : *group) name.field(m);
++        p = dir + "/" + name.finish().hex() + ".o";
+     }
+     if (shared) paths.push_back(dir + "/runtime.o");
+     if (reuse) inputs.load(index, key, paths);
+@@ -252,6 +307,8 @@
+     bool linked = owned_link && !inputs.linked.empty() && inputs.linked == link_stamp();
+     for (usize k = 0; k < opt.inputs.size(); ++k)
+         if (!is_object_path(opt.inputs[k]) && (!inputs.hit(paths[k]) || (standalone && !linked))) dirty.push_back(k);
++    if (!batches.order.empty())
++        std::ranges::stable_sort(dirty, {}, [&](usize k) { return batches.rank(opt.inputs[k]); });
+     usize compiled = dirty.size();
+     if (shared && !inputs.hit(paths.back())) dirty.insert(dirty.begin(), opt.inputs.size());
+     bool current = linked && dirty.empty();
+@@ -274,6 +331,12 @@
+             o.input_langs = {opt.input_langs[k]};
+         }
+         o.inputs = {o.input};
++        bool grouped = false;
++        if (k < opt.inputs.size()) if (auto* group = batches.of(o.input)) {
++            o.inputs = *group;
++            o.input_langs.assign(group->size(), Options::Lang::ByExtension);
++            grouped = true;
++        }
+         o.time_phases &= dirty.size() == 1, o.time_json = false;
+         catch_crashes(o.inputs);
+         FunctionPack pack;
+@@ -281,6 +344,8 @@
+         if (reuse) Track::recorder = &rec;
+         const String& p = paths[k];
+         if (reuse && dirty.size() == 1) inputs.prefetch(p, rec);
++        if (grouped) for (usize m = 0; m < o.inputs.size(); ++m)
++            lib.push_back(unit_from_source(o, o.inputs[m], &o.include_dirs, m)), lib.back().fresh = true;
+         int rc = compile_unit(o, lib.empty() ? nullptr : &lib, standalone ? nullptr : p.c_str(), cfg,
+                               lib.empty() ? key : Hash128{}, pack, opt.time_json || opt.time_phases);
+         Track::recorder = nullptr;

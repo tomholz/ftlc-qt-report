@@ -1,0 +1,1 @@
+{"name": "w-se24-j12.2", "rc": 0, "wall": 5.918, "cpu": 59.5, "anon_peak_GiB": 5.04, "memory_peak_GiB": 5.08, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=12", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/se24-j12.2.batch"]}

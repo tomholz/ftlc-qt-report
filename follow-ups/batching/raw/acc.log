@@ -1,0 +1,17 @@
+available 19136 MB load 2.33
+{"name": "a-Z--acc.1-obj", "rc": 0, "wall": 4.403, "cpu": 81.8, "anon_peak_GiB": 3.24, "memory_peak_GiB": 3.32, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkb 
+1150 sources, 1150 objects, 0 failed, 4.3 s, 116 MB
+available 19157 MB load 4.55
+{"name": "a-Z--acc.1", "rc": 1, "wall": 1.543, "cpu": 21.4, "anon_peak_GiB": 2.61, "memory_peak_GiB": 2.7, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/home/t 
+<qt>/app/src/src/ui/buyoutpanel.cpp:107:13: error: no member function named 'setAccessibleDescription' in 'MenuChoiceButton'
+<qt>/app/src/src/ui/buyoutpanel.cpp:108:17: error: no member function named 'setAccessibleDescription' in 'MenuChoiceButton'
+2 errors 2 errors
+SUM Z--acc.1: rc 1 objects 4.403 main 1.543 total 5.9 cpu 21.4 anon 2.61 cg 2.7
+available 19277 MB load 2.27
+{"name": "a-Z--trim.1-obj", "rc": 0, "wall": 4.589, "cpu": 83.6, "anon_peak_GiB": 3.15, "memory_peak_GiB": 3.26, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/fork 
+1150 sources, 1150 objects, 0 failed, 4.5 s, 116 MB
+available 19277 MB load 2.94
+{"name": "a-Z--trim.1", "rc": 0, "wall": 17.583, "cpu": 358.6, "anon_peak_GiB": 3.7, "memory_peak_GiB": 4.69, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/hom 
+ftlc: 922/2072 compiled, scan 1.47 ms, compile 17423.66 ms, load 27.32 ms, link 87.89 ms 0 errors
+SUM Z--trim.1: rc 0 objects 4.589 main 17.583 total 22.2 cpu 358.6 anon 3.7 cg 4.69
+Terminated                 python3 a.py $1 ${6:-$B/batch/tc/build/ftlc} $4 ${5:-24}

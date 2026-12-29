@@ -93,7 +93,7 @@ The fork's two newest commits adapt our friend filtering (05, 08) and the #863 m
 | `json_readers.cpp` edit | 4.2 s | 1.1 s |
 | `item.h` edit | 8.1 s | 3.6 s |
 
-Patches 05, 08, 12 and 13 already have equivalents in the tip; 01, 07 and 14 apply cleanly; 02, 03, 04, 06, 09, 10 and 11 conflict and were not ported. The header memo cannot help across processes [R].
+Patches 05, 08, 12 and 13 already have equivalents in the tip; 01, 07 and 14 apply cleanly; 02, 03, 04, 06, 09, 10 and 11 conflict and were not ported. The header memo cannot help across processes [R]. (Inside a group of files in one process it does: see [`../batching/`](../batching/README.md).)
 
 ## Widgets kit, `fe1f8bc`, two runs [M]
 

@@ -1,0 +1,97 @@
+available 19110 MB load 8.04
+{"name": "a-T--full.1-obj", "rc": 0, "wall": 4.262, "cpu": 79.9, "anon_peak_GiB": 3.16, "memory_peak_GiB": 3.24, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/fork 
+1153 sources, 1153 objects, 0 failed, 4.2 s, 117 MB
+available 18950 MB load 2.02
+{"name": "a-T--full.1", "rc": 0, "wall": 21.654, "cpu": 438.6, "anon_peak_GiB": 3.79, "memory_peak_GiB": 4.64, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ho 
+ftlc: 993/2146 compiled, scan 1.67 ms, compile 21459.40 ms, load 52.36 ms, link 97.38 ms 0 errors
+SUM T--full.1: rc 0 objects 4.262 main 21.654 total 25.9 cpu 438.6 anon 3.79 cg 4.64
+available 18945 MB load 3.20
+{"name": "a-T--trim.1-obj", "rc": 0, "wall": 4.602, "cpu": 82.3, "anon_peak_GiB": 3.22, "memory_peak_GiB": 3.31, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/fork 
+1150 sources, 1150 objects, 0 failed, 4.5 s, 116 MB
+available 19192 MB load 2.86
+{"name": "a-T--trim.1", "rc": 0, "wall": 18.316, "cpu": 365.1, "anon_peak_GiB": 3.6, "memory_peak_GiB": 4.51, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/hom 
+ftlc: 922/2072 compiled, scan 1.46 ms, compile 18141.88 ms, load 33.82 ms, link 98.51 ms 0 errors
+SUM T--trim.1: rc 0 objects 4.602 main 18.316 total 22.9 cpu 365.1 anon 3.6 cg 4.51
+available 18866 MB load 6.74
+{"name": "a-Tn32-full.1-obj", "rc": 0, "wall": 4.598, "cpu": 80.6, "anon_peak_GiB": 3.23, "memory_peak_GiB": 3.33, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/for 
+n32: 868 sources in 43 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.5 s, 117 MB
+available 18993 MB load 4.73
+{"name": "a-Tn32-full.1", "rc": 0, "wall": 9.192, "cpu": 192.1, "anon_peak_GiB": 8.75, "memory_peak_GiB": 8.87, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 168/1321 compiled, scan 2.95 ms, compile 8992.97 ms, load 50.86 ms, link 83.10 ms 0 errors
+SUM Tn32-full.1: rc 0 objects 4.598 main 9.192 total 13.8 cpu 192.1 anon 8.75 cg 8.87
+available 19090 MB load 3.62
+{"name": "a-Tn32-trim.1-obj", "rc": 0, "wall": 4.274, "cpu": 81.1, "anon_peak_GiB": 3.25, "memory_peak_GiB": 3.36, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/for 
+n32: 797 sources in 36 groups, 125 alone
+1150 sources, 1150 objects, 0 failed, 4.2 s, 116 MB
+available 19069 MB load 5.79
+{"name": "a-Tn32-trim.1", "rc": 0, "wall": 8.13, "cpu": 170.4, "anon_peak_GiB": 8.22, "memory_peak_GiB": 8.29, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ho 
+ftlc: 161/1311 compiled, scan 1.40 ms, compile 7964.86 ms, load 42.42 ms, link 77.83 ms 0 errors
+SUM Tn32-trim.1: rc 0 objects 4.274 main 8.13 total 12.4 cpu 170.4 anon 8.22 cg 8.29
+available 19393 MB load 4.17
+{"name": "a-Tn32o-full.1-obj", "rc": 0, "wall": 4.12, "cpu": 60.3, "anon_peak_GiB": 3.54, "memory_peak_GiB": 3.61, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/td/build/ftlc", "<qt>/scratch/for 
+n32: 868 sources in 43 groups, 125 alone
+1153 sources, 1015 objects, 0 failed, 4.1 s, 81 MB
+available 19386 MB load 2.52
+{"name": "a-Tn32o-full.1", "rc": 0, "wall": 9.117, "cpu": 190.5, "anon_peak_GiB": 8.69, "memory_peak_GiB": 8.84, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ 
+ftlc: 168/1183 compiled, scan 2.10 ms, compile 8939.73 ms, load 45.90 ms, link 79.45 ms 0 errors
+SUM Tn32o-full.1: rc 0 objects 4.12 main 9.117 total 13.2 cpu 190.5 anon 8.69 cg 8.84
+available 19433 MB load 3.64
+{"name": "a-Tn32o-trim.1-obj", "rc": 0, "wall": 4.08, "cpu": 61.2, "anon_peak_GiB": 3.75, "memory_peak_GiB": 3.8, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/td/build/ftlc", "<qt>/scratch/fork 
+n32: 797 sources in 36 groups, 125 alone
+1150 sources, 1014 objects, 0 failed, 4.0 s, 81 MB
+available 18892 MB load 5.43
+{"name": "a-Tn32o-trim.1", "rc": 0, "wall": 8.162, "cpu": 171.9, "anon_peak_GiB": 8.22, "memory_peak_GiB": 8.3, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 161/1175 compiled, scan 1.26 ms, compile 8013.57 ms, load 35.17 ms, link 70.16 ms 0 errors
+SUM Tn32o-trim.1: rc 0 objects 4.08 main 8.162 total 12.2 cpu 171.9 anon 8.22 cg 8.3
+ONE T-l4-full.1 WALL 37.50 s CPU 61.90 sys 28.52 PEAK 10161432 KB minflt 4874744 majflt 25 rc 0
+ONE T-l4-trim.1 WALL 33.15 s CPU 56.61 sys 25.06 PEAK 9492424 KB minflt 4141709 majflt 1 rc 0
+available 19440 MB load 4.76
+{"name": "a-T--full.2-obj", "rc": 0, "wall": 4.549, "cpu": 81.2, "anon_peak_GiB": 3.13, "memory_peak_GiB": 3.23, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/fork 
+1153 sources, 1153 objects, 0 failed, 4.5 s, 117 MB
+available 19076 MB load 6.39
+{"name": "a-T--full.2", "rc": 0, "wall": 20.48, "cpu": 418.6, "anon_peak_GiB": 3.89, "memory_peak_GiB": 4.81, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/hom 
+ftlc: 993/2146 compiled, scan 1.42 ms, compile 20312.43 ms, load 28.21 ms, link 96.62 ms 0 errors
+SUM T--full.2: rc 0 objects 4.549 main 20.48 total 25.0 cpu 418.6 anon 3.89 cg 4.81
+available 19376 MB load 3.67
+{"name": "a-T--trim.2-obj", "rc": 0, "wall": 4.04, "cpu": 78.1, "anon_peak_GiB": 3.21, "memory_peak_GiB": 3.3, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbu 
+1150 sources, 1150 objects, 0 failed, 4.0 s, 116 MB
+available 19374 MB load 3.29
+{"name": "a-T--trim.2", "rc": 0, "wall": 17.842, "cpu": 354.1, "anon_peak_GiB": 3.67, "memory_peak_GiB": 4.51, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ho 
+ftlc: 922/2072 compiled, scan 1.53 ms, compile 17688.96 ms, load 21.31 ms, link 92.95 ms 0 errors
+SUM T--trim.2: rc 0 objects 4.04 main 17.842 total 21.9 cpu 354.1 anon 3.67 cg 4.51
+available 19379 MB load 2.32
+{"name": "a-Tn32-full.2-obj", "rc": 0, "wall": 4.71, "cpu": 85.7, "anon_peak_GiB": 3.28, "memory_peak_GiB": 3.38, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/fork 
+n32: 868 sources in 43 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.6 s, 117 MB
+available 19089 MB load 5.23
+{"name": "a-Tn32-full.2", "rc": 0, "wall": 9.052, "cpu": 191.4, "anon_peak_GiB": 8.76, "memory_peak_GiB": 8.87, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 168/1321 compiled, scan 1.47 ms, compile 8883.06 ms, load 45.67 ms, link 80.38 ms 0 errors
+SUM Tn32-full.2: rc 0 objects 4.71 main 9.052 total 13.8 cpu 191.4 anon 8.76 cg 8.87
+available 19175 MB load 6.72
+{"name": "a-Tn32-trim.2-obj", "rc": 0, "wall": 4.411, "cpu": 81.4, "anon_peak_GiB": 3.19, "memory_peak_GiB": 3.29, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/for 
+n32: 797 sources in 36 groups, 125 alone
+1150 sources, 1150 objects, 0 failed, 4.4 s, 116 MB
+available 19110 MB load 6.17
+{"name": "a-Tn32-trim.2", "rc": 0, "wall": 8.174, "cpu": 172.5, "anon_peak_GiB": 8.19, "memory_peak_GiB": 8.27, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 161/1311 compiled, scan 1.41 ms, compile 8030.70 ms, load 30.33 ms, link 76.79 ms 0 errors
+SUM Tn32-trim.2: rc 0 objects 4.411 main 8.174 total 12.6 cpu 172.5 anon 8.19 cg 8.27
+available 19346 MB load 5.94
+{"name": "a-Tn32o-full.2-obj", "rc": 0, "wall": 4.161, "cpu": 60.3, "anon_peak_GiB": 3.61, "memory_peak_GiB": 3.67, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/td/build/ftlc", "<qt>/scratch/fo 
+n32: 868 sources in 43 groups, 125 alone
+1153 sources, 1015 objects, 0 failed, 4.1 s, 81 MB
+available 19329 MB load 3.60
+{"name": "a-Tn32o-full.2", "rc": 0, "wall": 8.919, "cpu": 189.7, "anon_peak_GiB": 8.75, "memory_peak_GiB": 8.83, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ 
+ftlc: 168/1183 compiled, scan 1.29 ms, compile 8761.64 ms, load 36.53 ms, link 75.81 ms 0 errors
+SUM Tn32o-full.2: rc 0 objects 4.161 main 8.919 total 13.1 cpu 189.7 anon 8.75 cg 8.83
+available 19251 MB load 8.89
+{"name": "a-Tn32o-trim.2-obj", "rc": 0, "wall": 4.087, "cpu": 58.7, "anon_peak_GiB": 3.61, "memory_peak_GiB": 3.65, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/td/build/ftlc", "<qt>/scratch/fo 
+n32: 797 sources in 36 groups, 125 alone
+1150 sources, 1014 objects, 0 failed, 4.0 s, 81 MB
+available 19421 MB load 4.46
+{"name": "a-Tn32o-trim.2", "rc": 0, "wall": 8.139, "cpu": 172.3, "anon_peak_GiB": 8.2, "memory_peak_GiB": 8.29, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 161/1175 compiled, scan 1.43 ms, compile 7993.58 ms, load 33.53 ms, link 69.48 ms 0 errors
+SUM Tn32o-trim.2: rc 0 objects 4.087 main 8.139 total 12.2 cpu 172.3 anon 8.2 cg 8.29
+ONE T-l4-full.2 WALL 35.95 s CPU 62.39 sys 22.66 PEAK 10164700 KB minflt 4688000 majflt 9 rc 0
+ONE T-l4-trim.2 WALL 32.52 s CPU 56.84 sys 23.24 PEAK 9480992 KB minflt 4535196 majflt 0 rc 0
+SWEEP DONE

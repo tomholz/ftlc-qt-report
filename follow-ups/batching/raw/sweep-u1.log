@@ -1,0 +1,25 @@
+available 18762 MB load 4.06
+{"name": "a-Ua8.1-obj", "rc": 0, "wall": 4.442, "cpu": 80.9, "anon_peak_GiB": 3.2, "memory_peak_GiB": 3.27, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbuild 
+1153 sources, 1153 objects, 0 failed, 4.4 s, 117 MB
+available 18998 MB load 4.55
+{"name": "a-Ua8.1", "rc": 0, "wall": 11.384, "cpu": 224.5, "anon_peak_GiB": 5.57, "memory_peak_GiB": 6.25, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/home/t 
+ftlc: 361/1514 compiled, scan 1.31 ms, compile 11214.75 ms, load 44.13 ms, link 86.41 ms 0 errors
+SUM Ua8.1: rc 0 objects 4.442 main 11.384 total 15.8 cpu 224.5 anon 5.57 cg 6.25
+available 18968 MB load 4.01
+{"name": "a-Ua16.1-obj", "rc": 0, "wall": 4.423, "cpu": 81.6, "anon_peak_GiB": 3.24, "memory_peak_GiB": 3.34, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbui 
+1153 sources, 1153 objects, 0 failed, 4.4 s, 117 MB
+available 18557 MB load 7.87
+{"name": "a-Ua16.1", "rc": 1, "wall": 8.335, "cpu": 174.3, "anon_peak_GiB": 6.58, "memory_peak_GiB": 7.24, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/home/t 
+<qt>/qtbase/src/network/ssl/qsslconfiguration.cpp:18:70: error: no matching constructor for initialization of 'const QtPrivate::QFlagsStorage<QSsl::SslOption>' (none takes 1 argument)
+1 error 1 errors
+SUM Ua16.1: rc 1 objects 4.423 main 8.335 total 12.8 cpu 174.3 anon 6.58 cg 7.24
+available 19413 MB load 5.54
+{"name": "a-Ua32.1-obj", "rc": 0, "wall": 4.504, "cpu": 82.4, "anon_peak_GiB": 3.09, "memory_peak_GiB": 3.18, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbui 
+1153 sources, 1153 objects, 0 failed, 4.4 s, 117 MB
+available 19325 MB load 3.09
+{"name": "a-Ua32.1", "rc": 1, "wall": 8.05, "cpu": 150.2, "anon_peak_GiB": 6.19, "memory_peak_GiB": 6.84, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/home/to 
+<qt>/qtbase/src/network/ssl/qsslconfiguration.cpp:18:70: error: no matching constructor for initialization of 'const QtPrivate::QFlagsStorage<QSsl::SslOption>' (none takes 1 argument)
+1 error
+<qt>/qtbase/src/corelib/itemmodels/qabstractitemmodel_p.h:63:25: error: 'hash' is not a class template
+1 error 2 errors
+SUM Ua32.1: rc 1 objects 4.504 main 8.05 total 12.6 cpu 150.2 anon 6.19 cg 6.84

@@ -1,0 +1,1 @@
+Q=<qt>; export RO="$Q/app $Q/app-libs $Q/build-ftlc24 $Q/na $Q/ftlc-shim $Q/openssl-src $Q/xkb-src $Q/wayland-src $Q/qtbase $Q/qtnetworkauth $Q/scratch/onecmd-cache/57b7419ceef7/wrap $RO"; A=$Q/scratch/forkbuild/agent; FK=${FK:-$Q/scratch/forkbuild/w/build/ftlc}

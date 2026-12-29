@@ -1,0 +1,4 @@
+objects 1153 dropped ['qwaylandtabletv2.cpp', 'qwaylandsessionmanager.cpp', 'md4c.c']
+app-cmd-O3 993 -> 922 sources; 71 gone, 91811 of 968251 lines
+objects-tests 275 dropped ['md4c.c']
+tests-cmd-O3 1090 -> 1021 sources; 69 gone, 90320 of 1052802 lines

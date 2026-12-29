@@ -1,0 +1,1 @@
+{"name": "w-WTn32-full.2", "rc": 0, "wall": 5.735, "cpu": 86.4, "anon_peak_GiB": 7.5, "memory_peak_GiB": 7.62, "oom_kill": "0", "cmd": ["env", "FTLC_JOBS=24", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "--separate", "--time", "--batch=<qt>/scratch/forkbuild/batch/w/WTn32-full.2.batch"]}

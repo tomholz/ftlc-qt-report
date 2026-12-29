@@ -1,0 +1,1 @@
+{"name": "a-Ae40-j24.2", "rc": 0, "wall": 9.326, "cpu": 196.0, "anon_peak_GiB": 8.16, "memory_peak_GiB": 8.24, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc"]}

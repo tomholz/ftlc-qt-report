@@ -63,11 +63,12 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | **`verify`** | 32 | 46.2 kB | Running without network, comparing results, measuring; the folder layout that local scripts expect |
 | `verify/measuring/` | 5 | 3.9 kB | |
 | `verify/qtcore-tests/` | 19 | 7.2 kB | |
-| **`follow-ups`** | 756 | 8.49 MB | Three later questions: the fork with separate compilation, plugins, and a compiler that stays alive |
+| **`follow-ups`** | 1376 | 8.88 MB | Four later questions: the fork with separate compilation, plugins, a compiler that stays alive, and grouping Qt's sources |
 | `follow-ups/fork/` | 418 | 4.97 MB | The fork `pakompom/ftlc` on the application and the Widgets program: findings, patches, reproducer, scripts, raw output |
 | `follow-ups/plugins/` | 101 | 1.00 MB | Plugins: findings, prototypes, Qt header edits, raw output |
 | `follow-ups/warm-image/` | 236 | 2.51 MB | A compile server that keeps the analysed program and forks for each build: findings, patch, scripts, raw output |
-| **Total** | **2025** | **37.29 MB** | |
+| `follow-ups/batching/` | 620 | 0.39 MB | Unity files of Qt's sources with the fork, batching inside the compiler, trimmed Qt features: findings, patches, scripts, raw output |
+| **Total** | **2645** | **37.68 MB** | |
 
 ## What was left out
 

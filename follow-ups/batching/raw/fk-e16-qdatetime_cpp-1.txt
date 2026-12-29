@@ -1,0 +1,1 @@
+ftlc: 3/1345 compiled, scan 31.52 ms, compile 1137.42 ms, load 27.53 ms, link 82.73 ms

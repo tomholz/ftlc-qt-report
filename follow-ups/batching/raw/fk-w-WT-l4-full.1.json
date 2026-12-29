@@ -1,0 +1,1 @@
+{"name": "w-WT-l4-full.1", "rc": 0, "wall": 11.551, "cpu": 40.7, "anon_peak_GiB": 4.44, "memory_peak_GiB": 4.98, "oom_kill": "0", "cmd": ["<qt>/scratch/forkbuild/agent/bin/l4", "--time", "-DQT_ASCII_CAST_WARNINGS", "-DQT_BUILDING_QT", "-DQT_BUILD_WIDGETS_LIB", "-DQT_CORE_LIB"]}

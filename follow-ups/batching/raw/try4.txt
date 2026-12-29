@@ -1,0 +1,8 @@
+available 19412 MB load 2.94
+{"name": "a-try4-obj", "rc": 0, "wall": 4.505, "cpu": 79.3, "anon_peak_GiB": 3.18, "memory_peak_GiB": 3.29, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuild/ 
+e24: 797 sources in 24 groups, 125 alone
+1150 sources, 1150 objects, 0 failed, 4.4 s, 116 MB
+available 19067 MB load 7.85
+{"name": "a-try4", "rc": 0, "wall": 8.272, "cpu": 171.6, "anon_peak_GiB": 9.61, "memory_peak_GiB": 9.66, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "<home> 
+ftlc: 149/1299 compiled, scan 1.38 ms, compile 8127.08 ms, load 28.61 ms, link 74.92 ms 0 errors
+SUM try4: rc 0 objects 4.505 main 8.272 total 12.8 cpu 171.6 anon 9.61 cg 9.66

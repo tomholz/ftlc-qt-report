@@ -1,0 +1,19 @@
+diff
+--- a/src/driver/main.cpp	2026-12-28 16:50:40.569458181 -0600
++++ b/src/driver/main.cpp	2026-12-28 16:52:31.096429061 -0600
+@@ -4258,6 +4258,15 @@
+             if (!is_object_path(in)) sources.push_back(in);
+             else if (!Ftl::diag_no_warnings())
+                 Ftl::diag_driver_message(false, String(in) + ": linker input file unused because linking not done");
++#if defined(FTL_NATIVE_LINK)
++        // --separate -c --batch=- a.cpp b.cpp -o ab.o: one object from sources that share their options
++        if (opt.separate && !opt.batch_file.empty() && opt.output_set && sources.size() > 1 && !opt.syntax_only) {
++            Vec<Unit> units;
++            for (const char* in : sources) units.push_back(unit_from_source(opt, in, &opt.include_dirs)), units.back().fresh = true;
++            opt.input = sources[0];
++            return compile(opt, &units, opt.output.c_str());
++        }
++#endif
+         if (opt.output_set && sources.size() > 1 && !opt.syntax_only)
+             usage("cannot specify '-o' with '-c' and several files", nullptr);
+         auto one = [&](const char* in) {

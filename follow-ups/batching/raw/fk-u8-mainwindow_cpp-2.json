@@ -1,0 +1,1 @@
+{"name": "u8-mainwindow_cpp-2", "rc": 0, "wall": 0.628, "cpu": 1.5, "anon_peak_GiB": 0.58, "memory_peak_GiB": 0.64, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "--bind", "<qt>/scratch/forkbuild/batch/app/edit-u8/qabstractitemview.cpp", "<qt>/qtbase/src/widgets/itemviews/qabstractitemview.cpp"]}

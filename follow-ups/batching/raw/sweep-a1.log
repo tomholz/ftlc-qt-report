@@ -1,0 +1,153 @@
+available 19620 MB load 10.49
+{"name": "a-A--j24.1-obj", "rc": 0, "wall": 4.658, "cpu": 82.5, "anon_peak_GiB": 3.12, "memory_peak_GiB": 3.2, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbuild 
+1153 objects, 0 failed, 4.6 s, 117 MB
+available 19481 MB load 9.73
+{"name": "a-A--j24.1", "rc": 0, "wall": 22.178, "cpu": 448.4, "anon_peak_GiB": 3.87, "memory_peak_GiB": 4.84, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/to 
+ftlc: 993/2146 compiled, scan 1.39 ms, compile 22011.43 ms, load 26.74 ms, link 96.69 ms 0 errors
+SUM A--j24.1: rc 0 objects 4.658 main 22.178 total 26.8 cpu 448.4 anon 3.87 cg 4.84
+available 19483 MB load 12.09
+{"name": "a-An8-j24.1-obj", "rc": 0, "wall": 4.44, "cpu": 82.8, "anon_peak_GiB": 3.12, "memory_peak_GiB": 3.19, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuild 
+n8: 868 sources in 120 groups, 125 alone
+1153 objects, 0 failed, 4.4 s, 117 MB
+available 19450 MB load 13.12
+{"name": "a-An8-j24.1", "rc": 0, "wall": 11.82, "cpu": 236.7, "anon_peak_GiB": 6.73, "memory_peak_GiB": 6.77, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/t 
+ftlc: 245/1398 compiled, scan 1.48 ms, compile 11658.58 ms, load 35.00 ms, link 84.14 ms 0 errors
+SUM An8-j24.1: rc 0 objects 4.44 main 11.82 total 16.3 cpu 236.7 anon 6.73 cg 6.77
+available 19226 MB load 15.10
+{"name": "a-An16-j24.1-obj", "rc": 0, "wall": 4.337, "cpu": 83.1, "anon_peak_GiB": 3.11, "memory_peak_GiB": 3.2, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuil 
+n16: 868 sources in 67 groups, 125 alone
+1153 objects, 0 failed, 4.3 s, 117 MB
+available 19198 MB load 15.89
+{"name": "a-An16-j24.1", "rc": 0, "wall": 10.001, "cpu": 210.9, "anon_peak_GiB": 8.05, "memory_peak_GiB": 8.11, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home 
+ftlc: 192/1345 compiled, scan 1.45 ms, compile 9838.12 ms, load 39.26 ms, link 83.00 ms 0 errors
+SUM An16-j24.1: rc 0 objects 4.337 main 10.001 total 14.3 cpu 210.9 anon 8.05 cg 8.11
+available 19539 MB load 17.14
+{"name": "a-An32-j24.1-obj", "rc": 0, "wall": 4.708, "cpu": 83.5, "anon_peak_GiB": 3.09, "memory_peak_GiB": 3.15, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbui 
+n32: 868 sources in 43 groups, 125 alone
+1153 objects, 0 failed, 4.7 s, 117 MB
+available 19304 MB load 17.85
+{"name": "a-An32-j24.1", "rc": 0, "wall": 9.145, "cpu": 194.0, "anon_peak_GiB": 8.89, "memory_peak_GiB": 8.97, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/ 
+ftlc: 168/1321 compiled, scan 1.40 ms, compile 8985.61 ms, load 37.42 ms, link 81.18 ms 0 errors
+SUM An32-j24.1: rc 0 objects 4.708 main 9.145 total 13.9 cpu 194.0 anon 8.89 cg 8.97
+available 19433 MB load 18.71
+{"name": "a-Ae24-j24.1-obj", "rc": 0, "wall": 4.724, "cpu": 83.5, "anon_peak_GiB": 3.23, "memory_peak_GiB": 3.31, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbui 
+e24: 868 sources in 24 groups, 125 alone
+1153 objects, 0 failed, 4.7 s, 117 MB
+available 19327 MB load 19.14
+{"name": "a-Ae24-j24.1", "rc": 0, "wall": 9.212, "cpu": 195.7, "anon_peak_GiB": 11.09, "memory_peak_GiB": 11.15, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/hom 
+ftlc: 149/1302 compiled, scan 1.39 ms, compile 9054.34 ms, load 34.82 ms, link 79.94 ms 0 errors
+SUM Ae24-j24.1: rc 0 objects 4.724 main 9.212 total 13.9 cpu 195.7 anon 11.09 cg 11.15
+available 18975 MB load 19.89
+{"name": "a-Ae40-j24.1-obj", "rc": 0, "wall": 4.501, "cpu": 84.3, "anon_peak_GiB": 3.2, "memory_peak_GiB": 3.27, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuil 
+e40: 868 sources in 40 groups, 125 alone
+1153 objects, 0 failed, 4.4 s, 117 MB
+available 19384 MB load 20.22
+{"name": "a-Ae40-j24.1", "rc": 0, "wall": 9.632, "cpu": 205.2, "anon_peak_GiB": 8.27, "memory_peak_GiB": 8.31, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/ 
+ftlc: 165/1318 compiled, scan 1.39 ms, compile 9463.36 ms, load 43.33 ms, link 83.88 ms 0 errors
+SUM Ae40-j24.1: rc 0 objects 4.501 main 9.632 total 14.1 cpu 205.2 anon 8.27 cg 8.31
+ONE A-l4.1 WALL 36.27 s CPU 62.07 sys 25.98 PEAK 10149796 KB minflt 4995303 majflt 22 rc 0
+available 19695 MB load 13.20
+{"name": "a-A--j24.2-obj", "rc": 0, "wall": 4.465, "cpu": 84.3, "anon_peak_GiB": 3.14, "memory_peak_GiB": 3.19, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkbuil 
+1153 objects, 0 failed, 4.4 s, 117 MB
+available 19263 MB load 14.07
+{"name": "a-A--j24.2", "rc": 0, "wall": 23.385, "cpu": 468.4, "anon_peak_GiB": 3.79, "memory_peak_GiB": 4.72, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/t 
+ftlc: 993/2146 compiled, scan 1.51 ms, compile 23215.41 ms, load 22.35 ms, link 102.67 ms 0 errors
+SUM A--j24.2: rc 0 objects 4.465 main 23.385 total 27.9 cpu 468.4 anon 3.79 cg 4.72
+available 19517 MB load 3.11
+{"name": "a-An8-j24.2-obj", "rc": 0, "wall": 4.517, "cpu": 82.0, "anon_peak_GiB": 3.23, "memory_peak_GiB": 3.32, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuild 
+n8: 868 sources in 120 groups, 125 alone
+1153 objects, 0 failed, 4.5 s, 117 MB
+available 19496 MB load 2.47
+{"name": "a-An8-j24.2", "rc": 0, "wall": 11.818, "cpu": 235.1, "anon_peak_GiB": 6.79, "memory_peak_GiB": 6.9, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/to 
+ftlc: 245/1398 compiled, scan 1.43 ms, compile 11641.66 ms, load 47.05 ms, link 83.83 ms 0 errors
+SUM An8-j24.2: rc 0 objects 4.517 main 11.818 total 16.3 cpu 235.1 anon 6.79 cg 6.9
+available 19371 MB load 1.39
+{"name": "a-An16-j24.2-obj", "rc": 0, "wall": 4.516, "cpu": 80.3, "anon_peak_GiB": 3.32, "memory_peak_GiB": 3.39, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuil 
+n16: 868 sources in 67 groups, 125 alone
+1153 objects, 0 failed, 4.5 s, 117 MB
+available 19495 MB load 2.40
+{"name": "a-An16-j24.2", "rc": 0, "wall": 9.636, "cpu": 202.2, "anon_peak_GiB": 8.07, "memory_peak_GiB": 8.16, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/t 
+ftlc: 192/1345 compiled, scan 6.91 ms, compile 9456.30 ms, load 39.60 ms, link 85.50 ms 0 errors
+SUM An16-j24.2: rc 0 objects 4.516 main 9.636 total 14.2 cpu 202.2 anon 8.07 cg 8.16
+available 19473 MB load 3.21
+{"name": "a-An32-j24.2-obj", "rc": 0, "wall": 4.336, "cpu": 80.4, "anon_peak_GiB": 3.24, "memory_peak_GiB": 3.32, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/agent/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuil 
+n32: 868 sources in 43 groups, 125 alone
+1153 objects, 0 failed, 4.3 s, 117 MB
+available 19462 MB load 1.79
+{"name": "a-An32-j24.2", "rc": 0, "wall": 8.991, "cpu": 189.6, "anon_peak_GiB": 8.82, "memory_peak_GiB": 8.92, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/agent/app_link.py", "/home/t 
+ftlc: 168/1321 compiled, scan 1.41 ms, compile 8820.77 ms, load 43.88 ms, link 83.11 ms 0 errors
+SUM An32-j24.2: rc 0 objects 4.336 main 8.991 total 13.3 cpu 189.6 anon 8.82 cg 8.92
+available 19409 MB load 2.51
+{"name": "a-Ae24-j24.2-obj", "rc": 0, "wall": 4.307, "cpu": 79.2, "anon_peak_GiB": 3.18, "memory_peak_GiB": 3.26, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/fork 
+e24: 868 sources in 24 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.3 s, 117 MB
+available 19242 MB load 4.63
+{"name": "a-Ae24-j24.2", "rc": 0, "wall": 8.992, "cpu": 191.1, "anon_peak_GiB": 11.04, "memory_peak_GiB": 11.14, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ 
+ftlc: 149/1302 compiled, scan 1.39 ms, compile 8836.07 ms, load 34.14 ms, link 80.23 ms 0 errors
+SUM Ae24-j24.2: rc 0 objects 4.307 main 8.992 total 13.3 cpu 191.1 anon 11.04 cg 11.14
+available 19472 MB load 4.22
+{"name": "a-Ae40-j24.2-obj", "rc": 0, "wall": 4.439, "cpu": 80.0, "anon_peak_GiB": 3.14, "memory_peak_GiB": 3.25, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/fork 
+e40: 868 sources in 40 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.4 s, 117 MB
+available 19405 MB load 5.54
+{"name": "a-Ae40-j24.2", "rc": 0, "wall": 9.326, "cpu": 196.0, "anon_peak_GiB": 8.16, "memory_peak_GiB": 8.24, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ho 
+ftlc: 165/1318 compiled, scan 1.51 ms, compile 9153.57 ms, load 44.56 ms, link 85.64 ms 0 errors
+SUM Ae40-j24.2: rc 0 objects 4.439 main 9.326 total 13.8 cpu 196.0 anon 8.16 cg 8.24
+ONE A-l4.2 WALL 34.65 s CPU 62.19 sys 20.72 PEAK 10161724 KB minflt 4479467 majflt 21 rc 0
+SWEEP DONE
+available 19321 MB load 4.98
+{"name": "a-A--j12.1-obj", "rc": 0, "wall": 4.381, "cpu": 51.0, "anon_peak_GiB": 2.39, "memory_peak_GiB": 2.51, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkb 
+1153 sources, 1153 objects, 0 failed, 4.3 s, 117 MB
+available 19197 MB load 5.21
+{"name": "a-A--j12.1", "rc": 0, "wall": 22.369, "cpu": 239.0, "anon_peak_GiB": 2.13, "memory_peak_GiB": 3.85, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/hom 
+ftlc: 993/2146 compiled, scan 1.42 ms, compile 22175.34 ms, load 48.11 ms, link 96.44 ms 0 errors
+SUM A--j12.1: rc 0 objects 4.381 main 22.369 total 26.8 cpu 239.0 anon 2.13 cg 3.85
+available 19225 MB load 6.76
+{"name": "a-An16-j12.1-obj", "rc": 0, "wall": 4.841, "cpu": 53.3, "anon_peak_GiB": 2.29, "memory_peak_GiB": 2.36, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/fork 
+n16: 868 sources in 67 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.8 s, 117 MB
+available 18754 MB load 7.12
+{"name": "a-An16-j12.1", "rc": 0, "wall": 11.76, "cpu": 127.3, "anon_peak_GiB": 4.56, "memory_peak_GiB": 4.6, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/hom 
+ftlc: 192/1345 compiled, scan 1.47 ms, compile 11578.21 ms, load 31.33 ms, link 111.25 ms 0 errors
+SUM An16-j12.1: rc 0 objects 4.841 main 11.76 total 16.6 cpu 127.3 anon 4.56 cg 4.6
+available 18975 MB load 2.90
+{"name": "a-Ae40-j12.1-obj", "rc": 0, "wall": 4.67, "cpu": 52.7, "anon_peak_GiB": 2.35, "memory_peak_GiB": 2.47, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkb 
+e40: 868 sources in 40 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.6 s, 117 MB
+available 18897 MB load 8.39
+{"name": "a-Ae40-j12.1", "rc": 0, "wall": 10.453, "cpu": 116.0, "anon_peak_GiB": 4.24, "memory_peak_GiB": 4.37, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 165/1318 compiled, scan 1.62 ms, compile 10278.51 ms, load 50.29 ms, link 81.22 ms 0 errors
+SUM Ae40-j12.1: rc 0 objects 4.67 main 10.453 total 15.1 cpu 116.0 anon 4.24 cg 4.37
+available 19048 MB load 4.17
+{"name": "a-A--j12.2-obj", "rc": 0, "wall": 4.409, "cpu": 51.3, "anon_peak_GiB": 2.36, "memory_peak_GiB": 2.44, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc", "<qt>/scratch/forkb 
+1153 sources, 1153 objects, 0 failed, 4.3 s, 117 MB
+available 19056 MB load 4.99
+{"name": "a-A--j12.2", "rc": 0, "wall": 22.593, "cpu": 240.2, "anon_peak_GiB": 2.12, "memory_peak_GiB": 3.73, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/hom 
+ftlc: 993/2146 compiled, scan 1.45 ms, compile 22406.67 ms, load 47.22 ms, link 95.94 ms 0 errors
+SUM A--j12.2: rc 0 objects 4.409 main 22.593 total 27.0 cpu 240.2 anon 2.12 cg 3.73
+available 19352 MB load 4.01
+{"name": "a-An16-j12.2-obj", "rc": 0, "wall": 4.543, "cpu": 52.5, "anon_peak_GiB": 2.41, "memory_peak_GiB": 2.54, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/fork 
+n16: 868 sources in 67 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.5 s, 117 MB
+available 19399 MB load 2.77
+{"name": "a-An16-j12.2", "rc": 0, "wall": 10.319, "cpu": 113.8, "anon_peak_GiB": 4.49, "memory_peak_GiB": 4.52, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/h 
+ftlc: 192/1345 compiled, scan 1.47 ms, compile 10171.72 ms, load 29.78 ms, link 81.19 ms 0 errors
+SUM An16-j12.2: rc 0 objects 4.543 main 10.319 total 14.9 cpu 113.8 anon 4.49 cg 4.52
+available 19019 MB load 5.25
+{"name": "a-Ae40-j12.2-obj", "rc": 0, "wall": 4.492, "cpu": 52.0, "anon_peak_GiB": 2.43, "memory_peak_GiB": 2.5, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkb 
+e40: 868 sources in 40 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.4 s, 117 MB
+available 19060 MB load 6.75
+{"name": "a-Ae40-j12.2", "rc": 0, "wall": 10.067, "cpu": 112.2, "anon_peak_GiB": 4.3, "memory_peak_GiB": 4.42, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ho 
+ftlc: 165/1318 compiled, scan 1.58 ms, compile 9920.28 ms, load 22.75 ms, link 81.56 ms 0 errors
+SUM Ae40-j12.2: rc 0 objects 4.492 main 10.067 total 14.6 cpu 112.2 anon 4.3 cg 4.42
+SWEEP DONE
+available 18817 MB load 5.75
+{"name": "a-An16b-j24.1-obj", "rc": 0, "wall": 4.565, "cpu": 82.0, "anon_peak_GiB": 3.24, "memory_peak_GiB": 3.31, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/for 
+n16: 868 sources in 67 groups, 125 alone
+1153 sources, 1153 objects, 0 failed, 4.5 s, 117 MB
+available 19179 MB load 4.28
+{"name": "a-An16b-j24.1", "rc": 0, "wall": 11.111, "cpu": 201.5, "anon_peak_GiB": 7.47, "memory_peak_GiB": 7.55, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "/ 
+ftlc: 192/1345 compiled, scan 3.11 ms, compile 10926.46 ms, load 46.17 ms, link 83.62 ms 0 errors
+SUM An16b-j24.1: rc 0 objects 4.565 main 11.111 total 15.7 cpu 201.5 anon 7.47 cg 7.55
+SWEEP DONE

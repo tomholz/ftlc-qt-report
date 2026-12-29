@@ -1,0 +1,1 @@
+{"name": "a-Tn32-full.2-obj", "rc": 0, "wall": 4.71, "cpu": 85.7, "anon_peak_GiB": 3.28, "memory_peak_GiB": 3.38, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/batch/bin/app_objects.py", "<qt>/scratch/forkbuild/batch/tc/build/ftlc", "<qt>/scratch/forkbuild/batch/app/objs-Tn32-full.2", "24"]}

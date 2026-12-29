@@ -1,0 +1,1 @@
+{"name": "e32-qdatetime_cpp-1", "rc": 0, "wall": 1.804, "cpu": 5.7, "anon_peak_GiB": 0.99, "memory_peak_GiB": 1.03, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "--bind", "<qt>/scratch/forkbuild/batch/app/edit-e32/qabstractitemview.cpp", "<qt>/qtbase/src/widgets/itemviews/qabstractitemview.cpp"]}

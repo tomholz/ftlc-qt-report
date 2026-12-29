@@ -1,0 +1,11 @@
+ftlc --time  <qt>/scratch/forkbuild/agent/kit/hello.cpp, -O3, library from image (embedded)
+  lex + preprocess   1209497.1 us   10.7%  ███
+    18 parallel loops, 18 threaded: work 709942.0 us, took 85576.3 us
+  parse + sema       7742547.8 us   68.7%  ████████████████
+  lower to IR         354225.6 us    3.1%  █
+    1 parallel loops, 1 threaded: work 307162.6 us, took 138383.2 us
+  optimize + codegen 1783467.7 us   15.8%  ████
+    142 parallel loops, 105 threaded: work 7948635.7 us, took 1505554.9 us
+  write object        185796.6 us    1.6%  
+    1 parallel loops, 1 threaded: work 15700.6 us, took 1541.2 us
+  total              11275534.7 us

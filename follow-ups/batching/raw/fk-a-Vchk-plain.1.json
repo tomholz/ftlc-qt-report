@@ -1,0 +1,1 @@
+{"name": "a-Vchk-plain.1", "rc": 0, "wall": 20.739, "cpu": 425.2, "anon_peak_GiB": 3.72, "memory_peak_GiB": 4.82, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/batch/bin/app_link.py", "<qt>/scratch/forkbuild/agent/fk4/build/ftlc"]}

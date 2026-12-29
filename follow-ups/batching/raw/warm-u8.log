@@ -1,0 +1,18 @@
+available 18868 MB load 6.11
+u8 nothing-0 rc 0 wall 0.963 cpu 3.1 peak 0.83 | ftlc: 4/1514 compiled, scan 32.71 ms, compile 739.85 ms, load 47.46 ms, link 83.80 ms
+u8 nothing-1 rc 0 wall 0.345 cpu 0.7 peak 0.75 | ftlc: 1/1514 compiled, scan 32.70 ms, compile 224.45 ms, load 0.12 ms, link 46.08 ms
+u8 nothing-2 rc 0 wall 0.35 cpu 0.7 peak 0.73 | ftlc: 1/1514 compiled, scan 31.63 ms, compile 231.38 ms, load 0.15 ms, link 45.99 ms
+u8 fieldvalidity_cpp-1 rc 0 wall 0.449 cpu 1.1 peak 0.57 | ftlc: 2/1514 compiled, scan 30.19 ms, compile 253.04 ms, load 26.20 ms, link 97.23 ms
+u8 fieldvalidity_cpp-2 rc 0 wall 0.457 cpu 1.1 peak 0.55 | ftlc: 2/1514 compiled, scan 32.17 ms, compile 256.58 ms, load 26.26 ms, link 100.06 ms
+u8 mainwindow_cpp-1 rc 0 wall 0.625 cpu 1.7 peak 0.59 | ftlc: 3/1514 compiled, scan 32.15 ms, compile 443.83 ms, load 24.19 ms, link 84.38 ms
+u8 mainwindow_cpp-2 rc 0 wall 0.628 cpu 1.5 peak 0.58 | ftlc: 2/1514 compiled, scan 32.43 ms, compile 429.75 ms, load 26.09 ms, link 98.95 ms
+u8 json_readers_cpp-1 rc 0 wall 1.108 cpu 3.8 peak 0.7 | ftlc: 3/1514 compiled, scan 30.35 ms, compile 926.65 ms, load 26.87 ms, link 83.57 ms
+u8 json_readers_cpp-2 rc 0 wall 1.052 cpu 3.3 peak 0.63 | ftlc: 2/1514 compiled, scan 30.28 ms, compile 855.44 ms, load 25.36 ms, link 98.94 ms
+u8 item_h-1 rc 0 wall 3.689 cpu 34.6 peak 3.14 | ftlc: 66/1514 compiled, scan 31.38 ms, compile 3501.23 ms, load 30.63 ms, link 83.47 ms
+u8 item_h-2 rc 0 wall 3.599 cpu 34.4 peak 3.02 | ftlc: 66/1514 compiled, scan 29.65 ms, compile 3412.74 ms, load 31.41 ms, link 84.81 ms
+u8 qabstractitemview_cpp-1 rc 0 wall 3.62 cpu 35.1 peak 2.97 | ftlc: 67/1514 compiled, scan 30.67 ms, compile 3426.35 ms, load 32.58 ms, link 90.03 ms
+u8 qabstractitemview_cpp-2 rc 0 wall 0.882 cpu 2.1 peak 0.57 | ftlc: 2/1514 compiled, scan 30.40 ms, compile 692.33 ms, load 19.99 ms, link 98.44 ms
+u8 qdatetime_cpp-1 rc 0 wall 0.89 cpu 2.4 peak 0.66 | ftlc: 3/1514 compiled, scan 30.35 ms, compile 710.45 ms, load 24.21 ms, link 84.14 ms
+u8 qdatetime_cpp-2 rc 0 wall 0.455 cpu 1.3 peak 0.55 | ftlc: 2/1514 compiled, scan 32.30 ms, compile 254.80 ms, load 23.71 ms, link 101.43 ms
+u8 qnetworkaccessmanager_cpp-1 rc 0 wall 0.574 cpu 1.9 peak 0.66 | ftlc: 3/1514 compiled, scan 32.07 ms, compile 380.05 ms, load 22.45 ms, link 99.05 ms
+u8 qnetworkaccessmanager_cpp-2 rc 0 wall 0.54 cpu 1.5 peak 0.58 | ftlc: 2/1514 compiled, scan 30.99 ms, compile 364.46 ms, load 21.27 ms, link 83.17 ms

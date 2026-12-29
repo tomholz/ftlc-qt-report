@@ -1,0 +1,1 @@
+{"name": "e16-item_h-2", "rc": 0, "wall": 3.489, "cpu": 40.3, "anon_peak_GiB": 3.65, "memory_peak_GiB": 3.72, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "--bind", "<qt>/scratch/forkbuild/batch/app/edit-e16/qabstractitemview.cpp", "<qt>/qtbase/src/widgets/itemviews/qabstractitemview.cpp"]}
