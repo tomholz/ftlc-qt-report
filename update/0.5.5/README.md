@@ -8,7 +8,7 @@ The earlier releases are in [`../0.5.0/`](../0.5.0/README.md).
 
 - **0.5.4 changes nothing for this workload.** It repairs #392. The 0.5.3 patches apply unchanged, the released compiler stops at the same 403 errors, and the Widgets program costs what it cost on 0.5.3.
 - **0.5.5 repairs the examples of twelve of our issues**, and rewrites much of the code that decides which declarations each file sees. All twelve were closed as fixed in 0.5.5.
-- **Released 0.5.5 still cannot build the Widgets program: 459 errors** (0.5.4: 403). It needs five small fixes (+25 -1 lines). Three are for older issues whose Qt cases 0.5.5 does not cover (#116 twice, #119), two are for bugs new in 0.5.5 (#1040, #1082).
+- **Released 0.5.5 still cannot build the Widgets program: 459 errors** (0.5.4: 403). It needs five small fixes (+25 -1 lines). Three are for older issues whose Qt cases 0.5.5 does not cover (#116 twice, #119), two are for bugs new in 0.5.5 (#1040, #1082). One of the five, our part for #119, turned out to reject a valid program (see "A fault in our part for #119").
 - **We found four bugs that are new in 0.5.5.** Three are filed with a small example and a tried change: #1040 and #1082 (they stop Qt) and #1083 (a valid call to a function template is rejected). The fourth is a loop that makes compile time grow with the square of the number of files; the author of the fork `pakompom/ftlc` filed it the same day as #1089, with the same change, before we did.
 - **The 0.5.5 baseline is slower than the 0.5.3 one: Widgets 83 s instead of 55 s; the application 213 to 221 s instead of 147 s (0.5.0).** On Widgets that loop is the whole difference: with its one-line fix the baseline takes 53.5 / 55.4 s. On the application the same line alone gives 112 s (one run), which is less than the 0.5.0 baseline took.
 - **With everything on, 0.5.5 builds the Widgets program in 13 s with a 3.8 GiB peak and the application in 36 to 38 s with a 9.8 GiB peak**, the same as 0.5.3 and 0.5.0 with our changes. All checks pass: 19 QtCore tests, the application's 189 test programs (3,424 checks), and the start without network.
@@ -49,11 +49,21 @@ Errors when one part is left out, one build each ([`raw/checks/five.txt`](raw/ch
 
 | Part | What it is | Errors without it |
 |---|---|---|
-| `issue-116.patch` (1 line) | With C objects in the command, only the first `static` overload of a name in each read of a header gets its own table entry. 0.5.5 repairs the example of #116, but Qt's `pick`, `perp`, `blend_pixel` and others still fail. We have no small example of that case yet. | 328 |
+| `issue-116.patch` (1 line) | With C objects in the command, only the first `static` overload of a name in each read of a header gets its own table entry. 0.5.5 repairs the example of #116, which calls the first overload; a call to the second one still fails, on 0.5.3 to 0.5.5 ([`regressions/static-second-overload`](regressions/static-second-overload/)). Qt's `pick`, `perp`, `blend_pixel` and others have that shape | 328 |
 | `issue-116c.patch` (8 lines) | The same for operators that are found through their argument types: the example in our comment on #116 | 282 |
-| `issue-119.patch` (14 lines) | An operator declared again in a second file is taken for a new function. 0.5.5 repairs the example of #119, but `operator==` in three of Qt's files still fails. We have no small example of that case yet. | 15 |
+| `issue-119.patch` (14 lines) | An operator declared again in a second file is taken for a new function. 0.5.5 repairs the example of #119, but `operator==` in three of Qt's files still fails. Qt's case does not come from a `using` declaration: it comes from a file-local `template ... static bool operator==` in `qhighdpiscaling.cpp` ([`regressions/operator-after-local-template`](regressions/operator-after-local-template/), fails on 0.5.3 to 0.5.5). #1090, filed the same day by the author of the fork, is the same kind of failure. **This part of ours has a fault: see below** | 15 |
 | `issue-1040.patch` (1 line) | **New in 0.5.5, #1040:** deduction from a constructor fails when the header was read twice (`QMutexLocker locker(&mutex);`) | 144 |
 | `enumerator-struct.patch` (1 line) | **New in 0.5.5, #1082:** a header with an enumerator and a struct of the same name gives `redefinition` in a C file (`md4c.h`). Hidden behind the other errors until they are fixed | 1 |
+
+## A fault in our part for #119
+
+**Our change for #119 rejects a valid program that the released compilers accept.** It is in `widgets-fixes-0.5.5.patch`, in the baseline and in the everything patch, and in the baselines for the earlier releases too (checked: 0.4.28, 0.5.0, 0.5.3, 0.5.5).
+
+- [`regressions/our-119-part-rejects`](regressions/our-119-part-rejects/), `ftlc f.cpp main.cpp`: released 0.4.28, 0.5.0, 0.5.4 and 0.5.5 and GCC build it and it exits 0. With our part: `invalid operands 'S' and 'S' to binary 'operator=='`. It is the example of the table above without its `namespace n {}` line.
+- None of our checks caught it: the Widgets program, the 19 QtCore tests, the application and its 189 test programs, and the generated programs all pass with the part.
+- We have not corrected it. Do not take `issue-119.patch` as a proposal.
+- The Widgets program can do without the part. With `EnumLookup`'s `operator==` in `qhighdpiscaling.cpp` written as a member function, the compiler with the other four fixes builds the program with 0 errors, and released 0.5.5 reports 444 errors instead of 459, none of them for `operator==` (one build each; not repeated with the baseline or on the application).
+- The example of #1090 fails with released 0.5.5 and also with our baseline: our part does not cover it.
 
 ## New in 0.5.5
 
@@ -188,7 +198,7 @@ The port and the measurements above were made by one agent. The coordinating ses
 
 - Released 0.5.5 and the five-fix compiler on the application.
 - Each kept baseline part alone, and each switch alone, on 0.5.5.
-- The Qt cases of #116 (overloaded `static` functions) and #119 that 0.5.5 does not cover are not reduced to small examples.
+- A correction for our part for #119, or new patches that use the change to `qhighdpiscaling.cpp` in its place.
 - ftlc's own tests: the release does not ship them. The patches are evidence and a starting point, not merge-ready code.
 - 0.5.4: only the Widgets program.
 
@@ -200,7 +210,7 @@ The port and the measurements above were made by one agent. The coordinating ses
 | `older-issue-texts-0.5.3-0.5.5.txt` | every issue text's example on both releases |
 | `issues-check.md` | the fifteen issues that looked fixed, each checked with variations |
 | `patches/` | the five parts of `widgets-fixes-0.5.5.patch`, one file each |
-| `regressions/` | small examples: the four new bugs and the three older ones |
+| `regressions/` | small examples: the four new bugs, the three older ones, the Qt cases of #116 and #119, and the program our #119 part rejects |
 | `raw/` | outputs of the measuring session and of the checks |
 | `verify/` | outputs of the re-run |
 | [`../../kit/patches/`](../../kit/patches/) | `widgets-fixes-0.5.5.patch`, `baseline-0.5.5.patch`, `everything-on-baseline-0.5.5.patch`, `read-line-scan-0.5.5.patch` |

@@ -60,6 +60,9 @@ export FTLC_HDRMEMO=1 FTLC_FAST_OPS=1 FTLC_FAST_OPMEMO=1 FTLC_FAST_ACCESS=1 FTLC
 Known fault of this compiler: a source file of 0 bytes together with a C object file stops it with `FTLC_TAIL: an empty file`,
 even when that variable is not set. Released, `sixfix` and `baseline` do not have it.
 
+**Known fault of all three compilers, for every release:** our fix for #119 rejects a valid program that the released compilers accept
+([`../update/0.5.5/`](../update/0.5.5/README.md#a-fault-in-our-part-for-119)). The checks here do not show it.
+
 ## With ftlc 0.5.0
 `build_compilers.sh` reads the version from the source's `src/version.h` and takes the patches for it: 0.5.0 and 0.5.1 use `patches/*-0.5.0.patch`; 0.5.2 uses `baseline-0.5.2.patch` and `six-fixes-0.5.2.patch`, which leave out the fixes for #169 and #211 that 0.5.2 has itself (so `sixfix` is five fixes there). The commands are the same.
 In the switch list leave out `FTLC_FAST_SIG=1`: 0.5.0 does that itself and the patch is gone. The fault with the 0-byte source file is not in the 0.5.0 `everything` compiler.

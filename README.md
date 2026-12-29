@@ -205,6 +205,9 @@ Limits:
   The profile chapter was measured before this was noticed and says where its shares are affected.
 - **Our fix for #190 had a regression:** it rejected 346 of 7,000 generated valid multi-file programs that the
   released compiler accepts. The corrected version, used here, rejects none ([`blockers/`](blockers/)).
+- **Our fix for #119 rejects a valid program** that the released compilers accept (found 2026-12-29). It is in every
+  "six fixes", baseline and everything patch here, and no check of ours caught it. Example, and how the Widgets program can
+  do without that fix: [`update/0.5.5/`](update/0.5.5/README.md#a-fault-in-our-part-for-119). Not corrected.
 - **"The same header is read four to five times" overstated the cost** (see "Where the time goes").
 - **"Build all dispatchers once, after the last file" is not safe as a simple change:** small programs were correct
   and memory fell from 3.5 GB to 0.3 GB, but the Widgets program no longer compiled.
