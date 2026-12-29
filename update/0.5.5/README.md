@@ -7,7 +7,7 @@ The earlier releases are in [`../0.5.0/`](../0.5.0/README.md).
 ## In short
 
 - **0.5.4 changes nothing for this workload.** It repairs #392. The 0.5.3 patches apply unchanged, the released compiler stops at the same 403 errors, and the Widgets program costs what it cost on 0.5.3.
-- **0.5.5 repairs the examples of twelve of our issues**, and rewrites much of the code that decides which declarations each file sees. Eleven of the issues were closed as fixed in 0.5.5.
+- **0.5.5 repairs the examples of twelve of our issues**, and rewrites much of the code that decides which declarations each file sees. All twelve were closed as fixed in 0.5.5.
 - **Released 0.5.5 still cannot build the Widgets program: 459 errors** (0.5.4: 403). It needs five small fixes (+25 -1 lines). Three are for older issues whose Qt cases 0.5.5 does not cover (#116 twice, #119), two are for bugs new in 0.5.5 (#1040, #1082).
 - **We found four bugs that are new in 0.5.5.** Three are filed with a small example and a tried change: #1040 and #1082 (they stop Qt) and #1083 (a valid call to a function template is rejected). The fourth is a loop that makes compile time grow with the square of the number of files; the author of the fork `pakompom/ftlc` filed it the same day as #1089, with the same change, before we did.
 - **The 0.5.5 baseline is slower than the 0.5.3 one: Widgets 83 s instead of 55 s; the application 213 to 221 s instead of 147 s (0.5.0).** On Widgets that loop is the whole difference: with its one-line fix the baseline takes 53.5 / 55.4 s. On the application the same line alone gives 112 s (one run), which is less than the 0.5.0 baseline took.
@@ -30,8 +30,8 @@ Each example was run with the released 0.5.4 and 0.5.5 binaries and compared wit
 |---|---|---|
 | #89, #118, #119, #125, #138, #158, #183, #202, #212, #213 | closed, "Fixed in 0.5.5" | examples fixed |
 | #216 | closed, "Fixed in 0.5.5" | main example fixed; the reference-parameter case of the issue still prints 0 where GCC prints 5 |
-| #51 | open | fixed: both examples and all 32 names of its table |
-| #409 | open | fixed: all three examples behave as with GCC |
+| #51 | closed later that day, "Fixed in 0.5.5" | fixed: both examples and all 32 names of its table |
+| #409 | closed later that day, "Fixed in 0.5.5" | fixed: all three examples behave as with GCC |
 | #116 | open | the function example is fixed; the operator example of our comment still fails (`call to 'operator~' is ambiguous`) |
 | #203 | open | not fixed: peak memory is the same (80 members: 435 MB). 0.5.4 could not run the larger sizes because of #202 |
 | #214, #168, #184, #188, #885 | open or closed as tracked in #90, #91, #92 | unchanged: their examples still fail |
