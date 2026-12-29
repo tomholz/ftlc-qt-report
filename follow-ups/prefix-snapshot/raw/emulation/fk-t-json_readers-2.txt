@@ -1,0 +1,12 @@
+ftlc --time  <qt>/app/src/src/util/json_readers.cpp, -O3, library from image (embedded)
+  lex + preprocess     73167.7 us    7.1%  ██
+    7 parallel loops, 7 threaded: work 43673.0 us, took 5892.8 us
+  parse + sema        744608.6 us   72.0%  █████████████████
+  lower to IR           8854.6 us    0.9%  
+    1 parallel loops, 1 threaded: work 389.8 us, took 4329.8 us
+  optimize + codegen  178379.6 us   17.2%  ████
+    83 parallel loops, 75 threaded: work 357332.2 us, took 147286.1 us
+  write object         29197.2 us    2.8%  █
+    1 parallel loops, 1 threaded: work 2818.7 us, took 5116.6 us
+  total              1034207.7 us
+ftlc: 1/2146 compiled, scan 55.21 ms, compile 1114.91 ms, load 12.03 ms, link 215.89 ms

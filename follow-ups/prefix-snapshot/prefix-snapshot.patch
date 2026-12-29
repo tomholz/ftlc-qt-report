@@ -1,0 +1,1349 @@
+diff -ruN a/src/backend/native.cpp b/src/backend/native.cpp
+--- a/src/backend/native.cpp	2026-12-28 15:35:21.468033784 -0600
++++ b/src/backend/native.cpp	2026-12-29 12:01:35.247189179 -0600
+@@ -70,6 +70,9 @@
+     RelocKind kind() const { return RelocKind(ref >> 24); }
+ };
+ 
++// --prefix: the stand-in for the unit's identity in private names, and the identity (ParseSetup::private_unit).
++Pair<String, String> private_unit_name;
++
+ void write(const char* path, LinkImage& img, Module& m) {
+     String bytes;
+     if (img.code_size) bytes.assign(reinterpret_cast<const char*>(img.code), img.code_size);
+@@ -228,6 +231,8 @@
+         }
+         if (files.empty()) symbol(Symbols, {});
+     }
++    if (const auto& [from, to] = private_unit_name; !from.empty() && from.size() == to.size())
++        for (usize at = 0; (at = bytes.find(from, at)) != String::npos; at += to.size()) bytes.replace(at, to.size(), to);
+     String header(magic);
+     put_le(header, u32(syms.size())), put_le(header, u32(edges.size()));
+     put_le(header, u32(m.startup.size())), put_le(header, img.startup_at);
+diff -ruN a/src/driver/main.cpp b/src/driver/main.cpp
+--- a/src/driver/main.cpp	2026-12-28 15:35:21.468204833 -0600
++++ b/src/driver/main.cpp	2026-12-29 12:31:40.676259044 -0600
+@@ -257,6 +257,16 @@
+     i64 c_stdc_version = 202311;
+     enum class Lang : i8 { ByExtension, C, Cxx, Asm, AsmCpp };
+     Vec<Lang> input_langs;
++    // --prefix=<header> (with --separate): the sources that follow are compiled as if they began with
++    // #include "<header>", and those that are compiled together share one parse of it (Separate::build).
++    // --no-prefix ends it. prefix_from holds (number of inputs before the option, index in prefixes or -1).
++    Vec<String> prefixes;
++    Vec<Pair<usize, i32>> prefix_from;
++    // For one compile: 1 = the prefix is the last forced include of this source; 2 = the unit is the prefix
++    // alone, and forked children continue it with one source each (prefix_run).
++    i8 prefix_mode = 0;
++    // --prefix-server: the snapshot of a prefix header stays as a process that later builds ask (PrefixServer).
++    bool prefix_server = false;
+     String facts;
+     String p1689_file, p1689_target;
+     String plugin_out;
+@@ -438,6 +448,9 @@
+      "-pie\tload the program at a random address (Linux)\n"
+ #endif
+      "--separate\tcache machine code per file under <output>.ftlc (Linux, arm64 macOS)\n"
++     "--prefix=<header>\twith --separate: the sources that follow begin with this header, parsed once (Linux)\n"
++     "--no-prefix\tthe sources that follow have no prefix header\n"
++     "--prefix-server\tkeep the parsed prefix headers in a process that later builds of this command ask\n"
+      "--live=<file>\tkeep one unity parse for interactive body edits (arm64 macOS)\n"
+      "-Odev\tlocal optimization for edit builds (experimental)\n"
+      "--cache\treuse the results of unchanged compiles\n"
+@@ -970,6 +983,17 @@
+         else if (a.starts_with("-o") && a.size() > 2) o.output = a.substr(2), o.output_set = true;
+         else if (a == "-c") o.compile_only = true;
+         else if (a == "--separate") o.separate = true;
++        else if (a.starts_with("--prefix=") && a.size() > 9) {
++            String f = a.substr(9);
++            if (f[0] != '/') f = Ftl::current_dir() + "/" + f;
++            if (struct stat st; stat(f.c_str(), &st) != 0 || !S_ISREG(st.st_mode))
++                option_error("'%s': no such header", a.c_str());
++            auto known = std::ranges::find(o.prefixes, f);
++            o.prefix_from.push_back({o.inputs.size(), i32(known - o.prefixes.begin())});
++            if (known == o.prefixes.end()) o.prefixes.push_back(f);
++        }
++        else if (a == "--no-prefix") o.prefix_from.push_back({o.inputs.size(), -1});
++        else if (a == "--prefix-server") o.prefix_server = true;
+         else if (a == "-E") o.preprocess = true;
+         else if (a == "-P") o.linemarkers = false;
+         else if (a == "-dM") o.dump_macros = true;
+@@ -2057,6 +2081,18 @@
+     return c ? Options::Lang::C : Options::Lang::Cxx;
+ }
+ 
++
++// The prefix header of input k, as an index in opt.prefixes, or -1.
++i32 input_prefix(const Options& opt, usize k) {
++    i32 p = -1;
++    for (auto [from, index] : opt.prefix_from)
++        if (from <= k) p = index;
++    return p;
++}
++String prefix_include(const Options& opt, i32 p) {
++    return "#include \"" + opt.prefixes[usize(p)] + "\"\n";
++}
++
+ }
+ int compile(Options& opt, Vec<Unit>* units, const char* object);
+ namespace {
+@@ -3064,6 +3100,139 @@
+ int compile_main(Options& opt, Ftl::Hash128 separate_key = {});
+ StringView uncached_variable();
+ #include "driver/incremental.cpp"
++#if defined(__linux__)
++#include <linux/perf_event.h>
++#include <sys/resource.h>
++#include <sys/syscall.h>
++#endif
++
++// FTLC_COUNT=<file>, for measurements: every forked compile appends a line
++// "<what> <user-space instructions> <cpu s> <wall s> <max rss KiB> <private KiB at the end> <path>",
++// and after it the instructions up to each mark() of the compile, as <label>=<n>, the system time and the page faults.
++struct CompileCount {
++    int fd[2] = {-1, -1};
++    Clock::time_point began;
++    const char* file = nullptr;
++    String marks;
++    u64 now() const {
++        u64 n = 0;
++        for (int i = 0; i < 2; ++i)
++            if (u64 v = 0; fd[i] >= 0 && read(fd[i], &v, sizeof v) == sizeof v) n += v;
++        return n;
++    }
++    void mark(const char* label) {
++        if (file) marks += " " + String(label) + "=" + std::to_string(now());
++    }
++    void start() {
++        file = std::getenv("FTLC_COUNT");
++        marks.clear();
++        if (!file) return;
++        began = Clock::now();
++#if defined(__linux__)
++        perf_event_attr a{};
++        a.type = PERF_TYPE_HARDWARE, a.size = sizeof a, a.config = PERF_COUNT_HW_INSTRUCTIONS;
++        a.inherit = 1, a.exclude_kernel = 1, a.exclude_hv = 1;
++        // Hybrid processors have one counter per kind of core.
++        const char* kinds[2] = {"/sys/bus/event_source/devices/cpu_core/type", "/sys/bus/event_source/devices/cpu_atom/type"};
++        for (int i = 0; i < 2; ++i) {
++            if (fd[i] >= 0) close(fd[i]);
++            fd[i] = -1;
++            unsigned type = 0;
++            std::FILE* f = std::fopen(kinds[i], "r");
++            if (!f && i == 0) fd[0] = int(syscall(SYS_perf_event_open, &a, 0, -1, -1, 0));
++            if (f && std::fscanf(f, "%u", &type) == 1) {
++                a.config = (u64(type) << 32) | PERF_COUNT_HW_INSTRUCTIONS;
++                fd[i] = int(syscall(SYS_perf_event_open, &a, 0, -1, -1, 0));
++            }
++            if (f) std::fclose(f);
++        }
++#endif
++    }
++    void done(const char* what, const char* path) {
++        if (!file) return;
++        u64 n = now();
++        long rss = 0, own = 0;
++        f64 cpu = 0;
++#if defined(__linux__)
++        rusage ru{};
++        getrusage(RUSAGE_SELF, &ru);
++        rss = ru.ru_maxrss;
++        cpu = f64(ru.ru_utime.tv_sec + ru.ru_stime.tv_sec) + f64(ru.ru_utime.tv_usec + ru.ru_stime.tv_usec) / 1e6;
++        marks += " sys_us=" + std::to_string(ru.ru_stime.tv_sec * 1000000 + ru.ru_stime.tv_usec) + " faults=" + std::to_string(ru.ru_minflt);
++        if (std::FILE* f = std::fopen("/proc/self/smaps_rollup", "r")) {
++            char line[256];
++            for (long v; std::fgets(line, sizeof line, f);)
++                if (std::sscanf(line, "Private_Dirty: %ld", &v) == 1 || std::sscanf(line, "Private_Clean: %ld", &v) == 1) own += v;
++            std::fclose(f);
++        }
++#endif
++        char line[4400];
++        int len = std::snprintf(line, sizeof line, "%s %llu %.4f %.4f %ld %ld %s%s\n", what, static_cast<unsigned long long>(n), cpu,
++                                std::chrono::duration<f64>(Clock::now() - began).count(), rss, own, path, marks.c_str());
++        if (int o = open(file, O_WRONLY | O_APPEND | O_CREAT, 0644); o >= 0 && len > 0) {
++            if (write(o, line, usize(min(len, int(sizeof line) - 1))) < 0) {}
++            close(o);
++        }
++    }
++};
++static CompileCount count;
++
++// Prefix snapshot (--separate --prefix=<header>). The snapshot process compiles a unit that is the prefix
++// header alone (Options::prefix_mode 2). When its parser reaches the end of that unit, Separate::build forks
++// one child per source. The child reads its source as one more file of the unit and goes on in compile() as
++// if the unit had been that source from the start, with the prefix as its last forced include: the object,
++// the dependencies and the diagnostics are the source's. Nothing is written or read back: fork() carries the
++// state of the front end over, and the pages a child does not write stay shared.
++struct PrefixRun {
++    // Forks the children. Returns false in the snapshot process when there is nothing to continue, and true
++    // in a child, with the child's source in o.input and the path of its object.
++    bool (*fork_sources)(void* arg, Options& o, String& object) = nullptr;
++    // For a child that cannot continue the snapshot as a whole compile would. Does not return.
++    void (*fail)(void* arg, const char* why) = nullptr;
++    void* arg = nullptr;
++    // Token slots kept free after the prefix for the source.
++    usize room = usize{4} << 20;
++    bool child = false;
++    // The state of compile() that the continuation needs.
++    Options* opt = nullptr;
++    IncludePlan* plan = nullptr;
++    Ftl::LexResult* lx = nullptr;
++    Vec<String>* deps = nullptr;
++    StringSet* system_deps = nullptr;
++    const char** object = nullptr;
++    String object_path;
++};
++static PrefixRun prefix_run;
++
++static void prefix_fail(void*, const char* why) { prefix_run.fail(prefix_run.arg, why); }
++static bool prefix_more(void*, Vec<Ftl::Token>& toks) {
++    PrefixRun& r = prefix_run;
++    Options& opt = *r.opt;
++    IncludePlan& plan = *r.plan;
++    const usize pushed = plan.pushed.size();
++    if (Ftl::diag_errors() || !r.fork_sources(r.arg, opt, r.object_path)) return false;
++    r.child = true;
++    *r.object = r.object_path.c_str();
++    Ftl::enable_arena_chunk_prefault();
++    String body = read_source(opt.input);
++    TextScan own = scan_text(body, false);
++    // A whole compile defines the target's macros before the forced includes from the pragmas of the source.
++    if (pragma_target_isa(body, opt.isa, own.pragmas) != opt.isa) r.fail(r.arg, "the source changes the target with a pragma");
++    i32 file = plan.continue_with(opt.input, std::move(body));
++    if (file < 0) r.fail(r.arg, "the prefix includes the source");
++    Ftl::set_diag_file(opt.input);
++    Ftl::lex_options.files = &plan, Ftl::lex_options.line_map = &plan.map, Ftl::lex_options.spellings = true;
++    Ftl::lex_more(u32(file), *r.lx, toks);
++    count.mark("lex");
++    Ftl::lex_options.files = nullptr, Ftl::lex_options.line_map = nullptr, Ftl::lex_options.spellings = false;
++    if (opt.deps || *r.object)
++        for (usize i = pushed; i < plan.pushed.size(); ++i) {
++            u32 f = plan.pushed[i];
++            r.deps->push_back(plan.paths[f]);
++            if (opt.user_deps && plan.system[f]) r.system_deps->insert(plan.paths[f]);
++        }
++    return true;
++}
+ 
+ int compile(Options& opt, Vec<Unit>* units, const char* object) {
+     Vec<Unit>* front_units = object && units && units->size() == 1 ? nullptr : units;
+@@ -3076,7 +3245,12 @@
+     profiling = opt.pgo != Options::Pgo::None;
+     // A live parse becomes a fork checkpoint. Do not start a detached
+     // arena worker while building that snapshot.
+-    if (opt.live.empty()) enable_arena_chunk_prefault();
++    // The same holds for a prefix snapshot: its children start the worker.
++    if (opt.live.empty() && opt.prefix_mode != 2) enable_arena_chunk_prefault();
++    String private_unit;
++    // The last forced include is the prefix header (see ParseSetup::private_unit).
++    if (opt.prefix_mode)
++        private_unit = "@" + Ftl::hash128("ftlc prefix " + opt.predefs.substr(opt.predefs.rfind("#include \""))).hex();
+     front_end_cache_group(true);
+     Vec<u8> main_lines, foreign_main_lines;
+     IncludeFiles inc{{opt.include_dirs, opt.quote_count, opt.builtin_from}};
+@@ -3202,7 +3376,8 @@
+         u64 macro_isa = pragma_target_isa(body, opt.isa, own.pragmas);
+         opt.isa &= macro_isa;
+         if constexpr (Ftl::target_is_x64) opt.predefs.insert(0, macro_isa == head_isa ? isa_lines : isa_predefs(macro_isa));
+-        bool macros = includes_intrinsics(body, offsets);
++        // With a prefix the unit is laid out in one way for every source, whatever the source includes.
++        bool macros = !opt.prefix_mode && includes_intrinsics(body, offsets);
+         if (macros) opt.predefs = all_intrinsic_macros() + opt.predefs;
+         deferred = macros;
+         String forced = take_forced_includes(opt.predefs);
+@@ -3210,6 +3385,8 @@
+         const bool expand = !opt.predefs.empty() || !opt.include_dirs.empty() || needs_header_search(body, offsets)
+             || !forced.empty();
+         forced.insert(0, opt.predefs);
++        // The parser does at this mark what it can do once for every source that shares the prefix.
++        if (opt.prefix_mode) forced += "__ftl_prefix_end;\n";
+         if (forced != head) src.replace(0, head.size(), forced);
+         if (expand) {
+             plan.searches.push_back({{}, opt.embed_dirs, cxx});
+@@ -3218,7 +3395,7 @@
+             const Vec<LineMapEntry>* map = &plan.map;
+             spliced = plan.begin.size() == 1 ? scan_after(out, plan.head_bytes, own) : scan_text(out);
+             spliced_known = true;
+-            if (!macros && includes_intrinsics(out, spliced.includes)) {
++            if (!macros && (opt.prefix_mode || includes_intrinsics(out, spliced.includes))) {
+                 StringView macros_text = all_intrinsic_macros();
+                 deferred = true;
+                 TextScan moved = scan_text(macros_text);
+@@ -3246,12 +3423,15 @@
+     LexResult lx;
+     lx.edit_path = opt.live;
+     PreludeSelection sel = prelude_selection(src, spliced_known ? &spliced : nullptr, cxx || mixed);
+-    sel.all |= every_header;
++    // A prefix snapshot cannot know what its sources will use: it holds the whole library, and a source
++    // compiled alone with the same prefix does too, so that both give the same object.
++    sel.all |= every_header || opt.prefix_mode;
+     auto [img, img_size] = library_image();
+     const char* lib_from = Ftl::debug_env().libimage ? "image (FTLC_LIBIMAGE)" : "image (embedded)";
+     LibraryLoad load;
+     bool from_image = load_library_image(img, img_size, cxx, opt.strict_std, sel.headers, sel.all, lx, load,
+                                          !Ftl::debug_env().libimage);
++    load.every_record = opt.prefix_mode != 0;
+     if (!from_image) {
+         lib_from = "source (no usable image)";
+         if (img && !Ftl::debug_env().libimage && !library_image_current(img, img_size) && !Ftl::diag_no_warnings())
+@@ -3325,7 +3505,13 @@
+         for (StringView n : parse_setup.runtime_exports) lx.unit_syms.push_back(interner().intern(n));
+         place_library_tokens(&load, nullptr, 0, lx);
+     } else if (mixed && from_image) lex(src, lx, false, place_mixed_library, &mixed_lib);
+-    else lex(src, lx, false, from_image ? place_library_tokens : nullptr, &load);
++    else {
++        if (opt.prefix_mode == 2) {
++            if (!from_image || !lex_options.files) fatal("--prefix needs the embedded library image");
++            Ftl::lex_keep = true;
++        }
++        lex(src, lx, false, from_image ? place_library_tokens : nullptr, &load);
++    }
+     if (lex_options.files) {
+         lex_options.files = nullptr;
+         if (opt.deps || object) {
+@@ -3428,7 +3614,18 @@
+ #endif
+     parse_setup.native_object = native_object;
+     parse_setup.main_optional = opt.assembly || object || opt.reactor;
++    parse_setup.private_unit = private_unit;
++    if (opt.prefix_mode == 2) {
++        PrefixRun& r = prefix_run;
++        r.opt = &opt, r.plan = &plan, r.lx = &lx, r.deps = &deps, r.system_deps = &system_deps, r.object = &object;
++        parse_setup.more = prefix_more, parse_setup.more_fail = prefix_fail, parse_setup.more_room = r.room;
++    }
+     Program prog = parse(lx, user_start, cxx);
++    if (opt.prefix_mode == 2 && !prefix_run.child) {
++        if (!diag_errors()) fatal("internal: --prefix: the snapshot was not continued");
++        diag_finish();
++    }
++    count.mark("parse");
+ #if defined(FTL_OS_MACOS) && defined(FTL_ARCH_A64)
+     if (Edit::phase == Edit::First) opt.time_json = opt.time_phases = false;
+     if (Edit::phase == Edit::Update) t0 = t1 = Edit::began;
+@@ -3533,7 +3730,9 @@
+         lo.link = false;
+     }
+ #endif
++    count.mark("free");
+     IR::Module mod = IR::lower(prog, lo);
++    count.mark("lower");
+ #if defined(FTL_OS_MACOS) && defined(FTL_ARCH_A64)
+     if (Edit::active()) Edit::lowered(prog, mod);
+ #endif
+@@ -3680,8 +3879,12 @@
+     // parse. Feed its final image to the same binder as --separate.
+     String native_bytes;
+     if (native_link) mod.object_bytes = &native_bytes;
++    if (!private_unit.empty())
++        Backend::Native::private_unit_name = {private_unit, "@" + Ftl::hash128(Ftl::real_path(opt.input)).hex()};
+ #endif
++    count.mark("code");
+     exe.write(object ? object : opt.output.c_str());
++    count.mark("write");
+ #if defined(FTL_NATIVE_LINK)
+     if (native_link) Backend::NativeLink{}.write(opt.output.c_str(), {native_bytes}, opt.native_options());
+ #endif
+@@ -3821,7 +4024,7 @@
+     static constexpr StringView same_output[] = {"FTLC_CACHE=", "FTLC_CACHE_DIR=", "FTLC_CACHE_SIZE=",
+         "FTLC_CACHE_VERIFY=", "FTLC_NOCACHE=", "FTLC_JOBS=", "FTLC_UNIT_JOBS=", "FTLC_MIN_PARALLEL_WORK=",
+         "FTLC_VERIFY_IR=", "FTLC_RUN_CACHE_MAX=", "FTLC_DIFF_TIMEOUT=", "FTLC_REQUIRE_LEVEL=",
+-        "FTLC_LINK_AGAIN="};
++        "FTLC_LINK_AGAIN=", "FTLC_COUNT=", "FTLC_PREFIX=", "FTLC_PREFIX_LOG=", "FTLC_PREFIX_ROOM=", "FTLC_PREFIX_IDLE="};
+     for (char** e = environ; *e; ++e) {
+         StringView v(*e);
+         if (v.starts_with("FTLC_") && none_of(same_output, [&](StringView a) { return v.starts_with(a); }))
+@@ -3953,6 +4156,7 @@
+     if (wp.source_dep_target && opt.deps && opt.input)
+         opt.dep_target = make_quote(source_stem(opt.input) + ".o");
+     Hash128 separate_key;
++    if (!opt.prefix_from.empty() && !opt.separate) fatal("--prefix requires --separate");
+     if (opt.separate) {
+ #if defined(FTL_NATIVE_LINK)
+         Separate::check(opt);
+@@ -4224,6 +4428,10 @@
+         auto one = [&](const char* in) {
+             String out = opt.output_set ? opt.output : source_stem(in) + ".o";
+             Vec<Unit> units;
++            // An explicit object of a source with a prefix header: the header is its last forced include.
++            if (i32 pre = opt.prefixes.empty() || input_lang(opt, in) != Options::Lang::Cxx
++                    ? -1 : input_prefix(opt, usize(std::ranges::find(opt.inputs, in) - opt.inputs.begin())); pre >= 0)
++                opt.predefs += prefix_include(opt, pre), opt.prefix_mode = 1;
+             units.push_back(unit_from_source(opt, in));
+             opt.input = in;
+             if (sources.size() > 1) catch_crashes({in});
+diff -ruN a/src/driver/separate.cpp b/src/driver/separate.cpp
+--- a/src/driver/separate.cpp	2026-12-28 15:35:21.468204833 -0600
++++ b/src/driver/separate.cpp	2026-12-29 12:48:53.045665668 -0600
+@@ -2,9 +2,12 @@
+ // Copyright (c) 2026 Rysana, Inc.
+ 
+ #if defined(FTL_NATIVE_LINK)
++#include <sys/socket.h>
++#include <sys/un.h>
+ namespace Separate {
+ using namespace Ftl;
+ 
++
+ static void check(const Options& o) {
+     if (!o.live.empty() || o.syntax_only || o.preprocess || o.assembly || o.emit_ir
+         || !o.facts.empty() || o.pgo != Options::Pgo::None || !o.pgo_train.empty()
+@@ -177,6 +180,8 @@
+     for (int k = 1; k < argc; ++k) {
+         StringView a(argv[k]);
+         if (files.contains(argv[k]) || a.starts_with("--time") || a.starts_with("--cache")) continue;
++        // A prefix header belongs to the sources after it: it is part of their object names.
++        if (a.starts_with("--prefix=") || a == "--no-prefix" || a == "--prefix-server") continue;
+         if (a == "-j") ++k;
+         else if (!a.starts_with("-j")) flags.field(a);
+     }
+@@ -199,6 +204,275 @@
+     return rc;
+ }
+ 
++// The prefix header of a C++ source, or -1.
++static i32 source_prefix(const Options& opt, usize k) {
++    if (opt.prefixes.empty() || k >= opt.inputs.size() || is_object_path(opt.inputs[k])
++        || input_lang(opt, opt.inputs[k], k) != Options::Lang::Cxx)
++        return -1;
++    return input_prefix(opt, k);
++}
++
++// One pool of job slots for the driver and its snapshot processes: a pipe that holds a byte per free slot.
++// The process that reaps a compile gives its slot back.
++struct Slots {
++    int fd[2] = {-1, -1};
++    void open(usize n) {
++        if (pipe(fd) || fcntl(fd[0], F_SETFL, O_NONBLOCK)) fatal("cannot create a pipe: {}", std::strerror(errno));
++        for (usize i = 0; i < n; ++i) put();
++    }
++    bool take(bool wait) {
++        for (char c;;) {
++            if (read(fd[0], &c, 1) == 1) return true;
++            if (errno != EAGAIN && errno != EINTR) fatal("job slots: {}", std::strerror(errno));
++            if (!wait) return false;
++            pollfd p{fd[0], POLLIN, 0};
++            poll(&p, 1, -1);
++        }
++    }
++    void put() {
++        while (write(fd[1], "", 1) < 0)
++            if (errno != EINTR) fatal("job slots: {}", std::strerror(errno));
++    }
++};
++
++// A resident snapshot (--prefix-server). The snapshot process of a prefix header leaves a copy of itself
++// behind. Later builds with the same command ask it, over a socket in the output's .ftlc directory, to compile
++// sources: it forks a child for each, exactly as the snapshot process does, so an edit costs what the source
++// adds to the prefix. Before each request it checks every file and every failed lookup that the prefix parse
++// recorded: when one has changed it leaves, and the build that asked makes a new snapshot.
++struct PrefixServer {
++    struct Source {
++        Options::Lang lang;
++        String object, path;
++    };
++    // sun_path holds about a hundred bytes: name the socket through the directory's descriptor.
++    static sockaddr_un address(int dir, const String& name) {
++        sockaddr_un a{};
++        a.sun_family = AF_UNIX;
++        std::snprintf(a.sun_path, sizeof a.sun_path, "/proc/self/fd/%d/%s", dir, name.c_str());
++        return a;
++    }
++    static bool send_all(int fd, StringView text) {
++        while (!text.empty()) {
++            ssize_t n = write(fd, text.data(), text.size());
++            if (n < 0 && errno == EINTR) continue;
++            if (n <= 0) return false;
++            text.remove_prefix(usize(n));
++        }
++        return true;
++    }
++    static String read_all(int fd) {
++        String all;
++        char buf[4096];
++        for (ssize_t n; (n = read(fd, buf, sizeof buf)) != 0;) {
++            if (n < 0 && errno == EINTR) continue;
++            if (n < 0) break;
++            all.append(buf, usize(n));
++        }
++        return all;
++    }
++    // The client: sends the request with its own standard output and error, for the diagnostics.
++    // Returns the connection, or -1 when no snapshot listens.
++    static int ask(const String& dir, const String& name, const Vec<Source>& sources, int workers) {
++        int d = open(dir.c_str(), O_DIRECTORY | O_RDONLY | O_CLOEXEC);
++        if (d < 0) return -1;
++        int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
++        sockaddr_un a = address(d, name);
++        bool ok = fd >= 0 && connect(fd, reinterpret_cast<sockaddr*>(&a), sizeof a) == 0;
++        close(d);
++        String text = "jobs " + std::to_string(workers) + "\n";
++        if (const char* file = std::getenv("FTLC_COUNT")) text += "count " + String(file) + "\n";
++        for (const Source& s : sources) text += std::to_string(int(s.lang)) + "\t" + s.object + "\t" + s.path + "\n";
++        if (ok) {
++            int fds[2] = {1, 2};
++            alignas(cmsghdr) char control[CMSG_SPACE(sizeof fds)] = {};
++            iovec io{text.data(), 1};
++            msghdr m{};
++            m.msg_iov = &io, m.msg_iovlen = 1, m.msg_control = control, m.msg_controllen = sizeof control;
++            cmsghdr* c = CMSG_FIRSTHDR(&m);
++            c->cmsg_level = SOL_SOCKET, c->cmsg_type = SCM_RIGHTS, c->cmsg_len = CMSG_LEN(sizeof fds);
++            std::memcpy(CMSG_DATA(c), fds, sizeof fds);
++            ok = sendmsg(fd, &m, MSG_NOSIGNAL) == 1 && send_all(fd, StringView(text).substr(1)) && !shutdown(fd, SHUT_WR);
++        }
++        if (!ok && fd >= 0) close(fd), fd = -1;
++        return fd;
++    }
++    // The exit status of the request's compiles, or -1 when the snapshot is out of date or gone.
++    static int answer(int fd) {
++        String reply = read_all(fd);
++        close(fd);
++        return reply.starts_with("done ") ? std::atoi(reply.c_str() + 5) : -1;
++    }
++};
++
++// The snapshot process of one prefix header (see PrefixRun). At the end of the prefix it forks a child for
++// each of its sources. A child returns into the compile, the snapshot process never does.
++struct PrefixFan {
++    const Options& opt;
++    const Vec<String>& paths;
++    const Vec<usize>& sources;
++    Slots& slots;
++    int workers = 1;
++    // For --prefix-server: the directory and the name of the socket.
++    String dir, server;
++    // In a child: what it compiles.
++    String child_object, child_input;
++
++    bool child(Options& o, String& object, Options::Lang lang, const String& source, const String& to, int threads) {
++        count.start();
++        serialize_frontend(false);
++        set_jobs(threads);
++        child_input = source, child_object = object = to;
++        o.input = child_input.c_str(), o.input_langs = {lang}, o.inputs = {o.input};
++        catch_crashes(o.inputs);
++        return true;
++    }
++    static bool fork_sources(void* arg, Options& o, String& object) {
++        PrefixFan& f = *static_cast<PrefixFan*>(arg);
++        count.done("prefix", f.opt.prefixes[usize(source_prefix(f.opt, f.sources[0]))].c_str());
++        if (std::getenv("FTLC_PREFIX_STOP")) std::fflush(nullptr), _exit(0);
++        if (!f.server.empty() && Track::recorder && !Run::fork_child()) return f.serve(o, object);
++        usize running = 0, next = 0;
++        int failed = 0;
++        // This process came with a slot. Its first child inherits it.
++        bool have = true;
++        while (running || (!failed && next < f.sources.size())) {
++            while (!failed && next < f.sources.size() && (have || f.slots.take(running == 0))) {
++                have = false;
++                usize k = f.sources[next++];
++                if (!Run::fork_child()) return f.child(o, object, f.opt.input_langs[k], f.opt.inputs[k], f.paths[k], f.workers);
++                ++running;
++            }
++            int ws;
++            while (waitpid(-1, &ws, 0) < 0)
++                if (errno != EINTR) fatal("waiting for separate compiler: {}", std::strerror(errno));
++            --running;
++            f.slots.put();
++            failed = max(failed, Run::exit_status(ws));
++        }
++        std::fflush(nullptr);
++        _exit(failed);
++    }
++    // The driver compiles this source alone, with the prefix as a forced include.
++    static void fail(void* arg, const char* why) {
++        PrefixFan& f = *static_cast<PrefixFan*>(arg);
++        write_whole(f.child_object + ".alone", why);
++        std::fflush(nullptr);
++        _exit(0);
++    }
++
++    // The resident copy. Returns only in a child that compiles a requested source.
++    bool serve(Options& o, String& object) {
++        setsid();
++        signal(SIGPIPE, SIG_IGN);
++        int d = open(dir.c_str(), O_DIRECTORY | O_RDONLY | O_CLOEXEC);
++        int ls = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
++        // Bind under a name of our own and rename: a build never finds a socket that does not listen yet.
++        String own = server + "." + std::to_string(getpid());
++        sockaddr_un a = PrefixServer::address(d, own);
++        // Whoever can connect makes this process write objects: only the user may.
++        if (d < 0 || ls < 0 || bind(ls, reinterpret_cast<sockaddr*>(&a), sizeof a)
++            || chmod((dir + "/" + own).c_str(), 0600) || listen(ls, 16)
++            || rename((dir + "/" + own).c_str(), (dir + "/" + server).c_str()))
++            _exit(0);
++        struct stat mine{};
++        fstatat(d, server.c_str(), &mine, AT_SYMLINK_NOFOLLOW);
++        write_whole(dir + "/" + server + ".pid", std::to_string(getpid()) + "\n");
++        // Keep nothing of the build that started us: its pipes would stay open as long as we live.
++        int null = open("/dev/null", O_RDWR);
++        for (int fd = 0; fd < 3; ++fd) dup2(null, fd);
++        for (int fd = 3; fd < 4096; ++fd)
++            if (fd != d && fd != ls) close(fd);
++        auto leave = [&] {
++            struct stat now{};
++            if (!fstatat(d, server.c_str(), &now, AT_SYMLINK_NOFOLLOW) && now.st_ino == mine.st_ino) {
++                unlinkat(d, server.c_str(), 0);
++                unlinkat(d, (server + ".pid").c_str(), 0);
++            }
++            _exit(0);
++        };
++        // What the prefix parse read and looked for. The first check reads the files again and notes their
++        // stamps, the later ones compare stamps.
++        Vec<Track::Entry> seen = Track::recorder->entries;
++        Atomic<bool> noted = false;
++        auto current = [&] { return std::ranges::all_of(seen, [&](Track::Entry& e) { return unchanged(e, &noted); }); };
++        if (!current()) leave();
++        const char* idle_text = std::getenv("FTLC_PREFIX_IDLE");
++        const f64 idle_limit = idle_text ? std::atof(idle_text) : 1800;
++        auto last = Clock::now();
++        Vec<PrefixServer::Source> wanted;
++        for (;;) {
++            pollfd p{ls, POLLIN, 0};
++            int ready = poll(&p, 1, 2000);
++            struct stat now{};
++            // Another snapshot has taken the name, or the directory is gone.
++            if (fstatat(d, server.c_str(), &now, AT_SYMLINK_NOFOLLOW) || now.st_ino != mine.st_ino) _exit(0);
++            if (ready <= 0) {
++                if (std::chrono::duration<f64>(Clock::now() - last).count() > idle_limit) leave();
++                continue;
++            }
++            int c = accept4(ls, nullptr, nullptr, SOCK_CLOEXEC);
++            if (c < 0) continue;
++            int out[2] = {-1, -1};
++            alignas(cmsghdr) char control[CMSG_SPACE(sizeof out)] = {};
++            char first = 0;
++            iovec io{&first, 1};
++            msghdr m{};
++            m.msg_iov = &io, m.msg_iovlen = 1, m.msg_control = control, m.msg_controllen = sizeof control;
++            ssize_t got = recvmsg(c, &m, MSG_CMSG_CLOEXEC);
++            if (cmsghdr* h = got == 1 ? CMSG_FIRSTHDR(&m) : nullptr;
++                h && h->cmsg_level == SOL_SOCKET && h->cmsg_type == SCM_RIGHTS && h->cmsg_len == CMSG_LEN(sizeof out))
++                std::memcpy(out, CMSG_DATA(h), sizeof out);
++            String text = got == 1 ? String(1, first) + PrefixServer::read_all(c) : String();
++            int width = 1;
++            String count_file;
++            wanted.clear();
++            for (usize at = 0; at < text.size();) {
++                usize end = min(text.find('\n', at), text.size());
++                StringView line = StringView(text).substr(at, end - at);
++                at = end + 1;
++                usize t1 = line.find('\t'), t2 = t1 == StringView::npos ? t1 : line.find('\t', t1 + 1);
++                if (line.starts_with("jobs ")) width = max(1, std::atoi(String(line.substr(5)).c_str()));
++                else if (line.starts_with("count ")) count_file = line.substr(6);
++                else if (t2 != StringView::npos)
++                    wanted.push_back({Options::Lang(std::atoi(String(line.substr(0, t1)).c_str())),
++                                      String(line.substr(t1 + 1, t2 - t1 - 1)), String(line.substr(t2 + 1))});
++            }
++            if (out[0] < 0 || wanted.empty() || !current()) {
++                PrefixServer::send_all(c, "stale\n");
++                close(c);
++                if (out[0] >= 0) close(out[0]), close(out[1]);
++                if (wanted.empty() || out[0] < 0) continue;
++                leave();
++            }
++            usize running = 0, next = 0, cap = min(usize(width), wanted.size());
++            int failed = 0;
++            while (running || next < wanted.size()) {
++                while (running < cap && next < wanted.size()) {
++                    const PrefixServer::Source& w = wanted[next++];
++                    if (!fork()) {
++                        dup2(out[0], 1), dup2(out[1], 2);
++                        for (int fd : {out[0], out[1], c, ls, d, null}) close(fd);
++                        if (count_file.empty()) unsetenv("FTLC_COUNT");
++                        else setenv("FTLC_COUNT", count_file.c_str(), 1);
++                        return child(o, object, w.lang, w.path, w.object, max(1, width / int(cap)));
++                    }
++                    ++running;
++                }
++                int ws;
++                while (waitpid(-1, &ws, 0) < 0)
++                    if (errno != EINTR) leave();
++                --running;
++                failed = max(failed, Run::exit_status(ws));
++            }
++            close(out[0]), close(out[1]);
++            PrefixServer::send_all(c, "done " + std::to_string(failed) + "\n");
++            close(c);
++            last = Clock::now();
++        }
++    }
++};
++
+ // The normal -c format stores source for a whole-program build. Here the
+ // driver's graph ends at machine code. The linker never opens a source file.
+ // Each output owns one object per input, so old edits do not accumulate.
+@@ -237,7 +511,10 @@
+         // -x applies only to following inputs. The language belongs to
+         // this source's key even if a closed build never writes the .o.
+         String& p = paths[k];
+-        p = dir + "/" + Hasher().field(in).add_u64(u64(input_lang(opt, in, k))).finish().hex() + ".o";
++        Hasher name;
++        name.field(in).add_u64(u64(input_lang(opt, in, k)));
++        if (i32 pre = source_prefix(opt, k); pre >= 0) name.field("prefix").field(opt.prefixes[usize(pre)]);
++        p = dir + "/" + name.finish().hex() + ".o";
+     }
+     if (shared) paths.push_back(dir + "/runtime.o");
+     if (reuse) inputs.load(index, key, paths);
+@@ -259,6 +536,123 @@
+     if (!dirty.empty() && (!standalone || reuse) && mkdir(dir.c_str(), 0777) && errno != EEXIST)
+         fatal("cannot create '{}': {}", dir, std::strerror(errno));
+     usize reused = 0, generated = 0;
++    // Dirty sources that share a prefix header continue one parse of it (PrefixRun). FTLC_PREFIX=plain
++    // compiles each of them alone instead, FTLC_PREFIX=snapshot uses a snapshot even for one source.
++    Vec<Pair<i32, Vec<usize>>> groups;
++    if (StringView how = std::getenv("FTLC_PREFIX") ? std::getenv("FTLC_PREFIX") : "";
++        !opt.prefixes.empty() && how != "plain" && !standalone && Plugin::all().empty() && !warn_requested(Warn::Include)) {
++        for (usize p = 0; p < opt.prefixes.size(); ++p) {
++            Vec<usize> ks;
++            for (usize k : dirty)
++                if (source_prefix(opt, k) == i32(p)) ks.push_back(k);
++            if (ks.size() >= (how == "snapshot" || opt.prefix_server ? 1 : 2)) groups.push_back({i32(p), std::move(ks)});
++        }
++        for (const auto& g : groups)
++            erase_if(dirty, [&](usize k) { return contains(g.second, k); });
++    }
++    // Parsing and lowering use per-process arenas and a single interner.
++    // Fan out only for a batch. Give the usual single edit every worker.
++    Backend::NativeLink linker;
++    Vec<String> objects(paths.size());
++    // A large C++ build can have more saved code than input text.
++    // Bind public names while the dirty input parses. Fixed positions
++    // preserve weak symbol precedence even if the first input is dirty.
++    std::thread reader;
++    auto read_others = [&](Vec<usize> but) {
++        if (owned_link && shared && jobs() > 1 && !reader.joinable())
++            reader = std::thread([&, but = std::move(but)] {
++                for (usize i = 0; i < paths.size(); ++i)
++                    if (!contains(but, i) && !read_regular_file(paths[i], objects[i])) objects[i].clear();
++                linker.prepare(objects);
++            });
++    };
++    // Sources whose compile left its observations in a file beside the object.
++    Vec<usize> folded;
++    auto server_name = [&](i32 pre) {
++        return "prefix-" + Hasher().field(opt.prefixes[usize(pre)]).add_u64(key.lo).add_u64(key.hi).finish().hex().substr(0, 16);
++    };
++    // A resident snapshot compiles its sources at once. What it cannot do stays for this process.
++    for (usize g = 0; opt.prefix_server && reuse && g < groups.size();) {
++        Vec<PrefixServer::Source> ask;
++        for (usize k : groups[g].second) ask.push_back({opt.input_langs[k], paths[k], opt.inputs[k]});
++        auto asked = Clock::now();
++        int fd = PrefixServer::ask(dir, server_name(groups[g].first), ask, max(1, jobs()));
++        // The usual edit: bind the other objects' names while the snapshot's child compiles.
++        if (fd >= 0 && groups.size() == 1 && ask.size() <= 4 && dirty.empty()) read_others(groups[g].second);
++        int status = fd < 0 ? -1 : PrefixServer::answer(fd);
++        if (std::getenv("FTLC_PREFIX_LOG"))
++            std::fprintf(stderr, "ftlc: --prefix-server: %s (%zu sources, %.1f ms)\n", fd < 0 ? "no snapshot listens: a new one is made"
++                         : status < 0 ? "the snapshot is out of date: a new one is made" : "compiled by the resident snapshot", ask.size(),
++                         std::chrono::duration<f64, std::milli>(Clock::now() - asked).count());
++        if (status > 0) {
++            if (reader.joinable()) reader.join();
++            return status;
++        }
++        if (status < 0) {
++            ++g;
++            continue;
++        }
++        for (usize k : groups[g].second) {
++            String note = paths[k] + ".alone", why;
++            bool alone = read_regular_file(note, why);
++            if (alone) unlink(note.c_str());
++            (alone ? dirty : folded).push_back(k);
++        }
++        groups.erase(groups.begin() + isize(g));
++    }
++    // What is left forks compilers: not beside a running thread.
++    if (reader.joinable() && !(dirty.empty() && groups.empty())) reader.join();
++    const bool single = dirty.size() == 1 && groups.empty();
++    const usize width = [&] {
++        usize n = dirty.size();
++        for (const auto& g : groups) n += g.second.size();
++        return min(usize(jobs()), n);
++    }();
++    Slots slots;
++    // After a compile: publish what the source read.
++    auto compiled_unit = [&](const String& p, int rc, Track::Recorder& rec) {
++        if (!rc && reuse) {
++            // Publish after the atomic object rename. Tie the manifest to
++            // that inode so a missing or replaced object forces a rebuild.
++            if (rec.uncacheable) rec.entries.clear();
++            else if (!standalone) rec.entries.push_back({Track::Read, p, "@" + Track::stat_sig(p.c_str(), false)});
++            if (single) inputs.replace(p, rec.entries);
++            else {
++                Vec<Candidate> out;
++                out.push_back({std::move(rec.entries), key});
++                write_whole(p + ".d", encode(out));
++            }
++        }
++        return rc;
++    };
++    // Runs in the snapshot process of groups[g], forked by the loop below.
++    auto snapshot = [&](usize g) {
++        const i32 pre = groups[g].first;
++        Options o = opt;
++        // The unit that holds the prefix has no file of its own. This name is never read.
++        String name = dir + "/prefix-" + Hasher().field(opt.prefixes[usize(pre)]).finish().hex() + ".cpp";
++        o.input = name.c_str(), o.input_langs = {Options::Lang::Cxx}, o.inputs = {o.input};
++        o.predefs += prefix_include(opt, pre), o.prefix_mode = 2;
++        o.time_phases = o.time_json = false;
++        if (shared) parse_setup.runtime_imports = runtime;
++        if (const char* room = std::getenv("FTLC_PREFIX_ROOM")) prefix_run.room = std::strtoull(room, nullptr, 10);
++        PrefixFan fan{opt, paths, groups[g].second, slots, max(1, jobs() / int(width)), dir,
++                      opt.prefix_server ? server_name(pre) : String(), {}, {}};
++        prefix_run.fork_sources = PrefixFan::fork_sources, prefix_run.fail = PrefixFan::fail, prefix_run.arg = &fan;
++        // The children must not inherit a thread pool that has no threads.
++        serialize_frontend(true);
++        Vec<Unit> unit(1);
++        FunctionPack pack;
++        Track::Recorder rec;
++        if (reuse) Track::recorder = &rec;
++        int rc = compile_unit(o, &unit, name.c_str(), cfg, key, pack, opt.time_json || opt.time_phases);
++        // Only a child comes back, with its source compiled.
++        count.mark("end");
++        Track::recorder = nullptr;
++        rc = compiled_unit(fan.child_object, rc, rec);
++        count.done("child", fan.child_input.c_str());
++        return rc;
++    };
+     auto one = [&](usize k) {
+         Options o = opt;
+         Vec<Unit> lib;
+@@ -272,53 +666,32 @@
+             if (shared) parse_setup.runtime_imports = runtime;
+             o.input = opt.inputs[k];
+             o.input_langs = {opt.input_langs[k]};
++            if (i32 pre = source_prefix(opt, k); pre >= 0) o.predefs += prefix_include(opt, pre), o.prefix_mode = 1;
+         }
+         o.inputs = {o.input};
+-        o.time_phases &= dirty.size() == 1, o.time_json = false;
++        o.time_phases &= single, o.time_json = false;
+         catch_crashes(o.inputs);
+         FunctionPack pack;
+         Track::Recorder rec;
+         if (reuse) Track::recorder = &rec;
+         const String& p = paths[k];
+-        if (reuse && dirty.size() == 1) inputs.prefetch(p, rec);
++        if (reuse && single) inputs.prefetch(p, rec);
+         int rc = compile_unit(o, lib.empty() ? nullptr : &lib, standalone ? nullptr : p.c_str(), cfg,
+                               lib.empty() ? key : Hash128{}, pack, opt.time_json || opt.time_phases);
+         Track::recorder = nullptr;
+-        if (dirty.size() == 1) reused = pack.funcs.hits.load(), generated = pack.funcs.misses.load();
+-        if (!rc && reuse) {
+-            // Publish after the atomic object rename. Tie the manifest to
+-            // that inode so a missing or replaced object forces a rebuild.
+-            if (rec.uncacheable) rec.entries.clear();
+-            else if (!standalone) rec.entries.push_back({Track::Read, p, "@" + Track::stat_sig(p.c_str(), false)});
+-            if (dirty.size() == 1) inputs.replace(p, rec.entries);
+-            else {
+-                Vec<Candidate> out;
+-                out.push_back({std::move(rec.entries), key});
+-                write_whole(p + ".d", encode(out));
+-            }
+-        }
+-        return rc;
++        if (single) reused = pack.funcs.hits.load(), generated = pack.funcs.misses.load();
++        return compiled_unit(p, rc, rec);
+     };
+-    // Parsing and lowering use per-process arenas and a single interner.
+-    // Fan out only for a batch. Give the usual single edit every worker.
+-    Backend::NativeLink linker;
+-    Vec<String> objects(paths.size());
+-    if (dirty.size() == 1) {
+-        // A large C++ build can have more saved code than input text.
+-        // Bind public names while the dirty input parses. Fixed positions
+-        // preserve weak symbol precedence even if the first input is dirty.
+-        std::thread reader;
+-        if (owned_link && shared && jobs() > 1)
+-            reader = std::thread([&] {
+-                for (usize i = 0; i < paths.size(); ++i)
+-                    if (i != dirty[0] && !read_regular_file(paths[i], objects[i])) objects[i].clear();
+-                linker.prepare(objects);
+-            });
++    if (single) {
++        read_others({dirty[0]});
+         int rc = one(dirty[0]);
+         if (reader.joinable()) reader.join();
+         if (rc) return rc;
+-    } else if (!dirty.empty()) {
+-        usize cap = min(usize(jobs()), dirty.size()), running = 0, next = 0;
++    } else if (!dirty.empty() || !groups.empty()) {
++        usize cap = width, running = 0, next = 0, next_group = 0;
++        if (!groups.empty()) slots.open(cap);
++        UnorderedMap<pid_t, usize> snapshots;
++        folded.insert(folded.end(), dirty.begin(), dirty.end());
+         // A large amalgamation can dwarf its callers. Only redistribute spare
+         // workers for a clear outlier, since a small source may include a lot.
+         usize heavy = 0, largest = 0, total = 0;
+@@ -331,39 +704,69 @@
+             }
+         bool dominant = largest > 4 * (total - largest);
+         int failed = 0;
+-        while (running || (!failed && next < dirty.size())) {
++        while (running || (!failed && (next < dirty.size() || next_group < groups.size()))) {
++            // The snapshot processes start first: each parses its prefix while other sources compile.
++            for (; next_group < groups.size(); ++next_group, ++running) {
++                slots.take(true);
++                pid_t pid = Run::fork_child();
++                if (!pid) count.start(), std::exit(snapshot(next_group));
++                snapshots[pid] = next_group;
++            }
+             while (!failed && running < cap && next < dirty.size()) {
++                if (!groups.empty() && !slots.take(running == 0)) break;
+                 usize k = dirty[next++];
+                 if (!Run::fork_child()) {
+                     int workers = jobs() / int(cap);
+                     if (dominant) workers = k == heavy ? jobs() - int(cap) + 1 : 1;
+                     set_jobs(workers);
+-                    std::exit(one(k));
++                    count.start();
++                    int rc = one(k);
++                    count.done("alone", k < opt.inputs.size() ? opt.inputs[k] : "<runtime>");
++                    std::exit(rc);
+                 }
+                 ++running;
+             }
+             int ws;
+-            while (waitpid(-1, &ws, 0) < 0)
++            pid_t done;
++            while ((done = waitpid(-1, &ws, 0)) < 0)
+                 if (errno != EINTR) fatal("waiting for separate compiler: {}", std::strerror(errno));
+             --running;
+             failed = max(failed, Run::exit_status(ws));
++            auto snap = snapshots.find(done);
++            if (snap == snapshots.end()) {
++                if (!groups.empty()) slots.put();
++                continue;
++            }
++            // A source that could not continue its snapshot left a note: compile it alone.
++            for (usize k : groups[snap->second].second) {
++                String note = paths[k] + ".alone", why;
++                bool alone = read_regular_file(note, why);
++                if (alone) unlink(note.c_str());
++                if (alone && std::getenv("FTLC_PREFIX_LOG"))
++                    std::fprintf(stderr, "ftlc: --prefix: '%s' is compiled alone: %s\n", opt.inputs[k], why.c_str());
++                if (alone && !failed) dirty.push_back(k);
++                if (!alone) folded.push_back(k);
++            }
+         }
+         if (failed) return failed;
+-        // Workers have independent arenas. Only batch builds need to pass
+-        // observations back to the parent. Fold them into the shared graph.
+-        if (reuse) for (usize k : dirty) {
+-            String file = paths[k] + ".d", bytes;
+-            Vec<Candidate> cs;
+-            if (read_regular_file(file, bytes) && decode(bytes, cs) && cs.size() == 1 && cs[0].result == key)
+-                inputs.replace(paths[k], cs[0].deps);
+-            else inputs.uses.erase(paths[k]);
+-            unlink(file.c_str());
+-        }
++        for (usize k : dirty)
++            if (!contains(folded, k)) folded.push_back(k);
++    }
++    // Workers have independent arenas. Only batch builds need to pass
++    // observations back to the parent. Fold them into the shared graph.
++    if (reuse) for (usize k : folded) {
++        String file = paths[k] + ".d", bytes;
++        Vec<Candidate> cs;
++        if (read_regular_file(file, bytes) && decode(bytes, cs) && cs.size() == 1 && cs[0].result == key)
++            inputs.replace(paths[k], cs[0].deps);
++        else inputs.uses.erase(paths[k]);
++        unlink(file.c_str());
+     }
++    if (reader.joinable()) reader.join();
+     auto built = Clock::now();
+     auto loaded = built;
+     if (!current && !standalone) loaded = link(opt, paths, objects, linker);
+-    if (reuse && (!dirty.empty() || (owned_link && (!linked || inputs.refreshed))))
++    if (reuse && (!dirty.empty() || !folded.empty() || (owned_link && (!linked || inputs.refreshed))))
+         inputs.save(index, key, paths, owned_link ? link_stamp() : String{});
+     if (opt.time_phases || opt.time_json) {
+         auto ms = [](auto a, auto b) { return std::chrono::duration<f64, std::milli>(b - a).count(); };
+diff -ruN a/src/front/include_expand.cpp b/src/front/include_expand.cpp
+--- a/src/front/include_expand.cpp	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/include_expand.cpp	2026-12-29 11:48:01.210786948 -0600
+@@ -749,6 +749,19 @@
+         }
+         return i32(file);
+     }
++    // Prefix snapshot: the source continues the unit as one more late file, read like a main file.
++    // Returns its file number, or -1 if the prefix has already read this path.
++    i32 continue_with(const String& input, String&& body) {
++        auto [file, fresh] = file_of(input, -1);
++        if (!fresh) return -1;
++        if (!body.empty() && body.back() != '\n') body += '\n';
++        String& owned = *late_owned.emplace_back(std::make_unique<String>(std::move(body)));
++        late_files.push_back({owned, next_line});
++        map.push_back({.file = input, .first = next_line, .orig_line = 1});
++        next_line += u32(std::ranges::count(owned, '\n')) + 2;
++        late_end.push_back(next_line);
++        return i32(file);
++    }
+     void add(StringView a, StringView b) {
+         begin.push_back(text.size());
+         room(a.size() + b.size());
+diff -ruN a/src/front/lexer.cpp b/src/front/lexer.cpp
+--- a/src/front/lexer.cpp	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/lexer.cpp	2026-12-29 11:48:01.209978461 -0600
+@@ -832,6 +832,51 @@
+     return true;
+ }
+ 
++bool lex_keep = false;
++namespace {
++struct KeptLex {
++    Unique<Preprocessor> pp;
++    Vec<Token> raw;
++    Vec<TokenBytes> store;
++} kept_lex;
++}
++
++void Preprocessor::relex_spliced(StringView text, u32 line, Vec<Token>& v) {
++    String& joined = *spliced_texts.emplace_back(std::make_unique<String>());
++    if (!splice_text(text, joined)) return;
++    v.clear();
++    RawLexer rl(joined.data(), joined.data() + joined.size(), lx, v);
++    rl.line = line;
++    rl.run();
++}
++
++void lex_more(u32 file, LexResult& out, Vec<Token>& toks) {
++    if (!kept_lex.pp) fatal("internal: no preprocessor state to continue");
++    Preprocessor& pp = *kept_lex.pp;
++    ProgramFiles* pf = pp.program_files;
++    Token first{};
++    first.kind = Tok::Semi;
++    toks.assign(1, first);
++    pp.continued = true;
++    pp.dst = &toks;
++    pp.marks = pp.mark_end = pp.mark_cap = nullptr, pp.mark_store = nullptr, pp.noted = 0;
++    pp.incomplete_dst = pp.open_dst = nullptr, pp.space_next = false, pp.ns_scanned = 0;
++    // Ranks number the reads of files in order. The first run has sorted and compacted its list, and its
++    // output positions belong to another token vector: the new ranks follow, all later than the old ones.
++    std::ranges::fill(pf->out_at, 0u);
++    pp.rank_shift = u32(pf->out_at.size() - pf->order.size());
++    pp.in = pp.file_span(file), pp.i = 0, pp.cur_file = file;
++    pp.next_rank(pp.first_line_of(file));
++    pp.run();
++    stable_sort(out.line_marks, [](const LexResult::LineMark& a, const LexResult::LineMark& b) { return a.from < b.from; });
++    auto by_line = [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first < b.first; };
++    stable_sort(pf->order, by_line);
++    pf->order.erase(std::unique(pf->order.begin(), pf->order.end(),
++                                [](const Pair<u32, u32>& a, const Pair<u32, u32>& b) { return a.first == b.first; }),
++                    pf->order.end());
++    finish_tokens(toks, out, 1, true);
++}
++
+ void lex(StringView src, LexResult& out, bool lazy_bodies,
+          void (*before_output)(void*, const Token*, usize, LexResult&), void* hook_arg) {
+     bool keep_raw = src.data() == diag_source_all().data()
+@@ -947,9 +992,11 @@
+     std::unique_ptr<u32, FreeMarks> marks;
+     Pair<const u32*, usize> marked{};
+     bool have_marks = false;
++    Unique<Preprocessor> held;
+     if (has_directives) {
+         auto lexed_strings = u32(out.strings.size());
+-        Preprocessor pp(in, out.tokens, out);
++        held = std::make_unique<Preprocessor>(in, out.tokens, out);
++        Preprocessor& pp = *held;
+         if (in.size() >= 8192) {
+             usize room = in.size() + in.size() / 2;
+             marks.reset(static_cast<u32*>(std::malloc(room * sizeof(u32))));
+@@ -989,6 +1036,13 @@
+         out.providers(out.providers_arg, out, base), have_marks = false;
+     if (out.preprocessed && out.preprocessed(out.preprocessed_arg, out, base)) return;
+     finish_tokens(out.tokens, out, base, true, have_marks ? &marked : nullptr);
++    if (exchange(lex_keep, false)) {
++        if (!held || !held->program_files || lazy_bodies) fatal("internal: no preprocessor state to keep");
++        // The spans of the preprocessor point into these buffers. Moving the vectors keeps them in place.
++        kept_lex.pp = std::move(held), kept_lex.raw = std::move(raw), kept_lex.store = std::move(store);
++        kept_lex.pp->marks = kept_lex.pp->mark_end = kept_lex.pp->mark_cap = nullptr;
++        return;
++    }
+     if (keep_raw) {
+         out.user_raw = in.p, out.user_raw_n = in.size();
+         if (store.empty()) out.user_raw_owner = std::make_shared<Vec<Token>>(std::move(raw));
+diff -ruN a/src/front/lexer.h b/src/front/lexer.h
+--- a/src/front/lexer.h	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/lexer.h	2026-12-29 11:47:47.399230299 -0600
+@@ -422,6 +422,12 @@
+ extern Vec<Pair<u32, String>> unit_base_files;
+ void lex(StringView src, LexResult& out, bool lazy_bodies = false,
+          void (*before_output)(void*, const Token*, usize, LexResult&) = nullptr, void* hook_arg = nullptr);
++// Prefix snapshot (--prefix). With lex_keep set, the next lex() keeps its preprocessor (macros, include
++// guards, #pragma once state) alive at the end of the unit. lex_more() then continues with one more file,
++// a late file of lex_options.files, as if the unit went on with that file's text. It writes the finished
++// tokens of that file after toks[0], a ';' that stands for the end of the prefix.
++extern bool lex_keep;
++void lex_more(u32 file, LexResult& out, Vec<Token>& toks);
+ void lex_plugin_support(StringView text, Vec<Token>& toks, Vec<String>& strs);
+ void lex_code(const StringView& code, SrcLoc at, LexResult& out, Vec<Token>& toks);
+ void lex_source(const char* b, const char* e, SrcLoc at, LexResult& out, Vec<Token>& toks);
+diff -ruN a/src/front/libimage.cpp b/src/front/libimage.cpp
+--- a/src/front/libimage.cpp	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/libimage.cpp	2026-12-29 11:54:15.307670244 -0600
+@@ -2670,6 +2670,9 @@
+     }
+ #endif
+     flt.mark(unit, n);
++    // A prefix snapshot is shared by sources that the filter has not seen: take every record.
++    if (f.every_record)
++        for (u32 s = 0; s < f.nsym; ++s) flt.want(s);
+     flt.load_to_fixpoint();
+ #ifdef FTL_CHECKED
+     if (debug_env().image_records)
+diff -ruN a/src/front/libimage.h b/src/front/libimage.h
+--- a/src/front/libimage.h	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/libimage.h	2026-12-29 11:54:15.308078571 -0600
+@@ -18,6 +18,7 @@
+         bool c_shared = false;
+     };
+     Vec<Seg> segs;
++    bool every_record = false;
+     struct Gate {
+         u32 nword = 0, nkey = 0;
+         const u8* words = nullptr;
+diff -ruN a/src/front/parser.cpp b/src/front/parser.cpp
+--- a/src/front/parser.cpp	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/parser.cpp	2026-12-29 12:27:37.181715608 -0600
+@@ -51,7 +51,17 @@
+     else if (parse_setup.native_object && cxx()) has_exc_ = prog_.has_handlers = true;
+     if (has_exc_) init_exceptions();
+     install_diag_context();
++    // With a prefix header (ParseSetup::private_unit is set then), this mark follows it.
++    const i64 prefix_end = parse_setup.private_unit.empty() ? -1 : interner().find("__ftl_prefix_end");
++    do
+     while (peek().kind != Tok::Eof) {
++        if (peek().kind == Tok::Ident && peek().sym == prefix_end && peek(1).kind == Tok::Semi) [[unlikely]] {
++            // Parse the bodies that the prefix has asked for so far here, where a snapshot of the prefix
++            // ends, and not at the end of the unit: sources that continue the snapshot then share them.
++            next(), next();
++            drain_lazy();
++            continue;
++        }
+         if (tu_main_lines_) {
+             if (peek().kind == Tok::Ident && peek().sym == sym_tu_end_) {
+                 next();
+@@ -71,6 +81,7 @@
+         if (recoverable()) guarded_top_level();
+         else top_level();
+     }
++    while (parse_setup.more && more_input());
+     lib_prefix_ = false;
+     if (debug_env().demand_all && lx_.lib_load) [[unlikely]] {
+         Vec<u32> keys;
+@@ -1582,6 +1593,74 @@
+     strip_recs = nullptr;
+ }
+ 
++// Prefix snapshot: what parse() and the constructor do once for a whole unit, done for the tokens of the
++// source that continues it. `toks` is toks[0] = ';' and then the source's tokens with their end-of-file token;
++// they go to position `at` of the stream, where the prefix ended.
++static void strip_more(LexResult& lx, Vec<Token>& toks, usize at, bool cxx) {
++    Vec<LexResult::AttrRec> attrs;
++    Vec<LexResult::HostAttr> host;
++    // Records hold token positions. Keep those of the prefix apart while the pass moves tokens.
++    lx.tokens.swap(toks), lx.attrs.swap(attrs), lx.host_attrs.swap(host);
++    strip_attributes(lx, 1, cxx);
++    lx.tokens.swap(toks), lx.attrs.swap(attrs), lx.host_attrs.swap(host);
++    const u32 by = u32(at - 1);
++    for (LexResult::AttrRec& r : attrs) r.at += by;
++    for (LexResult::HostAttr& h : host) h.at += by;
++    // Tokens the parser appended during the prefix lie after the free slots, so their records sort last.
++    lx.attrs.insert(std::ranges::lower_bound(lx.attrs, u32(at), {}, &LexResult::AttrRec::at), attrs.begin(), attrs.end());
++    lx.host_attrs.insert(std::ranges::lower_bound(lx.host_attrs, u32(at), {}, &LexResult::HostAttr::at), host.begin(),
++                         host.end());
++}
++
++bool Parser::more_input() {
++    auto more = exchange(parse_setup.more, nullptr);
++    auto fail = [](const char* why) {
++        parse_setup.more_fail(parse_setup.more_arg, why);
++        fatal("--prefix: {}", why);
++    };
++    const usize at = prog_end_ - 1;
++    if (pos_ != at || depth() != 0 || cur_ns_ || cur_class_ || fn_ || class_body_depth_)
++        fatal(peek().loc(), "--prefix: the prefix header ends inside a declaration or a namespace");
++    if (!lx_.pragma_targets.empty() && !lx_.pragma_targets.back().second.empty())
++        fatal(peek().loc(), "--prefix: the prefix header leaves a '#pragma GCC target' region open");
++    const bool plugins = lx_.plugin_attr_lists || !lx_.plugin_attrs.empty() || !lx_.plugins_used.empty();
++    const u32 await_ops = lx_.await_ops;
++    Vec<Pair<u32, String>> targets;
++    targets.swap(lx_.pragma_targets);
++    Vec<Token> toks;
++    if (!more(parse_setup.more_arg, toks)) {
++        targets.swap(lx_.pragma_targets);
++        return false;
++    }
++    // From here on this is a child: one source continues the unit.
++    if (toks.size() < 2 || toks.back().kind != Tok::Eof) fatal("internal: --prefix: no tokens to continue with");
++    strip_more(lx_, toks, at, cxx());
++    lx_.pragma_targets.insert(lx_.pragma_targets.begin(), targets.begin(), targets.end());
++    const usize n = toks.size() - 1;
++    if (!plugins && (lx_.plugin_attr_lists || !lx_.plugin_attrs.empty() || !lx_.plugins_used.empty()))
++        fail("the source uses compiler plugins and the prefix does not");
++    if (n + 1 > parse_setup.more_room + 2) fail("the source has more tokens than the snapshot reserves");
++    // The constructor looked for these words in the whole unit. A unit with coroutines is parsed differently
++    // from its first token, so a prefix parsed without them cannot be continued by a source that has them.
++    bool coro = false;
++    for (usize i = 1; i <= n; ++i) {
++        if (toks[i].kind != Tok::Ident) continue;
++        coro |= toks[i].sym == sym_co_await_ || toks[i].sym == sym_co_yield_ || toks[i].sym == sym_co_return_;
++    }
++    if ((coro && !has_coro_) || (lx_.await_ops != await_ops && !has_op_co_await_))
++        fail("the source uses coroutines and the prefix does not");
++    if (lx_.restrict_forms) param_rare_ |= param_restrict_forms;
++    std::memcpy(&toks_[at], &toks[1], n * sizeof(Token));
++    toks_[at + n] = toks_[at + n - 1];
++    prog_end_ = at + n;
++    for (usize i = at; i < prog_end_; ++i)
++        if (toks_[i].kind == Tok::Ident && toks_[i].sym - S_contract_assert <= S_pre - S_contract_assert) [[unlikely]]
++            contract_word(i, user_start_);
++    peek_lim_ = 0;
++    std_prefix_state_ = 0;
++    return true;
++}
++
+ ParseSetup parse_setup;
+ int target_vector_bytes = 16;
+ u64 target_isa_bits = target_is_x64 ? 1 : 0;
+diff -ruN a/src/front/parser.h b/src/front/parser.h
+--- a/src/front/parser.h	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/parser.h	2026-12-29 12:27:37.182960528 -0600
+@@ -22,6 +22,19 @@
+     bool main_optional = false;
+     bool native_object = false;
+     Span<const StringView> runtime_imports, runtime_exports;
++    // Prefix snapshot (--prefix): the unit that parse() is given is only the prefix. At its end the parser
++    // calls `more`, which returns in each forked child with the tokens of that child's source after toks[0]
++    // (see lex_more) or returns false to end the unit there. `more_room` token slots are kept free directly
++    // after the prefix, so that the source's tokens follow it as they would in one unit; `more_fail` is
++    // called (and does not return) when this parse cannot go on as one unit would.
++    bool (*more)(void* arg, Vec<Token>& toks) = nullptr;
++    void (*more_fail)(void* arg, const char* why) = nullptr;
++    void* more_arg = nullptr;
++    usize more_room = 0;
++    // With a prefix header, private names (anonymous namespaces, internal entities in template arguments)
++    // cannot carry the identity of the source while the prefix is parsed: no source is known yet. The unit
++    // is parsed under this stand-in of the same length, and the object writer puts the identity in its place.
++    String private_unit;
+ };
+ extern ParseSetup parse_setup;
+ 
+diff -ruN a/src/front/parser_impl.h b/src/front/parser_impl.h
+--- a/src/front/parser_impl.h	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/parser_impl.h	2026-12-29 12:03:10.798440131 -0600
+@@ -577,6 +577,7 @@
+         if (Plugin::whole_program)
+             for (const Plugin::Plugin* pl : lx.plugins_used) view_on_ |= pl->collect || pl->check || pl->emit;
+         usize coro_room = 0;
++        const usize more_room = parse_setup.more ? parse_setup.more_room : 0;
+         if (cxx) {
+             u32 sym_aw = interner().intern("co_await"), sym_y = interner().intern("co_yield"),
+                 sym_r = interner().intern("co_return");
+@@ -603,7 +604,7 @@
+                     has_coro_ = true, ++co_words;
+             }
+             if (has_coro_) has_exc_ = true, prog_.has_handlers = true;
+-            if (has_coro_) coro_room = 2 * (toks_.size() - user_start) + 512 * co_words;
++            if (has_coro_) coro_room = 2 * (toks_.size() - user_start + more_room) + 512 * co_words;
+             sym_co_await_ = sym_aw;
+             sym_co_yield_ = sym_y;
+             sym_co_return_ = sym_r;
+@@ -614,8 +615,8 @@
+         }
+         token_room_ = 65536 + lx.lazy_bytes / 2 + lx.lib_demand_room + coro_room;
+         // Template instances of the program's own code append too (glaze needs millions of tokens): scale with it.
+-        token_room_ += max<usize>(usize{1} << 22, 4 * (toks_.size() - user_start));
+-        usize room = toks_.size() + token_room_ + min<usize>(lx.plugin_attrs.size() * 16384, usize{1} << 22);
++        token_room_ += max<usize>(usize{1} << 22, 4 * (toks_.size() - user_start + more_room));
++        usize room = toks_.size() + more_room + token_room_ + min<usize>(lx.plugin_attrs.size() * 16384, usize{1} << 22);
+         if (room > UINT32_MAX) fatal("too many tokens: a compile holds at most 4G (token positions are 32-bit)");
+         toks_.reserve(room);
+         prog_end_ = toks_.size();
+@@ -633,6 +634,8 @@
+             if (exchange(past_end.kind, Tok::Eof) != Tok::Eof) toks_.push_back(past_end);
+             toks_.push_back(past_end);
+         }
++        // Empty slots read as end-of-file tokens. Tokens the parser appends go after them.
++        if (more_room) toks_.resize(toks_.size() + more_room);
+         if (!cxx || unit_langs_) c_names();
+         for (i32& o : hook_off_) o = -1;
+         auto_ret_ = arena().make<Type>();
+@@ -646,6 +649,7 @@
+     Program run();
+ 
+    private:
++    bool more_input();
+     void prepare_edits();
+     void edit_bodies();
+ 
+@@ -1224,6 +1228,7 @@
+     String object_key(const Func* f);
+     void append_key_id(String& k, const void* entity);
+     UnorderedMap<const void*, u32> key_ids_;
++    UnorderedMap<i32, u32> key_strings_;
+     struct InstHit {
+         const TemplateDef* td = nullptr;
+         Vec<TArg> args;
+diff -ruN a/src/front/preprocess.cpp b/src/front/preprocess.cpp
+--- a/src/front/preprocess.cpp	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/preprocess.cpp	2026-12-29 11:47:47.402664225 -0600
+@@ -4055,6 +4055,10 @@
+     Vec<u8> once;
+     Vec<u32> guards;
+     Vec<Vec<Token>> late, late_builtin;
++    // A planned file goes through lex(), which joins lines that a backslash splits inside a token. In a
++    // continued unit (--prefix) the files of the source are late files, so do the same for them here.
++    Vec<Unique<String>> spliced_texts;
++    void relex_spliced(StringView text, u32 line, Vec<Token>& v);
+     TokenSpan file_span(u32 f) {
+         usize n = program_files->tok_begin.size() - 1;
+         if (f >= n) {
+@@ -4071,7 +4075,9 @@
+                 } else {
+                     RawLexer rl(text.data(), text.data() + text.size(), lx, v);
+                     rl.line = line;
++                    rl.quit_at_splice = continued;
+                     rl.run();
++                    if (continued && rl.needs_splice) relex_spliced(text, line, v);
+                 }
+                 for (const Token& x : v)
+                     if (x.kind == Tok::Ident) lx.pasted_syms.push_back(x.sym);
+@@ -4238,8 +4244,10 @@
+         return true;
+     }
+ 
++    u32 rank_shift = 0;
++    bool continued = false;
+     void next_rank(u32 line) const {
+-        program_files->order.push_back({line, u32(program_files->order.size())});
++        program_files->order.push_back({line, u32(program_files->order.size()) + rank_shift});
+         program_files->out_at.push_back(u32(dst->size()));
+     }
+     u32 guard_of(u32 f) {
+diff -ruN a/src/front/sema_templates.cpp b/src/front/sema_templates.cpp
+--- a/src/front/sema_templates.cpp	2026-12-28 15:35:21.468394684 -0600
++++ b/src/front/sema_templates.cpp	2026-12-29 12:03:06.780134211 -0600
+@@ -3146,6 +3146,7 @@
+ // A private name can escape into the name of an otherwise public
+ // specialization. Keep the input identity compact even in nested types.
+ const String& Parser::private_unit() const {
++    if (private_unit_.empty() && !parse_setup.private_unit.empty()) private_unit_ = parse_setup.private_unit;
+     if (private_unit_.empty()) private_unit_ = "@" + hash128(diag_file() ? real_path(diag_file()) : "<stdin>").hex();
+     return private_unit_;
+ }
+@@ -3180,7 +3181,12 @@
+             k += hex[c & 15];
+         }
+         for (const Var::Reloc& r : o->crelocs()) {
+-            k += ':', k += std::to_string(r.offset), k += ':', k += std::to_string(r.string_index);
++            // With a prefix header the number of a string literal depends on how the unit was read (at once,
++            // or the prefix first). Name the literals in the order in which keys first mention them.
++            i32 literal = r.string_index;
++            if (literal >= 0 && !parse_setup.private_unit.empty())
++                literal = i32(key_strings_.try_emplace(literal, u32(key_strings_.size())).first->second);
++            k += ':', k += std::to_string(r.offset), k += ':', k += std::to_string(literal);
+             address(r.target);
+             k += '+';
+             k += std::to_string(r.addend);

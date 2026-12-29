@@ -1,0 +1,1 @@
+{"name": "e-first", "rc": 0, "wall": 38.373, "cpu": 544.1, "anon_peak_GiB": 4.06, "memory_peak_GiB": 4.16, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/instant/edit", "<qt>/scratch/forkbuild/batch/app", "--bind", "<qt>/scratch/forkbuild/instant/appsrc", "<qt>/app/src"]}

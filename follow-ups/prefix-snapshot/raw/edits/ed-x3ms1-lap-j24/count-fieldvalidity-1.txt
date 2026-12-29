@@ -1,0 +1,4 @@
+child 202174599 0.0968 0.0737 435204 163748 <qt>/app/src/src/ui/fieldvalidity.cpp lex=4314779 parse=79379359 free=79379958 lower=85194041 code=175892699 write=176665108 end=182744699 sys_us=38116 faults=30513 pid=1669753 done_us=774576829159
+forked pid=1669753 at_us=774576755414 took_us=1084
+reap pid=1669753 at_us=774576838735
+server n=1 width=1 check_us=32901 fork_us=1084 fork_max_us=1084 loop_us=83325

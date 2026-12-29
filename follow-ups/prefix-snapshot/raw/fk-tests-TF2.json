@@ -1,0 +1,1 @@
+{"name": "tests-TF2", "rc": 0, "wall": 7.427, "cpu": 10.3, "anon_peak_GiB": 0.15, "memory_peak_GiB": 0.16, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/run2/tests.py", "<qt>/scratch/forkbuild/instant/pf/app/TF2", "<qt>/scratch/forkbuild/instant/pf/app/TF2-out"]}

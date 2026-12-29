@@ -1,0 +1,2 @@
+with 120 sources, 1 failed
+   modsfilterform.cpp <qt>/app/src/src/ui/modsfilterform.cpp:515:27: error: invalid operands 'std::unique_ptr<ModsFilterForm::Group>' and 'ModsFilterForm::Group' to binary 'operator=='

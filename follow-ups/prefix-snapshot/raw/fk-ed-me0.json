@@ -1,0 +1,1 @@
+{"name": "ed-me0", "rc": 0, "wall": 47.872, "cpu": 676.3, "anon_peak_GiB": 3.77, "memory_peak_GiB": 4.49, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/instant/pf/appsrc", "<qt>/app/src", "bash", "<qt>/scratch/forkbuild/instant/pf/bin/edits.sh", "me0"]}

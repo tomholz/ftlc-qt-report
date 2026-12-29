@@ -1,0 +1,22 @@
+119 application sources; instructions in units of 10^9 (whole compile of one file to a machine-code object at -O3)
+prefix 1 (198 library headers) alone: 2.90;  prefix 2 (prefix 1 + 155 application headers) alone: 3.50
+| | Sum | Median file | Share of today |
+|---|---:|---:|---:|
+| each file alone (today) | 187.6 | 1.19 | 100% |
+| left after prefix 1 | 77.0 | 0.25 | 41% |
+| left after prefix 2 | 67.5 | 0.17 | 36% |
+one clean build of the 119 files: today 187.6; prefix 1 once + children 79.9; prefix 2 once + children 71.0
+  today           per file: 10% 0.481  25% 0.840  50% 1.195  75% 1.693  90% 2.614  max 19.51
+  after prefix 1  per file: 10% 0.022  25% 0.085  50% 0.253  75% 0.603  90% 1.078  max 18.42
+  after prefix 2  per file: 10% 0.006  25% 0.047  50% 0.173  75% 0.428  90% 0.881  max 18.35
+largest after prefix 2 (today -> after prefix 1 -> after prefix 2):
+  json_readers.cpp           19.51 -> 18.42 -> 18.35
+  json_writers.cpp           9.36 -> 8.22 -> 8.17
+  legacydatastore.cpp        4.90 -> 3.48 -> 3.41
+  tradelink.cpp              4.14 -> 3.12 -> 3.01
+  searchjson.cpp             3.76 -> 2.34 -> 2.11
+  gamedata.cpp               3.47 -> 2.14 -> 2.04
+  itemsmanagerworker.cpp     3.03 -> 1.95 -> 1.71
+  updatechecker.cpp          2.61 -> 1.16 -> 1.10
+files below the prefix alone: 3
+seconds per 10^9 instructions in these runs (user+sys of the plain run): 0.241; prefix runs: 0.168

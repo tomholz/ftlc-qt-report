@@ -1,0 +1,2 @@
+alone 2939674550 0.5702 0.4165 348796 239832 <qt>/app/ftlc3/acquisition_core_autogen/mocs_compilation.cpp parse=2297556529 free=2297557169 lower=2318865051 code=2923810255 write=2926227927 sys_us=51665 faults=7009
+alone 2547861619 0.5004 0.4228 356164 247568 <qt>/app/ftlc3/acquisition_gui_autogen/mocs_compilation.cpp parse=2370732365 free=2370733005 lower=2379327196 code=2529642611 write=2530690642 sys_us=57529 faults=8703

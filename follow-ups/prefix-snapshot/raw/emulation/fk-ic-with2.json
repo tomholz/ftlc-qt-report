@@ -1,0 +1,1 @@
+{"name": "ic-with2", "rc": 0, "wall": 17.306, "cpu": 125.6, "anon_peak_GiB": 2.03, "memory_peak_GiB": 2.09, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/agent/app/src", "<qt>/app/src", "env", "PFX=prefix2", "python3"]}

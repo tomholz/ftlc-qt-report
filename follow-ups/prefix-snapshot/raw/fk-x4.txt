@@ -1,0 +1,1 @@
+<qt>/scratch/forkbuild/instant/pf2/w/perf.sh: line 2: perf: command not found

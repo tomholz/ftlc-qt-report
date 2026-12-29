@@ -1,0 +1,1 @@
+{"name": "app-T2", "rc": 0, "wall": 22.258, "cpu": 470.4, "anon_peak_GiB": 4.0, "memory_peak_GiB": 4.06, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/instant/pf/appsrc", "<qt>/app/src", "python3", "<qt>/scratch/forkbuild/instant/pf/bin/app_build.py", "<qt>/scratch/forkbuild/instant/pf/build/ftlc"]}

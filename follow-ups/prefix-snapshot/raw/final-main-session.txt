@@ -1,0 +1,60 @@
+available 20145 MB load 8.65
+{"name": "app-F1", "rc": 0, "wall": 27.131, "cpu": 489.6, "anon_peak_GiB": 4.09, "memory_peak_GiB": 4.62, "oom_kill": "0", "cmd": ["--bind",
+-rw-r--r--. 1 user user 31976 Dec 29 14:50 <qt>/scratch/forkbuild/instant/pf/shot/F1/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/f2/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/f4/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/x-acq-base/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/x-acq-f2.2/shot.png
+10 <qt>/scratch/forkbuild/instant/pf/shot/F1/app.log
+available 19678 MB load 10.69
+{"name": "app-TF1", "rc": 0, "wall": 31.14, "cpu": 570.7, "anon_peak_GiB": 4.32, "memory_peak_GiB": 4.98, "oom_kill": "0", "cmd": ["--bind",
+{"name": "tests-TF1", "rc": 0, "wall": 7.209, "cpu": 10.3, "anon_peak_GiB": 0.14, "memory_peak_GiB": 0.17, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/run2/tests.py", "<home>/src/
+189 of 189 programs ok, 3424 checks passed
+available 19565 MB load 12.22
+{"name": "app-F2", "rc": 0, "wall": 24.844, "cpu": 467.0, "anon_peak_GiB": 4.04, "memory_peak_GiB": 5.76, "oom_kill": "0", "cmd": ["--bind",
+-rw-r--r--. 1 user user 31976 Dec 29 14:51 <qt>/scratch/forkbuild/instant/pf/shot/F2/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/f2/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/f4/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/x-acq-base/shot.png
+same picture as <qt>/scratch/forkbuild/agent/shot/x-acq-f2.2/shot.png
+10 <qt>/scratch/forkbuild/instant/pf/shot/F2/app.log
+available 19387 MB load 12.57
+{"name": "app-TF2", "rc": 0, "wall": 29.029, "cpu": 549.8, "anon_peak_GiB": 4.41, "memory_peak_GiB": 6.09, "oom_kill": "0", "cmd": ["--bind"
+{"name": "tests-TF2", "rc": 0, "wall": 7.427, "cpu": 10.3, "anon_peak_GiB": 0.15, "memory_peak_GiB": 0.16, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/run2/tests.py", "<home>/src/
+189 of 189 programs ok, 3424 checks passed
+available 19455 MB load 13.93
+{"name": "t3-prefix", "rc": 0, "wall": 14.375, "cpu": 114.3, "anon_peak_GiB": 2.98, "memory_peak_GiB": 3.44, "
+same 121 differ 0
+available 19054 MB load 12.85
+{"name": "t4-prefix", "rc": 0, "wall": 9.627, "cpu": 50.6, "anon_peak_GiB": 1.75, "memory_peak_GiB": 2.51, "oo
+first: same 121 differ 0
+srv.ftlc: same 121 differ 0
+available 18943 MB load 11.10
+{"name": "t3-prefix2", "rc": 0, "wall": 15.677, "cpu": 129.4, "anon_peak_GiB": 3.4, "memory_peak_GiB": 3.53, "
+same 121 differ 0
+available 19066 MB load 11.30
+{"name": "t4-prefix2", "rc": 0, "wall": 9.62, "cpu": 49.9, "anon_peak_GiB": 1.97, "memory_peak_GiB": 2.74, "oo
+first: same 121 differ 0
+srv.ftlc: same 121 differ 0
+available 18866 MB load 10.69
+{"name": "qtcore", "rc": 0, "wall": 13.886, "cpu": 161.4, "anon_peak_GiB": 2.13, "memory_peak_GiB": 2.22, "oom
+228 sources, 228 C++
+0 of 228 C++ sources do not compile with the prefix as forced include (listed in alone-fail.txt); they get --no-prefix
+== today ftlc: error: no definition of 'main'
+
+1 error
+   alone   229  sum  186.734e9  median 0.778e9  max 4.323e9  cpu sum 33.9 s  rss median 115 MB  private median 75 MB
+   all    sum 186.734e9, objects 229
+== snap ftlc: error: no definition of 'main'
+
+1 error
+   alone     1  sum    0.097e9  median 0.097e9  max 0.097e9  cpu sum 0.0 s  rss median 18 MB  private median 14 MB
+   prefix    1  sum    0.648e9  median 0.648e9  max 0.648e9  cpu sum 0.1 s  rss median 215 MB  private median 213 MB
+   child   228  sum   83.927e9  median 0.268e9  max 3.686e9  cpu sum 19.9 s  rss median 222 MB  private median 52 MB
+   all    sum 84.672e9, objects 229
+== plain ftlc: error: no definition of 'main'
+
+1 error
+   alone   229  sum  233.029e9  median 0.921e9  max 4.478e9  cpu sum 42.5 s  rss median 132 MB  private median 83 MB
+   all    sum 233.029e9, objects 229
+plain against snapshot objects: same 229 differ 0

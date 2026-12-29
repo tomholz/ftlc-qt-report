@@ -1,0 +1,1 @@
+{"name": "t3-prefix", "rc": 0, "wall": 14.375, "cpu": 114.3, "anon_peak_GiB": 2.98, "memory_peak_GiB": 3.44, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/instant/pf/appsrc", "<qt>/app/src", "bash", "<qt>/scratch/forkbuild/instant/pf/w/t3.sh", "t3"]}

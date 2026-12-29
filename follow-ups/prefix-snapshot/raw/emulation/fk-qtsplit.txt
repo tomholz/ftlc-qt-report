@@ -1,0 +1,4 @@
+corelib: 228 sources, 228 compile alone; prefix 243 of 802 headers (4 dropped) = 0.58; behind the prefix 228 compile; of those: alone 190.1, left after the prefix 74.5; not behind: 0.0
+gui: 227 sources, 227 compile alone; prefix 359 of 1161 headers (4 dropped) = 1.00; behind the prefix 227 compile; of those: alone 333.1, left after the prefix 143.2; not behind: 0.0
+widgets: 169 sources, 169 compile alone; prefix 555 of 1258 headers (4 dropped) = 2.18; behind the prefix 169 compile; of those: alone 407.5, left after the prefix 99.4; not behind: 0.0
+network: 89 sources, 89 compile alone; prefix 305 of 688 headers (4 dropped) = 0.85; behind the prefix 89 compile; of those: alone 94.3, left after the prefix 29.1; not behind: 0.0

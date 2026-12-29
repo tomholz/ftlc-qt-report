@@ -1,0 +1,5 @@
+{"label": "up", "rc": 0, "wall": 5.0122, "cpu": 61.14, "anon_before_MiB": 11.9, "anon_peak_MiB": 3014.3, "load": "12.24", "out": ["ftlc: 122/2146 compiled, scan 46.27 ms, compile 4793.57 ms, load 21.31 ms, link 104.07 ms"]}
+{"label": "null", "rc": 0, "wall": 0.067, "cpu": 0.21, "anon_before_MiB": 12.4, "anon_peak_MiB": 176.9, "load": "12.24", "out": ["ftlc: 0/2146 compiled, scan 41.60 ms, compile 0.00 ms, load 0.00 ms, link 0.00 ms"]}
+{"label": "all118-1", "rc": 0, "wall": 3.0831, "cpu": 55.111, "anon_before_MiB": 12.5, "anon_peak_MiB": 2945.5, "load": "13.34", "out": ["ftlc: 118/2146 compiled, scan 36.08 ms, compile 2891.64 ms, load 20.57 ms, link 101.87 ms"]}
+{"label": "all118-2", "rc": 0, "wall": 3.1518, "cpu": 55.568, "anon_before_MiB": 12.5, "anon_peak_MiB": 2965.6, "load": "13.34", "out": ["ftlc: 118/2146 compiled, scan 41.29 ms, compile 2946.97 ms, load 23.93 ms, link 101.52 ms"]}
+{"label": "all118-3", "rc": 0, "wall": 3.0825, "cpu": 54.508, "anon_before_MiB": 12.5, "anon_peak_MiB": 2922.5, "load": "14.67", "out": ["ftlc: 118/2146 compiled, scan 42.95 ms, compile 2876.41 ms, load 28.69 ms, link 99.08 ms"]}

@@ -1,0 +1,159 @@
+== me0
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1364.242   23.738   470.31     3857       12    23526.8    171.6  994 alone
+  null                 0      0.407    0.070     0.21      162       11        0.0      0.0  
+  fieldvalidity-1      1      2.261    0.290     0.61      769       12      154.5     53.8  
+  mainwindow-1         1      4.787    0.524     1.09      937       12      393.1     53.8  
+  json_readers-1       1     20.686    0.916     3.20     1247       12      777.8     55.3  
+  fieldvalidity-2      1      2.261    0.282     0.57      774       12      147.8     54.8  
+  mainwindow-2         1      4.787    0.531     1.11      935       12      397.2     55.0  
+  json_readers-2       1     20.688    0.903     3.13     1245       11      768.6     57.0  
+  fieldvalidity-3      1      2.261    0.298     0.64      774       12      159.1     53.2  
+  mainwindow-3         1      4.787    0.537     1.08      939       12      398.8     54.1  
+  json_readers-3       1     20.689    0.914     3.19     1241       12      779.8     55.1  
+  item.h-1            65    137.049    3.930    38.51     3151       12     3728.3    128.0  65 alone
+  item.h-2            65    137.050    3.887    38.73     3308       12     3676.8    130.0  65 alone
+  all120-1           120    190.083    4.819    55.28     2934       13     4610.6    125.3  120 alone
+  all120-2           120    190.085    4.919    56.94     2837       13     4712.1    127.7  120 alone
+  fieldvalidity-4      1      2.261    0.276     0.58      773       13      144.3     54.4  
+
+== me1
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1282.071   25.002   465.38     4087       12    24815.1    137.6  new snapshot 2.858e9 + 119 children 94.670e9
+  null                 0      0.409    0.069     0.23      164       13        0.0      0.0  
+  fieldvalidity-1      1      4.396    0.527     0.96      946       13      395.5     56.1  
+  mainwindow-1         1      5.899    0.647     1.24     1014       13      507.5     55.3  
+  json_readers-1       1     22.631    1.099     3.44     1365       13      959.3     56.7  
+  fieldvalidity-2      1      4.396    0.531     0.99      942       13      392.5     55.2  
+  mainwindow-2         1      5.899    0.657     1.31     1012       14      515.1     55.7  
+  json_readers-2       1     22.631    1.135     3.49     1367       14      994.6     60.8  
+  fieldvalidity-3      1      4.397    0.541     0.99      941       13      404.4     56.2  
+  mainwindow-3         1      5.900    0.654     1.22     1012       13      514.3     59.0  
+  json_readers-3       1     22.630    1.145     3.57     1359       13      998.5     57.8  
+  item.h-1            65     89.570    3.816    24.11     3009       13     3606.4    127.2  new snapshot 2.858e9 + 63 children 76.032e9
+  item.h-2            65     89.570    4.009    24.33     3031       13     3799.1    125.4  new snapshot 2.858e9 + 63 children 76.032e9
+  all120-1           120    107.910    5.008    37.37     3053       14     4802.7    127.3  new snapshot 2.858e9 + 119 children 94.670e9
+  all120-2           120    107.909    4.970    37.37     3093       13     4769.5    123.2  new snapshot 2.858e9 + 119 children 94.671e9
+  fieldvalidity-4      1      4.396    0.537     0.97      948       13      393.1     56.1  
+
+== me2
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1274.235   25.732   472.81     4286       12    25553.2    130.9  new snapshot 3.455e9 + 119 children 86.187e9
+  null                 0      0.410    0.066     0.19      162       11        0.0      0.0  
+  fieldvalidity-1      1      5.002    0.609     1.05      971       12      470.9     56.0  
+  mainwindow-1         1      6.025    0.673     1.21     1009       12      531.2     58.2  
+  json_readers-1       1     23.173    1.195     3.46     1401       12     1059.3     58.2  
+  fieldvalidity-2      1      5.003    0.578     1.02      969       11      449.4     56.3  
+  mainwindow-2         1      6.025    0.666     1.28     1016       12      529.0     56.6  
+  json_readers-2       1     23.176    1.202     3.54     1396       12     1065.5     58.7  
+  fieldvalidity-3      1      5.002    0.596     1.05      966       12      458.0     56.9  
+  mainwindow-3         1      6.025    0.675     1.34     1010       12      533.5     57.6  
+  json_readers-3       1     23.176    1.212     3.56     1403       12     1064.2     60.1  
+  item.h-1           121    103.859    5.004    37.49     3459       12     4799.7    123.7  new snapshot 3.455e9 + 119 children 86.188e9
+  item.h-2           121    103.858    4.876    37.69     3284       12     4674.5    126.5  new snapshot 3.455e9 + 119 children 86.187e9
+  all120-1           120    100.069    4.969    37.19     3245       12     4773.8    122.2  new snapshot 3.455e9 + 119 children 86.187e9
+  all120-2           120    100.068    4.963    37.10     3274       12     4764.7    126.0  new snapshot 3.455e9 + 119 children 86.188e9
+  fieldvalidity-4      1      5.003    0.592     1.00      972       12      454.7     57.5  
+
+== ms1
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1282.090   26.311   471.42     4324       12    26108.7    151.9  new snapshot 2.858e9 + 119 children 94.670e9
+  null                 0      0.410    0.064     0.20      161      413        0.0      0.0  
+  fieldvalidity-1      1      1.520    0.305     0.58      711      412      160.4     66.0  resident snapshot, 1 children 0.202e9
+  mainwindow-1         1      3.007    0.442     0.87      865      413      293.6     68.9  resident snapshot, 1 children 1.688e9
+  json_readers-1       1     19.755    0.952     3.09     1206      413      803.6     68.0  resident snapshot, 1 children 18.437e9
+  fieldvalidity-2      1      1.520    0.293     0.58      710      413      151.8     66.4  resident snapshot, 1 children 0.202e9
+  mainwindow-2         1      3.006    0.439     0.90      866      413      295.9     62.3  resident snapshot, 1 children 1.687e9
+  json_readers-2       1     19.754    0.940     3.10     1207      412      790.7     68.5  resident snapshot, 1 children 18.436e9
+  fieldvalidity-3      1      1.520    0.297     0.59      710      413      152.5     66.4  resident snapshot, 1 children 0.202e9
+  mainwindow-3         1      3.006    0.450     0.91      864      413      298.9     70.3  resident snapshot, 1 children 1.687e9
+  json_readers-3       1     19.755    0.943     3.07     1200      413      798.2     70.7  resident snapshot, 1 children 18.437e9
+  item.h-1            65     86.639    3.804    24.35     2741      413     3597.0    128.5  resident snapshot, 63 children 76.214e9
+  item.h-2            65     86.638    3.863    24.22     2787      413     3658.1    124.4  resident snapshot, 63 children 76.214e9
+  all120-1           120    104.823    4.784    37.44     2751      412     4644.5     55.5  resident snapshot, 119 children 95.038e9
+  all120-2           120    104.822    4.769    37.63     2852      413     4628.8     57.1  resident snapshot, 119 children 95.038e9
+  fieldvalidity-4      1      1.522    0.303     0.59      712      413      156.3     68.4  resident snapshot, 1 children 0.202e9
+after-up pid 3907408 Rss: 411608 kB Pss: 411596 kB Shared_Dirty: 0 kB Private_Dirty: 410548 kB AnonHugePages: 366592 kB 
+after-single-edits pid 3907408 Rss: 412220 kB Pss: 412208 kB Shared_Dirty: 0 kB Private_Dirty: 410548 kB AnonHugePages: 366592 kB 
+after-item.h-1 pid 3907408 Rss: 412220 kB Pss: 412208 kB Shared_Dirty: 0 kB Private_Dirty: 410548 kB AnonHugePages: 366592 kB 
+after-all120-1 pid 3907408 Rss: 412220 kB Pss: 412208 kB Shared_Dirty: 0 kB Private_Dirty: 410548 kB AnonHugePages: 366592 kB 
+end pid 3907408 Rss: 412220 kB Pss: 412208 kB Shared_Dirty: 0 kB Private_Dirty: 410548 kB AnonHugePages: 366592 kB
+== ms2
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1274.241   25.244   463.98     4287       11    25055.2    142.7  new snapshot 3.455e9 + 119 children 86.185e9
+  null                 0      0.410    0.068     0.22      162      447        0.0      0.0  
+  fieldvalidity-1      1      1.527    0.300     0.58      713      447      157.7     65.3  resident snapshot, 1 children 0.206e9
+  mainwindow-1         1      2.537    0.395     0.84      844      447      243.0     68.0  resident snapshot, 1 children 1.214e9
+  json_readers-1       1     19.697    0.963     3.17     1228      447      810.8     68.4  resident snapshot, 1 children 18.376e9
+  fieldvalidity-2      1      1.527    0.312     0.62      714      446      160.3     68.2  resident snapshot, 1 children 0.206e9
+  mainwindow-2         1      2.536    0.361     0.80      850      447      232.5     53.9  resident snapshot, 1 children 1.214e9
+  json_readers-2       1     19.698    0.956     3.11     1224      447      811.8     68.2  resident snapshot, 1 children 18.377e9
+  fieldvalidity-3      1      1.527    0.308     0.60      713      447      159.8     70.5  resident snapshot, 1 children 0.206e9
+  mainwindow-3         1      2.536    0.402     0.87      857      446      246.8     74.7  resident snapshot, 1 children 1.214e9
+  json_readers-3       1     19.697    0.953     3.18     1214      446      802.6     70.4  resident snapshot, 1 children 18.376e9
+  item.h-1           121    103.881    4.844    37.68     2977      447     4610.2    141.6  new snapshot 3.455e9 + 119 children 86.188e9
+  item.h-2           121    103.880    4.891    37.66     2854      545     4657.6    139.7  new snapshot 3.455e9 + 119 children 86.187e9
+  all120-1           120     96.396    4.823    37.55     3044      545     4691.1     56.6  resident snapshot, 119 children 86.570e9
+  all120-2           120     96.396    4.719    37.74     2971      545     4585.9     54.6  resident snapshot, 119 children 86.570e9
+  fieldvalidity-4      1      1.528    0.302     0.62      713      545      156.1     67.6  resident snapshot, 1 children 0.206e9
+after-up pid 3923094 Rss: 445708 kB Pss: 445696 kB Shared_Dirty: 0 kB Private_Dirty: 444564 kB AnonHugePages: 387072 kB 
+after-single-edits pid 3923094 Rss: 445900 kB Pss: 445888 kB Shared_Dirty: 0 kB Private_Dirty: 444564 kB AnonHugePages: 387072 kB 
+after-item.h-1 pid 3925117 Rss: 546580 kB Pss: 546568 kB Shared_Dirty: 0 kB Private_Dirty: 545436 kB AnonHugePages: 466944 kB 
+after-all120-1 pid 3925306 Rss: 546772 kB Pss: 546760 kB Shared_Dirty: 0 kB Private_Dirty: 545436 kB AnonHugePages: 466944 kB 
+end pid 3925306 Rss: 546772 kB Pss: 546760 kB Shared_Dirty: 0 kB Private_Dirty: 545436 kB AnonHugePages: 466944 kB
+== me0-b
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 122    195.568    5.012    61.14     3002       12     4793.6    125.4  122 alone
+  null                 0      0.407    0.067     0.21      164       12        0.0      0.0  
+  all118-1           118    161.540    3.083    55.11     2933       12     2891.6    122.4  118 alone
+  all118-2           118    161.541    3.152    55.57     2953       12     2947.0    125.4  118 alone
+  all118-3           118    161.541    3.083    54.51     2910       12     2876.4    127.8  118 alone
+== ms1-b
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 122    113.402    5.016    37.81     3190       11     4752.6    158.8  new snapshot 2.858e9 + 119 children 94.670e9
+  null                 0      0.409    0.065     0.21      162      516        0.0      0.0  
+  all118-1           118     78.170    3.120    34.64     2719      516     2948.4     89.5  resident snapshot, 117 children 68.500e9
+  all118-2           118     78.170    3.270    34.80     2810      516     3101.8     82.8  resident snapshot, 117 children 68.500e9
+  all118-3           118     78.170    3.945    38.20     2643      516     3796.3     66.0  resident snapshot, 117 children 68.500e9
+== 0me0
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1364.198   68.224   540.33     4113       12    67960.9    158.4  994 alone
+  null                 1      2.967    0.365     0.73      845       12      231.8     52.6  
+  fieldvalidity-1      2      4.023    0.452     1.07      659       12      254.6    118.2  2 alone
+  mainwindow-1         2      6.556    0.630     1.49      658       12      432.0    125.8  2 alone
+  json_readers-1       2     22.445    1.058     3.34      662       12      859.9    126.8  2 alone
+  fieldvalidity-2      2      4.023    0.468     1.15      664       12      257.0    129.2  2 alone
+  mainwindow-2         2      6.557    0.636     1.47      665       12      420.4    144.6  2 alone
+  json_readers-2       2     22.446    1.131     3.40      670       12      910.7    137.5  2 alone
+  fieldvalidity-3      2      4.024    0.489     1.09      658       12      277.6    135.0  2 alone
+  mainwindow-3         2      6.557    0.600     1.47      660       12      416.9    115.3  2 alone
+  json_readers-3       2     22.446    1.045     3.40      663       12      854.5    114.3  2 alone
+  item.h-1            66    138.733    3.953    38.11     3196       12     3747.5    122.6  66 alone
+  item.h-2            66    138.764    3.778    37.11     3182       11     3569.8    127.2  66 alone
+  all120-1           120    190.044    4.686    51.89     2876       12     4483.4    123.4  120 alone
+  all120-2           120    190.043    4.699    52.41     2755       13     4495.6    124.1  120 alone
+  fieldvalidity-4      2      4.023    0.460     1.14      656       13      255.8    126.4  2 alone
+
+== 0ms1
+  step                 n   instr e9   wall s    cpu s added MB  held MB  compile ms  link ms  how
+  up                 993   1282.015   37.375   466.74     4275       11    37026.9    263.3  new snapshot 2.857e9 + 506 children 504.769e9
+  null                 1      1.229    0.435     0.85      712      416      244.8    101.4    FAILED rc 4
+  fieldvalidity-1      2      1.317    0.591     1.12      697      416      248.8    234.2  
+  mainwindow-1         2      1.319    0.750     1.46      695      415      400.9    238.5  
+  json_readers-1       2      1.318    1.426     3.79      694      416     1074.6    239.8  
+  fieldvalidity-2      2      1.317    0.602     1.12      694      415      242.8    247.4  
+  mainwindow-2         2      1.319    0.746     1.48      695      416      406.4    238.7  
+  json_readers-2       2      1.318    1.407     3.72      691      416     1065.4    235.0  
+  fieldvalidity-3      2      1.318    0.622     1.17      696      416      261.1    245.1  
+  mainwindow-3         2      1.319    0.746     1.47      697      416      407.3    235.1  
+  json_readers-3       2      1.317    1.447     3.82      700      416     1107.7    233.8  
+  item.h-1            66     10.421    4.962    27.41     2839      416     4665.9    190.4  2 alone
+  item.h-2            66     10.420    4.843    26.82     2786      415     4567.5    182.2  2 alone
+  all120-1           120      9.727    6.376    39.86     2845      416     6210.2     77.5  
+  all120-2           120      9.727    6.403    40.27     2621      416     6228.6     78.9  
+  fieldvalidity-4      2      1.318    0.493     1.03      696      416      217.6    183.4  
+after-up pid 3649049 Rss: 413884 kB Pss: 413872 kB Shared_Dirty: 0 kB Private_Dirty: 413064 kB AnonHugePages: 399360 kB 
+after-single-edits pid 3649049 Rss: 414012 kB Pss: 414000 kB Shared_Dirty: 0 kB Private_Dirty: 413064 kB AnonHugePages: 399360 kB 
+after-item.h-1 pid 3649049 Rss: 414012 kB Pss: 414000 kB Shared_Dirty: 0 kB Private_Dirty: 413064 kB AnonHugePages: 399360 kB 
+after-all120-1 pid 3649049 Rss: 414012 kB Pss: 414000 kB Shared_Dirty: 0 kB Private_Dirty: 413064 kB AnonHugePages: 399360 kB 
+end pid 3649049 Rss: 414012 kB Pss: 414000 kB Shared_Dirty: 0 kB Private_Dirty: 413064 kB AnonHugePages: 399360 kB

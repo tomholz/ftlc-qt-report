@@ -1,0 +1,1 @@
+{"name": "app-F1", "rc": 0, "wall": 27.131, "cpu": 489.6, "anon_peak_GiB": 4.09, "memory_peak_GiB": 4.62, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/instant/pf/appsrc", "<qt>/app/src", "<qt>/scratch/forkbuild/instant/bin/icount", "<qt>/scratch/forkbuild/instant/pf/w/ic-F1.txt", "python3"]}

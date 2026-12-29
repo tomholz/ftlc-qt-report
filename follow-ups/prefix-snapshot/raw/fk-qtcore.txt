@@ -1,0 +1,20 @@
+228 sources, 228 C++
+0 of 228 C++ sources do not compile with the prefix as forced include (listed in alone-fail.txt); they get --no-prefix
+== today ftlc: error: no definition of 'main'
+
+1 error
+   alone   229  sum  186.734e9  median 0.778e9  max 4.323e9  cpu sum 33.9 s  rss median 115 MB  private median 75 MB
+   all    sum 186.734e9, objects 229
+== snap ftlc: error: no definition of 'main'
+
+1 error
+   alone     1  sum    0.097e9  median 0.097e9  max 0.097e9  cpu sum 0.0 s  rss median 18 MB  private median 14 MB
+   prefix    1  sum    0.648e9  median 0.648e9  max 0.648e9  cpu sum 0.1 s  rss median 215 MB  private median 213 MB
+   child   228  sum   83.927e9  median 0.268e9  max 3.686e9  cpu sum 19.9 s  rss median 222 MB  private median 52 MB
+   all    sum 84.672e9, objects 229
+== plain ftlc: error: no definition of 'main'
+
+1 error
+   alone   229  sum  233.029e9  median 0.921e9  max 4.478e9  cpu sum 42.5 s  rss median 132 MB  private median 83 MB
+   all    sum 233.029e9, objects 229
+plain against snapshot objects: same 229 differ 0

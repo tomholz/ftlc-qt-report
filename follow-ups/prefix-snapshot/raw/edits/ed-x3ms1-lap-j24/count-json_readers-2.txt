@@ -1,0 +1,4 @@
+child 18436293809 2.5456 0.7075 809096 684268 <qt>/app/src/src/util/json_readers.cpp lex=9670156 parse=6085938922 free=6085939574 lower=6160345112 code=18390521060 write=18409559748 end=18416837010 sys_us=124278 faults=38900 pid=1670172 done_us=774579991306
+forked pid=1670172 at_us=774579284299 took_us=765
+reap pid=1670172 at_us=774580001557
+server n=1 width=1 check_us=22844 fork_us=765 fork_max_us=765 loop_us=717264

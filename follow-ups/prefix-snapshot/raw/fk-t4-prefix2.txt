@@ -1,0 +1,11 @@
+ftlc: --prefix-server: no snapshot listens: a new one is made (119 sources, 0.1 ms)
+
+1 error
+resident snapshot: pid 1696864
+Rss:              445520 kB Pss:              445508 kB Shared_Dirty:          0 kB Private_Dirty:    444700 kB 
+121
+ftlc: --prefix-server: compiled by the resident snapshot (119 sources, 3649.1 ms)
+
+1 error
+first: same 121 differ 0
+srv.ftlc: same 121 differ 0

@@ -1,0 +1,18 @@
+Prefix = the headers that at least 50% of a module's sources read (instructions, 10^9)
+| Module | Sources | Headers in prefix | Prefix alone | Sum, each file alone | Sum left after the prefix | Left |
+|---|---:|---:|---:|---:|---:|---:|
+| corelib | 228 | 243 of 802 | 0.58 | 190.1 | 74.5 | 39% |
+| gui | 227 | 359 of 1161 | 1.00 | 333.1 | 143.2 | 43% |
+| widgets | 169 | 555 of 1258 | 2.18 | 407.5 | 99.4 | 24% |
+| network | 89 | 305 of 688 | 0.85 | 94.3 | 29.1 | 31% |
+| all four | 713 | | 4.61 | 1025.0 | 346.1 | 34% |
+
+Prefix = the headers that at least 20% of a module's sources read (instructions, 10^9)
+| Module | Sources | Headers in prefix | Prefix alone | Sum, each file alone | Sum left after the prefix | Left |
+|---|---:|---:|---:|---:|---:|---:|
+| corelib | 228 | 310 of 802 | 0.79 | 190.1 | 58.8 | 31% |
+| gui | 227 | 483 of 1161 | 1.90 | 333.1 | 88.9 | 27% |
+| widgets | 169 | 587 of 1258 | 2.40 | 407.5 | 89.2 | 22% |
+| network | 89 | 352 of 688 | 1.03 | 94.3 | 22.6 | 24% |
+| all four | 713 | | 6.12 | 1025.0 | 259.5 | 25% |
+

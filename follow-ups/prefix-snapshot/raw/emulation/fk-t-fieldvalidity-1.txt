@@ -1,0 +1,11 @@
+ftlc --time  <qt>/app/src/src/ui/fieldvalidity.cpp, -O3, library from image (embedded)
+  lex + preprocess     48127.0 us   25.8%  ██████
+    7 parallel loops, 7 threaded: work 27769.2 us, took 5000.6 us
+  parse + sema        135319.9 us   72.6%  █████████████████
+  lower to IR            930.9 us    0.5%  
+    1 parallel loops, 1 threaded: work 39.0 us, took 166.4 us
+  optimize + codegen    1745.2 us    0.9%  
+    34 parallel loops, 31 threaded: work 2002.8 us, took 1522.3 us
+  write object           229.5 us    0.1%  
+  total               186352.5 us
+ftlc: 1/2146 compiled, scan 55.42 ms, compile 243.01 ms, load 0.27 ms, link 109.48 ms

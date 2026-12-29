@@ -1,0 +1,4 @@
+child 1687469086 0.4052 0.2223 488732 335084 <qt>/app/src/src/ui/mainwindow.cpp lex=40608392 parse=900402833 free=900403485 lower=928975078 code=1657802394 write=1661162196 end=1667541693 sys_us=71112 faults=38058 pid=1679833 done_us=774734036514
+forked pid=1679833 at_us=774733814875 took_us=765
+reap pid=1679833 at_us=774734044879
+server n=1 width=1 check_us=23198 fork_us=765 fork_max_us=765 loop_us=230008

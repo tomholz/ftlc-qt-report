@@ -1,0 +1,17 @@
+ftlc: error: no definition of 'main'
+
+1 error
+ftlc: error: no definition of 'main'
+
+1 error
+plain.ftlc:
+total 10464
+-rw-r--r--. 1 user user   262705 Dec 29 12:03 26bfa0bb3469a69af60dc8e4e9e8c3cd.o
+-rw-r--r--. 1 user user 10446016 Dec 29 12:03 57be8148d4e043dbdd3fe927f8df7afc.o
+
+snap.ftlc:
+total 10464
+-rw-r--r--. 1 user user   262705 Dec 29 12:03 26bfa0bb3469a69af60dc8e4e9e8c3cd.o
+-rw-r--r--. 1 user user 10446016 Dec 29 12:03 57be8148d4e043dbdd3fe927f8df7afc.o
+same plain.ftlc/26bfa0bb3469a69af60dc8e4e9e8c3cd.o
+same plain.ftlc/57be8148d4e043dbdd3fe927f8df7afc.o

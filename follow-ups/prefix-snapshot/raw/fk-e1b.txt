@@ -1,0 +1,9 @@
+ftlc: error: no definition of 'main'
+
+1 error
+5163958414 0.9407 0.1974
+prefix 2795017316 0.4595 0.4624 393708 389284 <qt>/scratch/forkbuild/instant/w/split/prefix.h
+child 169836438 0.0793 0.0812 388432 83092 <qt>/scratch/forkbuild/instant/pf/w/e1/empty2.cpp lex=222250 parse=68300289 free=68300957 lower=74924685 code=166902868 write=167678620 end=169836025
+child 169835550 0.0823 0.0845 388428 83092 <qt>/scratch/forkbuild/instant/pf/w/e1/empty.cpp lex=221383 parse=68299399 free=68300067 lower=74923796 code=166901979 write=167677731 end=169835137
+child 197441781 0.0880 0.0903 393976 93844 <qt>/app/src/src/ui/fieldvalidity.cpp lex=624645 parse=76749555 free=76750223 lower=84029181 code=194412147 write=195280807 end=197441368
+child 1722921284 0.3721 0.3783 448564 185948 <qt>/app/src/src/ui/mainwindow.cpp lex=35233200 parse=897219660 free=897220381 lower=928043951 code=1716835776 write=1720570392 end=1722920871

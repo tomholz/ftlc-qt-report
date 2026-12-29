@@ -1,0 +1,1 @@
+{"name": "ed-x3ms1", "rc": 0, "wall": 44.567, "cpu": 607.6, "anon_peak_GiB": 4.2, "memory_peak_GiB": 5.48, "oom_kill": "0", "cmd": ["--bind", "<qt>/scratch/forkbuild/instant/pf/appsrc", "<qt>/app/src", "bash", "<qt>/scratch/forkbuild/instant/pf/bin/edits3.sh", "x3ms1"]}

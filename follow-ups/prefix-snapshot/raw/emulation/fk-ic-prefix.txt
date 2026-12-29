@@ -1,0 +1,5 @@
+198 headers named, 198 in the prefix; left out: []
+0.0832 0.3928 0.0025 0.0140 0.0004 0.4522 0.0387 265560 1 178 <qt>/scratch/forkbuild/instant/w/split/prefix.cpp
+0.0789 0.3965 0.0031 0.0136 0.0003 0.4549 0.0357 265664 1 178 <qt>/scratch/forkbuild/instant/w/split/prefix.cpp
+0.0691 0.4003 0.0030 0.0140 0.0003 0.4540 0.0277 265560 1 178 <qt>/scratch/forkbuild/instant/w/split/prefix.cpp
+

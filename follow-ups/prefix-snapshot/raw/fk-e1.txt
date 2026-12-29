@@ -1,0 +1,70 @@
+ftlc --time  <qt>/scratch/forkbuild/instant/pf/w/e1/empty.cpp, -O3, library from image (embedded)
+  lex + preprocess    183637.2 us   30.1%  ███████
+    3 parallel loops, 0 threaded: work 7853.2 us, took 52885.2 us
+  parse + sema        403467.7 us   66.1%  ████████████████
+  lower to IR           2303.5 us    0.4%  
+    12 parallel loops, 0 threaded: work 533.8 us, took 1174.5 us
+  optimize + codegen   20968.1 us    3.4%  █
+    29 parallel loops, 0 threaded: work 8881.9 us, took 20524.0 us
+  write object           435.1 us    0.1%  
+  total               610811.6 us
+ftlc --time  <qt>/app/src/src/ui/fieldvalidity.cpp, -O3, library from image (embedded)
+  lex + preprocess     64671.6 us   13.3%  ███
+    3 parallel loops, 0 threaded: work 7855.3 us, took 3134.0 us
+  parse + sema        396587.6 us   81.7%  ████████████████████
+  lower to IR           3183.7 us    0.7%  
+    12 parallel loops, 0 threaded: work 663.7 us, took 1815.6 us
+  optimize + codegen   20370.8 us    4.2%  █
+    35 parallel loops, 0 threaded: work 10260.3 us, took 19942.3 us
+  write object           311.7 us    0.1%  
+  total               485125.5 us
+ftlc --time  <qt>/scratch/forkbuild/instant/pf/w/e1/empty.cpp, -O3, library from image (embedded)
+  lex + preprocess     88367.6 us   15.2%  ████
+    3 parallel loops, 0 threaded: work 7853.2 us, took 2930.6 us
+  parse + sema        469872.3 us   81.0%  ███████████████████
+  lower to IR           3206.1 us    0.6%  
+    12 parallel loops, 0 threaded: work 717.8 us, took 1835.6 us
+  optimize + codegen   18043.4 us    3.1%  █
+    29 parallel loops, 0 threaded: work 9276.6 us, took 17671.6 us
+  write object           329.2 us    0.1%  
+  total               579818.6 us
+ftlc --time  <qt>/app/src/src/ui/fieldvalidity.cpp, -O3, library from image (embedded)
+  lex + preprocess     88668.3 us   15.1%  ████
+    4 parallel loops, 0 threaded: work 9850.2 us, took 4979.0 us
+  parse + sema        472978.4 us   80.6%  ███████████████████
+  lower to IR           3942.4 us    0.7%  
+    12 parallel loops, 0 threaded: work 815.7 us, took 2394.6 us
+  optimize + codegen   20921.4 us    3.6%  █
+    35 parallel loops, 0 threaded: work 10530.6 us, took 20445.4 us
+  write object           494.9 us    0.1%  
+  total               587005.5 us
+ftlc --time  <qt>/scratch/forkbuild/instant/pf/w/e1/empty.cpp, -O3, library from image (embedded)
+  lex + preprocess     12672.4 us   51.1%  ████████████
+  parse + sema          7384.8 us   29.8%  ███████
+  lower to IR            255.7 us    1.0%  
+    7 parallel loops, 0 threaded: work 76.5 us, took 186.9 us
+  optimize + codegen    4370.9 us   17.6%  ████
+    22 parallel loops, 0 threaded: work 1329.5 us, took 4291.5 us
+  write object           125.5 us    0.5%  
+  total                24809.3 us
+ftlc --time  <qt>/app/src/src/ui/fieldvalidity.cpp, -O3, library from image (embedded)
+  lex + preprocess     39497.8 us   21.4%  █████
+  parse + sema        132748.9 us   72.0%  █████████████████
+  lower to IR           1473.1 us    0.8%  
+    13 parallel loops, 0 threaded: work 317.8 us, took 976.1 us
+  optimize + codegen   10416.7 us    5.7%  █
+    36 parallel loops, 0 threaded: work 4994.5 us, took 10202.7 us
+  write object           205.7 us    0.1%  
+  total               184342.2 us
+3069802239 0.4775 0.0670
+3097043879 0.4664 0.0439
+3674116782 0.5656 0.0277
+3698981194 0.5695 0.0408
+182046259 0.0320 0.0129
+1120579624 0.1868 0.0238
+-rw-r--r--. 1 user user  15875 Dec 29 12:23 empty-none.o
+-rw-r--r--. 1 user user 278126 Dec 29 12:23 empty-prefix2.h.o
+-rw-r--r--. 1 user user 262338 Dec 29 12:22 empty-prefix.h.o
+-rw-r--r--. 1 user user 106278 Dec 29 12:23 fv-none.o
+-rw-r--r--. 1 user user 300608 Dec 29 12:23 fv-prefix2.h.o
+-rw-r--r--. 1 user user 286670 Dec 29 12:22 fv-prefix.h.o

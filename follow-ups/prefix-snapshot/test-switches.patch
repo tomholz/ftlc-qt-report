@@ -1,0 +1,179 @@
+diff -ruN a/src/driver/main.cpp b/src/driver/main.cpp
+--- a/src/driver/main.cpp	2026-12-29 12:31:40.676259044 -0600
++++ b/src/driver/main.cpp	2026-12-29 14:43:26.930628506 -0600
+@@ -3159,6 +3159,9 @@
+         rss = ru.ru_maxrss;
+         cpu = f64(ru.ru_utime.tv_sec + ru.ru_stime.tv_sec) + f64(ru.ru_utime.tv_usec + ru.ru_stime.tv_usec) / 1e6;
+         marks += " sys_us=" + std::to_string(ru.ru_stime.tv_sec * 1000000 + ru.ru_stime.tv_usec) + " faults=" + std::to_string(ru.ru_minflt);
++        timespec mono{};
++        clock_gettime(CLOCK_MONOTONIC, &mono);
++        marks += " pid=" + std::to_string(getpid()) + " done_us=" + std::to_string(u64(mono.tv_sec) * 1000000 + u64(mono.tv_nsec) / 1000);
+         if (std::FILE* f = std::fopen("/proc/self/smaps_rollup", "r")) {
+             char line[256];
+             for (long v; std::fgets(line, sizeof line, f);)
+diff -ruN a/src/driver/separate.cpp b/src/driver/separate.cpp
+--- a/src/driver/separate.cpp	2026-12-29 12:48:53.045665668 -0600
++++ b/src/driver/separate.cpp	2026-12-29 14:48:06.339219732 -0600
+@@ -438,7 +438,17 @@
+                     wanted.push_back({Options::Lang(std::atoi(String(line.substr(0, t1)).c_str())),
+                                       String(line.substr(t1 + 1, t2 - t1 - 1)), String(line.substr(t2 + 1))});
+             }
+-            if (out[0] < 0 || wanted.empty() || !current()) {
++            // Experiment: where the time of a request goes (lines "server ..." and "reap ..." in the count file).
++            auto mono_us = [] {
++                timespec t{};
++                clock_gettime(CLOCK_MONOTONIC, &t);
++                return u64(t.tv_sec) * 1000000 + u64(t.tv_nsec) / 1000;
++            };
++            String timing;
++            u64 t_begin = mono_us();
++            bool is_current = current();
++            u64 t_checked = mono_us(), fork_us = 0, fork_max = 0;
++            if (out[0] < 0 || wanted.empty() || !is_current) {
+                 PrefixServer::send_all(c, "stale\n");
+                 close(c);
+                 if (out[0] >= 0) close(out[0]), close(out[1]);
+@@ -450,7 +460,14 @@
+             while (running || next < wanted.size()) {
+                 while (running < cap && next < wanted.size()) {
+                     const PrefixServer::Source& w = wanted[next++];
+-                    if (!fork()) {
++                    u64 f0 = mono_us();
++                    pid_t kid = fork();
++                    if (kid > 0) {
++                        u64 took = mono_us() - f0;
++                        fork_us += took, fork_max = max(fork_max, took);
++                        timing += "forked pid=" + std::to_string(kid) + " at_us=" + std::to_string(f0) + " took_us=" + std::to_string(took) + "\n";
++                    }
++                    if (!kid) {
+                         dup2(out[0], 1), dup2(out[1], 2);
+                         for (int fd : {out[0], out[1], c, ls, d, null}) close(fd);
+                         if (count_file.empty()) unsetenv("FTLC_COUNT");
+@@ -460,11 +477,21 @@
+                     ++running;
+                 }
+                 int ws;
+-                while (waitpid(-1, &ws, 0) < 0)
++                pid_t gone;
++                while ((gone = waitpid(-1, &ws, 0)) < 0)
+                     if (errno != EINTR) leave();
++                timing += "reap pid=" + std::to_string(gone) + " at_us=" + std::to_string(mono_us()) + "\n";
+                 --running;
+                 failed = max(failed, Run::exit_status(ws));
+             }
++            if (!count_file.empty()) {
++                timing += "server n=" + std::to_string(wanted.size()) + " width=" + std::to_string(cap) + " check_us=" + std::to_string(t_checked - t_begin)
++                    + " fork_us=" + std::to_string(fork_us) + " fork_max_us=" + std::to_string(fork_max) + " loop_us=" + std::to_string(mono_us() - t_checked) + "\n";
++                if (int o = open(count_file.c_str(), O_WRONLY | O_APPEND | O_CREAT, 0644); o >= 0) {
++                    if (write(o, timing.data(), timing.size()) < 0) {}
++                    close(o);
++                }
++            }
+             close(out[0]), close(out[1]);
+             PrefixServer::send_all(c, "done " + std::to_string(failed) + "\n");
+             close(c);
+@@ -533,6 +560,11 @@
+     if (shared && !inputs.hit(paths.back())) dirty.insert(dirty.begin(), opt.inputs.size());
+     bool current = linked && dirty.empty();
+     auto scanned = Clock::now();
++    // Experiment: PFX_LAPS=1 prints when the parts of the compile phase end, in ms after the scan.
++    auto lap = [&](const char* what) {
++        if (std::getenv("PFX_LAPS"))
++            std::fprintf(stderr, "ftlc: lap %s %.1f ms\n", what, std::chrono::duration<f64, std::milli>(Clock::now() - scanned).count());
++    };
+     if (!dirty.empty() && (!standalone || reuse) && mkdir(dir.c_str(), 0777) && errno != EEXIST)
+         fatal("cannot create '{}': {}", dir, std::strerror(errno));
+     usize reused = 0, generated = 0;
+@@ -550,6 +582,20 @@
+         for (const auto& g : groups)
+             erase_if(dirty, [&](usize k) { return contains(g.second, k); });
+     }
++    // Experiment: PFX_FIRST=<a>,<b>: the dirty sources whose path contains one of these words start first.
++    if (const char* first = std::getenv("PFX_FIRST")) {
++        Vec<String> words;
++        for (StringView rest = first; !rest.empty();) {
++            usize c = rest.find(',');
++            words.emplace_back(rest.substr(0, c));
++            rest = c == StringView::npos ? StringView{} : rest.substr(c + 1);
++        }
++        auto early = [&](usize k) {
++            return k < opt.inputs.size() && any_of(words, [&](const String& w) { return StringView(opt.inputs[k]).find(w) != StringView::npos; });
++        };
++        std::stable_partition(dirty.begin(), dirty.end(), early);
++        for (auto& g : groups) std::stable_partition(g.second.begin(), g.second.end(), early);
++    }
+     // Parsing and lowering use per-process arenas and a single interner.
+     // Fan out only for a batch. Give the usual single edit every worker.
+     Backend::NativeLink linker;
+@@ -564,6 +610,7 @@
+                 for (usize i = 0; i < paths.size(); ++i)
+                     if (!contains(but, i) && !read_regular_file(paths[i], objects[i])) objects[i].clear();
+                 linker.prepare(objects);
++                lap("reader-done");
+             });
+     };
+     // Sources whose compile left its observations in a file beside the object.
+@@ -600,6 +647,7 @@
+         }
+         groups.erase(groups.begin() + isize(g));
+     }
++    lap("asked-snapshots");
+     // What is left forks compilers: not beside a running thread.
+     if (reader.joinable() && !(dirty.empty() && groups.empty())) reader.join();
+     const bool single = dirty.size() == 1 && groups.empty();
+@@ -709,7 +757,13 @@
+             for (; next_group < groups.size(); ++next_group, ++running) {
+                 slots.take(true);
+                 pid_t pid = Run::fork_child();
+-                if (!pid) count.start(), std::exit(snapshot(next_group));
++                if (!pid) {
++                    count.start();
++                    int rc = snapshot(next_group);
++                    // Experiment: leave without the destructors of the globals (they write to pages shared with the snapshot).
++                    if (std::getenv("PFX_QUICK_EXIT")) diag_drain_held(), std::fflush(nullptr), _exit(rc);
++                    std::exit(rc);
++                }
+                 snapshots[pid] = next_group;
+             }
+             while (!failed && running < cap && next < dirty.size()) {
+@@ -722,6 +776,7 @@
+                     count.start();
+                     int rc = one(k);
+                     count.done("alone", k < opt.inputs.size() ? opt.inputs[k] : "<runtime>");
++                    if (std::getenv("PFX_QUICK_EXIT")) diag_drain_held(), std::fflush(nullptr), _exit(rc);
+                     std::exit(rc);
+                 }
+                 ++running;
+@@ -752,17 +807,30 @@
+         for (usize k : dirty)
+             if (!contains(folded, k)) folded.push_back(k);
+     }
++    lap("compiled");
+     // Workers have independent arenas. Only batch builds need to pass
+     // observations back to the parent. Fold them into the shared graph.
++    f64 decode_ms = 0, replace_ms = 0;
++    usize fold_entries = 0, fold_bytes = 0;
+     if (reuse) for (usize k : folded) {
+         String file = paths[k] + ".d", bytes;
+         Vec<Candidate> cs;
+-        if (read_regular_file(file, bytes) && decode(bytes, cs) && cs.size() == 1 && cs[0].result == key)
+-            inputs.replace(paths[k], cs[0].deps);
++        auto f0 = Clock::now();
++        bool ok = read_regular_file(file, bytes) && decode(bytes, cs) && cs.size() == 1 && cs[0].result == key;
++        auto f1 = Clock::now();
++        if (ok) fold_entries += cs[0].deps.size(), fold_bytes += bytes.size();
++        if (ok) inputs.replace(paths[k], cs[0].deps);
+         else inputs.uses.erase(paths[k]);
+         unlink(file.c_str());
++        decode_ms += std::chrono::duration<f64, std::milli>(f1 - f0).count();
++        replace_ms += std::chrono::duration<f64, std::milli>(Clock::now() - f1).count();
+     }
++    if (std::getenv("PFX_LAPS") && !folded.empty())
++        std::fprintf(stderr, "ftlc: lap fold-detail %zu records, %zu entries, %zu bytes, read+decode %.1f ms, replace %.1f ms\n", folded.size(),
++                     fold_entries, fold_bytes, decode_ms, replace_ms);
++    lap("folded");
+     if (reader.joinable()) reader.join();
++    lap("joined-reader");
+     auto built = Clock::now();
+     auto loaded = built;
+     if (!current && !standalone) loaded = link(opt, paths, objects, linker);
