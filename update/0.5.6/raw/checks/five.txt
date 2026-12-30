@@ -1,0 +1,30 @@
+all = work/six
+## left out: issue-116
+exit code 1, 328 errors, wall 83.4 s, CPU 73.3 user + 14.9 system s, 3.16 million page faults, peak memory 8.49 GiB
+    164 call to 'operator~' is ambiguous
+     56 call to 'pick' is ambiguous
+     27 call to 'operator|=' is ambiguous
+     18 call to 'rpick' is ambiguous
+     18 call to 'perp' is ambiguous
+     17 call to 'blend_pixel' is ambiguous
+     14 call to 'rperp' is ambiguous
+      7 call to 'toArgb32' is ambiguous
+      3 call to 'multiplyAlpha65535' is ambiguous
+      2 call to 'interpolate65535' is ambiguous
+      1 call to 'operator^=' is ambiguous
+      1 call to 'interpolate255' is ambiguous
+## left out: issue-116c
+exit code 1, 282 errors, wall 81.2 s, CPU 73.2 user + 12.4 system s, 3.24 million page faults, peak memory 8.83 GiB
+    253 call to 'operator~' is ambiguous
+     26 call to 'operator|=' is ambiguous
+      2 call to 'operator|' is ambiguous
+      1 call to 'operator^=' is ambiguous
+## left out: issue-119
+exit code 1, 15 errors, wall 84.2 s, CPU 74.1 user + 14.1 system s, 3.24 million page faults, peak memory 8.81 GiB
+      8 call to 'operator==' is ambiguous
+      5 invalid operands 'QList<QShaderDescription::BlockVariable>' and 'QList<QShaderDescription::BlockVariable>' to binary 'operator=='
+      1 invalid operands 'QMap<QShaderKey, QShaderCode>' and 'QMap<QShaderKey, QShaderCode>' to binary 'operator=='
+      1 invalid operands 'QList<QShaderDescription::InOutVariable>' and 'QList<QShaderDescription::InOutVariable>' to binary 'operator=='
+## left out: enumerator-struct
+exit code 1, 1 errors, wall 86.7 s, CPU 77.1 user + 15.0 system s, 3.22 million page faults, peak memory 8.82 GiB
+      1 redefinition of 'MD_SPAN_WIKILINK'

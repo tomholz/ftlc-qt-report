@@ -4,15 +4,16 @@ The report's "Widgets program" measurements come from one ftlc command: 664 C++ 
 This folder makes that command from a plain checkout of Qt's `qtbase`, runs it with a compiler you choose, runs the program and
 prints the time per phase and the peak memory.
 
-**This kit follows the latest ftlc release we measured: 0.5.5.** ftlc releases come several a day and none is long-term, so since
+**This kit follows the latest ftlc release we measured: 0.5.6.** ftlc releases come several a day and none is long-term, so since
 2026-12-29 we keep patches for one release only. The patches and instructions for 0.4.28 to 0.5.4 are in the tag
-[`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit). They are not maintained, and they
-contain the first version of our fix for #119, which rejects valid programs ([`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)).
+[`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit); they contain the first version of
+our fix for #119, which rejects valid programs ([`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)). Those for 0.5.5 are
+in the tag [`with-0.5.5`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.5/kit). Neither is maintained.
 
 ## You need
 - Linux x86-64 (the options include `-march=haswell`: AVX2). About 10 GB of free memory and 1 GB of disk.
 - Python 3.8 or later, g++ and `ar` with C++17, `patch`, bash. **No CMake, no Qt, no network** once the inputs are there.
-- the released ftlc 0.5.5 binary and its source
+- the released ftlc 0.5.6 binary and its source
 - `git clone --depth 1 -b v6.12.1 https://code.qt.io/qt/qtbase.git`
 
 Tested with g++ 16.2.1, Python 3.15.3, GNU patch 2.8.1, Linux 7.3 only.
@@ -20,7 +21,7 @@ Tested with g++ 16.2.1, Python 3.15.3, GNU patch 2.8.1, Linux 7.3 only.
 ## Commands
 ```sh
 ./build_compilers.sh <ftlc source> <ftlc binary> compilers            # 15 s: makes sixfix and baseline
-./build_widgets.py --ftlc <ftlc binary>                     --qtbase qtbase --work w   # released 0.5.5: 459 errors
+./build_widgets.py --ftlc <ftlc binary>                     --qtbase qtbase --work w   # released 0.5.6: 402 errors
 ./build_widgets.py --ftlc compilers/sixfix/build/ftlc       --qtbase qtbase --work w
 ./build_widgets.py --ftlc compilers/baseline/build/ftlc     --qtbase qtbase --work w
 ```
@@ -38,10 +39,10 @@ To limit memory: `--wrap "systemd-run --user --scope -q -p MemoryMax=12G -p Memo
 
 | Name | Patches | What it is |
 |---|---|---|
-| `sixfix` | `widgets-fixes-0.5.5.patch` | the five fixes this program needs on 0.5.5 (the name is from 0.4.28, which needed six). Two are for bugs new in 0.5.5, #1040 and #1082 |
-| `baseline` | `baseline-0.5.5.patch` | all our correctness fixes: what the report calls "baseline" |
-| `scanfix` | `baseline` + `read-line-scan-0.5.5.patch` | the baseline with the one-line fix for the slow loop that is new in 0.5.5 (#1089) |
-| `everything` | `baseline` + `everything-on-baseline-0.5.5.patch` | every speed and memory change on top; all are off until their environment variables are set |
+| `sixfix` | `widgets-fixes-0.5.6.patch` | the four fixes this program needs on 0.5.6 (the name is from 0.4.28, which needed six): #116 twice, #119, and #1082, which came with 0.5.5 |
+| `baseline` | `baseline-0.5.6.patch` | all our correctness fixes: what the report calls "baseline" |
+| `scanfix` | `baseline` + `read-line-scan-0.5.6.patch` | the baseline with the one-line fix for the slow loop that came with 0.5.5 (#1089) |
+| `everything` | `baseline` + `everything-on-baseline-0.5.6.patch` | every speed and memory change on top; all are off until their environment variables are set |
 
 To switch the changes of `everything` on:
 ```sh
@@ -55,20 +56,17 @@ about 1 in 7,000 generated valid programs that the released compiler builds. Wit
 generated programs and takes memory without end. Both are described in [`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md).
 
 ## What you should see
-Our machine: Intel Core Ultra 7 270K Plus, 30 GB, CPUs 0-7, 12 GB cap, one build at a time, 2026-12-29.
+Our machine: Intel Core Ultra 7 270K Plus, 30 GB, CPUs 0-7, 12 GB cap, one build at a time, 2026-12-30, two runs each.
 
 | Compiler | Result | Wall, s | Peak, GiB |
 |---|---|---|---|
-| released 0.5.5 | exit 1, 459 errors | 78.8 / 77.2 | 8.34 / 8.30 |
-| `sixfix` | runs, output as expected | 92.4 | 8.87 |
-| `baseline` | runs, output as expected | 88.9 | 6.48 |
-| `scanfix` | runs, output as expected | 58.3 | 6.51 |
-| `everything`, switches on | runs, output as expected | 13.5 | 3.79 |
+| released 0.5.6 | exit 1, 402 errors | 78.8 / 79.4 | 8.48 / 8.48 |
+| `sixfix` | runs, output as expected | 82.4 / 85.1 | 8.89 / 8.90 |
+| `baseline` | runs, output as expected | 82.9 / 82.8 | 6.53 / 6.54 |
+| `scanfix` | runs, output as expected | 55.2 / 55.3 | 6.53 / 6.54 |
+| `everything`, switches on | runs, output as expected | 13.5 / 13.2 | 3.74 / 3.74 |
 
-The four patched rows are one run each with the patches as they are now, with other work on the machine for part of the time. With the
-first version of the #119 fix, two runs each in a quieter session: `sixfix` 90.0 / 84.6 s, `baseline` 82.6 / 84.4 s, `scanfix` 53.5 / 55.4 s,
-`everything` with the switches on 12.6 / 12.6 s. The compilers this script builds are byte for byte the ones checked in
-[`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md).
+The compilers were built from the patches here with the released 0.5.6 binary ([`../update/0.5.6/`](../update/0.5.6/README.md)).
 
 The program must print these two lines and exit with 0. It also writes a warning about a missing font folder to stderr.
 ```
@@ -81,7 +79,7 @@ build took 32 s on one day and 36 to 38 s on another, with page faults going fro
 ftlc asks for huge pages (`support.cpp`, `madvise`); after days of use Linux probably had fewer free ones to give (estimated, not proven).
 
 ## Earlier releases (history)
-Measured with the kit as it was then, same machine, two runs where two numbers are given. The patches behind these rows are in the tag.
+Measured with the kit as it was then, same machine, two runs where two numbers are given. The patches behind these rows are in the two tags.
 
 | Release | Released compiler | `sixfix` | `baseline` | `everything`, switches on |
 |---|---|---|---|---|
@@ -90,6 +88,7 @@ Measured with the kit as it was then, same machine, two runs where two numbers a
 | 0.5.2 (one run) | 403 errors | 53.2 s, 8.85 GiB | 56.5 s, 6.48 GiB | 12.0 s, 3.77 GiB |
 | 0.5.3 (other builds running) | 403 errors | 54.2 s, 8.84 GiB | 59.8 / 57.4 s, 6.44 / 6.47 GiB | 13.3 / 12.4 s, 3.79 / 3.77 GiB |
 | 0.5.4 | 403 errors, 47.5 / 49.5 s, 8.38 GiB | 61.0 / 55.8 s, 8.85 / 8.83 GiB | 59.1 / 53.5 s, 6.47 / 6.46 GiB | 12.7 / 12.6 s, 3.79 / 3.78 GiB |
+| 0.5.5 (first version of the #119 fix; with the loop fix `scanfix` 53.5 / 55.4 s) | 459 errors, 78.8 / 77.2 s, 8.34 / 8.30 GiB | 90.0 / 84.6 s, 8.89 / 8.90 GiB | 82.6 / 84.4 s, 6.52 / 6.50 GiB | 12.6 / 12.6 s, 3.81 / 3.79 GiB |
 
 ## How it works
 1. **Qt's sources.** `src`, `mkspecs` and `cmake` are copied and `patches/qtbase-6.12.1-ftlc.patch` is applied: 113 files, +588 -240 lines,
@@ -111,7 +110,7 @@ CMake configured that build with ftlc 0.4.24 as the compiler, so the feature hea
 the zlib forwarding headers (a comment), and the resource files (layout; the names, flags and contents were read back and are equal).
 
 ## Not covered
-- **The whole application** (`github.com/smallcatlabs/acquisition-qt`: 993 source files, 1,153 objects, 15.2 GiB with the 0.5.5 `baseline`). It also needs
+- **The whole application** (`github.com/smallcatlabs/acquisition-qt`: 993 source files, 1,153 objects, 15.2 GiB with the 0.5.6 `baseline`). It also needs
   QtNetwork, QtSql with SQLite, the image, TLS and Wayland plugins and QtNetworkAuth; OpenSSL 3.5.10 (patched), libwayland 1.26.0, libxkbcommon 1.13.1; and
   spdlog, semver, sentry-native, glaze, QCoro, QXlsx and qdarkstyle. We have not packaged this.
 - The 19 QtCore test programs.

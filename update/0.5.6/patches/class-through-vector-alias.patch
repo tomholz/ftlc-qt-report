@@ -1,0 +1,26 @@
+--- a/src/front/parse_exprs.cpp
++++ b/src/front/parse_exprs.cpp
+@@ -4865,8 +4865,22 @@
+     }
+     if ((e && e->kind == EntryKind::Type) || decl_ty) {
+         from_qualifiers(true);
+-        Type* ty = decl_spec().ty;
++        DeclSpec fds = decl_spec();
++        Type* ty = fds.ty;
+         if (cxx() && ty->is_owning() && (is(Tok::LParen) || is(Tok::LBrace))) return lib_functional_cast(ty, loc);
++        // A class named through an alias of a library container (`C::iterator{}`, `C::value_type()`) is built as a class
++        // named directly is; the scalar route below gives "cannot convert 'int' to ..." for an empty list.
++        if (cxx() && ty->is_class() && (is(Tok::LParen) || is(Tok::LBrace))) {
++            Vec<Expr*> args;
++            Expr* list = nullptr;
++            if (is(Tok::LBrace)) {
++                list = initializer();
++                args = list->args();
++            } else {
++                args = parse_args();
++            }
++            return finish_class_cast(ty, args, list, fds.is_const, loc);
++        }
+         if (cxx() && is(Tok::LBrace) && ty->kind == TypeKind::Array)
+             return array_prvalue(ty, initializer(), loc);
+         if (ty->kind == TypeKind::TParam && (is(Tok::LParen) || is(Tok::LBrace))) {

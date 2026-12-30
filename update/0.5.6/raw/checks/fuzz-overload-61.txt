@@ -1,0 +1,59 @@
+4933 valid programs of 5000, seed 61
+not valid: [('ERR redefinition of ‘struct S00’', 40), ('ERR ‘foo0’ conflicts with a previous declaration', 16), ('ERR redefinition of ‘struct S01’', 4), ('ERR redefinition of ‘struct q00::T<U>’', 4)]
+rel          wrong 1523 (1523 rejected); right with rel but wrong here: 0
+     61-9 | 3 1 5 4 2 4 1 3 2 7 5 5 2 3 1 8 exit 0 | ERR 'eq(S00&, S00&)' is declared but never defined
+     61-10 | 1 4 1 2 3 exit 0 | ERR invalid operands 'S00' and 'S00' to binary 'operator+'
+     61-15 | 3 5 3 1 9 7 1 5 7 3 6 7 5 8 3 1 exit 0 | ERR call to 'operator+' is ambiguous
+     kind 646 ERR invalid operands _ and _ to binary _ ['61-402', '61-4752', '61-1525', '61-762']
+     kind 363 ERR call to _ is ambiguous ['61-1448', '61-571', '61-1060', '61-280']
+     kind 275 ERR _ is declared but never defined ['61-2597', '61-4548', '61-1913', '61-2365']
+     kind 147 ERR no matching function for call to _ ['61-3593', '61-2592', '61-376', '61-4106']
+     kind 37 ERR exit _ ftlc: internal compiler error (signal _) while co ['61-1800', '61-2854', '61-2314', '61-1386']
+     kind 35 ERR redefinition of _ ['61-106', '61-3075', '61-4277', '61-4060']
+     kind 9 ERR cannot convert _ to _ ['61-3173', '61-1300', '61-3373', '61-4903']
+     kind 6 ERR no overload of _ takes _ arguments ['61-3758', '61-3777', '61-1882', '61-2276']
+     kind 5 ERR use of undeclared identifier _ ['61-4459', '61-2908', '61-4989', '61-961']
+base         wrong 207 (207 rejected); right with rel but wrong here: 1
+     61-661 | 2 3 1 4 1 4 5 7 2 exit 0 | ERR call to 'eq' is ambiguous
+     kind 123 ERR invalid operands _ and _ to binary _ ['61-402', '61-2438', '61-4852', '61-2836']
+     kind 43 ERR no matching function for call to _ ['61-3593', '61-3255', '61-509', '61-3203']
+     kind 29 ERR call to _ is ambiguous ['61-1607', '61-758', '61-661', '61-3744']
+     kind 5 ERR _ is declared but never defined ['61-1288', '61-1981', '61-1022', '61-3026']
+     kind 4 ERR cannot convert _ to _ ['61-3173', '61-4903', '61-3617', '61-3087']
+     kind 2 ERR no overload of _ takes _ arguments ['61-3758', '61-3777']
+     kind 1 ERR use of undeclared identifier _ ['61-4989']
+on           wrong 351 (351 rejected); right with rel but wrong here: 119
+             right with base but wrong here: 146 61-11 61-91 61-128 61-148 61-282 61-284 61-312 61-332
+     61-11 | 2 3 1 7 8 1 2 7 3 6 5 1 2 7 3 exit 0 | ERR exit 134 ftlc runtime: out of memory
+
+     61-91 | 4 1 5 3 5 5 6 3 4 5 7 1 5 5 4 1 3 exit 0 | ERR 'L00' does not name a type
+     61-128 | 5 3 8 9 11 2 7 exit 0 | ERR invalid operands 'L00<int>' and 'L00<int>' to binary 'operator+'
+     61-148 | 25 4 7 32 1 11 12 31 26 22 20 4 15 8 18 9 17 3 18 9 11 10 4 32 25 4 1 15 8 26 3 18 17 18 18 9 25 26 17 12 1 32 7 8 3 4 11 exit 0 | ERR no matching function for call to 'eq(S02<S00>, S02<S00>)'
+     61-282 | 1 4 5 3 2 exit 0 | ERR use of undeclared identifier 'eq'
+     61-312 | 1 7 4 2 4 6 2 1 4 exit 0 | ERR 'L00' does not name a type
+     61-332 | 4 2 5 1 5 5 6 2 1 7 8 9 2 4 5 exit 0 | ERR invalid operands 'L10<int>' and 'L10<int>' to binary 'operator+'
+     61-342 | 6 5 12 6 1 7 5 3 8 3 3 3 4 10 11 3 5 6 1 3 exit 0 | ERR 'L00' does not name a type
+     61-365 | 1 6 2 5 3 3 6 5 2 3 2 5 1 exit 0 | ERR invalid operands 'S03<S01>' and 'S03<S01>' to binary 'operator=='
+     61-392 | 1 2 5 9 3 4 2 1 5 3 6 8 7 exit 0 | ERR use of undeclared identifier 'eq'
+     61-412 | 6 2 5 1 1 2 4 2 1 exit 0 | ERR exit 134 ftlc runtime: out of memory
+
+     61-490 | 3 5 1 2 3 1 2 4 5 exit 0 | ERR compiler did not finish in 20 s
+     61-526 | 7 2 3 1 4 5 1 3 2 exit 0 | ERR no matching function for call to 'eq(S03, S03)'
+     61-553 | 5 1 6 2 5 2 1 6 5 2 1 7 6 5 exit 0 | ERR no matching function for call to 'eq(L00<int>, L00<int>)'
+     61-562 | 3 1 1 3 4 3 3 1 3 1 exit 0 | ERR 'L00' does not name a type
+     61-624 | 4 3 2 1 5 8 7 6 exit 0 | ERR invalid operands 'L01<int>' and 'L01<int>' to binary 'operator+'
+     61-661 | 2 3 1 4 1 4 5 7 2 exit 0 | ERR call to 'eq' is ambiguous
+     61-709 | 1 6 3 6 1 3 2 1 2 exit 0 | ERR 'L10' does not name a type
+     61-724 | 3 8 5 6 3 2 7 exit 0 | ERR invalid operands 'L01' and 'L01' to binary 'operator+'
+     61-782 | 4 18 11 5 3 13 1 2 3 1 5 2 9 4 11 4 11 12 2 18 3 1 exit 0 | ERR invalid operands 'S14<S13b>' and 'S14<S13b>' to binary 'operator=='
+     kind 175 ERR invalid operands _ and _ to binary _ ['61-402', '61-2588', '61-2951', '61-2438']
+     kind 63 ERR no matching function for call to _ ['61-3593', '61-3255', '61-509', '61-3203']
+     kind 46 ERR _ does not name a type ['61-3891', '61-4031', '61-811', '61-1389']
+     kind 31 ERR call to _ is ambiguous ['61-1607', '61-758', '61-661', '61-3744']
+     kind 13 ERR use of undeclared identifier _ ['61-282', '61-1828', '61-1930', '61-3670']
+     kind 6 ERR exit _ ftlc runtime: out of memory
+ ['61-412', '61-1921', '61-11', '61-4681']
+     kind 6 ERR compiler did not finish in _ s ['61-4531', '61-2374', '61-490', '61-2872']
+     kind 4 ERR _ is declared but never defined ['61-1288', '61-1022', '61-3026', '61-1872']
+     kind 4 ERR cannot convert _ to _ ['61-3173', '61-4903', '61-3617', '61-3087']
+     kind 3 ERR no overload of _ takes _ arguments ['61-3758', '61-3777', '61-4157']

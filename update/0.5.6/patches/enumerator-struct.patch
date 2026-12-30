@@ -1,0 +1,10 @@
+--- a/src/front/parser_state.cpp
++++ b/src/front/parser_state.cpp
+@@ -949,6 +949,7 @@
+         return;
+     tu_view_decls_[p].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line ? loc.line : peek().loc().line)});
+     stack.insert(stack.end() - 1, {kind, 0, p, value, false, cur_ns_});
++    if (SrcLoc at = loc.line ? loc : peek().loc(); tu_main_lines_ && in_tu_main(at)) tu_local(sym, p, at);
+     scopes_[0].push_back(sym);
+ }
+ 

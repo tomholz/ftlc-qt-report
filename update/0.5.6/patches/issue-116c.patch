@@ -1,0 +1,17 @@
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -4686,6 +4686,14 @@
+     };
+     if (nss_.size() > 1 || !friend_tmpls_.empty() || in_runtime() || (e && !e->rt && any_of(operands, befriends)))
+         adl_cands(sym, operands, e, nullptr, cands);
++    if (any_of(cands, [](Func* c) { return c->own_entry; })) {
++        auto same_own = [&](Func* f, Func* c) {
++            return c != f && c->own_entry && !has_this(c) && !has_this(f) && c->ns == f->ns && same_signature(c->ty, f->ty)
++                && c->param_cv == f->param_cv && (!f->own_entry || f->loc.line < c->loc.line);
++        };
++        Vec<Func*> all = cands;
++        erase_if(cands, [&](Func* f) { return any_of(all, [&](Func* c) { return same_own(f, c); }); });
++    }
+     if (std::all_of(operands.begin(), operands.end(), [&](Expr* o) { return library_type(o->ty); })) {
+         if (sym < table_.size())
+             for (usize i = table_[sym].size(); i-- > 0;)

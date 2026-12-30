@@ -1,0 +1,18 @@
+| `16-inherited-initializer-list-ctor-template.cpp` | exit 0 | exit 0 |  |
+| `17-nested-braces-initializer-list.cpp` | exit 0 | exit 0 |  |
+| `18-is-scoped-enum-as-base.cpp` | exit 0 | exit 0 |  |
+| `20-member-named-like-its-type.cpp` | exit 0 | exit 0 |  |
+| `21-void-reverse-iterator-instantiated.cpp` | exit 1: dereferencing 'void*' | exit 1: dereferencing 'void*' |  |
+| `22-default-template-argument-sfinae.cpp` | exit 1: call to 'b' is ambiguous | exit 1: call to 'b' is ambiguous |  |
+| `23-move-ctor-outside-class` | exit 1: no declaration of 'U' in 'U' matches this definition | exit 0 | **CHANGED** |
+| `24-pthread-clockjoin-null-timeout.c` | exit -11 | exit -11 |  |
+| `25-clone-vm-vfork.c` | exit 0 | exit 0 |  |
+| `27-template-size-t-argument-with-overload.cpp` | exit 1: 'f<unsigned long:2>(int)' is declared but never defined | exit 1: 'f<unsigned long:2>(int)' is declared but never defined |  |
+| `29-inherited-nested-type` | exit 1: expected ')' but found '::' | exit 1: expected ')' but found '::' |  |
+| `30-destructor-specialization` | exit 0 | exit 0 |  |
+| `43-protected-type-alias-in-default-argument.cpp` | exit 1: 'Int' is a protected member of 'S<N::E>' | exit 1: 'Int' is a protected member of 'S<N::E>' |  |
+| `51-static-overload-mixed-c` | exit 0 | exit 0 |  |
+| `53-static-operator-mixed-c` | exit 1: call to 'operator~' is ambiguous | exit 0 | **CHANGED** |
+| `55-using-operator-two-files` | exit 0 | exit 0 |  |
+| `59-decltype-member-address-instantiates` | exit 0 | exit 0 |  |
+| `83-later-using-directive` | exit 0 | exit 0 |  |
