@@ -47,7 +47,7 @@ Every issue text's example was run with the released 0.5.6 and 0.5.7 binaries ([
 | #866 (dispatchers updated after every file) | 0.90 s on 0.5.6, 0.22 s on 0.5.7 |
 | #391, the example of our comment there | 924 MB on 0.5.6, 152 MB on 0.5.7 |
 | #1089 (the loop in `read_reached`; not our issue, we had commented with Qt numbers) | fixed, with the change proposed there, which is the line our patches had. Still open on GitHub |
-| #1661 (comparing vector iterators) | fixed for one file: its example with 16,000 types takes 0.78 s (0.5.6: 11.45 s, 0.5.5: 0.04 s) and grows in proportion. With the types spread over many files it is worse than on 0.5.6, for another reason: #1683 below |
+| #1661 (comparing vector iterators) | fixed for one file: its example with 16,000 types takes 0.78 s, and 1.20 s in a second run with other jobs on the machine (0.5.6: 11.45 s, 0.5.5: 0.04 s); the square is gone. Its `std::list` form is unchanged (4,000 list types: 10.1 s). With the types spread over many files it is worse than on 0.5.6, for another reason: #1683 below |
 | #675 (rebuild with `--cache`) | **slower again**: cold 6.0 s on 0.5.6, 14.6 s on 0.5.7; after an edit the rebuild still takes about as long as the cold build. The added time is #1683 |
 | #1660 (`C::const_iterator{}` through an alias), #1184 (crash), and the examples of the closed #184 and #188 | unchanged: still fail. Our baseline repairs them |
 | #868, #393, #132, #493, #863, #864, #867, #869 | unchanged: same times and memory |
@@ -287,7 +287,7 @@ Of our patches on 0.5.7, each measured:
 0.5.8 came out at 18:48 UTC, after the measurements above. Only the quick re-check was run with it ([`RECHECK-0.5.7-to-0.5.8.md`](RECHECK-0.5.7-to-0.5.8.md)); the patches here are for 0.5.7.
 
 - 30 files of the release differ from 0.5.7, with about 1,100 changed lines in `src`. Its notes name loading shared libraries and more per-file state for headers (`static` variable templates, local classes in `static` functions).
-- No issue example and no reproducer gives another result than on 0.5.7. The examples of #1670 to #1673 still fail, and #1683 takes the same time (10.5 s for the 400 files).
+- No issue example and no reproducer gives another result than on 0.5.7, also not among all the issue texts we keep (139 examples). The examples of #1670 to #1673 still fail, and #1683 takes the same time (10.5 s for the 400 files).
 - **The Widgets program still stops with 3 errors on released 0.5.8,** but not the same three: the two of #1671, and `redefinition of 'erase'` (#1672), which on 0.5.7 only the application showed. The error of #1670 is not among them; its small example still fails. The released compiler gets to the errors in 45.5 s with a peak of 5.64 GiB (0.5.7 in the same check: 50.5 s and 6.42 GiB), one run each.
 - Our three new fixes apply to the 0.5.8 source unchanged. `baseline-0.5.7.patch` fails in two places, so the kit does not take 0.5.8.
 
