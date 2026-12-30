@@ -1,0 +1,8 @@
+all = work/six
+## left out: static-of-header-as-argument
+exit code 1, 2 errors, wall 51.9 s, CPU 41.6 user + 13.2 system s, 2.64 million page faults, peak memory 6.42 GiB
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+## left out: member-body-own-copy
+exit code 1, 1 errors, wall 52.2 s, CPU 41.6 user + 13.7 system s, 2.56 million page faults, peak memory 6.42 GiB
+      1 use of undeclared identifier 'convertDoubleTo'

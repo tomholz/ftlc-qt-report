@@ -1,0 +1,39 @@
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3336,6 +3336,10 @@
+     }
+     bool fn_name_hidden(u32 sym, const Entry& x) const;
+     bool fn_view_hides(Func* f);
++    // A `static` function of a header has one copy for each file that read it; the name stands for this file's copy only.
++    bool other_file_copy(const Func* f) const {
++        return f->view_exact && (foreign_pos() || class_inst_depth_ || (fn_ && fn_->inst_depth) ? f->exact_older : unseen_exact(f));
++    }
+     UnorderedMap<const Func*, Vec<Pair<u32, u32>>> c_fn_views_;
+     Vec<usize> tu_starts_;
+     bool adl_unit_hides(const Func* f, const Vec<Type*>& classes) const;
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -7488,7 +7488,9 @@
+     if (auto o = overload_refs_.find(e); o != overload_refs_.end()) {
+         set = o->second;
+     } else {
+-        for (Func* g = e->fn; g; g = g->next_overload) set.push_back(g);
++        for (Func* g = e->fn; g; g = g->next_overload)
++            if (!other_file_copy(g)) set.push_back(g);
++        if (set.empty()) set.push_back(e->fn);
+         if (any_of(set, [](Func* g) { return !g->runtime; }))
+             erase_if(set, [](Func* g) { return g->runtime; });
+         if (set.size() == 1) return visible_func_type(set[0]);
+@@ -8177,9 +8179,9 @@
+     auto library_c = [](const Func* f) { return f->runtime && f->c_runtime; };
+     auto with_others = [&](const Func* f) {
+         if (library_c(f)) return f->next_overload != nullptr;
+-        for (const Func* o = f->next_overload; o; o = o->next_overload)
+-            if (!library_c(o)) return true;
+-        return false;
++        usize n = !other_file_copy(f);  // the first of the list can be a later file's copy
++        for (const Func* o = f->next_overload; o && n < 2; o = o->next_overload) n += !library_c(o) && !other_file_copy(o);
++        return n > 1;
+     };
+     return mfp_overloads_.contains(e)
+         || (e->kind == ExprKind::FuncRef

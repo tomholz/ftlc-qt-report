@@ -1,0 +1,15 @@
+404 2
+202 4
+101 5
+51 7
+26 9
+13 10
+7 12
+4 13
+2 15
+src/corelib/text/qlocale_tools.cpp
+src/corelib/text/qstring.cpp
+
+real	1m41.965s
+user	1m22.456s
+sys	0m26.066s

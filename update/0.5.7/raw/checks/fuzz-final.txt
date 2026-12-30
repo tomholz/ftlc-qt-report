@@ -1,0 +1,14 @@
+887 valid programs of 1000, seed 1
+rel          wrong 121 (118 rejected) [('tmp801k1t80', '7 91 8 7 91 8 ', "ERR call to 'N::(anonymous3)::s1' is ambiguous"), ('tmp5c14fusx', '235 71 435 71 ', "ERR call to 'N::(anonymous4)::s1' is ambi
+base         wrong 121 (118 rejected) [('tmp801k1t80', '7 91 8 7 91 8 ', "ERR call to 'N::(anonymous3)::s1' is ambiguous"), ('tmp5c14fusx', '235 71 435 71 ', "ERR call to 'N::(anonymous4)::s1' is ambi
+on           wrong 111 (111 rejected) [('tmp801k1t80', '7 91 8 7 91 8 ', "ERR call to 'N::(anonymous3)::s1' is ambiguous"), ('tmp5c14fusx', '235 71 435 71 ', "ERR call to 'N::(anonymous4)::s1' is ambi
+889 valid programs of 1000, seed 1
+rel          wrong 138 (133 rejected) [('tmpf4awsp06', '190 91 192 190 91 192 ', "ERR call to 'N::(anonymous3)::s1' is ambiguous"), ('tmpzybj0eet', '2 846 4033 2 862 4082 ', "ERR call to 'N::(anonymou
+base         wrong 138 (133 rejected) [('tmpf4awsp06', '190 91 192 190 91 192 ', "ERR call to 'N::(anonymous3)::s1' is ambiguous"), ('tmpzybj0eet', '2 846 4033 2 862 4082 ', "ERR call to 'N::(anonymou
+on           wrong 131 (131 rejected) [('tmpf4awsp06', '190 91 192 190 91 192 ', "ERR call to 'N::(anonymous4)::s1' is ambiguous"), ('tmpzybj0eet', '2 846 4033 2 862 4082 ', "ERR call to 'N::(anonymou
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 2 (2 rejected) work/fz/tmpkyatzydl ERR no matching function for call to 'm0(S0,
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  
+1000 valid programs of 1000, seed 1
+ftlc                   wrong 0 (0 rejected)  

@@ -13,7 +13,7 @@
 # Steps 1 and 2 run small programs only (up to 1 GB). Nothing here needs our local build folders.
 import argparse, glob, os, re, shutil, subprocess, sys, tempfile
 
-LATEST = "0.5.6"  # the release our current patches are for: kit/patches/*-LATEST.patch, update/LATEST/patches
+LATEST = "0.5.7"  # the release our current patches are for: kit/patches/*-LATEST.patch, update/LATEST/patches
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser()
@@ -136,7 +136,7 @@ def patches():
     d = tree()
     kit = REPO + "/kit/patches/"
     parts = [f for f in sorted(glob.glob(f"{REPO}/update/{LATEST}/patches/*.patch")) if "first-version" not in f]
-    for f in parts + [kit + f"widgets-fixes-{LATEST}.patch", kit + f"baseline-{LATEST}.patch", kit + f"read-line-scan-{LATEST}.patch"]:
+    for f in parts + [kit + f"widgets-fixes-{LATEST}.patch", kit + f"baseline-{LATEST}.patch"]:
         md.append(f"| `{os.path.relpath(f, REPO)}` | {apply(d, f, 1, False)} |")
     md.append("\n**In order, each on top of the one before** (a failed patch is left out and the next one is still tried):\n\n| Patch | |\n|---|---|")
     d = tree()
@@ -168,7 +168,7 @@ def widgets():
         if kinds:
             md.append("| Errors | Message (names left out) |\n|---|---|")
             md.extend(f"| {n} | {k.replace('|', chr(92) + '|')} |" for k, n in sorted(kinds.items(), key=lambda x: -x[1]))
-        md.append("\nWith 0.5.6 this was: exit code 1, 402 errors (`update/0.5.6/`); with 0.5.5: 459; with 0.4.28: 283 errors.\n")
+        md.append("\nWith 0.5.7 this was: exit code 1, 3 errors (`update/0.5.7/`); with 0.5.6: 402; with 0.5.5: 459; with 0.4.28: 283 errors.\n")
 
 
 # ---- 4. earlier cost issues: each folder of update/earlier has the issue's generator and its commands, one per line

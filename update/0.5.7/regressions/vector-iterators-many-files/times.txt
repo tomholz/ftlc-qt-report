@@ -1,0 +1,28 @@
+1 files x 8000 types, 0.5.5: 0.02 s
+1 files x 8000 types, 0.5.6: 1.79 s
+1 files x 8000 types, 0.5.7: 0.32 s
+1 files x 8000 types, 0.5.7 with the change: 0.32 s
+100 files x 80 types, 0.5.5: 0.02 s
+100 files x 80 types, 0.5.6: 1.70 s
+100 files x 80 types, 0.5.7: 10.33 s
+100 files x 80 types, 0.5.7 with the change: 0.49 s
+400 files x 20 types, 0.5.5: 0.02 s
+400 files x 20 types, 0.5.6: 1.81 s
+400 files x 20 types, 0.5.7: 10.04 s
+400 files x 20 types, 0.5.7 with the change: 0.81 s
+8000 files x 1 types, 0.5.5: 0.02 s
+8000 files x 1 types, 0.5.6: 1.85 s
+8000 files x 1 types, 0.5.7: 10.39 s
+8000 files x 1 types, 0.5.7 with the change: 9.20 s
+100 files x 20 types, 0.5.5: 0.00 s
+100 files x 20 types, 0.5.6: 0.11 s
+100 files x 20 types, 0.5.7: 0.40 s
+100 files x 20 types, 0.5.7 with the change: 0.09 s
+200 files x 20 types, 0.5.5: 0.01 s
+200 files x 20 types, 0.5.6: 0.40 s
+200 files x 20 types, 0.5.7: 2.27 s
+200 files x 20 types, 0.5.7 with the change: 0.25 s
+800 files x 20 types, 0.5.5: 0.04 s
+800 files x 20 types, 0.5.6: 8.90 s
+800 files x 20 types, 0.5.7: 56.68 s
+800 files x 20 types, 0.5.7 with the change: 4.08 s

@@ -1,0 +1,74 @@
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -1649,6 +1649,9 @@
+         if ((!anon || td_anon) && file_tag && in_main) tu_tag(key, slot, loc);
+     }
+     Type* st = slot;
++    if (tu_main_lines_ && tu_count_ && cxx() && !anon && !fn_ && !in_runtime() && depth() == 0 && !st->sd->outer
++        && (is(Tok::LBrace) || is(Tok::Colon)))
++        class_copy_seq_[st->sd] = {tu_count_, decl_seq_ + 1};
+     if (view_filter_ && cxx() && !anon && class_body_depth_ > 0 && !st->sd->outer && !fn_ && !in_runtime())
+         tu_view_decls_[st].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
+     if (!anon && !lx_.attrs.empty()) {
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -4176,6 +4176,7 @@
+     }
+     [[gnu::noinline]] u32 seq_at_search(usize pos) const;
+     u32 two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, TemplateDef* ts, usize found, SrcLoc loc);
++    UnorderedMap<const StructDef*, Pair<usize, u32>> class_copy_seq_;  // a class defined again in a later file: that file, and where
+     bool late_overload(u32 seq, u32 ns, u32 at, const Vec<Expr*>& args);
+     void drop_unassociated_friends(Vec<Func*>& cands, const Vec<Expr*>& args);
+     bool declared_late(u32 sym, const Entry* e, bool probe = false);
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -3892,11 +3892,47 @@
+         return body_file && d.line >= toks_[tu_start_].line && diag_line_file(d.line, &f, &l) && l < body_line && f
+             && std::strcmp(f, body_file) == 0;
+     };
++    // A member's body of an earlier file: what this file declares before its own copy of the class is visible too,
++    // also from another header (an unnamed namespace or a `static` function of a header that the class's header includes).
++    u32 own_class = 0;
++    if (body_file && fn_ && fn_->cls && fn_->cls->is_struct() && !class_copy_seq_.empty()) {
++        const StructDef* c = fn_->cls->sd;
++        while (c->outer && c->outer->is_struct()) c = c->outer->sd;
++        if (auto it = class_copy_seq_.find(c); it != class_copy_seq_.end() && it->second.first == tu_count_) own_class = it->second.second;
++    }
++    // The same when this file did not read the body's header again (the read is shared with the earlier file): what it
++    // had declared when it came to that header.
++    u32 own_read = 0;
++    if (body_file && fn_ && fn_->cls && !own_class && parse_setup.read_after && parse_setup.line_reads && parse_setup.exact_reads
++        && tu_count_ < parse_setup.read_after->size()) {
++        const Vec<u32>& reads = (*parse_setup.exact_reads)[tu_count_];
++        u32 r = read_of_line(toks_[pos_].line);
++        auto it = std::ranges::lower_bound(reads, r);
++        if (u32 line = r && it != reads.end() && *it == r ? (*parse_setup.read_after)[tu_count_][usize(it - reads.begin())] : 0) {
++            bool late = view_late_;
++            read_reached(r, true);  // fills read_line_at_ for this file
++            view_late_ = late;
++            // the last declaration that begins at or before the last token this file had when it came to the header
++            usize last = read_line_at_[line], lo = 0, hi = decl_ranges_.size();
++            while (lo < hi) {
++                usize mid = (lo + hi) / 2;
++                if (decl_ranges_[mid].start <= last) lo = mid + 1;
++                else hi = mid;
++            }
++            own_read = lo ? decl_ranges_[lo - 1].seq : 0;
++        }
++    }
++    auto before_class = [&](SrcLoc d, u32 seq) {
++        return d.line >= toks_[tu_start_].line && ((own_class && seq < own_class) || (own_read && seq <= own_read));
++    };
+     usize visible = found, all = found;
+     SrcLoc later{};
+     for (; fs; fs = fs->next_overload)
+-        all++, visible += !late_overload(fs->seq, fs->ns, at, args) || own_copy(fs->loc), later = later.line ? later : fs->loc;
+-    for (; ts; ts = ts->next) all++, visible += !late_overload(ts->seq, ts->ns, at, args) || own_copy(toks_[ts->pos].loc());
++        all++, visible += !late_overload(fs->seq, fs->ns, at, args) || own_copy(fs->loc) || before_class(fs->loc, fs->seq),
++            later = later.line ? later : fs->loc;
++    for (; ts; ts = ts->next)
++        all++, visible += !late_overload(ts->seq, ts->ns, at, args) || own_copy(toks_[ts->pos].loc())
++            || before_class(toks_[ts->pos].loc(), ts->seq);
+     if (visible == all) return UINT32_MAX;
+     if (visible > 0) return at;
+     if (soft_depth > 0) return UINT32_MAX;

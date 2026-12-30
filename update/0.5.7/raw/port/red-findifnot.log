@@ -1,0 +1,19 @@
+400 2
+200 4
+100 6
+50 7
+50 9
+38 10
+26 13
+26 15
+20 16
+14 18
+7 20
+4 22
+2 23
+src/corelib/kernel/qchronotimer.cpp
+src/corelib/kernel/qmetaobject.cpp
+
+real	1m37.963s
+user	1m19.330s
+sys	0m26.702s

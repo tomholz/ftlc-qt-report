@@ -1,0 +1,41 @@
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -1851,6 +1851,7 @@
+     if (log.empty()) return;
+     note_lookup_change();
+     overload_index_.clear();
++    index_retry_.clear();
+     for (usize k = log.size(); k-- > 0;) {
+         const UnitUndo& u = log[k];
+         switch (u.kind) {
+@@ -1908,6 +1909,7 @@
+ void Parser::unit_funcs_end() {
+     if (!lx_.collect_uses.empty()) tu_main_funcs_.clear();
+     overload_index_.clear();
++    index_retry_.clear();
+     for (auto& [sym, f] : tu_main_funcs_) {
+         bool gone = (f->attrs & FnAttr::Internal) || (deleted_templates_ && deleted_specs_.contains(f));
+         if ((!gone && (tu_hdr_redeclared_.contains(f) || f->extern_c || f->c_linkage)) || f->cls || f->runtime
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -4102,6 +4102,7 @@
+         void add(Func* f, u64 digest);
+     };
+     UnorderedMap<const Func*, OverloadIndex> overload_index_;
++    UnorderedSet<const Func*> index_retry_;  // chains whose index was tried again since the last file ended
+     void index_overloads(Func* head, Func* last);
+     UnorderedSet<u64> ns_used_lib_at_;
+     bool lib_using(u32 sym) const {
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -840,7 +840,9 @@
+             bool used = used_decl_funcs_.contains(static_cast<Func*>(e->p)), any = !used_decl_funcs_.empty();
+             usize n = 0;
+             for (; *chain; ++n) used |= any && used_decl_funcs_.contains(*chain), chain = &(*chain)->next_overload;
+-            if (n >= 32 && !(n & (n - 1)) && !used && cxx()) index_overloads(head, f);
++            // The index is dropped at the end of every file: build it again at the first declaration after that, not only
++            // when the chain's length is a power of two.
++            if (n >= 32 && (!(n & (n - 1)) || index_retry_.insert(head).second) && !used && cxx()) index_overloads(head, f);
+             if (used) f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
+             else *chain = f;
+         }

@@ -1,0 +1,51 @@
+## member-body-unnamed-namespace: a.cpp b.cpp
+  g++:            exit 4
+  released 0.5.7: use of undeclared identifier '(anonymous2)::twice'
+  baseline:       exit 4
+  everything off: exit 4
+  everything on:  exit 4
+## static-function-as-template-argument: a.cpp b.cpp
+  g++:            exit 1
+  released 0.5.7: no matching function for call to 'g(bool(char))'
+  baseline:       exit 1
+  everything off: exit 1
+  everything on:  exit 1
+## template-named-like-library: a.cpp b.cpp
+  g++:            exit 1
+  released 0.5.7: redefinition of 'erase'
+  baseline:       exit 1
+  everything off: exit 1
+  everything on:  exit 1
+## using-declaration-unnamed-namespace: a.cpp b.cpp
+  g++:            exit 6
+  released 0.5.7: call to 'N::(anonymous3)::s1' is ambiguous
+  baseline:       call to 'N::(anonymous3)::s1' is ambiguous
+  everything off: call to 'N::(anonymous3)::s1' is ambiguous
+  everything on:  call to 'N::(anonymous3)::s1' is ambiguous
+## baseline-loses/cause-1: main.cpp u2.cpp u1.cpp
+  g++:            exit 0
+  released 0.5.7: exit 0
+  baseline:       redefinition of 'eq'
+  everything off: redefinition of 'eq'
+  everything on:  redefinition of 'eq'
+## baseline-loses/cause-2: main.cpp u2.cpp u1.cpp u0.cpp
+  g++:            exit 0
+  released 0.5.7: exit 0
+  baseline:       redefinition of 'eq'
+  everything off: redefinition of 'eq'
+  everything on:  redefinition of 'eq'
+## template-in-header-sees-other-files-function: a.cpp b.cpp
+  g++:            exit 0
+  released 0.5.7: call to 'operator+' is ambiguous
+  baseline:       exit 0
+  everything off: exit 0
+  everything on:  call to 'operator+' is ambiguous
+## template-in-header-sees-other-files-function: a.cpp b.cpp c.cpp
+  g++:            exit 0
+  released 0.5.7: call to 'operator+' is ambiguous
+  baseline:       call to 'operator+' is ambiguous
+  everything off: call to 'operator+' is ambiguous
+  everything on:  exit 0
+member-body-unnamed-namespace/fix.patch applies to clean 0.5.7
+static-function-as-template-argument/fix.patch applies to clean 0.5.7
+template-named-like-library/fix.patch applies to clean 0.5.7

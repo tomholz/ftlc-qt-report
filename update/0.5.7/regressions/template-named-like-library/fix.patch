@@ -1,0 +1,27 @@
+--- a/src/front/sema_templates.cpp
++++ b/src/front/sema_templates.cpp
+@@ -3014,6 +3014,24 @@
+         }
+     }
+     const Entry* e = lookup(name);
++    // The function templates of an earlier file are hidden from this file until it declares them itself, which is now:
++    // without this, a library template of the same name is found here and the declaration is taken for a new entity.
++    if (tu_main_lines_ && view_filter_ && !in_runtime() && depth() == 0 && e && e->rt && e->kind == EntryKind::Template
++        && name < table_.size())
++        for (usize i = table_[name].size(); i-- > 0;) {
++            const Entry& x = table_[name][i];
++            if (x.depth != 0 || x.rt || x.kind != EntryKind::Template) continue;
++            TemplateDef* o = static_cast<TemplateDef*>(x.p);
++            if (o->is_class || o->ns != td->ns || !fn_name_hidden(name, x)) continue;
++            bool again = false;  // the same text as a template of an earlier file
++            for (TemplateDef* g = o; g && !again; g = g->next)
++                for (TemplateDef* f : {g, g->def})
++                    again |= f && f->pos < tu_start_ && f->ns == td->ns && tu_first_difference(f->pos, td->pos, true) == SIZE_MAX;
++            if (again) {
++                e = &x;
++                break;
++            }
++        }
+     if (demand_reading_ && in_runtime() && e && !e->rt && name < table_.size())
+         for (usize i = table_[name].size(); i-- > 0;)
+             if (table_[name][i].rt && table_[name][i].depth == 0) {

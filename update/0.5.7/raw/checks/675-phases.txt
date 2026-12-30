@@ -1,0 +1,30 @@
+## 0.5.5
+  lex + preprocess     31429.7 us    1.2%  
+  parse + sema        841652.5 us   31.1%  ███████
+  lower to IR         280901.0 us   10.4%  ██
+  optimize + codegen 1488577.7 us   55.0%  █████████████
+  write object         62794.2 us    2.3%  █
+  total              2705355.1 us
+WALL 2.77 s PEAK 3310544 KB
+590201
+exit 0
+## 0.5.6
+  lex + preprocess     34552.7 us    0.6%  
+  parse + sema       4150465.0 us   66.6%  ████████████████
+  lower to IR         380477.6 us    6.1%  █
+  optimize + codegen 1626943.6 us   26.1%  ██████
+  write object         41909.3 us    0.7%  
+  total              6234348.2 us
+WALL 6.32 s PEAK 3967964 KB
+590201
+exit 0
+## 0.5.7
+  lex + preprocess     36208.7 us    0.2%  
+  parse + sema       12613872.3 us   85.9%  █████████████████████
+  lower to IR         333485.5 us    2.3%  █
+  optimize + codegen 1667169.3 us   11.4%  ███
+  write object         28313.3 us    0.2%  
+  total              14679049.1 us
+WALL 14.76 s PEAK 4053328 KB
+590201
+exit 0
