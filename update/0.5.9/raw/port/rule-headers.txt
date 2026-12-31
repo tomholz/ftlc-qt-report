@@ -1,0 +1,32 @@
+# Files of the Widgets program for which 0.5.8's per-file rule for local classes and lambdas applies (header, line of the token), as the everything compiler met them.
+# Source files are listed too; for them the rule changes nothing.
+src/3rdparty/harfbuzz-ng/src/graph/../OT/Layout/GSUB/SingleSubstFormat1.hh:24
+src/3rdparty/harfbuzz-ng/src/hb-algs.hh:456
+src/3rdparty/harfbuzz-ng/src/hb-cff-width-optimizer.hh:128
+src/3rdparty/harfbuzz-ng/src/hb-machinery.hh:80
+src/3rdparty/harfbuzz-ng/src/hb-ot-cmap-table.hh:48
+src/3rdparty/harfbuzz-ng/src/hb-ot-shaper-use-machine.hh:912
+src/3rdparty/harfbuzz-ng/src/hb-paint.hh:294
+src/3rdparty/harfbuzz-ng/src/OT/Color/CBDT/../../../hb-paint.hh:294
+src/3rdparty/harfbuzz-ng/src/OT/Color/COLR/COLR.hh:1427
+src/3rdparty/harfbuzz-ng/src/OT/Color/COLR/../../../hb-paint.hh:294
+src/3rdparty/harfbuzz-ng/src/OT/Color/sbix/../../../hb-paint.hh:294
+src/3rdparty/harfbuzz-ng/src/OT/glyf/../../hb-paint.hh:294
+src/3rdparty/harfbuzz-ng/src/OT/Layout/GPOS/../../../hb-ot-layout-gsubgpos.hh:1999
+src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/../../../hb-ot-layout-gsubgpos.hh:1999
+src/3rdparty/harfbuzz-ng/src/OT/Layout/GSUB/SingleSubstFormat1.hh:24
+src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/../../../hb-algs.hh:456
+src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/../../../hb-machinery.hh:80
+src/3rdparty/harfbuzz-ng/src/OT/Var/VARC/../../../OT/glyf/../../hb-paint.hh:294
+src/corelib/../3rdparty/tinycbor/src/cborparser.c:159
+src/corelib/global/qnumeric_p.h:313
+src/corelib/io/qresource.cpp:1737
+src/corelib/ipc/qtipccommon.cpp:73
+src/corelib/kernel/qcore_unix_p.h:361
+src/corelib/text/qbytearrayalgorithms.h:83
+src/corelib/text/qchar.cpp:1564
+src/corelib/thread/qfuture_impl.h:934
+src/corelib/time/qdatetimeparser.cpp:751
+src/corelib/tools/qcommandlineparser.cpp:1086
+src/gui/painting/qcolor.cpp:113
+src/widgets/widgets/qlineedit_p.cpp:674

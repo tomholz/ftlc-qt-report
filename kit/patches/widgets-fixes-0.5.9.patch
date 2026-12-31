@@ -10,9 +10,39 @@
      if (view_filter_ && cxx() && !anon && class_body_depth_ > 0 && !st->sd->outer && !fn_ && !in_runtime())
          tu_view_decls_[st].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
      if (!anon && !lx_.attrs.empty()) {
+@@ -6782,6 +6785,11 @@
+                         gnu_inline_only_.insert(f);
+                     }
+                 }
++                // Inline in this file: said here, declared so here, or the header text that the first file took as inline.
++                bool inl = ds.is_inline || f->inline_friend
++                    || (cxx() && (ds.is_constexpr || ds.is_consteval || f->inline_unit == tu_count_ + 1
++                                  || (f->declared_inline && f->def_loc.line
++                                      && diag_text_line(f->def_loc.line) == diag_text_line(dloc.line))));
+                 if (f->body && tu_main_lines_) {
+                     auto it = tu_defs_.find(f);
+                     if (it != tu_defs_.end() && it->second.unit != tu_count_) {
+@@ -6794,7 +6802,7 @@
+                             f->lazy = nullptr;
+                             tu_defs_.erase(it);
+                             forget_labels(f);
+-                        } else if (!ds.is_inline && !ds.is_constexpr && !ds.is_consteval && weak_attr_ahead()) {
++                        } else if (!inl && weak_attr_ahead()) {
+                             tu_weak_later_.push_back({f, dloc, Types::signature(f)});
+                             skip_braces();
+                             return;
+@@ -6802,8 +6810,6 @@
+                     }
+                 }
+                 if (f->body || (f->lazy && !cxx() && !f->runtime)) {
+-                    bool inl = ds.is_inline || f->inline_friend
+-                        || (cxx() && (ds.is_constexpr || ds.is_consteval || f->inline_unit == tu_count_ + 1));
+                     if (tu_main_lines_) tu_redefinition(f, inl, dloc);
+                     if (!(tu_main_lines_ && inl && (f->declared_inline || f->constexpr_kind >= 2))) {
+                         if (!diag_quiet() && f->loc.line) diag_secondary(f->loc, 0, "first defined here");
 --- a/src/front/parser_impl.h
 +++ b/src/front/parser_impl.h
-@@ -3336,6 +3336,10 @@
+@@ -3350,6 +3350,10 @@
      }
      bool fn_name_hidden(u32 sym, const Entry& x) const;
      bool fn_view_hides(Func* f);
@@ -23,7 +53,7 @@
      UnorderedMap<const Func*, Vec<Pair<u32, u32>>> c_fn_views_;
      Vec<usize> tu_starts_;
      bool adl_unit_hides(const Func* f, const Vec<Type*>& classes) const;
-@@ -4176,6 +4180,7 @@
+@@ -4191,6 +4195,7 @@
      }
      [[gnu::noinline]] u32 seq_at_search(usize pos) const;
      u32 two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, TemplateDef* ts, usize found, SrcLoc loc);
@@ -85,7 +115,32 @@
      if (soft_depth > 0) return UINT32_MAX;
 --- a/src/front/sema_templates.cpp
 +++ b/src/front/sema_templates.cpp
-@@ -7488,7 +7488,9 @@
+@@ -3019,6 +3019,24 @@
+         }
+     }
+     const Entry* e = lookup(name);
++    // The function templates of an earlier file are hidden from this file until it declares them itself, which is now:
++    // without this, a library template of the same name is found here and the declaration is taken for a new entity.
++    if (tu_main_lines_ && view_filter_ && !in_runtime() && depth() == 0 && e && e->rt && e->kind == EntryKind::Template
++        && name < table_.size())
++        for (usize i = table_[name].size(); i-- > 0;) {
++            const Entry& x = table_[name][i];
++            if (x.depth != 0 || x.rt || x.kind != EntryKind::Template) continue;
++            TemplateDef* o = static_cast<TemplateDef*>(x.p);
++            if (o->is_class || o->ns != td->ns || !fn_name_hidden(name, x)) continue;
++            bool again = false;  // the same text as a template of an earlier file
++            for (TemplateDef* g = o; g && !again; g = g->next)
++                for (TemplateDef* f : {g, g->def})
++                    again |= f && f->pos < tu_start_ && f->ns == td->ns && tu_first_difference(f->pos, td->pos, true) == SIZE_MAX;
++            if (again) {
++                e = &x;
++                break;
++            }
++        }
+     if (demand_reading_ && in_runtime() && e && !e->rt && name < table_.size())
+         for (usize i = table_[name].size(); i-- > 0;)
+             if (table_[name][i].rt && table_[name][i].depth == 0) {
+@@ -7493,7 +7511,9 @@
      if (auto o = overload_refs_.find(e); o != overload_refs_.end()) {
          set = o->second;
      } else {
@@ -96,7 +151,7 @@
          if (any_of(set, [](Func* g) { return !g->runtime; }))
              erase_if(set, [](Func* g) { return g->runtime; });
          if (set.size() == 1) return visible_func_type(set[0]);
-@@ -8177,9 +8179,9 @@
+@@ -8182,9 +8202,9 @@
      auto library_c = [](const Func* f) { return f->runtime && f->c_runtime; };
      auto with_others = [&](const Func* f) {
          if (library_c(f)) return f->next_overload != nullptr;

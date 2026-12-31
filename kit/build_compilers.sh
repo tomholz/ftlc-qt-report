@@ -1,22 +1,22 @@
 #!/bin/bash
 # build_compilers.sh <ftlc source> <ftlc binary> <output folder> [sixfix] [baseline] [everything]
-# For ftlc 0.5.7: source and binary of that release. Only the latest release we measured is kept here; the patches for
-# 0.4.28 to 0.5.4 are in the tag `with-older-releases`, those for 0.5.5 in `with-0.5.5`, those for 0.5.6 in `with-0.5.6`;
+# For ftlc 0.5.9: source and binary of that release. Only the latest release we measured is kept here; the patches for
+# 0.4.28 to 0.5.4 are in the tag `with-older-releases`, those for 0.5.5, 0.5.6 and 0.5.7 in `with-0.5.5`, `with-0.5.6` and `with-0.5.7`;
 # none of them is maintained.
-# `sixfix` is the two fixes the Widgets program needs on 0.5.7 (#1670 and #1671); 0.5.7 repairs what the four of 0.5.6 were for.
+# `sixfix` is the four fixes the Widgets program needs on 0.5.9 (#1670, #1671, #1672 and #1999).
 # Copies the clean source, applies our patches and builds the compilers as ftlc's docs/build.md describes, up to stage 1
 # (no precompiled runtime cache, which only saves a little time on small programs). Default: sixfix baseline.
 #   sixfix      the fixes this program needs (the name is from 0.4.28, which needed six)
 #   baseline    all our correctness fixes: what the report calls "baseline"
 #   everything  baseline + every speed and memory change; all are off until their environment variables are set
-# There is no `scanfix` any more: 0.5.7 has the one-line fix for the slow loop of 0.5.5 and 0.5.6 (#1089) itself.
+# There is no `scanfix` any more: ftlc has the one-line fix for the slow loop of 0.5.5 and 0.5.6 (#1089) itself since 0.5.7.
 set -e
 [ $# -ge 3 ] || { sed -n 2,12p "$0"; exit 2; }
 kit=$(cd "$(dirname "$0")" && pwd); src=$(cd "$1" && pwd); cc=$(realpath "$2"); mkdir -p "$3"; out=$(cd "$3" && pwd); shift 3
 [ $# -gt 0 ] || set -- sixfix baseline
 ver=$(sed -n 's/.*ftlc_public_version = "\(.*\)";.*/\1/p' "$src/src/version.h")
-pv=0.5.7
-[ "$ver" = $pv ] || { echo "no patches for ftlc '$ver': this kit follows the latest release we measured, $pv. Patches for 0.4.28 to 0.5.4: tag with-older-releases; for 0.5.5: tag with-0.5.5; for 0.5.6: tag with-0.5.6 (not maintained)"; exit 2; }
+pv=0.5.9
+[ "$ver" = $pv ] || { echo "no patches for ftlc '$ver': this kit follows the latest release we measured, $pv. Patches for 0.4.28 to 0.5.4: tag with-older-releases; for 0.5.5, 0.5.6 and 0.5.7: tags with-0.5.5, with-0.5.6 and with-0.5.7 (not maintained)"; exit 2; }
 export FTLC_NOCACHE=1
 for name; do
   case $name in

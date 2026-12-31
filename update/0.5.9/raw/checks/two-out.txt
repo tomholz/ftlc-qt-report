@@ -1,0 +1,15 @@
+all = work/six
+## left out: static-of-header-as-argument
+exit code 1, 2 errors, wall 61.2 s, CPU 50.3 user + 13.2 system s, 3.61 million page faults, peak memory 6.88 GiB
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+## left out: member-body-own-copy
+exit code 1, 1 errors, wall 61.1 s, CPU 48.9 user + 15.1 system s, 3.59 million page faults, peak memory 6.89 GiB
+      1 use of undeclared identifier 'convertDoubleTo'
+## left out: template-declared-again
+exit code 1, 1 errors, wall 46.4 s, CPU 34.8 user + 13.8 system s, 3.16 million page faults, peak memory 5.61 GiB
+      1 redefinition of 'erase'
+## left out: inline-declared-elsewhere
+exit code 1, 1 errors, wall 50.7 s, CPU 38.9 user + 15.1 system s, 3.33 million page faults, peak memory 5.94 GiB
+      1 multiple definition of 'QtPrivate::findByteArray(QByteArrayView&, long long, char)'
+[240 s] scripts/two-out.sh

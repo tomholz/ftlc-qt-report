@@ -223,6 +223,10 @@ One session, rows in turn, two rounds (`first / second`). Raw outputs: [`raw/`](
 
 ### Why everything on is slower than on 0.5.6
 
+> **Correction, later the same day:** the 0.5.7 everything patch also has a fault of ours: a line of the header sharing could never run. Repaired, the Widgets
+> program takes 22.7 / 24.1 s and 4.8 GiB instead of 23.6 / 24.7 s and 5.0 GiB (one session, a slower day). The explanation of the time below stands;
+> a small part of the unexplained memory was this. [Details](../0.5.9/README.md#a-fault-in-our-057-patch).
+
 - Our largest saving is `FTLC_HDRMEMO`: a header is read and analysed once, and later files that would read the same text reuse the result. On 0.5.6 the read phase of the Widgets build went from 21 s to 1.3 s with it.
 - 0.5.7 gives each file its own unnamed namespace for a header: at the end of every file the unnamed namespaces it met are renamed, those of headers too. A result that holds an unnamed namespace belongs to one file now.
 - With the switches as merged, the Widgets program had 629 errors (`use of undeclared identifier` for functions of unnamed namespaces in Qt's private headers). So the 0.5.7 patch **never shares a read that holds an unnamed namespace**.

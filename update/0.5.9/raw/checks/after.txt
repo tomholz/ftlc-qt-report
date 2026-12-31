@@ -1,0 +1,8 @@
+kit sixfix = measured six
+kit baseline = measured baseline
+kit everything = measured everything
+older issue texts: 141 same, 1 changed
+CHANGED 138-inline-declared-elsewhere.md
+       rc 0 out='5' 
+       rc 0 out='1' h.h:5:5: error: multiple definition of 'f(int)'
+AFTER DONE

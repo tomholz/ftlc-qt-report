@@ -1,0 +1,32 @@
+--- a/src/front/parse_decls.cpp
++++ b/src/front/parse_decls.cpp
+@@ -6782,6 +6782,11 @@
+                         gnu_inline_only_.insert(f);
+                     }
+                 }
++                // Inline in this file: said here, declared so here, or the header text that the first file took as inline.
++                bool inl = ds.is_inline || f->inline_friend
++                    || (cxx() && (ds.is_constexpr || ds.is_consteval || f->inline_unit == tu_count_ + 1
++                                  || (f->declared_inline && f->def_loc.line
++                                      && diag_text_line(f->def_loc.line) == diag_text_line(dloc.line))));
+                 if (f->body && tu_main_lines_) {
+                     auto it = tu_defs_.find(f);
+                     if (it != tu_defs_.end() && it->second.unit != tu_count_) {
+@@ -6794,7 +6799,7 @@
+                             f->lazy = nullptr;
+                             tu_defs_.erase(it);
+                             forget_labels(f);
+-                        } else if (!ds.is_inline && !ds.is_constexpr && !ds.is_consteval && weak_attr_ahead()) {
++                        } else if (!inl && weak_attr_ahead()) {
+                             tu_weak_later_.push_back({f, dloc, Types::signature(f)});
+                             skip_braces();
+                             return;
+@@ -6802,8 +6807,6 @@
+                     }
+                 }
+                 if (f->body || (f->lazy && !cxx() && !f->runtime)) {
+-                    bool inl = ds.is_inline || f->inline_friend
+-                        || (cxx() && (ds.is_constexpr || ds.is_consteval || f->inline_unit == tu_count_ + 1));
+                     if (tu_main_lines_) tu_redefinition(f, inl, dloc);
+                     if (!(tu_main_lines_ && inl && (f->declared_inline || f->constexpr_kind >= 2))) {
+                         if (!diag_quiet() && f->loc.line) diag_secondary(f->loc, 0, "first defined here");

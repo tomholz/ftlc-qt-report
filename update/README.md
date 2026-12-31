@@ -4,11 +4,12 @@ The main report is pinned to ftlc 0.4.28. This folder is what we run when a new 
 can be updated quickly and so that anyone else can see what a release changed for this workload.
 
 **Only the latest release is maintained (since 2026-12-29).** ftlc releases come several a day and none is long-term. Our
-patches are carried forward to the newest release we measured, now 0.5.7, and not ported back. The kit and step 1 below work
+patches are carried forward to the newest release we measured, now 0.5.9, and not ported back. The kit and step 1 below work
 with that release's patches. The kit patches for 0.4.28 to 0.5.4 are in the tag
 [`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit/patches), those for 0.5.5 in the tag
 [`with-0.5.5`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.5/kit/patches), those for 0.5.6 in
-[`with-0.5.6`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.6/kit/patches); the pages about those releases stay here as a record.
+[`with-0.5.6`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.6/kit/patches), those for 0.5.7 in
+[`with-0.5.7`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.7/kit/patches); the pages about those releases stay here as a record.
 
 **Done for 0.5.0 on 2026-12-28: [`0.5.0/`](0.5.0/README.md).** What we learned doing it:
 
@@ -60,10 +61,21 @@ with that release's patches. The kit patches for 0.4.28 to 0.5.4 are in the tag
 - The generators are worth running on the released compiler alone. `fuzz_static.py` went from 99 programs with wrong output on 0.5.6
   to 3 on 0.5.7, and showed a new error message in 117 programs that no Qt build meets (#1673).
 
+**Done for 0.5.8 and 0.5.9 on 2026-12-30: [`0.5.9/`](0.5.9/README.md).** What we learned there:
+
+- A merge without conflicts is not a finished port. The baseline merged cleanly and then stopped on the Widgets program, because the release
+  itself has a new fault (#1999) that the re-check had not shown: the released compiler stops at other errors before it.
+- Read the merged function, not only the conflict. In the one conflict, a line of ours stood behind a branch of the release that
+  always takes the case first, so it never ran. The same was true in the 0.5.7 patch we had published. Every check passed, because the line only saves time.
+- When a build gets slower, ask which files a new rule applies to before looking for a repair in the compiler. Printing the headers that
+  0.5.8's new rule picks out led to one word in one Qt header.
+- Write small programs for a shortcut before keeping it. Ignoring the new rule gave the time back and passed the Widgets program, and gave wrong
+  results in three of seven small programs.
+
 ## Step 1: what changed (about 2 minutes, no Qt build folders needed)
 
 ```sh
-update/recheck.py --old-bin <0.5.7 folder with ftlc> --old-src <0.5.7 source> \
+update/recheck.py --old-bin <0.5.9 folder with ftlc> --old-src <0.5.9 source> \
                   --new-bin <new folder with ftlc>   --new-src <new source> --out out \
                   --qtbase <qtbase at v6.12.1> --work w
 ```
@@ -73,8 +85,8 @@ It writes `out/RECHECK.md` with five parts:
 1. **Issues:** every command of every text in [`../issues/`](../issues/), as written, with both compilers: what it
    printed, time and peak memory. Rows whose result changed, or whose time or memory changed by more than 30%, are marked.
 2. **Blockers:** the reproducers in [`../blockers/repros/`](../blockers/repros/) with both compilers.
-3. **Patches:** which of our patches for 0.5.7 still apply to the new source (dry runs only): the one-part patches of
-   [`0.5.7/patches/`](0.5.7/patches/) one by one, then the kit's patches.
+3. **Patches:** which of our patches for 0.5.9 still apply to the new source (dry runs only): the one-part patches of
+   [`0.5.9/patches/`](0.5.9/patches/) one by one, then the kit's patches.
 4. **Earlier cost issues:** the commands of #493 (operator lookup) and #675 (rebuild with `--cache`), from
    [`earlier/`](earlier/), with both compilers. #391 and #393 are covered in part 1 by the comments on them.
 5. **Widgets:** the Widgets program of [`../kit/`](../kit/) with the new released compiler: error count by kind of
@@ -82,19 +94,19 @@ It writes `out/RECHECK.md` with five parts:
 
 [`ref-0.4.28/RECHECK.md`](ref-0.4.28/RECHECK.md) is the output of the first version of this script with 0.4.28 on both sides:
 nothing is marked, every patch of that time applies, and the Widgets program stops with 283 errors of four kinds. The outputs for
-0.5.4 and 0.5.5 are in [`0.5.5/`](0.5.5/), the one for 0.5.6 in [`0.5.6/`](0.5.6/), the one for 0.5.7 in [`0.5.7/`](0.5.7/).
+0.5.4 and 0.5.5 are in [`0.5.5/`](0.5.5/), the one for 0.5.6 in [`0.5.6/`](0.5.6/), those for 0.5.7 and 0.5.8 in [`0.5.7/`](0.5.7/), the one for 0.5.9 in [`0.5.9/`](0.5.9/).
 
 ## Step 2: a new baseline
 
 - **If the Widgets program builds and prints its two lines with the released compiler,** the Widgets fixes are no longer
   needed and the released compiler is the baseline for it.
 - **Otherwise** leave out the patches of fixed issues (parts 1, 2 and 4 show which) and carry the others over:
-  [`0.5.7/patches/`](0.5.7/patches/) has the three new fixes one by one; the baseline exists as one patch only, so a
-  three-way merge of the whole tree is the practical route (see the lessons above; [`0.5.7/scripts/merge3.sh`](0.5.7/scripts/merge3.sh)
-  does it per file, and [`0.5.7/scripts/merge_speed.sh`](0.5.7/scripts/merge_speed.sh) with `resolve_speed.py` does the speed changes).
+  [`0.5.9/patches/`](0.5.9/patches/) has the four newest fixes one by one; the baseline exists as one patch only, so a
+  three-way merge of the whole tree is the practical route (see the lessons above; [`0.5.9/scripts/merge3.sh`](0.5.9/scripts/merge3.sh)
+  does it per file, and [`0.5.9/scripts/merge_speed.sh`](0.5.9/scripts/merge_speed.sh) does the speed changes).
   `../kit/build_compilers.sh` builds the compilers from a source folder; it accepts one release, so change `pv` there and add the
   new patch files.
-- The speed and memory changes (`../kit/patches/everything-on-baseline-0.5.7.patch`; one change per file, against 0.4.28,
+- The speed and memory changes (`../kit/patches/everything-on-baseline-0.5.9.patch`; one change per file, against 0.4.28,
   in [`../patches/series/`](../patches/series/) 04 to 15) are only worth carrying over where part 1 shows the cost is still there.
 
 ## Step 3: measure again
