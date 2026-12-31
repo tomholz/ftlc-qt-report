@@ -1,0 +1,123 @@
+--- a/src/3rdparty/harfbuzz-ng/config.h
++++ b/src/3rdparty/harfbuzz-ng/config.h
+@@ -29,7 +29,6 @@
+ 
+ QT_USE_NAMESPACE
+ 
+-namespace {
+ 
+ // We need to cast hb_atomic_int_t to QAtomicInt and pointers to
+ // QAtomicPointer instead of using QAtomicOps, otherwise we get a failed
+@@ -40,13 +39,12 @@
+     return reinterpret_cast<QAtomicPointer<T> *>(const_cast<T **>(&ptr));
+ }
+ 
+-static inline void _hb_memory_barrier ()
++inline void _hb_memory_barrier ()
+ {
+     QAtomicInt a;
+     a.ref(); // Ordered memory semantics, so imposes a memory barrier at this point
+ }
+ 
+-} // namespace
+ 
+ typedef int hb_atomic_int_impl_t;
+ #define HB_ATOMIC_INT_IMPL_INIT(V)             (V)
+--- a/src/corelib/global/qnumeric_p.h
++++ b/src/corelib/global/qnumeric_p.h
+@@ -148,7 +148,6 @@
+ }
+ 
+ #ifndef Q_QDOC
+-namespace {
+ /*!
+     Returns true if the double \a v can be converted to type \c T, false if
+     it's out of range. If the conversion is successful, the converted value is
+@@ -161,7 +160,7 @@
+     This function works for v containing infinities, but not NaN. It's the
+     caller's responsibility to exclude that possibility before calling it.
+ */
+-template <typename T> static inline std::enable_if_t<std::is_integral_v<T>, bool>
++template <typename T> inline std::enable_if_t<std::is_integral_v<T>, bool>
+ convertDoubleTo(double v, T *value, bool allow_precision_upgrade = true)
+ {
+     static_assert(std::is_integral_v<T>);
+@@ -288,7 +287,7 @@
+ QT_WARNING_POP
+ }
+ 
+-template <typename T> static
++template <typename T>
+ std::enable_if_t<std::is_floating_point_v<T> || std::is_same_v<T, qfloat16>, bool>
+ convertDoubleTo(double v, T *value, bool allow_precision_upgrade = true)
+ {
+@@ -431,7 +430,6 @@
+ {
+     return qMulOverflow<V2, T>(v1, r);
+ }
+-}
+ #endif // Q_QDOC
+ 
+ template <typename To, typename From>
+--- a/src/corelib/io/qloggingcategory.h
++++ b/src/corelib/io/qloggingcategory.h
+@@ -59,7 +59,9 @@
+     friend class QLoggingRegistry;
+ };
+ 
++#if defined(QT_NO_DEBUG_OUTPUT) || defined(QT_NO_INFO_OUTPUT) || defined(QT_NO_WARNING_OUTPUT)
+ namespace { // allow different TUs to have different QT_NO_xxx_OUTPUT
++#endif
+ template <QtMsgType Which> struct QLoggingCategoryMacroHolder
+ {
+     static const bool IsOutputEnabled;
+@@ -104,7 +106,9 @@
+ #if defined(QT_NO_WARNING_OUTPUT)
+ template <> const bool QLoggingCategoryMacroHolder<QtWarningMsg>::IsOutputEnabled = false;
+ #endif
++#if defined(QT_NO_DEBUG_OUTPUT) || defined(QT_NO_INFO_OUTPUT) || defined(QT_NO_WARNING_OUTPUT)
+ } // unnamed namespace
++#endif
+ 
+ #ifdef __FTLC__ // ftlc links all files as one program: Qt and applications must declare categories alike
+ #define QT_DECLARE_EXPORTED_QT_LOGGING_CATEGORY(name, export_macro) \
+--- a/src/corelib/kernel/qcore_unix_p.h
++++ b/src/corelib/kernel/qcore_unix_p.h
+@@ -356,7 +356,7 @@
+ 
+ Q_CORE_EXPORT int qt_safe_poll(struct pollfd *fds, nfds_t nfds, QDeadlineTimer deadline);
+ 
+-static inline struct pollfd qt_make_pollfd(int fd, short events)
++inline struct pollfd qt_make_pollfd(int fd, short events)
+ {
+     struct pollfd pfd = { fd, events, 0 };
+     return pfd;
+--- a/src/corelib/text/qbytearrayalgorithms.h
++++ b/src/corelib/text/qbytearrayalgorithms.h
+@@ -78,7 +78,7 @@
+ // a workaround.
+ template <typename T, typename ByteArrayView,
+           typename = std::enable_if_t<std::is_same_v<ByteArrayView, QByteArrayView>>>
+-static inline T toIntegral(ByteArrayView data, bool *ok, int base)
++inline T toIntegral(ByteArrayView data, bool *ok, int base)
+ {
+     const auto val = [&] {
+         if constexpr (std::is_unsigned_v<T>)
+--- a/src/corelib/thread/qlocking_p.h
++++ b/src/corelib/thread/qlocking_p.h
+@@ -46,7 +46,6 @@
+ // so please use these functions only in ways which don't break this mechanical search & replace.
+ //
+ 
+-namespace {
+ 
+ template <typename Mutex, typename Lock =
+ # if defined(__cpp_lib_scoped_lock) && __cpp_lib_scoped_lock >= 201703L
+@@ -73,7 +72,6 @@
+     return mutex ? Lock(*mutex) : Lock() ;
+ }
+ 
+-} // unnamed namespace
+ 
+ QT_END_NAMESPACE
+ 

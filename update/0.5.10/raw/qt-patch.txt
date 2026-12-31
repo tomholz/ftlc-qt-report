@@ -1,0 +1,25 @@
+qpp-b510.1: exit code 0, 0 errors, wall 62.8 s, CPU 64.1 user + 16.9 system s, 4.35 million page faults, peak memory 6.66 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpb510.1: exit code 0, 0 errors, wall 56.3 s, CPU 58.7 user + 16.6 system s, 3.79 million page faults, peak memory 6.11 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpp-e510.1: exit code 0, 0 errors, wall 30.1 s, CPU 31.4 user + 16.1 system s, 3.37 million page faults, peak memory 6.39 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpe510.1: exit code 0, 0 errors, wall 21.4 s, CPU 25.7 user + 13.2 system s, 2.74 million page faults, peak memory 4.77 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpp-b510.2: exit code 0, 0 errors, wall 66.2 s, CPU 64.4 user + 21.1 system s, 4.29 million page faults, peak memory 6.69 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpb510.2: exit code 0, 0 errors, wall 58.6 s, CPU 58.8 user + 19.1 system s, 3.76 million page faults, peak memory 6.12 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpp-e510.2: exit code 0, 0 errors, wall 31.6 s, CPU 31.7 user + 17.7 system s, 3.32 million page faults, peak memory 6.36 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+qpe510.2: exit code 0, 0 errors, wall 22.3 s, CPU 25.8 user + 14.4 system s, 2.70 million page faults, peak memory 4.78 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected 1
+<qt>/scratch/report/v0510/work/wkq was prepared with --qt-fewer-rereads: use another --work folder
+mixed folder refused: 0
+qpb510.1  rc 0 err 0 wall  112.7 lex 41.66 parse  54.69 lower  2.01 opt 11.99 write  1.25 user  131.4 sys  54.5 peak  14.26 GiB Ginstr   875.9 load 1.86
+e510.y1   rc 0 err 0 wall   72.8 lex 20.28 parse  40.96 lower  3.04 opt  6.43 write  1.08 user   79.9 sys  49.8 peak  12.95 GiB Ginstr   559.0 load 1.86
+qp510.y1  rc 0 err 0 wall   52.9 lex 14.54 parse  28.12 lower  2.21 opt  6.36 write  0.85 user   69.2 sys  40.8 peak  10.28 GiB Ginstr   450.6 load 2.43
+qpb510.2  rc 0 err 0 wall  116.6 lex 47.96 parse  53.76 lower  1.35 opt 11.31 write  1.39 user  131.7 sys  59.9 peak  14.24 GiB Ginstr   875.8 load 3.97
+qpb510.1  rc 0 err 0 wall   95.1 lex 38.33 parse  51.57 lower  0.98 opt  2.65 write  1.02 user   79.4 sys  38.1 peak  10.15 GiB Ginstr   615.0 load 3.08
+tests qpb510: 189 of 189 programs ok, 3424 checks passed
+QTPATCH DONE

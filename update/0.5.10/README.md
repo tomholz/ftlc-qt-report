@@ -1,6 +1,6 @@
 # The same builds with ftlc 0.5.10
 
-Measured on 2026-12-31, the day 0.5.10 came out (12:38 UTC), on the machine and with the commands of the [main report](../../README.md).
+Measured on 2026-12-31, the day 0.5.10 came out (12:38 UTC), on the machine and with the commands of the [original report](../../history/0.4.28.md).
 **Baseline** again means a release plus our correctness fixes, and **everything on** the baseline plus our speed and memory changes.
 The 0.5.9 rows were run again in the same session. The page before this one is [`../0.5.9/`](../0.5.9/README.md).
 
@@ -13,6 +13,7 @@ The 0.5.9 rows were run again in the same session. The page before this one is [
   faults and costs of this report are, 36 lines in three files differ, all of them for the cache's record of the files it read.
 - **The Widgets program needs the same four fixes:** #1670, #1671, #1672 and #1999. The released compiler stops with the same 3 errors.
 - **Times and memory are those of 0.5.9** within the variation between runs.
+- **Six changed Qt headers** take everything on to 51.2 / 52.1 / 52.9 s and 10.3 GiB on the application. New here, and optional: [below](#fewer-re-reads-six-qt-headers).
 - **All checks pass** with the baseline and with everything on, with the same results as on 0.5.9. That includes the application's 189 test programs, built with the changed optimizer.
 
 ## Measurements
@@ -43,6 +44,36 @@ One run each before the session: with the four fixes only, 67.4 s and 6.95 GiB; 
 **Everything on is probably not slower than on 0.5.9, although this table looks like it.** In the session it always ran right after the 0.5.9 row. Two more runs of each in the
 other order gave 70.1 / 73.0 s for 0.5.10 and 71.9 / 69.1 s for 0.5.9 (`raw/app/*.x*.txt`). The number of instructions is the same. Four runs each cannot rule out a difference of a few percent.
 
+## Fewer re-reads: six Qt headers
+
+ftlc shares one read of a header between files unless the header holds something that each file must have for itself. The [one word in Qt](../0.5.9/README.md#one-word-in-qt) of the 0.5.9 page
+was one such case; a trace of what is still read again led to five more headers.
+[`kit/patches/qtbase-6.12.1-fewer-rereads.patch`](../../kit/patches/qtbase-6.12.1-fewer-rereads.patch) changes 20 lines, on top of the kit's Qt patch; `build_widgets.py --qt-fewer-rereads` applies it.
+
+| Header | Change |
+|---|---|
+| `qbytearrayalgorithms.h` | `toIntegral` is no longer `static` (the one word) |
+| `qnumeric_p.h` | `convertDoubleTo` and its neighbours leave their unnamed namespace, and the two `static` go |
+| `qloggingcategory.h` | the unnamed namespace stays only in files that define `QT_NO_DEBUG_OUTPUT`, `QT_NO_INFO_OUTPUT` or `QT_NO_WARNING_OUTPUT`, which is what it is for |
+| `qcore_unix_p.h` | `qt_make_pollfd` is no longer `static` |
+| `qlocking_p.h`, HarfBuzz's `config.h` | the unnamed namespaces go; we saw no clear gain from these two |
+
+Second session of the same day, rows in turn ([`raw/qt-patch.txt`](raw/qt-patch.txt)); the first two application runs with everything on are from the first session:
+
+| | Without | With |
+|---|---|---|
+| Widgets, baseline | 62.8 / 66.2 s, 6.66 / 6.69 GiB | 56.3 / 58.6 s, 6.11 / 6.12 GiB |
+| Widgets, everything on | 30.1 / 31.6 s, 6.39 / 6.36 GiB | **21.4 / 22.3 s, 4.77 / 4.78 GiB** |
+| Application, baseline | 129.9 / 127.0 s, 14.84 / 14.82 GiB (first session) | 112.7 / 116.6 s, 14.26 / 14.24 GiB |
+| Application, everything on | 75.0 / 74.7 / 72.8 s, 12.9 GiB | **51.2 / 52.1 / 52.9 s, 10.3 GiB** |
+
+- The 189 test programs pass with both compilers, and g++ compiles the changed headers without a new warning.
+- It is not part of the default, so that the other rows stay comparable, and it has not been proposed to Qt. The headers were not timed one by one.
+- **An edit that looks as good and is wrong:** `UniqueType` in `qobject_impl.h` is in an unnamed namespace so that each file judges for itself whether a signal's argument type is complete.
+  By re-read tokens it was the largest item. Shared between files, a small program built with the baseline was told that a type is incomplete in the very file that defines it. Leaving it alone costs the application nothing we could measure.
+- That small program also shows a fault of the release: if an earlier file defines the type, a later file that only declares it sees it as complete. This is [#1062](https://github.com/rysana-os/ftlc/issues/1062).
+- What the application still reads again is mostly generated Wayland headers and a header of our own.
+
 ## The port
 
 - `widgets-fixes` and the four one-part patches in [`patches/`](patches/) are the 0.5.9 ones, unchanged.
@@ -68,6 +99,7 @@ other order gave 70.1 / 73.0 s for 0.5.10 and 71.9 / 69.1 s for 0.5.9 (`raw/app/
 
 - Released 0.5.10 and the four-fix compiler on the application.
 - The one-word change in Qt ([0.5.9 page](../0.5.9/README.md#one-word-in-qt)) by itself.
+- QtCore's 19 tests with the six changed headers.
 - The commands of #493 and #675 (part 4 of the re-check script).
 - arm64, and 0.5.10's changes to the compile cache: all builds here run with the cache off.
 - ftlc's own tests. The patches are evidence and a starting point, not merge-ready code.

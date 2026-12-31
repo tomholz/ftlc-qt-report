@@ -3,7 +3,7 @@
 
   build_widgets.py --ftlc FTLC --qtbase QTBASE --work DIR [options]
 
-FTLC    the compiler to measure (see build_compilers.sh; released 0.4.28 stops with 283 errors)
+FTLC    the compiler to measure (see build_compilers.sh; released 0.5.10 stops with 3 errors)
 QTBASE  a checkout of Qt's qtbase at tag v6.12.1. It is only read: the script works on a patched copy in DIR.
 DIR     work folder, created if missing. Steps already done there are not repeated, so several compilers can share it.
 
@@ -37,15 +37,17 @@ def parallel(jobs, n):
 
 # ---- Qt's generated files ------------------------------------------------------------------------------------------
 
-def copy_qtbase(src, dst):
-    """Copy the parts of qtbase that are used and apply our changes."""
+def copy_qtbase(src, dst, fewer_rereads):
+    """Copy the parts of qtbase that are used and apply our changes (with fewer_rereads also the optional patch)."""
     with open(src + '/.cmake.conf') as f:
         if f'"{VERSION}"' not in f.read(): sys.exit(f'{src} is not qtbase {VERSION}')
     tmp = dst + '.tmp'
     if os.path.exists(tmp): sys.exit(f'{tmp} is left from an interrupted run: use a new --work folder')
     os.makedirs(tmp)
     for d in ('src', 'mkspecs', 'cmake'): shutil.copytree(f'{src}/{d}', f'{tmp}/{d}', symlinks=True)
-    say(run(['patch', '-p1', '-F0', '--no-backup-if-mismatch', '-s', '-i', KIT + '/patches/qtbase-6.12.1-ftlc.patch'], cwd=tmp).strip() or 'patch applied to the copy without fuzz')
+    for x in ['ftlc'] + ['fewer-rereads'] * fewer_rereads:
+        say(run(['patch', '-p1', '-F0', '--no-backup-if-mismatch', '-s', '-i', f'{KIT}/patches/qtbase-6.12.1-{x}.patch'], cwd=tmp).strip() or f'patch {x} applied to the copy without fuzz')
+    if fewer_rereads: write(tmp + '/fewer-rereads', '')
     os.rename(tmp, dst)
 
 
@@ -180,6 +182,7 @@ def main():
     a.add_argument('--prepare-jobs', type=int, default=os.cpu_count(), help='parallel processes while preparing (default: all CPUs)')
     a.add_argument('--wrap', default='', help='put this in front of the measured command, for example "taskset -c 0-7"')
     a.add_argument('--prepare-only', action='store_true', help='stop before the measured command')
+    a.add_argument('--qt-fewer-rereads', action='store_true', help='also change six Qt headers so that ftlc reads them once instead of once per file (faster; needs its own --work folder)')
     o = a.parse_args(); t0 = time.time()
     ftlc = os.path.abspath(o.ftlc); W = os.path.abspath(o.work); os.makedirs(W, exist_ok=True)
     if re.search(r'\s', W): sys.exit('--work must not contain spaces')
@@ -187,7 +190,8 @@ def main():
     with open(KIT + '/data/manifest.json') as f: m = json.load(f)
     with open(ftlc, 'rb') as f: tag = hashlib.sha256(f.read()).hexdigest()[:12]
     name = o.name or tag
-    if not os.path.exists(W + '/qtbase'): copy_qtbase(os.path.abspath(o.qtbase), W + '/qtbase')
+    if not os.path.exists(W + '/qtbase'): copy_qtbase(os.path.abspath(o.qtbase), W + '/qtbase', o.qt_fewer_rereads)
+    if os.path.exists(W + '/qtbase/fewer-rereads') != o.qt_fewer_rereads: sys.exit(f'{W} was prepared {"without" if o.qt_fewer_rereads else "with"} --qt-fewer-rereads: use another --work folder')
     done = W + '/build/prepared'
     if not os.path.exists(done):
         generate(m, p, ftlc, o.prepare_jobs)

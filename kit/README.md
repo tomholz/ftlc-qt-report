@@ -61,10 +61,13 @@ changes itself, like `FTLC_FAST_ACCESS`, `FTLC_FAST_COAWAIT` and `FTLC_AUTO_MEMO
 - The `baseline` rejects 2 of 9,877 generated valid programs that the released compiler builds (`redefinition`).
 - `FTLC_HDRMEMO` saves less than on 0.5.6: a header read that holds an unnamed namespace is not shared since 0.5.7, and
   since 0.5.8 neither is one with a lambda or local class in a `static` function. For Qt one word in one header gives most of the second loss back
-  ([how](../update/0.5.9/README.md#one-word-in-qt)); the kit's Qt patch does not have that change.
+  ([how](../update/0.5.9/README.md#one-word-in-qt)); `--qt-fewer-rereads` applies it and a few more like it.
 - With `FTLC_LAZYALL`, a template in a header can see a function that only another file declares, and some programs that GCC rejects are accepted.
 - With the switches on, `everything` rejects more generated programs than the baseline and does not stop on a few of them, taking memory without end
   ([`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)).
+
+**Optional, faster:** `--qt-fewer-rereads` also applies `patches/qtbase-6.12.1-fewer-rereads.patch`, 20 lines in six headers that ftlc then reads once instead of once per file
+([what and why](../update/0.5.10/README.md#fewer-re-reads-six-qt-headers)). It needs a `--work` folder of its own; the script refuses to mix the two.
 
 ## What you should see
 Our machine: Intel Core Ultra 7 270K Plus, 30 GB, CPUs 0-7, 12 GB cap, one build at a time, 2026-12-31, two runs each unless the table says otherwise.
@@ -75,9 +78,10 @@ Our machine: Intel Core Ultra 7 270K Plus, 30 GB, CPUs 0-7, 12 GB cap, one build
 | `sixfix` (one run) | runs, output as expected | 67.4 | 6.95 |
 | `baseline` | runs, output as expected | 67.1 / 66.9 | 6.66 / 6.69 |
 | `everything`, switches on | runs, output as expected | 31.0 / 30.0 | 6.38 / 6.41 |
+| `baseline`, `--qt-fewer-rereads` | runs, output as expected | 56.3 / 58.6 | 6.11 / 6.12 |
+| `everything`, switches on, `--qt-fewer-rereads` | runs, output as expected | 21.4 / 22.3 | 4.77 / 4.78 |
 
 The compilers were built from the patches here with the released 0.5.10 binary ([`../update/0.5.10/`](../update/0.5.10/README.md)).
-On 0.5.9 the one-word change in Qt took `everything` from 30.6 / 32.1 s to 23.2 / 23.9 s ([how](../update/0.5.9/README.md#one-word-in-qt)).
 
 The program must print these two lines and exit with 0. It also writes a warning about a missing font folder to stderr.
 ```
@@ -135,7 +139,7 @@ the zlib forwarding headers (a comment), and the resource files (layout; the nam
 ## Licences
 | What | Licence |
 |---|---|
-| `patches/qtbase-6.12.1-ftlc.patch` | that of each changed file. Qt: LGPL-3.0, GPL-2.0, GPL-3.0 or commercial (`q*` files), one BSD-3-Clause file. Third-party code in it (HarfBuzz, FreeType, PCRE2, forkfd): see `src/3rdparty/*/` in `qtbase` |
+| `patches/qtbase-6.12.1-ftlc.patch`, `patches/qtbase-6.12.1-fewer-rereads.patch` | that of each changed file. Qt: LGPL-3.0, GPL-2.0, GPL-3.0 or commercial (`q*` files), one BSD-3-Clause file. Third-party code in it (HarfBuzz, FreeType, PCRE2, forkfd): see `src/3rdparty/*/` in `qtbase` |
 | `data/generated` | made by Qt's build system from Qt's sources, so Qt's terms as above. The headers with a licence line say LGPL-3.0, GPL-2.0, GPL-3.0 or commercial; the `_init.cpp` files in `.qt/rcc` say BSD-3-Clause or commercial. Shipped because making them needs CMake (or `uic`, which needs a g++ build of QtCore) |
 | `shim/third-party/xkbcommon` | libxkbcommon 1.13.1, unchanged headers, MIT and similar (`LICENSE` there). Shipped because QtGui includes them and they are often not installed. The library is not needed |
 | the ftlc patches | changes to ftlc, which is MIT |

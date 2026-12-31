@@ -1,6 +1,6 @@
 # The same builds with ftlc 0.5.9
 
-Measured on 2026-12-30, the day 0.5.9 came out (23:42 UTC), on the machine and with the commands of the [main report](../../README.md).
+Measured on 2026-12-30, the day 0.5.9 came out (23:42 UTC), on the machine and with the commands of the [original report](../../history/0.4.28.md).
 **Baseline** again means a release plus our correctness fixes, and **everything on** the baseline plus our speed and memory changes.
 The 0.5.7 rows were run again in the same session. The page before this one is [`../0.5.7/`](../0.5.7/README.md); 0.5.8 had only a quick re-check there.
 

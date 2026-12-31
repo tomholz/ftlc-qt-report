@@ -1,6 +1,6 @@
 # Repeating this report on a new ftlc release
 
-The main report is pinned to ftlc 0.4.28. This folder is what we run when a new release is out, so that the report
+The [original report](../history/0.4.28.md) is pinned to ftlc 0.4.28; the [front page](../README.md) describes the latest release we measured. This folder is what we run when a new release is out, so that the report
 can be updated quickly and so that anyone else can see what a release changed for this workload.
 
 **Only the latest release is maintained (since 2026-12-29).** ftlc releases come several a day and none is long-term. Our
