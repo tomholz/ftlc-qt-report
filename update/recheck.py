@@ -13,7 +13,7 @@
 # Steps 1 and 2 run small programs only (up to 1 GB). Nothing here needs our local build folders.
 import argparse, glob, os, re, shutil, subprocess, sys, tempfile
 
-LATEST = "0.5.9"  # the release our current patches are for: kit/patches/*-LATEST.patch, update/LATEST/patches
+LATEST = "0.5.10"  # the release our current patches are for: kit/patches/*-LATEST.patch, update/LATEST/patches
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser()
@@ -168,7 +168,7 @@ def widgets():
         if kinds:
             md.append("| Errors | Message (names left out) |\n|---|---|")
             md.extend(f"| {n} | {k.replace('|', chr(92) + '|')} |" for k, n in sorted(kinds.items(), key=lambda x: -x[1]))
-        md.append("\nWith 0.5.9 this was: exit code 1, 3 errors (`update/0.5.9/`); with 0.5.7: 3 (other ones); with 0.5.6: 402; with 0.5.5: 459; with 0.4.28: 283 errors.\n")
+        md.append("\nWith 0.5.10 and 0.5.9 this was: exit code 1, 3 errors (`update/0.5.10/`, `update/0.5.9/`); with 0.5.7: 3 (other ones); with 0.5.6: 402; with 0.5.5: 459; with 0.4.28: 283 errors.\n")
 
 
 # ---- 4. earlier cost issues: each folder of update/earlier has the issue's generator and its commands, one per line

@@ -1,9 +1,9 @@
 #!/bin/bash
 # build_compilers.sh <ftlc source> <ftlc binary> <output folder> [sixfix] [baseline] [everything]
-# For ftlc 0.5.9: source and binary of that release. Only the latest release we measured is kept here; the patches for
-# 0.4.28 to 0.5.4 are in the tag `with-older-releases`, those for 0.5.5, 0.5.6 and 0.5.7 in `with-0.5.5`, `with-0.5.6` and `with-0.5.7`;
+# For ftlc 0.5.10: source and binary of that release. Only the latest release we measured is kept here; the patches for
+# 0.4.28 to 0.5.4 are in the tag `with-older-releases`, those for 0.5.5, 0.5.6, 0.5.7 and 0.5.9 in `with-0.5.5`, `with-0.5.6`, `with-0.5.7` and `with-0.5.9`;
 # none of them is maintained.
-# `sixfix` is the four fixes the Widgets program needs on 0.5.9 (#1670, #1671, #1672 and #1999).
+# `sixfix` is the four fixes the Widgets program needs on 0.5.10 (#1670, #1671, #1672 and #1999).
 # Copies the clean source, applies our patches and builds the compilers as ftlc's docs/build.md describes, up to stage 1
 # (no precompiled runtime cache, which only saves a little time on small programs). Default: sixfix baseline.
 #   sixfix      the fixes this program needs (the name is from 0.4.28, which needed six)
@@ -15,8 +15,8 @@ set -e
 kit=$(cd "$(dirname "$0")" && pwd); src=$(cd "$1" && pwd); cc=$(realpath "$2"); mkdir -p "$3"; out=$(cd "$3" && pwd); shift 3
 [ $# -gt 0 ] || set -- sixfix baseline
 ver=$(sed -n 's/.*ftlc_public_version = "\(.*\)";.*/\1/p' "$src/src/version.h")
-pv=0.5.9
-[ "$ver" = $pv ] || { echo "no patches for ftlc '$ver': this kit follows the latest release we measured, $pv. Patches for 0.4.28 to 0.5.4: tag with-older-releases; for 0.5.5, 0.5.6 and 0.5.7: tags with-0.5.5, with-0.5.6 and with-0.5.7 (not maintained)"; exit 2; }
+pv=0.5.10
+[ "$ver" = $pv ] || { echo "no patches for ftlc '$ver': this kit follows the latest release we measured, $pv. Patches for 0.4.28 to 0.5.4: tag with-older-releases; for 0.5.5, 0.5.6, 0.5.7 and 0.5.9: tags with-0.5.5, with-0.5.6, with-0.5.7 and with-0.5.9 (not maintained)"; exit 2; }
 export FTLC_NOCACHE=1
 for name; do
   case $name in

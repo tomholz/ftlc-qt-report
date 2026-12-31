@@ -1,0 +1,64 @@
+09:45:49 load 1.96, 16394 MB available
+## rel510.1
+exit code 1, 3 errors, wall 47.9 s, CPU 34.9 user + 15.9 system s, 3.05 million page faults, peak memory 5.63 GiB
+      1 redefinition of 'erase'
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+09:46:37 load 1.78, 16412 MB available
+## b59.1
+exit code 0, 0 errors, wall 67.9 s, CPU 65.5 user + 22.4 system s, 4.20 million page faults, peak memory 6.70 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:47:56 load 1.99, 16375 MB available
+## b510.1
+exit code 0, 0 errors, wall 67.1 s, CPU 64.7 user + 22.5 system s, 4.27 million page faults, peak memory 6.66 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:49:03 load 1.58, 16416 MB available
+## e59.1
+exit code 0, 0 errors, wall 31.4 s, CPU 31.5 user + 17.8 system s, 3.31 million page faults, peak memory 6.42 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:49:36 load 1.82, 16373 MB available
+## e510.1
+exit code 0, 0 errors, wall 31.0 s, CPU 31.4 user + 17.4 system s, 3.32 million page faults, peak memory 6.38 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:50:16 load 1.94, 16383 MB available
+## rel510.2
+exit code 1, 3 errors, wall 46.4 s, CPU 34.5 user + 14.4 system s, 3.09 million page faults, peak memory 5.60 GiB
+      1 redefinition of 'erase'
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+09:51:02 load 1.66, 16414 MB available
+## b59.2
+exit code 0, 0 errors, wall 66.6 s, CPU 64.8 user + 21.3 system s, 4.27 million page faults, peak memory 6.70 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:52:09 load 1.96, 16425 MB available
+## b510.2
+exit code 0, 0 errors, wall 66.9 s, CPU 65.1 user + 20.4 system s, 4.27 million page faults, peak memory 6.69 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:53:16 load 1.83, 16388 MB available
+## e59.2
+exit code 0, 0 errors, wall 29.2 s, CPU 31.4 user + 15.0 system s, 3.30 million page faults, peak memory 6.40 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:53:45 load 1.64, 16377 MB available
+## e510.2
+exit code 0, 0 errors, wall 30.0 s, CPU 31.4 user + 15.8 system s, 3.31 million page faults, peak memory 6.41 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+WIDGETS DONE
+09:54:15 load 1.58, 16405 MB available
+e59.1     rc 0 err 0 wall   67.2 lex 17.32 parse  38.62 lower  2.90 opt  6.24 write  1.05 user   79.9 sys  44.1 peak  12.90 GiB Ginstr   559.3 load 1.58
+09:55:23 load 1.29, 16364 MB available
+e510.1    rc 0 err 0 wall   75.0 lex 22.89 parse  40.88 lower  2.88 opt  6.44 write  1.01 user   79.9 sys  51.5 peak  12.94 GiB Ginstr   559.1 load 1.29
+09:56:38 load 1.58, 16458 MB available
+09:57:38 load 1.94, 16379 MB available
+b59.1     rc 0 err 0 wall  133.4 lex 54.09 parse  63.62 lower  2.33 opt 11.58 write  0.88 user  145.4 sys  62.0 peak  14.82 GiB Ginstr   980.4 load 1.94
+10:00:25 load 1.97, 16370 MB available
+b510.1    rc 0 err 0 wall  129.9 lex 50.76 parse  63.22 lower  2.31 opt 11.32 write  1.00 user  143.6 sys  59.7 peak  14.84 GiB Ginstr   975.5 load 1.97
+10:03:14 load 1.99, 16312 MB available
+e59.2     rc 0 err 0 wall   70.1 lex 18.50 parse  40.51 lower  2.64 opt  6.22 write  1.01 user   79.3 sys  46.9 peak  12.91 GiB Ginstr   559.3 load 1.99
+10:04:24 load 1.57, 16312 MB available
+e510.2    rc 0 err 0 wall   74.7 lex 21.64 parse  40.61 lower  3.90 opt  6.52 write  1.01 user   79.8 sys  50.5 peak  12.95 GiB Ginstr   559.0 load 1.57
+10:05:54 load 1.95, 16290 MB available
+10:07:25 load 1.89, 16282 MB available
+b59.2     rc 0 err 0 wall  123.5 lex 46.76 parse  61.51 lower  1.73 opt 11.40 write  1.05 user  143.7 sys  55.2 peak  14.82 GiB Ginstr   980.4 load 1.70
+10:11:54 load 1.95, 16412 MB available
+b510.2    rc 0 err 0 wall  127.0 lex 50.41 parse  60.81 lower  1.67 opt 11.72 write  1.14 user  141.5 sys  59.6 peak  14.82 GiB Ginstr   975.4 load 1.95
+APP DONE

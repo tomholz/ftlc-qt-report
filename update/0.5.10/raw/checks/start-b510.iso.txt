@@ -1,0 +1,14 @@
+[2026-12-31 10:23:26.904] [info] -------------------------------------------------------------------------------
+[2026-12-31 10:23:26.904] [info] acquisition 0.20.0-beta.2
+[2026-12-31 10:23:26.904] [info] Built with Qt 6.12.1 on Thu Dec 31 10:00:29 2026
+[2026-12-31 10:23:26.904] [info] Running on Qt 6.12.1
+[2026-12-31 10:23:26.904] [info] Crash reporting is enabled
+[2026-12-31 10:23:26.904] [info] Logging level will be info
+[2026-12-31 10:23:26.914] [info] Running application...
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[2026-12-31 10:23:26.958] [error] League reply was: 
+[2026-12-31 10:23:26.958] [error] LoginDialog: Error requesting leagues: Host api.pathofexile.com not found
+This plugin does not support propagateSizeHints()
+[2026-12-31 10:23:26.958] [error] Network error HostNotFoundError occurred while checking for an update: Host api.github.com not found
+This plugin does not support propagateSizeHints()

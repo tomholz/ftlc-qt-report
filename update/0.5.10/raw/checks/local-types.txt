@@ -1,0 +1,11 @@
+| example | g++ | 0.5.9 | 0.5.10 | baseline | everything, switches off | everything on |
+|---|---|---|---|---|---|---|
+| fn-address | 0 | 0 | 0 | 0 | 0 | 0 |
+| lambda-static-counter | 21 | 21 | 21 | 21 | 21 | 21 |
+| macro-lambda | 45 | 45 | 45 | 45 | 45 | 45 |
+| macro-local-class | 43 | 43 | 43 | 43 | 43 | 43 |
+| static-var-template | 51 | 51 | 51 | 51 | 51 | 51 |
+| template-static-per-type | 31 | 31 | 31 | 31 | 31 | 31 |
+| type-identity | 0 | 0 | 0 | 0 | 0 | 0 |
+| var-template-specialized | 61 | 61 | 61 | 61 | 61 | 61 |
+| var-template-two-headers | 27 | 27 | 27 | 27 | 27 | 27 |

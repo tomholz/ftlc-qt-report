@@ -1,0 +1,52 @@
+e510.x1   rc 0 err 0 wall   70.1 lex 18.41 parse  40.41 lower  2.74 opt  6.32 write  1.08 user   79.4 sys  48.0 peak  12.95 GiB Ginstr   559.1 load 2.47
+e59.x1    rc 0 err 0 wall   71.9 lex 20.12 parse  40.80 lower  2.80 opt  6.35 write  0.74 user   79.8 sys  49.9 peak  12.94 GiB Ginstr   559.3 load 1.60
+e510.x2   rc 0 err 0 wall   73.0 lex 20.46 parse  40.59 lower  3.96 opt  6.29 write  0.75 user   80.3 sys  49.8 peak  12.93 GiB Ginstr   559.1 load 2.23
+e59.x2    rc 0 err 0 wall   69.1 lex 19.30 parse  38.67 lower  3.21 opt  6.13 write  0.99 user   79.5 sys  45.1 peak  12.94 GiB Ginstr   559.3 load 1.87
+b510.1    rc 0 err 0 wall  111.2 lex 50.17 parse  55.47 lower  2.02 opt  2.04 write  0.95 user   90.3 sys  44.9 peak  11.01 GiB Ginstr   707.9 load 2.21
+b510: 189 of 189 programs ok, 3424 checks passed
+e510.1    rc 0 err 0 wall   54.0 lex 14.02 parse  34.62 lower  2.37 opt  1.55 write  0.99 user   41.5 sys  32.6 peak  10.29 GiB Ginstr   341.5 load 1.74
+e510: 189 of 189 programs ok, 3424 checks passed
+b510: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[3795112]: [session uid=1001 pid=3795112 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=3795115 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[3795112]: [session uid=1001 pid=3795112 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-b510.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 31 10:23 <qt>/scratch/report/v0510/work/start/b510/shot/shot.png
+e510: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[3795316]: [session uid=1001 pid=3795316 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=3795319 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[3795316]: [session uid=1001 pid=3795316 pidfd=5] Successfully activated service 'org.kde.NightTime'
+screenshot rc 0
+app-e510.1 rc 124
+-rw-r--r--. 1 user user 31976 Dec 31 10:23 <qt>/scratch/report/v0510/work/start/e510/shot/shot.png
+b510: same picture as 0.5.9
+e510: same picture as 0.5.9
+FINAL small DONE
+[134 s] scripts/final.sh small
+FINAL 62 DONE
+[147 s] scripts/final.sh 62
+FINAL 61 DONE
+[151 s] scripts/final.sh 61
+[151 s] systemd-run --user --scope -q -p MemoryMax=13G -p MemorySwapMax=0 scripts/checks.sh fuzz
+FINAL issues DONE
+[8 s] scripts/final.sh issues
+b510: 19 SAME, 0 DIFF
+e510: 19 SAME, 0 DIFF
+[195 s] scripts/core.sh b510 e510
+all = work/six
+## left out: static-of-header-as-argument
+exit code 1, 2 errors, wall 59.6 s, CPU 47.4 user + 14.6 system s, 3.51 million page faults, peak memory 6.90 GiB
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+## left out: member-body-own-copy
+exit code 1, 1 errors, wall 59.7 s, CPU 47.3 user + 15.2 system s, 3.50 million page faults, peak memory 6.90 GiB
+      1 use of undeclared identifier 'convertDoubleTo'
+## left out: template-declared-again
+exit code 1, 1 errors, wall 45.2 s, CPU 33.4 user + 13.7 system s, 3.07 million page faults, peak memory 5.63 GiB
+      1 redefinition of 'erase'
+## left out: inline-declared-elsewhere
+exit code 1, 1 errors, wall 49.4 s, CPU 37.6 user + 14.3 system s, 3.26 million page faults, peak memory 5.95 GiB
+      1 multiple definition of 'QtPrivate::findByteArray(QByteArrayView&, long long, char)'
+[232 s] scripts/two-out.sh
+CHECKS DONE
+<qt>/scratch/report/v0510/work/recheck/RECHECK.md
+ALL DONE

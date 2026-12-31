@@ -51,6 +51,9 @@ release does not ship one. Treat the patches as evidence and as a starting point
 > each, 0.5.9 baseline 134.0 / 130.5 s and 14.8 GiB, everything on 69.1 / 69.3 s and 12.9 GiB (0.5.7 in the same session: 115.6 / 125.3 s and 54.0 / 55.5 s).
 > One Qt header causes nearly all of it: without one needless `static` in it, everything on takes 56.2 / 55.4 s and 10.8 GiB.
 >
+> **0.5.10, 2026-12-31:** [`update/0.5.10/`](update/0.5.10/README.md). No change for these builds: the same 3 errors with the released compiler, the same
+> four fixes, and times and memory as on 0.5.9 within the variation between runs. The kit is now for 0.5.10.
+>
 > **Follow-ups, 2026-12-28:** [`follow-ups/`](follow-ups/README.md) looks at the fork `pakompom/ftlc` (separate
 > machine-code objects: the application in 23 s with a 3.9 GiB peak, edits rebuilt in about a second) and at ftlc's
 > plugin system (no saving for this workload), and at a compiler that stays alive and forks for each build (rebuilds
@@ -60,14 +63,14 @@ release does not ship one. Treat the patches as evidence and as a starting point
 > compile work with byte-identical objects, but saves almost no time; one edit (0.28 s) is bounded by work outside the compile.
 >
 > **Only the latest release is maintained, since 2026-12-29.** ftlc releases come several a day and none is long-term, so our
-> patches are carried forward to the newest release we measured (now 0.5.9) and not ported back. [`kit/`](kit/README.md) builds
+> patches are carried forward to the newest release we measured (now 0.5.10) and not ported back. [`kit/`](kit/README.md) builds
 > compilers for that release only. This page, [`patches/`](patches/), [`final/`](final/) and [`blockers/`](blockers/) stay as the
 > record of 0.4.28: their patches are frozen, and those that contain our fix for #119 have its first version, which rejects
 > valid programs ([`update/0.5.5/fix119/`](update/0.5.5/fix119/README.md)). The kit patches for 0.4.28 to 0.5.4 are in the tag
 > [`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases), those for 0.5.5 in the tag
 > [`with-0.5.5`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.5), those for 0.5.6 in
 > [`with-0.5.6`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.6), those for 0.5.7 in
-> [`with-0.5.7`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.7).
+> [`with-0.5.7`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.7), those for 0.5.9 in [`with-0.5.9`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.9).
 
 ## The workload
 
@@ -291,7 +294,7 @@ indexing, probably covered by #359), 83 (#92 already has such examples) and 86 (
 | [`blockers/`](blockers/) | What the released compiler needs to compile Qt; our Qt-side changes; the #190 regression |
 | [`reproducers/`](reproducers/) | Generators that show each cost on the released compiler without Qt |
 | [`issues/`](issues/) | The text of the focused issues and comments filed with this report, with reproducers and reference patches |
-| [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout with ftlc 0.5.9 (the latest release we measured), and a transcript of a from-scratch run with 0.4.28 |
+| [`kit/`](kit/) | Scripts to build the Widgets program from a pristine Qt 6.12.1 checkout with ftlc 0.5.10 (the latest release we measured), and a transcript of a from-scratch run with 0.4.28 |
 | [`verify/`](verify/) | The scripts that run programs without network and compare results |
 | [`update/`](update/) | A script and a plan for repeating this on a new ftlc release, with its output for 0.4.28 as reference |
 | [`follow-ups/`](follow-ups/README.md) | Five later questions: the fork with separate compilation, plugins, a resident compiler, grouping Qt's sources, and reading the shared headers once |

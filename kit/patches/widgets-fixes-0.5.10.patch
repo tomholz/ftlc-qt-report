@@ -10,7 +10,7 @@
      if (view_filter_ && cxx() && !anon && class_body_depth_ > 0 && !st->sd->outer && !fn_ && !in_runtime())
          tu_view_decls_[st].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
      if (!anon && !lx_.attrs.empty()) {
-@@ -6782,6 +6785,11 @@
+@@ -6783,6 +6786,11 @@
                          gnu_inline_only_.insert(f);
                      }
                  }
@@ -22,7 +22,7 @@
                  if (f->body && tu_main_lines_) {
                      auto it = tu_defs_.find(f);
                      if (it != tu_defs_.end() && it->second.unit != tu_count_) {
-@@ -6794,7 +6802,7 @@
+@@ -6795,7 +6803,7 @@
                              f->lazy = nullptr;
                              tu_defs_.erase(it);
                              forget_labels(f);
@@ -31,7 +31,7 @@
                              tu_weak_later_.push_back({f, dloc, Types::signature(f)});
                              skip_braces();
                              return;
-@@ -6802,8 +6810,6 @@
+@@ -6803,8 +6811,6 @@
                      }
                  }
                  if (f->body || (f->lazy && !cxx() && !f->runtime)) {

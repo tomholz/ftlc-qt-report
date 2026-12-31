@@ -1,6 +1,6 @@
 --- a/src/driver/main.cpp
 +++ b/src/driver/main.cpp
-@@ -3138,6 +3138,7 @@
+@@ -3144,6 +3144,7 @@
              parse_setup.unit_reads = &plan.unit_read_sets;
              parse_setup.exact_reads = &plan.unit_exact_reads;
              parse_setup.read_after = &plan.unit_read_after;
@@ -8,7 +8,7 @@
              if (!spliced_known) spliced = scan_text(src), spliced_known = true;
              u32 line = 1;
              usize at = 0;
-@@ -3370,11 +3371,23 @@
+@@ -3376,11 +3377,23 @@
          emitters = Plugin::with_hook(lx.plugins_used, true);
      Plugin::whole_program = !object;
      parse_setup.main_optional = opt.assembly || object || opt.reactor;
@@ -32,7 +32,7 @@
      if (!object && !lx.plugins_used.empty() && !diag_errors()) [[unlikely]] {
          Vec<const Plugin::Plugin*> checks = Plugin::with_hook(lx.plugins_used, false);
          if (!checks.empty()) Plugin::run_checks(checks, typed_view(prog));
-@@ -3478,7 +3491,14 @@
+@@ -3484,7 +3497,14 @@
      static const Program* linked = nullptr;
      linked = &prog;
      if (!dropped_members.empty()) IR::undefined_vars_hook = [] { link_again(*linked, {}); };
@@ -47,7 +47,7 @@
      if (opt.pgo != Options::Pgo::None) {
          String path = opt.profile.empty() ? opt.output + ".ftlprof" : opt.profile;
          if (String cwd = current_dir(); !path.starts_with("/") && !cwd.empty()) path = cwd + "/" + path;
-@@ -3511,6 +3531,11 @@
+@@ -3517,6 +3537,11 @@
      }
      if (lo.reached) report_unused_functions(prog, reached);
      if (undefined_uses.empty()) release_ast();
@@ -59,10 +59,10 @@
      auto t3 = stamp();
      Ftl::LoopStats l3 = loops();
  
-@@ -3551,6 +3576,7 @@
+@@ -3573,6 +3598,7 @@
      }
-     if (facts) IR::Facts::on = true, IR::Facts::begin(mod);
-     IR::optimize(mod, opt.opt_level, opt.emit_ir ? nullptr : &exe);
+     bool reuse_program = same_program && !cache_session->funcs.verify;
+     if (!reuse_program) IR::optimize(mod, opt.opt_level, opt.emit_ir ? nullptr : &exe);
 +    mem("optimized");
      if (exe.memo_on && memo.verify)
          std::fprintf(stderr, "ftlc: runtime memo: %zu functions verified\n", memo.hits.load());
@@ -97,7 +97,7 @@
      if (view_filter_ && cxx() && !anon && class_body_depth_ > 0 && !st->sd->outer && !fn_ && !in_runtime())
          tu_view_decls_[st].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
      if (!anon && !lx_.attrs.empty()) {
-@@ -5933,7 +5937,7 @@
+@@ -5934,7 +5938,7 @@
      if (is(Tok::KwUsing)) {
          next();
          if (accept(Tok::KwNamespace)) {
@@ -106,7 +106,7 @@
                  using_std_ = true, using_std_at_.push_back(pos_);
              using_directive();
              return;
-@@ -6782,6 +6786,11 @@
+@@ -6783,6 +6787,11 @@
                          gnu_inline_only_.insert(f);
                      }
                  }
@@ -118,7 +118,7 @@
                  if (f->body && tu_main_lines_) {
                      auto it = tu_defs_.find(f);
                      if (it != tu_defs_.end() && it->second.unit != tu_count_) {
-@@ -6794,7 +6803,7 @@
+@@ -6795,7 +6804,7 @@
                              f->lazy = nullptr;
                              tu_defs_.erase(it);
                              forget_labels(f);
@@ -127,7 +127,7 @@
                              tu_weak_later_.push_back({f, dloc, Types::signature(f)});
                              skip_braces();
                              return;
-@@ -6802,8 +6811,6 @@
+@@ -6803,8 +6812,6 @@
                      }
                  }
                  if (f->body || (f->lazy && !cxx() && !f->runtime)) {
@@ -475,7 +475,7 @@
          for (const Entry& x : st)
 --- a/src/front/preprocess.cpp
 +++ b/src/front/preprocess.cpp
-@@ -5572,6 +5572,10 @@
+@@ -5574,6 +5574,10 @@
      UnorderedSet<u32> unit_files, unit_reads_all;
      UnorderedMap<u32, u32> read_after;
      usize unit_out_from = 0;
@@ -486,7 +486,7 @@
      Vec<u8> pragma_once;
      Vec<u32> ns_open;
      u32 ns_pending = 0, ns_line = 0;
-@@ -5889,6 +5893,7 @@
+@@ -5891,6 +5895,7 @@
          u32 line = ~0u;
          while (!work.empty()) {
              u32 m = take_back(work);
@@ -494,7 +494,7 @@
              if (u32 u = unit_read_of.of(read_file[m]); m != n && u && u != m) continue;
              if (!unit_reads_all.insert(m).second) continue;
              if (line == ~0u) line = unit_out_line();
-@@ -6069,6 +6074,7 @@
+@@ -6071,6 +6076,7 @@
          u32 guard = g ? g : po ? 0 : bg;
          if (guard)
              for (OpenRead& r : open_reads) r.defined.insert(guard);
@@ -502,7 +502,7 @@
          if (bg && is_defined(bg)) unit_read_of.note(id, n), open_reads.back().kept = false;
          else unit_read_of[id] = n;
          if (open_reads.size() > 1) reads_inside[open_reads[open_reads.size() - 2].n].push_back(n);
-@@ -6156,6 +6162,7 @@
+@@ -6158,6 +6164,7 @@
              after.push_back(it == read_after.end() ? 0 : it->second);
          }
          read_after.clear(), unit_out_from = dst->size();

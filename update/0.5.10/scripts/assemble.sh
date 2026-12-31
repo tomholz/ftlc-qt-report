@@ -1,0 +1,16 @@
+#!/bin/bash
+# assemble.sh: copies the 0.5.10 raw outputs into the local copy of the public repository and scrubs local paths
+set -e; cd <qt>/scratch/report/stage; V=../v0510; U=update/0.5.10
+rm -rf $U/raw $U/scripts; mkdir -p $U/raw/widgets $U/raw/app $U/raw/checks $U/scripts
+for r in rel510 b59 b510 e59 e510; do for k in 1 2; do cp $V/raw/kit/$r.$k.txt $U/raw/widgets/; done; done
+for r in e59 b59 e510 b510; do for k in 1 2; do cp $V/raw/app/$r.$k.txt $U/raw/app/; done; done
+for r in e59.x1 e59.x2 e510.x1 e510.x2; do cp $V/raw/app/$r.txt $U/raw/app/; done
+grep -v qp510 $V/raw/session.log > $U/raw/session.txt; cp $V/raw/tables.md $U/raw/
+for f in two-out issues-final issues-final-on blockers-final-base blockers-final-on fuzz-final fuzz-overload-61 fuzz-overload-62-noC bugs-final cases-final include-cycle regs local-types; do cp $V/raw/$f.txt $U/raw/checks/; done
+grep -v qp510 $V/raw/checks.log > $U/raw/checks/checks.txt; cp $V/raw/after.log $U/raw/checks/after.txt
+for n in b510 e510; do cp $V/raw/core/$n.txt $U/raw/checks/core-$n.txt; cp $V/raw/tests/$n.result.txt $U/raw/checks/tests-$n.result.txt; cp $V/raw/tests/$n.1.txt $U/raw/checks/tests-$n.build.txt; cp $V/raw/start/$n.iso.txt $U/raw/checks/start-$n.iso.txt; cp $V/raw/start/$n.shot.txt $U/raw/checks/start-$n.shot.txt; done
+cp $V/raw/RECHECK.md $U/RECHECK-0.5.9-to-0.5.10.md; cp $V/raw/issues-all-rel.txt $U/older-issue-texts-0.5.9-0.5.10.txt
+for f in merge3.sh merge_speed.sh build.sh mk.sh sw.sh run.sh w.sh wr.sh core.sh verify.sh start.sh final.sh checks.sh two-out.sh sum.py tables.py cases.sh regs.sh chk_regs.sh local.sh after.sh assemble.sh fuzz_static.py fuzz_noif0.py fuzz_templates.py; do cp $V/scripts/$f $U/scripts/; done
+grep -rlIZ "<home>\|/tmp/claude" $U | xargs -0 -r sed -i 's#<qt>#<qt>#g; s#<home>#<home>#g; s#/tmp/claude-[0-9]*/[^ :"]*#<tmp>#g'
+grep -rlIZ " user user " $U | xargs -0 -r sed -i "s/ user user / user user /g"
+du -sh $U; find $U -type f | wc -l

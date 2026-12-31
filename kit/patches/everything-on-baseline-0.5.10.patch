@@ -49,7 +49,7 @@
      Stmt* body_stmt() const { return kind == ExprKind::StmtExpr ? stmt : nullptr; }
 --- a/src/front/include_expand.cpp
 +++ b/src/front/include_expand.cpp
-@@ -651,6 +651,53 @@
+@@ -659,6 +659,53 @@
          if (!*closing_rest) return "";
          return g;
      }
@@ -103,7 +103,7 @@
      static String find_in(void* self, u32 f, StringView name, bool angle) {
          auto* p = static_cast<IncludePlan*>(self);
          return p->search(f).resolve_include(name, angle, p->dir(f));
-@@ -1346,7 +1393,7 @@
+@@ -1355,7 +1402,7 @@
      bool scan() {
          bool ok = true;
          String builtins;
@@ -124,7 +124,7 @@
      Vec<Vec<u32>> unit_exact_reads;
 --- a/src/front/parse_decls.cpp
 +++ b/src/front/parse_decls.cpp
-@@ -6853,6 +6853,7 @@
+@@ -6854,6 +6854,7 @@
                  bool c_inline = !cxx() && ds.is_inline && !ds.is_extern && !ds.is_static && !gnu89_inline
                      && f->c_ext_unit() != tu_count_ + 1;
                  if (tu_main_lines_) tu_defs_.try_emplace(f, TuDef{tu_count_, pos_, dloc, false, weak_here || c_inline});
@@ -132,7 +132,7 @@
                  function_body(f, params);
                  return;
              }
-@@ -7175,6 +7176,21 @@
+@@ -7176,6 +7177,21 @@
      declare_packs(f->pack_syms());
  }
  
@@ -154,7 +154,7 @@
  void Parser::function_body(Func* f, Vec<Var*>& params) {
      if (!f->def_loc.line) f->def_loc = peek().loc();
      if (f->runtime && !in_runtime()) f->user_def = true;
-@@ -7479,7 +7495,40 @@
+@@ -7480,7 +7496,40 @@
      return seq;
  }
  
@@ -1187,7 +1187,7 @@
                  note_tests(i + 1, n != s_if && n != s_elif);
              if (n == s_if || n == s_ifdef || n == s_ifndef) {
                  if (++depth <= 64) nested_else &= ~(u64(1) << (depth - 1));
-@@ -3529,6 +3529,7 @@
+@@ -3531,6 +3531,7 @@
              if (at_line_end()) fatal(loc, "no macro name given in #define directive");
              u32 name = name_sym(in[i]);
              if (name == ~0u) fatal(loc, "macro names must be identifiers");
@@ -1195,7 +1195,7 @@
              if (is_keyword(in[i].kind) && !kw_macros) {
                  kw_macros = true;
                  macros[kw_marker] = Macro{};
-@@ -3663,6 +3664,7 @@
+@@ -3665,6 +3666,7 @@
              skip_line();
              skip_group(open, true);
          } else if (d == "line" || marker) {
@@ -1203,7 +1203,7 @@
              Vec<Token> raw;
              while (!at_line_end()) raw.push_back(in[i++]);
              Vec<Token> ex = expand_tokens(raw);
-@@ -3689,7 +3691,7 @@
+@@ -3691,7 +3693,7 @@
          } else if (d == "pragma") {
              static const u32 sym_once = static_name("once");
              if (program_files && !at_line_end() && in[i].kind == Tok::Ident && in[i].sym == sym_once)
@@ -1212,7 +1212,7 @@
              auto pragma_operator = [&](Token t, String text) {
                  t.line_start = false;
                  t.kind = Tok::Ident;
-@@ -3729,6 +3731,7 @@
+@@ -3731,6 +3733,7 @@
                         && in[i + 1].kind == Tok::Ident && !in[i + 1].line_start
                         && interner().name(in[i + 1].sym) == "poison") {
                  i += 2;
@@ -1220,7 +1220,7 @@
                  poison_names();
              } else if (lx.preprocessed && !at_line_end() && !(in[i].kind == Tok::Ident && in[i].sym == sym_once)) {
                  Token at = in[i];
-@@ -3737,6 +3740,7 @@
+@@ -3739,6 +3742,7 @@
                         && in[i + 1].kind == Tok::Ident && !in[i + 1].line_start) {
                  if (in[i + 2].kind == Tok::Assign && !in[i + 2].line_start)
                      fatal(loc, "FTLC does not support #pragma weak NAME = TARGET");
@@ -1228,7 +1228,7 @@
                  lx.weak_vars.insert(u64(unit_at) << 32 | in[i + 1].sym);
              } else {
                  if (!at_line_end() && in[i].kind == Tok::Ident && in[i].sym == sym_gcc) ++i;
-@@ -3819,6 +3823,7 @@
+@@ -3821,6 +3825,7 @@
                  had = res.size();
                  continue;
              }
@@ -1236,7 +1236,7 @@
              append_tokens(res, &t, 1, carry);
              carry = false;
              had = res.size();
-@@ -3862,7 +3867,8 @@
+@@ -3864,7 +3869,8 @@
      void expand(const Token& at, const Macro& m, u32 name, MacroArgs& args) {
          if (!open_reads.empty()) [[unlikely]]
              if (bool identity = m.body.size() == 1 && !m.function_like && m.body[0].kind == Tok::Ident && m.body[0].sym == name;
@@ -1246,7 +1246,7 @@
                  note_dep(name, value_of(name));
          if (m.function_like) {
              usize n = args.size() <= 1 && (args.empty() || args[0].empty()) ? m.params.empty() ? 0 : 1 : args.size();
-@@ -4219,11 +4225,15 @@
+@@ -4221,11 +4227,15 @@
          return carry;
      }
  
@@ -1263,7 +1263,7 @@
              pushed_macros.push_back({sym, {m != nullptr, m ? *m : Macro{}}});
              return;
          }
-@@ -4321,7 +4331,7 @@
+@@ -4323,7 +4333,7 @@
              return true;
          }
          if (program_files && s == "once") {
@@ -1272,7 +1272,7 @@
              k += 3;
              return true;
          }
-@@ -4388,7 +4398,7 @@
+@@ -4390,7 +4400,7 @@
              && it->body[0].kind == Tok::Ident && it->body[0].sym == builtin_syms[BAssert])
              it = nullptr, builtin_assert = true;
          if (builtin_assert && !open_reads.empty()) [[unlikely]]
@@ -1281,7 +1281,7 @@
          if (!it && t.sym == sym_line) {
              Token l = t;
              l.kind = Tok::IntLit;
-@@ -4407,7 +4417,9 @@
+@@ -4409,7 +4419,9 @@
                  c.ival = t.sym == builtin_syms[BCounter] ? next_counter++
                      : program_files                  ? i64(frames.size())
                                                : include_level(use_line(t));
@@ -1292,7 +1292,7 @@
                      read_log.push_back({0, 0, 4, {}});
                      if (share) note_dep(t.sym, {});
                  }
-@@ -5059,7 +5071,7 @@
+@@ -5061,7 +5073,7 @@
          program_files->taken.push_back({loc.line, file});
          u32 twin = program_files->id_file[program_files->id[file]];
          once.resize(program_files->id_file.size()), guards.resize(program_files->id.size(), ~u32{0});
@@ -1301,7 +1301,7 @@
          if (once[program_files->id[file]] || (guard_of(twin) && macros.contains(guards[twin]))) return;
          if (frames.size() >= 200) fatal(loc, "#include nested too deeply (200 levels)");
          if (sharing()) open_read(file);
-@@ -5465,6 +5477,11 @@
+@@ -5467,6 +5479,11 @@
              if (macros.contains(sym)) note_shadow(sym);
              return;
          }
@@ -1313,7 +1313,7 @@
          u32 n = open_reads.back().n;
          if (read_file[n] != program_files->id[cur_file] && !read_guard_of(cur_file).sym && !has_pragma_once(cur_file))
              n |= text_bit;
-@@ -5538,6 +5555,11 @@
+@@ -5540,6 +5557,11 @@
          }
          void clear() { std::ranges::fill(read, 0); }
      };
@@ -1325,7 +1325,7 @@
      struct OpenRead {
          UnorderedSet<u32> defined, expanded, unsure;
          IdSet included;
-@@ -5550,6 +5572,13 @@
+@@ -5552,6 +5574,13 @@
          i64 counter;
          usize state_from = 0;
          UnorderedMap<u32, Pair<u32, u32>> was;
@@ -1339,7 +1339,7 @@
      };
      UnorderedMap<u32, Vec<FileRead>> file_reads;
      Vec<OpenRead> open_reads;
-@@ -5611,6 +5640,7 @@
+@@ -5613,6 +5642,7 @@
          if (open_reads.empty()) return;
          u32 s = macro_state(sym), at = u32(read_file.size());
          for (OpenRead& r : open_reads) r.was.try_emplace(sym, s, at);
@@ -1347,7 +1347,7 @@
          usize c = cond_now();
          for (OpenRead& r : open_reads)
              if (r.cond == c) r.defined.insert(sym);
-@@ -5654,6 +5684,7 @@
+@@ -5656,6 +5686,7 @@
          }
      }
      void note_tests(usize j, bool def_only, bool ifndef = false) {
@@ -1355,7 +1355,7 @@
          static const u32 s_define = static_name("define"), s_endif = static_name("endif");
          if (ifndef && in[j].kind == Tok::Ident && value_of(in[j].sym) == "\x01" && in[j + 1].kind == Tok::Hash
              && in[j + 1].line_start && name_sym(in[j + 2]) == s_define && in[j + 3].kind == Tok::Ident
-@@ -5754,7 +5785,82 @@
+@@ -5756,7 +5787,82 @@
          if (!file_state[id]) file_state[id] = token_state(file_span(file));
          return file_state[id];
      }
@@ -1439,7 +1439,7 @@
          static const u32 s_define = interner().intern("define");
          UnorderedMap<u32, u8> here;
          UnorderedSet<u32> unnamed_here;
-@@ -5762,8 +5868,11 @@
+@@ -5764,8 +5870,11 @@
          Vec<u8> braces;
          usize inside = 0, parens = 0;
          bool is_static = false, is_const = false, call = false, ns = false, in_static = false, first = true, init = false;
@@ -1453,7 +1453,7 @@
          for (usize k = 0; k < s.size(); ++k) {
              Tok t = s[k].kind;
              if (t == Tok::Hash && s[k].line_start) {
-@@ -5791,11 +5900,19 @@
+@@ -5793,11 +5902,19 @@
              if (t == Tok::KwNamespace && k + 1 < s.size() && s[k + 1].kind == Tok::LBrace) unnamed = true;
              if (t == Tok::KwNamespace || (t == Tok::KwExtern && first)) ns = true;
              else if (t == Tok::KwStatic) is_static = true;
@@ -1475,7 +1475,7 @@
              else if (t == Tok::RParen && parens) --parens;
              first = false;
              if (t == Tok::Assign && parens == 0) init = true;
-@@ -5803,6 +5920,14 @@
+@@ -5805,6 +5922,14 @@
                  return 2;
              bool ends = t == Tok::Semi || (parens == 0 && (t == Tok::Assign || t == Tok::LBrace));
              if (internal && ends && is_static && call && t == Tok::LBrace && !inside) *internal = true;
@@ -1490,7 +1490,7 @@
              if (ends && is_static && !is_const && !(call && t == Tok::LBrace) && (!inside || in_static)) return 2;
              if (ends && is_static && tmpl && !call && !inside) return 2;
              if (inside && in_static && lex_options.cxx
-@@ -5821,6 +5946,7 @@
+@@ -5823,6 +5948,7 @@
                  fresh();
              }
          }
@@ -1498,7 +1498,7 @@
          if (internal) *internal |= unnamed;
          return unnamed ? 3 : 1;
      }
-@@ -5855,9 +5981,15 @@
+@@ -5857,9 +5983,15 @@
              if (t.kind != Tok::Ident) continue;
              if (t.sym < plain_seen.size() && plain_seen[t.sym] == n) continue;
              if (t.sym >= plain_seen.size()) plain_seen.resize(t.sym + 1 + t.sym / 2, 0);
@@ -1515,7 +1515,7 @@
      void note_shadow(u32 sym) {
          if (sym >= plain_seen.size() || !plain_seen[sym] || !shadows.insert(sym).second) return;
          if (auto it = plain_in.find(sym); it != plain_in.end())
-@@ -5888,6 +6020,9 @@
+@@ -5890,6 +6022,9 @@
          }
          return 0;
      }
@@ -1525,7 +1525,7 @@
      void have_read(u32 n) {
          Vec<u32> work{n};
          u32 line = ~0u;
-@@ -5968,6 +6103,10 @@
+@@ -5970,6 +6105,10 @@
              String n =
                  program_files->read_guard(program_files->resolver, program_files->id_file[id], &g.plain, &g.closing_rest);
              g.sym = n.empty() ? 0 : interner().intern(n);
@@ -1536,7 +1536,7 @@
          }
          return g;
      }
-@@ -6054,6 +6193,7 @@
+@@ -6056,6 +6195,7 @@
          have_read(plain_n);
      }
      void open_read(u32 file) {
@@ -1544,7 +1544,7 @@
          ReadGuard& rg = read_guard_of(file);
          u32 g = rg.plain ? rg.sym : 0, bg = rg.plain ? 0 : rg.sym;
          bool po = has_pragma_once(file);
-@@ -6098,8 +6238,8 @@
+@@ -6100,8 +6240,8 @@
          return std::ranges::all_of(own, [&](u32 m) { return has_read(m, read_guard_sym[m]); });
      }
      Vec<u8> file_internal;
@@ -1555,7 +1555,7 @@
          if (file_internal.size() <= id) file_internal.resize(program_files->id_file.size(), 0);
          if (!file_internal[id]) {
              bool internal = false;
-@@ -6109,6 +6249,7 @@
+@@ -6111,6 +6251,7 @@
          return file_internal[id] == 2;
      }
      void close_read() {
@@ -1563,7 +1563,7 @@
          note_plain();
          if (usize b = open_reads.back().state_from; b < dst->size() && token_state(TokenSpan(dst->data() + b, dst->size() - b)) != 1)
              for (OpenRead& r : open_reads) r.kept = false;
-@@ -6142,10 +6283,296 @@
+@@ -6144,10 +6285,296 @@
          Vec<FileRead>& fr = file_reads[read_file[r.n]];
          if (fr.size() < 32 && r.kept) fr.push_back({std::move(r.ctx), std::move(r.deps), r.n, std::move(own)});
      }
@@ -1860,7 +1860,7 @@
          used_from.clear(), used_at.clear(), used_inside.clear(), same_value.clear(), plain_in.clear();
      }
      void note_unit_reads() {
-@@ -6163,7 +6590,7 @@
+@@ -6165,7 +6592,7 @@
          }
          read_after.clear(), unit_out_from = dst->size();
          program_files->unit_reads_partial.push_back(exchange(reads_partial, false));
