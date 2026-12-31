@@ -73,7 +73,7 @@ File counts include subfolders. Sizes are sums of file sizes (1 MB = 1,000,000 b
 | `follow-ups/warm-image/` | 236 | 2.51 MB | A compile server that keeps the analysed program and forks for each build: findings, patch, scripts, raw output |
 | `follow-ups/batching/` | 623 | 0.39 MB | Unity files of Qt's sources with the fork, batching inside the compiler, trimmed Qt features: findings, patches, scripts, raw output |
 | `follow-ups/prefix-snapshot/` | 840 | 4.74 MB | A prototype in the fork that parses the shared headers once and forks a process per file: findings, patches, scripts, raw output |
-| **Total** | **3110** | **52.80 MB** | |
+| **Total** | **4171** | **52.80 MB** | |
 
 ## What was left out
 
