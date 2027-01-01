@@ -1,0 +1,3 @@
+o-981ab3f868: 14 of 14 sources compile alone, prefix 467 of 622 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h'], ok True
+o-db294c9b0d: 78 of 78 sources compile alone, prefix 524 of 926 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h'], ok True
+o-1a3b7319df: 63 of 63 sources compile alone, prefix 134 of 662 headers, dropped ['shim.h', 'hb-shaper-list.hh', 'hb-ot-face-table-list.hh', 'hb-subset-plan-member-list.hh'], ok True

@@ -1,0 +1,61 @@
+diff -ruN t1/src/rt/os/linux.c t2/src/rt/os/linux.c
+--- t1/src/rt/os/linux.c
++++ t2/src/rt/os/linux.c
+@@ -203,7 +203,7 @@
+   }
+   __ftl_owner_exit();
+   __ftl_spare_put_all_at_exit();
+-  for (int k = 0; k < 2; k++)
++  for (int k = 0; k < 16; k++)
+     if (__ftl_big_cache[k]) {
+       __builtin_syscall(__FTL_NR_munmap, (long)(__ftl_big_cache[k] - 16), __ftl_big_size(__ftl_big_cache[k]) + 16);
+       __ftl_big_cache[k] = 0;
+diff -ruN t1/src/rt/runtime/malloc.c t2/src/rt/runtime/malloc.c
+--- t1/src/rt/runtime/malloc.c
++++ t2/src/rt/runtime/malloc.c
+@@ -113,7 +113,7 @@
+ #define __FTL_SHARED_CLASS 65
+ extern int __ftl_threaded;
+ __thread long __ftl_hoard[105 - __FTL_SHARED_CLASS];
+-#define __FTL_PURGE_BYTES 16777216
++#define __FTL_PURGE_BYTES (1L << 40)
+ __thread long __ftl_purgeable;
+ long __ftl_spare_dirty;
+ long __ftl_purge_list(char* p, int drop) {
+@@ -441,16 +441,21 @@
+   long k = c - 65;
+   return (4 + (k & 3) + 1) << (10 + k / 4 - 2);
+ }
+-__thread char* __ftl_big_cache[2];
++#define __FTL_BIG_SLOTS 16
++__thread char* __ftl_big_cache[__FTL_BIG_SLOTS];
+ #define __FTL_BIG_KEEP (8388608L - 16)
+ long __ftl_big_size(char* b) { return b ? __FTL_SIZE(*(long*)(b - 16)) : 0; }
+ __attribute__((noinline)) void* __ftl_malloc_slow(unsigned long n) {
+   if (__FTL_HARD && !__ftl_heap_key) __ftl_heap_key_init();
+   if (n > 1048576) {
+     if (n > 0x7fffffffffffL) { errno = 12; return 0; }
+-    long s0 = __ftl_big_size(__ftl_big_cache[0]), s1 = __ftl_big_size(__ftl_big_cache[1]);
+-    int k = s0 >= s1 ? 0 : 1;
+-    if ((k ? s1 : s0) < (long)n) k = -1;
++    int k = -1;
++    long best = 0;
++    for (int j = 0; j < __FTL_BIG_SLOTS; j++) {
++      long sj = __ftl_big_size(__ftl_big_cache[j]);
++      if (sj >= (long)n && (k < 0 || sj < best)) k = j, best = sj;
++    }
++    if (k >= 0 && best > 4 * (long)n + 4194304) k = -1;
+     if (k >= 0) {
+       char* b = __ftl_big_cache[k];
+       __ftl_big_cache[k] = 0;
+@@ -587,7 +592,9 @@
+   if (cls == 255) {
+     __ftl_mem_live -= sz;
+     if (sz <= 67108864) {
+-      int k = __ftl_big_size(__ftl_big_cache[0]) <= __ftl_big_size(__ftl_big_cache[1]) ? 0 : 1;
++      int k = 0;
++      for (int j = 1; j < __FTL_BIG_SLOTS; j++)
++        if (__ftl_big_size(__ftl_big_cache[j]) < __ftl_big_size(__ftl_big_cache[k])) k = j;
+       char* e = __ftl_big_cache[k];
+       if (__ftl_big_size(e) < sz &&
+           (sz <= __FTL_BIG_KEEP || !__builtin_syscall(__FTL_NR_madvise, (long)(c + __FTL_BIG_KEEP), sz - __FTL_BIG_KEEP, 4))) {

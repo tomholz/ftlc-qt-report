@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/itemlegacy/harvestflask.cpp"
+#include "<qt>/app/src/src/itemlegacy/incubated.cpp"
+#include "<qt>/app/src/src/itemlegacy/itemlegacy.cpp"
+#include "<qt>/app/src/src/itemlegacy/labyrinth.cpp"
+#include "<qt>/app/src/src/itemlegacy/modline.cpp"
+#include "<qt>/app/src/src/itemlegacy/oldvalue.cpp"
+#include "<qt>/app/src/src/itemlegacy/renamedunique.cpp"
+#include "<qt>/app/src/src/itemlegacy/retiredmod.cpp"

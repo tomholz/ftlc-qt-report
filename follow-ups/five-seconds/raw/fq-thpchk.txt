@@ -1,0 +1,6 @@
+THP_enabled:	1
+get before 0
+set 0
+get after 1
+THP_enabled:	0
+

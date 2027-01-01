@@ -1,0 +1,2 @@
+-rwxr-xr-x. 1 user user 33645136 Jan  1 10:32 build/ftlc.gcc
+ftlc 0.5.1 (x64-linux, pakompom fork)

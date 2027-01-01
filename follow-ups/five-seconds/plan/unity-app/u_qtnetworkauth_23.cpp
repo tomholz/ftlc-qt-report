@@ -1,0 +1,8 @@
+#include "<qt>/qtnetworkauth/src/oauth/qabstractoauth.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qabstractoauth2.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qabstractoauthreplyhandler.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qoauth1.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qoauth1signature.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qoauth2authorizationcodeflow.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qoauth2deviceauthorizationflow.cpp"
+#include "<qt>/qtnetworkauth/src/oauth/qoauthhttpserverreplyhandler.cpp"

@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/bucket.cpp"
+#include "<qt>/app/src/src/buyout.cpp"
+#include "<qt>/app/src/src/buyoutmanager.cpp"
+#include "<qt>/app/src/src/column.cpp"
+#include "<qt>/app/src/src/currency.cpp"
+#include "<qt>/app/src/src/affixtable.cpp"
+#include "<qt>/app/src/src/gamedata.cpp"
+#include "<qt>/app/src/src/imagecache.cpp"

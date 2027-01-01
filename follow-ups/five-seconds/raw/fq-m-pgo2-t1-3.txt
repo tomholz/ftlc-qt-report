@@ -1,0 +1,4 @@
+groups that ended last: main (168 sources) 5.46 s, o-88fe5a6f44 (511 sources) 4.98 s, o-443b82cb4d (109 sources) 4.86 s, o-db294c9b0d (78 sources) 4.86 s, o-a298fd24e2 (52 sources) 4.78 s
+ ftlc: 0/1267 compiled, scan 0.35 ms, compile 0.28 ms, load 39.64 ms, link 106.58 ms
+
+compile 5.46 s, link 0.18 s, total 5.64 s, rc 0

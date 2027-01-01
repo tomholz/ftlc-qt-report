@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+# nothp <cmd...>: run a command with transparent huge pages turned off for it and everything it starts
+import ctypes,os,sys
+ctypes.CDLL(None).prctl(41,1,0,0,0); os.execvp(sys.argv[1],sys.argv[1:])

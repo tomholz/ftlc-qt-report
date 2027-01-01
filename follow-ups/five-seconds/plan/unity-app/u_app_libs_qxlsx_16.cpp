@@ -1,0 +1,8 @@
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcellrange.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcontenttypes.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdrawinganchor.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxrichstring.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxworkbook.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxabstractooxmlfile.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcellreference.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdatavalidation.cpp"

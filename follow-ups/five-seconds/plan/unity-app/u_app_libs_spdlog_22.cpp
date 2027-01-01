@@ -1,0 +1,7 @@
+#include "<qt>/app-libs/spdlog/src/spdlog.cpp"
+#include "<qt>/app-libs/spdlog/src/stdout_sinks.cpp"
+#include "<qt>/app-libs/spdlog/src/color_sinks.cpp"
+#include "<qt>/app-libs/spdlog/src/file_sinks.cpp"
+#include "<qt>/app-libs/spdlog/src/async.cpp"
+#include "<qt>/app-libs/spdlog/src/cfg.cpp"
+#include "<qt>/app-libs/spdlog/src/bundled_fmtlib_format.cpp"

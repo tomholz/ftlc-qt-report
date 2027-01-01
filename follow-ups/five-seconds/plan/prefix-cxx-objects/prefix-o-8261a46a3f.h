@@ -1,0 +1,12 @@
+#pragma once
+#include "<qt>/wayland-src/gen/config.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/src/wayland-client.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/cursor/xcursor.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/src/wayland-util.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/src/wayland-client-core.h"
+#include "<qt>/wayland-src/ffi/ffi.h"
+#include "<qt>/wayland-src/gen/wayland-version.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/src/wayland-os.h"
+#include "<qt>/wayland-src/gen/wayland-client-protocol.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/cursor/os-compatibility.h"
+#include "<qt>/wayland-src/src/wayland-1.26.0/src/wayland-private.h"

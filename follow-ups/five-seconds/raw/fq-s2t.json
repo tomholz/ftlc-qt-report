@@ -1,0 +1,1 @@
+{"name": "s2t", "rc": 0, "wall": 0.196, "cpu": 0.2, "user": 0.1, "sys": 0.1, "anon_peak_GiB": 0.5, "memory_peak_GiB": 0.56, "oom_kill": "0", "cmd": ["bash", "<qt>/scratch/forkbuild/quest5/out/s2t/run.sh"], "busy_cores_user_sys_per_0.2s": []}

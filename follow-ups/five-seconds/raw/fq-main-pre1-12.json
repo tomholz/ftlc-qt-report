@@ -1,0 +1,1 @@
+{"name": "main-pre1-12", "rc": 0, "wall": 19.235, "cpu": 170.7, "user": 132.4, "sys": 38.3, "anon_peak_GiB": 2.82, "memory_peak_GiB": 5.74, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/quest5/bin/qb.py", "<qt>/scratch/forkbuild/instant/pf/build/ftlc", "<qt>/scratch/forkbuild/quest5/out/pre1", "<qt>/scratch/forkbuild/quest5/obj/pf"]}

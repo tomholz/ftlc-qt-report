@@ -1,0 +1,1 @@
+{"name": "plan16h", "rc": 0, "wall": 0.07, "cpu": 0.1, "user": 0.1, "sys": 0.0, "anon_peak_GiB": 0.03, "memory_peak_GiB": 0.04, "oom_kill": "0", "cmd": ["python3", "<qt>/scratch/forkbuild/quest5/bin/orch.py", "plan", "<qt>/scratch/forkbuild/quest5/orch/specs-un16h.json"], "busy_cores_user_sys_per_0.2s": []}

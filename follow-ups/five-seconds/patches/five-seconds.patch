@@ -1,0 +1,949 @@
+diff -ruN a/src/driver/main.cpp b/src/driver/main.cpp
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -3159,9 +3159,6 @@
+         rss = ru.ru_maxrss;
+         cpu = f64(ru.ru_utime.tv_sec + ru.ru_stime.tv_sec) + f64(ru.ru_utime.tv_usec + ru.ru_stime.tv_usec) / 1e6;
+         marks += " sys_us=" + std::to_string(ru.ru_stime.tv_sec * 1000000 + ru.ru_stime.tv_usec) + " faults=" + std::to_string(ru.ru_minflt);
+-        timespec mono{};
+-        clock_gettime(CLOCK_MONOTONIC, &mono);
+-        marks += " pid=" + std::to_string(getpid()) + " done_us=" + std::to_string(u64(mono.tv_sec) * 1000000 + u64(mono.tv_nsec) / 1000);
+         if (std::FILE* f = std::fopen("/proc/self/smaps_rollup", "r")) {
+             char line[256];
+             for (long v; std::fgets(line, sizeof line, f);)
+@@ -3195,6 +3192,9 @@
+     void* arg = nullptr;
+     // Token slots kept free after the prefix for the source.
+     usize room = usize{4} << 20;
++    // Set for a child: called at the end of compile() with its result, ends the process and does not return.
++    // The child then frees nothing: each free of a block that came with the snapshot copies a page first.
++    void (*leave)(int rc) = nullptr;
+     bool child = false;
+     // The state of compile() that the continuation needs.
+     Options* opt = nullptr;
+@@ -3204,6 +3204,7 @@
+     StringSet* system_deps = nullptr;
+     const char** object = nullptr;
+     String object_path;
++    usize user_start = 0;
+ };
+ static PrefixRun prefix_run;
+ 
+@@ -3213,6 +3214,26 @@
+     Options& opt = *r.opt;
+     IncludePlan& plan = *r.plan;
+     const usize pushed = plan.pushed.size();
++    // A name among the prefix's tokens was not a macro when the prefix read it (see Preprocessor::taint_name).
++    // The library's own tokens come before user_start: no macro of the source reaches them.
++    if (Ftl::lex_prefix_track) {
++        const u32 scanned = u32(plan.first_line.size() - 1);
++        u32 line = ~0u, id = ~0u;
++        for (usize k = min(r.user_start, r.lx->tokens.size()); k < r.lx->tokens.size(); ++k)
++            if (const Ftl::Token& t = r.lx->tokens[k]; t.kind == Ftl::Tok::Ident) {
++                if ((t.sym >> 6) >= Ftl::lex_prefix_asked.size()) Ftl::lex_prefix_asked.resize((t.sym >> 6) + 1024);
++                Ftl::lex_prefix_asked[t.sym >> 6] |= u64{1} << (t.sym & 63);
++                if (t.line != line) {
++                    line = t.line;
++                    usize f = line < plan.first_line.back()
++                        ? usize(std::ranges::upper_bound(plan.first_line, line) - plan.first_line.begin()) - 1
++                        : scanned + usize(std::ranges::upper_bound(plan.late_end, line) - plan.late_end.begin());
++                    id = f < plan.id.size() ? plan.id[f] : ~0u;
++                }
++                if (id != ~0u) Ftl::lex_prefix_asks.push_back({id, t.sym});
++            }
++        Ftl::lex_prefix_asks_finish();
++    }
+     if (Ftl::diag_errors() || !r.fork_sources(r.arg, opt, r.object_path)) return false;
+     r.child = true;
+     *r.object = r.object_path.c_str();
+@@ -3226,6 +3247,7 @@
+     Ftl::set_diag_file(opt.input);
+     Ftl::lex_options.files = &plan, Ftl::lex_options.line_map = &plan.map, Ftl::lex_options.spellings = true;
+     Ftl::lex_more(u32(file), *r.lx, toks);
++    if (!Ftl::lex_prefix_misfit.empty()) r.fail(r.arg, ("the source does not compile after the prefix: " + Ftl::lex_prefix_misfit).c_str());
+     count.mark("lex");
+     Ftl::lex_options.files = nullptr, Ftl::lex_options.line_map = nullptr, Ftl::lex_options.spellings = false;
+     if (opt.deps || *r.object)
+@@ -3621,6 +3643,7 @@
+     if (opt.prefix_mode == 2) {
+         PrefixRun& r = prefix_run;
+         r.opt = &opt, r.plan = &plan, r.lx = &lx, r.deps = &deps, r.system_deps = &system_deps, r.object = &object;
++        r.user_start = user_start;
+         parse_setup.more = prefix_more, parse_setup.more_fail = prefix_fail, parse_setup.more_room = r.room;
+     }
+     Program prog = parse(lx, user_start, cxx);
+@@ -3811,6 +3834,22 @@
+         exe.memo_all = !memo.disk.empty() || pack;
+     }
+     if (facts) IR::Facts::on = true, IR::Facts::begin(mod);
++    if (std::getenv("FTLC_IRLOG")) {
++        usize with = 0, blocks = 0;
++        UnorderedMap<String, usize> first;
++        for (IR::Function* f : mod.funcs)
++            if (f && !f->blocks.empty()) {
++                ++with, blocks += f->blocks.size();
++                usize cut = f->name.find_first_of("<(");
++                first[f->name.substr(0, min<usize>(cut == String::npos ? 24 : cut, 24))] += f->blocks.size();
++            }
++        Vec<Pair<usize, String>> top;
++        for (auto& [k, v] : first) top.push_back({v, k});
++        std::sort(top.begin(), top.end(), [](auto& a, auto& b) { return a.first > b.first; });
++        String t;
++        for (usize i = 0; i < min<usize>(top.size(), 14); ++i) t += " " + top[i].second + ":" + std::to_string(top[i].first);
++        std::fprintf(stderr, "IR %s: %zu functions, %zu with a body, %zu blocks, %zu globals;%s\n", opt.input, mod.funcs.size(), with, blocks, mod.globals.size(), t.c_str());
++    }
+     IR::optimize(mod, opt.opt_level, opt.emit_ir ? nullptr : &exe);
+     if (exe.memo_on && memo.verify)
+         std::fprintf(stderr, "ftlc: runtime memo: %zu functions verified\n", memo.hits.load());
+@@ -3983,6 +4022,7 @@
+             FunctionPack::report(false, p->hits.load(), p->misses.load());
+     }
+     diag_summary();
++    if (prefix_run.leave) prefix_run.leave(0);
+     if (skip_teardown && !opt.separate && !cache_session && !std::getenv("FTLC_PROFILE")) {
+         std::fflush(nullptr);
+         _exit(0);
+@@ -4027,7 +4067,7 @@
+     static constexpr StringView same_output[] = {"FTLC_CACHE=", "FTLC_CACHE_DIR=", "FTLC_CACHE_SIZE=",
+         "FTLC_CACHE_VERIFY=", "FTLC_NOCACHE=", "FTLC_JOBS=", "FTLC_UNIT_JOBS=", "FTLC_MIN_PARALLEL_WORK=",
+         "FTLC_VERIFY_IR=", "FTLC_RUN_CACHE_MAX=", "FTLC_DIFF_TIMEOUT=", "FTLC_REQUIRE_LEVEL=",
+-        "FTLC_LINK_AGAIN=", "FTLC_COUNT=", "FTLC_PREFIX=", "FTLC_PREFIX_LOG=", "FTLC_PREFIX_ROOM=", "FTLC_PREFIX_IDLE="};
++        "FTLC_LINK_AGAIN=", "FTLC_COUNT=", "FTLC_PREFIX=", "FTLC_PREFIX_LOG=", "FTLC_PREFIX_ROOM=", "FTLC_PREFIX_ROOM_KEEP=", "FTLC_PREFIX_TEARDOWN=", "FTLC_PREFIX_IDLE="};
+     for (char** e = environ; *e; ++e) {
+         StringView v(*e);
+         if (v.starts_with("FTLC_") && none_of(same_output, [&](StringView a) { return v.starts_with(a); }))
+diff -ruN a/src/driver/separate.cpp b/src/driver/separate.cpp
+--- a/src/driver/separate.cpp
++++ b/src/driver/separate.cpp
+@@ -207,7 +207,9 @@
+ // The prefix header of a C++ source, or -1.
+ static i32 source_prefix(const Options& opt, usize k) {
+     if (opt.prefixes.empty() || k >= opt.inputs.size() || is_object_path(opt.inputs[k])
+-        || input_lang(opt, opt.inputs[k], k) != Options::Lang::Cxx)
++        || (input_lang(opt, opt.inputs[k], k) != Options::Lang::Cxx
++            // FTLC_PREFIX_C=1: C sources continue a snapshot too. All sources of one prefix must then be of one language.
++            && !(input_lang(opt, opt.inputs[k], k) == Options::Lang::C && std::getenv("FTLC_PREFIX_C"))))
+         return -1;
+     return input_prefix(opt, k);
+ }
+@@ -216,7 +218,14 @@
+ // The process that reaps a compile gives its slot back.
+ struct Slots {
+     int fd[2] = {-1, -1};
++    // FTLC_SLOTS=<read>,<write>: a pipe of job tokens shared by several ftlc commands that run side by side.
++    static bool pooled() { return std::getenv("FTLC_SLOTS") != nullptr; }
+     void open(usize n) {
++        if (const char* e = std::getenv("FTLC_SLOTS")) {
++            if (std::sscanf(e, "%d,%d", &fd[0], &fd[1]) != 2) fatal("FTLC_SLOTS: expected <read fd>,<write fd>");
++            fcntl(fd[0], F_SETFL, fcntl(fd[0], F_GETFL) | O_NONBLOCK);
++            return;
++        }
+         if (pipe(fd) || fcntl(fd[0], F_SETFL, O_NONBLOCK)) fatal("cannot create a pipe: {}", std::strerror(errno));
+         for (usize i = 0; i < n; ++i) put();
+     }
+@@ -320,13 +329,25 @@
+ 
+     bool child(Options& o, String& object, Options::Lang lang, const String& source, const String& to, int threads) {
+         count.start();
++        if (std::getenv("FTLC_PREFIX_THP")) prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0);
+         serialize_frontend(false);
+         set_jobs(threads);
+         child_input = source, child_object = object = to;
++        // What the child says waits in a file: when the source does not compile after the prefix, the snapshot
++        // process drops it and the driver compiles the source alone (FTLC_PREFIX_RETRY=0: report the errors).
++        if (retry()) {
++            std::fflush(nullptr);
++            int fd = open((to + ".err").c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
++            if (fd >= 0) dup2(fd, 2), close(fd);
++        }
+         o.input = child_input.c_str(), o.input_langs = {lang}, o.inputs = {o.input};
+         catch_crashes(o.inputs);
+         return true;
+     }
++    static bool retry() {
++        const char* e = std::getenv("FTLC_PREFIX_RETRY");
++        return !e || *e != '0';
++    }
+     static bool fork_sources(void* arg, Options& o, String& object) {
+         PrefixFan& f = *static_cast<PrefixFan*>(arg);
+         count.done("prefix", f.opt.prefixes[usize(source_prefix(f.opt, f.sources[0]))].c_str());
+@@ -334,21 +355,54 @@
+         if (!f.server.empty() && Track::recorder && !Run::fork_child()) return f.serve(o, object);
+         usize running = 0, next = 0;
+         int failed = 0;
++        Vec<Pair<pid_t, usize>> pids;
+         // This process came with a slot. Its first child inherits it.
+         bool have = true;
+         while (running || (!failed && next < f.sources.size())) {
+             while (!failed && next < f.sources.size() && (have || f.slots.take(running == 0))) {
+                 have = false;
+                 usize k = f.sources[next++];
+-                if (!Run::fork_child()) return f.child(o, object, f.opt.input_langs[k], f.opt.inputs[k], f.paths[k], f.workers);
++                pid_t pid = Run::fork_child();
++                if (!pid) return f.child(o, object, f.opt.input_langs[k], f.opt.inputs[k], f.paths[k], f.workers);
++                pids.push_back({pid, k});
+                 ++running;
+             }
+             int ws;
+-            while (waitpid(-1, &ws, 0) < 0)
++            pid_t got = 0;
++            // With shared slots another command may free one while our children still run: wait for either.
++            if (Slots::pooled() && running && !failed && next < f.sources.size()) {
++                got = waitpid(-1, &ws, WNOHANG);
++                if (got == 0) {
++                    pollfd p{f.slots.fd[0], POLLIN, 0};
++                    poll(&p, 1, 1);
++                    continue;
++                }
++                if (got < 0) {
++                    if (errno == EINTR) continue;
++                    fatal("waiting for separate compiler: {}", std::strerror(errno));
++                }
++            } else
++            while ((got = waitpid(-1, &ws, 0)) < 0)
+                 if (errno != EINTR) fatal("waiting for separate compiler: {}", std::strerror(errno));
+             --running;
+             f.slots.put();
+-            failed = max(failed, Run::exit_status(ws));
++            int rc = Run::exit_status(ws);
++            if (retry())
++                for (auto& [pid, k] : pids) {
++                    if (pid != got) continue;
++                    const String err = f.paths[k] + ".err";
++                    if (rc) {
++                        // An ordinary failure: the source may be one that the prefix does not fit.
++                        if (WIFEXITED(ws) && access((f.paths[k] + ".alone").c_str(), F_OK)) {
++                            unlink(f.paths[k].c_str());
++                            write_whole(f.paths[k] + ".alone", "the source does not compile after the prefix");
++                            rc = 0;
++                        } else if (String text; read_regular_file(err, text)) std::fputs(text.c_str(), stderr);
++                    } else if (String text; read_regular_file(err, text) && !text.empty()) std::fputs(text.c_str(), stderr);
++                    unlink(err.c_str());
++                    pid = -1;
++                }
++            failed = max(failed, rc);
+         }
+         std::fflush(nullptr);
+         _exit(failed);
+@@ -438,17 +492,7 @@
+                     wanted.push_back({Options::Lang(std::atoi(String(line.substr(0, t1)).c_str())),
+                                       String(line.substr(t1 + 1, t2 - t1 - 1)), String(line.substr(t2 + 1))});
+             }
+-            // Experiment: where the time of a request goes (lines "server ..." and "reap ..." in the count file).
+-            auto mono_us = [] {
+-                timespec t{};
+-                clock_gettime(CLOCK_MONOTONIC, &t);
+-                return u64(t.tv_sec) * 1000000 + u64(t.tv_nsec) / 1000;
+-            };
+-            String timing;
+-            u64 t_begin = mono_us();
+-            bool is_current = current();
+-            u64 t_checked = mono_us(), fork_us = 0, fork_max = 0;
+-            if (out[0] < 0 || wanted.empty() || !is_current) {
++            if (out[0] < 0 || wanted.empty() || !current()) {
+                 PrefixServer::send_all(c, "stale\n");
+                 close(c);
+                 if (out[0] >= 0) close(out[0]), close(out[1]);
+@@ -460,14 +504,7 @@
+             while (running || next < wanted.size()) {
+                 while (running < cap && next < wanted.size()) {
+                     const PrefixServer::Source& w = wanted[next++];
+-                    u64 f0 = mono_us();
+-                    pid_t kid = fork();
+-                    if (kid > 0) {
+-                        u64 took = mono_us() - f0;
+-                        fork_us += took, fork_max = max(fork_max, took);
+-                        timing += "forked pid=" + std::to_string(kid) + " at_us=" + std::to_string(f0) + " took_us=" + std::to_string(took) + "\n";
+-                    }
+-                    if (!kid) {
++                    if (!fork()) {
+                         dup2(out[0], 1), dup2(out[1], 2);
+                         for (int fd : {out[0], out[1], c, ls, d, null}) close(fd);
+                         if (count_file.empty()) unsetenv("FTLC_COUNT");
+@@ -477,21 +514,11 @@
+                     ++running;
+                 }
+                 int ws;
+-                pid_t gone;
+-                while ((gone = waitpid(-1, &ws, 0)) < 0)
++                while (waitpid(-1, &ws, 0) < 0)
+                     if (errno != EINTR) leave();
+-                timing += "reap pid=" + std::to_string(gone) + " at_us=" + std::to_string(mono_us()) + "\n";
+                 --running;
+                 failed = max(failed, Run::exit_status(ws));
+             }
+-            if (!count_file.empty()) {
+-                timing += "server n=" + std::to_string(wanted.size()) + " width=" + std::to_string(cap) + " check_us=" + std::to_string(t_checked - t_begin)
+-                    + " fork_us=" + std::to_string(fork_us) + " fork_max_us=" + std::to_string(fork_max) + " loop_us=" + std::to_string(mono_us() - t_checked) + "\n";
+-                if (int o = open(count_file.c_str(), O_WRONLY | O_APPEND | O_CREAT, 0644); o >= 0) {
+-                    if (write(o, timing.data(), timing.size()) < 0) {}
+-                    close(o);
+-                }
+-            }
+             close(out[0]), close(out[1]);
+             PrefixServer::send_all(c, "done " + std::to_string(failed) + "\n");
+             close(c);
+@@ -560,11 +587,6 @@
+     if (shared && !inputs.hit(paths.back())) dirty.insert(dirty.begin(), opt.inputs.size());
+     bool current = linked && dirty.empty();
+     auto scanned = Clock::now();
+-    // Experiment: PFX_LAPS=1 prints when the parts of the compile phase end, in ms after the scan.
+-    auto lap = [&](const char* what) {
+-        if (std::getenv("PFX_LAPS"))
+-            std::fprintf(stderr, "ftlc: lap %s %.1f ms\n", what, std::chrono::duration<f64, std::milli>(Clock::now() - scanned).count());
+-    };
+     if (!dirty.empty() && (!standalone || reuse) && mkdir(dir.c_str(), 0777) && errno != EEXIST)
+         fatal("cannot create '{}': {}", dir, std::strerror(errno));
+     usize reused = 0, generated = 0;
+@@ -582,20 +604,6 @@
+         for (const auto& g : groups)
+             erase_if(dirty, [&](usize k) { return contains(g.second, k); });
+     }
+-    // Experiment: PFX_FIRST=<a>,<b>: the dirty sources whose path contains one of these words start first.
+-    if (const char* first = std::getenv("PFX_FIRST")) {
+-        Vec<String> words;
+-        for (StringView rest = first; !rest.empty();) {
+-            usize c = rest.find(',');
+-            words.emplace_back(rest.substr(0, c));
+-            rest = c == StringView::npos ? StringView{} : rest.substr(c + 1);
+-        }
+-        auto early = [&](usize k) {
+-            return k < opt.inputs.size() && any_of(words, [&](const String& w) { return StringView(opt.inputs[k]).find(w) != StringView::npos; });
+-        };
+-        std::stable_partition(dirty.begin(), dirty.end(), early);
+-        for (auto& g : groups) std::stable_partition(g.second.begin(), g.second.end(), early);
+-    }
+     // Parsing and lowering use per-process arenas and a single interner.
+     // Fan out only for a batch. Give the usual single edit every worker.
+     Backend::NativeLink linker;
+@@ -610,7 +618,6 @@
+                 for (usize i = 0; i < paths.size(); ++i)
+                     if (!contains(but, i) && !read_regular_file(paths[i], objects[i])) objects[i].clear();
+                 linker.prepare(objects);
+-                lap("reader-done");
+             });
+     };
+     // Sources whose compile left its observations in a file beside the object.
+@@ -647,7 +654,6 @@
+         }
+         groups.erase(groups.begin() + isize(g));
+     }
+-    lap("asked-snapshots");
+     // What is left forks compilers: not beside a running thread.
+     if (reader.joinable() && !(dirty.empty() && groups.empty())) reader.join();
+     const bool single = dirty.size() == 1 && groups.empty();
+@@ -673,18 +679,26 @@
+         }
+         return rc;
+     };
++    Vec<u8> bare(opt.inputs.size() + 1, 0);
+     // Runs in the snapshot process of groups[g], forked by the loop below.
+     auto snapshot = [&](usize g) {
+         const i32 pre = groups[g].first;
++        // FTLC_PREFIX_THP=1: the snapshot process takes huge pages where the children it forks do not. A fork
++        // then copies a few hundred entries of the page table, not a few hundred thousand.
++        if (std::getenv("FTLC_PREFIX_THP")) prctl(PR_SET_THP_DISABLE, 0, 0, 0, 0);
+         Options o = opt;
+         // The unit that holds the prefix has no file of its own. This name is never read.
+-        String name = dir + "/prefix-" + Hasher().field(opt.prefixes[usize(pre)]).finish().hex() + ".cpp";
+-        o.input = name.c_str(), o.input_langs = {Options::Lang::Cxx}, o.inputs = {o.input};
++        const Options::Lang lang = input_lang(opt, opt.inputs[groups[g].second[0]], groups[g].second[0]);
++        for (usize k : groups[g].second)
++            if (input_lang(opt, opt.inputs[k], k) != lang) fatal("--prefix: C and C++ sources share the prefix '{}'", opt.prefixes[usize(pre)]);
++        String name = dir + "/prefix-" + Hasher().field(opt.prefixes[usize(pre)]).finish().hex() + (lang == Options::Lang::C ? ".c" : ".cpp");
++        o.input = name.c_str(), o.input_langs = {lang}, o.inputs = {o.input};
+         o.predefs += prefix_include(opt, pre), o.prefix_mode = 2;
++        if (const char* e = std::getenv("FTLC_PREFIX_TAINT"); !e || *e != '0') Ftl::lex_prefix_track = true;
+         o.time_phases = o.time_json = false;
+         if (shared) parse_setup.runtime_imports = runtime;
+         if (const char* room = std::getenv("FTLC_PREFIX_ROOM")) prefix_run.room = std::strtoull(room, nullptr, 10);
+-        PrefixFan fan{opt, paths, groups[g].second, slots, max(1, jobs() / int(width)), dir,
++        PrefixFan fan{opt, paths, groups[g].second, slots, Slots::pooled() ? 1 : max(1, jobs() / int(width)), dir,
+                       opt.prefix_server ? server_name(pre) : String(), {}, {}};
+         prefix_run.fork_sources = PrefixFan::fork_sources, prefix_run.fail = PrefixFan::fail, prefix_run.arg = &fan;
+         // The children must not inherit a thread pool that has no threads.
+@@ -693,6 +707,19 @@
+         FunctionPack pack;
+         Track::Recorder rec;
+         if (reuse) Track::recorder = &rec;
++        // A child that compiled its source ends here, inside compile(): see PrefixRun::leave. FTLC_PREFIX_TEARDOWN=1:
++        // it comes back and frees everything first, as before.
++        static Function<void(int)> leave;
++        leave = [&](int rc) {
++            pack.finish(!rc && (!Track::recorder || !Track::recorder->uncacheable), &cfg, opt.time_json || opt.time_phases);
++            count.mark("end");
++            Track::recorder = nullptr;
++            rc = compiled_unit(fan.child_object, rc, rec);
++            count.done("child", fan.child_input.c_str());
++            std::fflush(nullptr);
++            _exit(rc);
++        };
++        if (!std::getenv("FTLC_PREFIX_TEARDOWN")) prefix_run.leave = [](int rc) { leave(rc); };
+         int rc = compile_unit(o, &unit, name.c_str(), cfg, key, pack, opt.time_json || opt.time_phases);
+         // Only a child comes back, with its source compiled.
+         count.mark("end");
+@@ -714,7 +741,7 @@
+             if (shared) parse_setup.runtime_imports = runtime;
+             o.input = opt.inputs[k];
+             o.input_langs = {opt.input_langs[k]};
+-            if (i32 pre = source_prefix(opt, k); pre >= 0) o.predefs += prefix_include(opt, pre), o.prefix_mode = 1;
++            if (i32 pre = source_prefix(opt, k); pre >= 0 && !bare[k]) o.predefs += prefix_include(opt, pre), o.prefix_mode = 1;
+         }
+         o.inputs = {o.input};
+         o.time_phases &= single, o.time_json = false;
+@@ -737,7 +764,8 @@
+         if (rc) return rc;
+     } else if (!dirty.empty() || !groups.empty()) {
+         usize cap = width, running = 0, next = 0, next_group = 0;
+-        if (!groups.empty()) slots.open(cap);
++        const bool pool = !groups.empty() || Slots::pooled();
++        if (pool) slots.open(cap);
+         UnorderedMap<pid_t, usize> snapshots;
+         folded.insert(folded.end(), dirty.begin(), dirty.end());
+         // A large amalgamation can dwarf its callers. Only redistribute spare
+@@ -757,39 +785,45 @@
+             for (; next_group < groups.size(); ++next_group, ++running) {
+                 slots.take(true);
+                 pid_t pid = Run::fork_child();
+-                if (!pid) {
+-                    count.start();
+-                    int rc = snapshot(next_group);
+-                    // Experiment: leave without the destructors of the globals (they write to pages shared with the snapshot).
+-                    if (std::getenv("PFX_QUICK_EXIT")) diag_drain_held(), std::fflush(nullptr), _exit(rc);
+-                    std::exit(rc);
+-                }
++                if (!pid) count.start(), std::exit(snapshot(next_group));
+                 snapshots[pid] = next_group;
+             }
+             while (!failed && running < cap && next < dirty.size()) {
+-                if (!groups.empty() && !slots.take(running == 0)) break;
++                if (pool && !slots.take(running == 0)) break;
+                 usize k = dirty[next++];
+                 if (!Run::fork_child()) {
+                     int workers = jobs() / int(cap);
+                     if (dominant) workers = k == heavy ? jobs() - int(cap) + 1 : 1;
++                    if (Slots::pooled()) workers = 1;
+                     set_jobs(workers);
+                     count.start();
+                     int rc = one(k);
+                     count.done("alone", k < opt.inputs.size() ? opt.inputs[k] : "<runtime>");
+-                    if (std::getenv("PFX_QUICK_EXIT")) diag_drain_held(), std::fflush(nullptr), _exit(rc);
+                     std::exit(rc);
+                 }
+                 ++running;
+             }
+             int ws;
+             pid_t done;
++            if (Slots::pooled() && running && !failed && next < dirty.size() && running < cap) {
++                done = waitpid(-1, &ws, WNOHANG);
++                if (done == 0) {
++                    pollfd p{slots.fd[0], POLLIN, 0};
++                    poll(&p, 1, 1);
++                    continue;
++                }
++                if (done < 0) {
++                    if (errno == EINTR) continue;
++                    fatal("waiting for separate compiler: {}", std::strerror(errno));
++                }
++            } else
+             while ((done = waitpid(-1, &ws, 0)) < 0)
+                 if (errno != EINTR) fatal("waiting for separate compiler: {}", std::strerror(errno));
+             --running;
+             failed = max(failed, Run::exit_status(ws));
+             auto snap = snapshots.find(done);
+             if (snap == snapshots.end()) {
+-                if (!groups.empty()) slots.put();
++                if (pool) slots.put();
+                 continue;
+             }
+             // A source that could not continue its snapshot left a note: compile it alone.
+@@ -799,6 +833,8 @@
+                 if (alone) unlink(note.c_str());
+                 if (alone && std::getenv("FTLC_PREFIX_LOG"))
+                     std::fprintf(stderr, "ftlc: --prefix: '%s' is compiled alone: %s\n", opt.inputs[k], why.c_str());
++                // The prefix does not fit this source (FTLC_PREFIX_RETRY): it is compiled without the prefix.
++                if (alone && why.starts_with("the source does not compile after the prefix")) bare[k] = 1;
+                 if (alone && !failed) dirty.push_back(k);
+                 if (!alone) folded.push_back(k);
+             }
+@@ -807,32 +843,25 @@
+         for (usize k : dirty)
+             if (!contains(folded, k)) folded.push_back(k);
+     }
+-    lap("compiled");
+     // Workers have independent arenas. Only batch builds need to pass
+     // observations back to the parent. Fold them into the shared graph.
+-    f64 decode_ms = 0, replace_ms = 0;
+-    usize fold_entries = 0, fold_bytes = 0;
+     if (reuse) for (usize k : folded) {
+         String file = paths[k] + ".d", bytes;
+         Vec<Candidate> cs;
+-        auto f0 = Clock::now();
+-        bool ok = read_regular_file(file, bytes) && decode(bytes, cs) && cs.size() == 1 && cs[0].result == key;
+-        auto f1 = Clock::now();
+-        if (ok) fold_entries += cs[0].deps.size(), fold_bytes += bytes.size();
+-        if (ok) inputs.replace(paths[k], cs[0].deps);
++        if (read_regular_file(file, bytes) && decode(bytes, cs) && cs.size() == 1 && cs[0].result == key)
++            inputs.replace(paths[k], cs[0].deps);
+         else inputs.uses.erase(paths[k]);
+         unlink(file.c_str());
+-        decode_ms += std::chrono::duration<f64, std::milli>(f1 - f0).count();
+-        replace_ms += std::chrono::duration<f64, std::milli>(Clock::now() - f1).count();
+     }
+-    if (std::getenv("PFX_LAPS") && !folded.empty())
+-        std::fprintf(stderr, "ftlc: lap fold-detail %zu records, %zu entries, %zu bytes, read+decode %.1f ms, replace %.1f ms\n", folded.size(),
+-                     fold_entries, fold_bytes, decode_ms, replace_ms);
+-    lap("folded");
+     if (reader.joinable()) reader.join();
+-    lap("joined-reader");
+     auto built = Clock::now();
+     auto loaded = built;
++    if (const char* list = std::getenv("FTLC_SEP_NOLINK")) {
++        String text;
++        for (usize k = 0; k < paths.size(); ++k) text += (k >= opt.inputs.size() ? "runtime " : "") + paths[k] + "\n";
++        write_whole(list, text);
++        return 0;
++    }
+     if (!current && !standalone) loaded = link(opt, paths, objects, linker);
+     if (reuse && (!dirty.empty() || !folded.empty() || (owned_link && (!linked || inputs.refreshed))))
+         inputs.save(index, key, paths, owned_link ? link_stamp() : String{});
+diff -ruN a/src/front/ast.h b/src/front/ast.h
+--- a/src/front/ast.h
++++ b/src/front/ast.h
+@@ -689,9 +689,12 @@
+     bool inline_read = false; // Its address identifies reads that supplied 'inline'.
+     u8 lib_nodiscard = 0;
+     bool may_throw = false, exc_checks = false;
++    // What the snapshot of a prefix wrote ahead into this function (Parser::preseed_symbols, preseed_exceptions):
++    // 1 symbol flags written, 2 and 4 the flags before, 8 link_name made there, 16 may_throw set there.
+     bool runtime : 1 = false, user_def : 1 = false, c_runtime : 1 = false, hides_rt : 1 = false;
+     bool referenced : 1 = false, extern_c : 1 = false, body_errors : 1 = false, own_entry : 1 = false;
+     bool source_decl : 1 = false, external : 1 = false, mergeable : 1 = false;
++    u8 preseed : 5 = 0;
+     // A user definition in another object may override this runtime body.
+     bool replaceable : 1 = false;
+     // Live updates retain the AST for lookup but import code from another unit.
+@@ -770,7 +773,7 @@
+     }
+ };
+ 
+-static_assert(sizeof(void*) != 8 || sizeof(Func) == 272);
++static_assert(sizeof(void*) != 8 || sizeof(Func) == 280); // 272 before Func::preseed
+ 
+ inline MethodList::AllIter& MethodList::AllIter::operator++() {
+     for (m = m ? m->next_overload : nullptr; !m && !(++it == End{});) m = *it;
+diff -ruN a/src/front/lexer.cpp b/src/front/lexer.cpp
+--- a/src/front/lexer.cpp
++++ b/src/front/lexer.cpp
+@@ -833,6 +833,22 @@
+ }
+ 
+ bool lex_keep = false;
++String lex_prefix_misfit;
++Vec<u64> lex_prefix_asked;
++Vec<Pair<u32, u32>> lex_prefix_asks;
++Vec<u32> lex_prefix_ask_from, lex_prefix_ask_syms;
++void lex_prefix_asks_finish() {
++    std::sort(lex_prefix_asks.begin(), lex_prefix_asks.end());
++    lex_prefix_asks.erase(std::unique(lex_prefix_asks.begin(), lex_prefix_asks.end()), lex_prefix_asks.end());
++    u32 n = lex_prefix_asks.empty() ? 0 : lex_prefix_asks.back().first + 1;
++    lex_prefix_ask_from.assign(n + 1, 0);
++    lex_prefix_ask_syms.clear();
++    lex_prefix_ask_syms.reserve(lex_prefix_asks.size());
++    for (auto& [f, s] : lex_prefix_asks) ++lex_prefix_ask_from[f + 1], lex_prefix_ask_syms.push_back(s);
++    for (u32 k = 1; k <= n; ++k) lex_prefix_ask_from[k] += lex_prefix_ask_from[k - 1];
++    Vec<Pair<u32, u32>>().swap(lex_prefix_asks);
++}
++bool lex_prefix_track = false;
+ namespace {
+ struct KeptLex {
+     Unique<Preprocessor> pp;
+@@ -858,6 +874,12 @@
+     first.kind = Tok::Semi;
+     toks.assign(1, first);
+     pp.continued = true;
++    lex_prefix_track = false;
++    if (const char* e = std::getenv("FTLC_PREFIX_TAINT"); !e || *e != '0') {
++        pp.taint_on = true;
++        pp.prefix_ids.assign(pf->id_file.size(), 0);
++        for (u32 f : pf->pushed) pp.prefix_ids[pf->id[f]] = 1;
++    }
+     pp.dst = &toks;
+     pp.marks = pp.mark_end = pp.mark_cap = nullptr, pp.mark_store = nullptr, pp.noted = 0;
+     pp.incomplete_dst = pp.open_dst = nullptr, pp.space_next = false, pp.ns_scanned = 0;
+diff -ruN a/src/front/lexer.h b/src/front/lexer.h
+--- a/src/front/lexer.h
++++ b/src/front/lexer.h
+@@ -427,6 +427,15 @@
+ // a late file of lex_options.files, as if the unit went on with that file's text. It writes the finished
+ // tokens of that file after toks[0], a ';' that stands for the end of the prefix.
+ extern bool lex_keep;
++// Set by lex_more() when the source cannot continue the prefix (see Preprocessor::taint_skip).
++extern String lex_prefix_misfit;
++// The names the prefix asked for while lex_prefix_track was set: one bit per name.
++extern Vec<u64> lex_prefix_asked;
++// The same by file: pairs of file id and name while the prefix is read, then sorted names per file id.
++extern Vec<Pair<u32, u32>> lex_prefix_asks;
++extern Vec<u32> lex_prefix_ask_from, lex_prefix_ask_syms;
++void lex_prefix_asks_finish();
++extern bool lex_prefix_track;
+ void lex_more(u32 file, LexResult& out, Vec<Token>& toks);
+ void lex_plugin_support(StringView text, Vec<Token>& toks, Vec<String>& strs);
+ void lex_code(const StringView& code, SrcLoc at, LexResult& out, Vec<Token>& toks);
+diff -ruN a/src/front/parser.cpp b/src/front/parser.cpp
+--- a/src/front/parser.cpp
++++ b/src/front/parser.cpp
+@@ -361,14 +361,41 @@
+         prog_.roots.push_back(f);
+     }
+     for (Func* f : prog_.funcs) {
++        // What the snapshot of a prefix wrote ahead (preseed_symbols; see Func::preseed) is taken back where
++        // this unit would not have written it.
++        const u8 pre = f->preseed & 15;
++        const Linkage kind = f->link ? Linkage::Local : linkage(f);
++        if (f->link || kind == Linkage::Local) {
++            if (pre) {
++                f->external = pre & 2, f->mergeable = pre & 4;
++                if (pre & 8) f->link_name = 0;
++            }
++            continue;
++        }
++        if (!f->external) f->external = true;
++        if (f->mergeable != (kind == Linkage::Shared)) f->mergeable = kind == Linkage::Shared;
++        if (f->body || f->referenced) {
++            if (!f->link_name) f->link_name = interner().intern(object_key(f));
++        } else if (pre & 8) f->link_name = 0;
++        if (f->runtime && !f->user_def) continue;
++        if (f->body && !f->mergeable && f != prog_.main) prog_.roots.push_back(f);
++    }
++}
++
++// At the end of a prefix, before its snapshot is continued: the flags and names that object_symbols() gives
++// the functions of the prefix, written once here, so that the pages stay shared (FTLC_PREFIX_SEED=0: off).
++void Parser::preseed_symbols() {
++    const char* e = std::getenv("FTLC_PREFIX_SEED");
++    if (!parse_setup.native_object || (e && *e == '0')) return;
++    for (Func* f : prog_.funcs) {
+         if (f->link) continue;
+         Linkage kind = linkage(f);
+         if (kind == Linkage::Local) continue;
++        u8 pre = 1 | (f->external ? 2 : 0) | (f->mergeable ? 4 : 0);
+         f->external = true;
+         f->mergeable = kind == Linkage::Shared;
+-        if (!f->link_name && (f->body || f->referenced)) f->link_name = interner().intern(object_key(f));
+-        if (f->runtime && !f->user_def) continue;
+-        if (f->body && !f->mergeable && f != prog_.main) prog_.roots.push_back(f);
++        if (!f->link_name && (f->body || f->referenced)) f->link_name = interner().intern(object_key(f)), pre |= 8;
++        f->preseed |= pre;
+     }
+ }
+ 
+@@ -1628,6 +1655,8 @@
+     Vec<Pair<u32, String>> targets;
+     targets.swap(lx_.pragma_targets);
+     Vec<Token> toks;
++    preseed_exceptions();
++    preseed_symbols();
+     if (!more(parse_setup.more_arg, toks)) {
+         targets.swap(lx_.pragma_targets);
+         return false;
+diff -ruN a/src/front/parser_impl.h b/src/front/parser_impl.h
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -3,6 +3,7 @@
+ 
+ #pragma once
+ 
++#include <sys/mman.h>
+ #include "arch/x64/att_asm.h"
+ #include "front/hooks.h"
+ #include "front/conversion_sequence.h"
+@@ -635,7 +636,18 @@
+             toks_.push_back(past_end);
+         }
+         // Empty slots read as end-of-file tokens. Tokens the parser appends go after them.
+-        if (more_room) toks_.resize(toks_.size() + more_room);
++        if (more_room) {
++            const usize before = toks_.size();
++            toks_.resize(before + more_room);
++            // The free slots are all zero bytes (end-of-file tokens) and a child fills only the first of them. Give
++            // their pages back to the kernel: they read as zero again, the snapshot process does not keep 96 MB
++            // that nothing uses, and every fork and every exit of a child has that much less to copy and to drop.
++            // FTLC_PREFIX_ROOM_KEEP=1 keeps them, as before.
++            static_assert(int(Tok::Eof) == 0);
++            uptr lo = (reinterpret_cast<uptr>(toks_.data() + before) + 4095) & ~uptr{4095};
++            uptr hi = reinterpret_cast<uptr>(toks_.data() + before + more_room) & ~uptr{4095};
++            if (hi > lo && !std::getenv("FTLC_PREFIX_ROOM_KEEP")) madvise(reinterpret_cast<void*>(lo), hi - lo, MADV_DONTNEED);
++        }
+         if (!cxx || unit_langs_) c_names();
+         for (i32& o : hook_off_) o = -1;
+         auto_ret_ = arena().make<Type>();
+@@ -3430,6 +3442,8 @@
+     Vec<Stmt*> fn_try_prefix_;
+     void finish_exceptions();
+     bool new_exception_edge(Func* f);
++    bool exc_seeds(Func* f);
++    void preseed_exceptions();
+     String exc_type_name(Type* t);
+     Expr* throw_to_terminate(Expr* e, SrcLoc loc);
+     void exc_current_body();
+@@ -4022,6 +4036,7 @@
+         return false;
+     }
+     void object_symbols();
++    void preseed_symbols();
+ 
+     u32 depth() const { return u32(scopes_.size() - 1); }
+     void push_scope() { scopes_.emplace_back(); }
+diff -ruN a/src/front/preprocess.cpp b/src/front/preprocess.cpp
+--- a/src/front/preprocess.cpp
++++ b/src/front/preprocess.cpp
+@@ -2087,6 +2087,7 @@
+             case Tok::KwTrue:
+                 return {!c_before_c23 || lex_options.cxx || std::ranges::contains(lx.includes, "stdbool.h"), false};
+             case Tok::Ident:
++                ask(t.sym);
+                 if (const HeaderInt* h = limit(t.sym)) return {h->v, h->t == 'u' || h->t == 'L' || h->t == 'y'};
+                 return {0, false};
+             default:
+@@ -2603,6 +2604,7 @@
+     }
+     Vec<u8> builtin_named;
+     bool is_defined(u32 sym) {
++        ask(sym);
+         if (sym == ~0u || macros.contains(sym)) return sym != ~0u;
+         auto builtin = [&](bool any) {
+             return has_query(sym) || (any ? pp_limit(sym) : limit(sym)) || pp_header_name(interner().name(sym)) || dynamic_macro(sym);
+@@ -2777,6 +2779,7 @@
+             }
+             u32 name_col = in[i].col;
+             SrcLoc name_loc = in[i].loc();
++            taint_name(name, is_keyword(in[i].kind));
+             ++i;
+             Macro m;
+             bool kw_param = false;
+@@ -2870,6 +2873,7 @@
+             log_change(name);
+         } else if (d == "undef") {
+             u32 name = directive_name(d, loc);
++            taint_name(name);
+             Macro* m = macros.find(name);
+             Tok k = !m || m->body.size() != 1 ? Tok::Ident : m->body[0].kind;
+             if ((k != Tok::KwInline && k != Tok::KwConst && k != Tok::KwSigned && k != Tok::KwVolatile)
+@@ -4246,6 +4250,91 @@
+ 
+     u32 rank_shift = 0;
+     bool continued = false;
++    // Prefix snapshot. A source that changes a macro and then includes a file that the prefix has read may
++    // have meant that file to see the change; the file is skipped, so it cannot. The snapshot is then not a
++    // prefix of the unit and the source is compiled without it (lex_prefix_misfit). A change counts when the
++    // name was a macro at the end of the prefix, or when the prefix asked for it: it stands among the
++    // prefix's tokens, or a conditional tested it (lex_prefix_asked). FTLC_PREFIX_TAINT=0: no check.
++    struct Touched {
++        u32 name;
++        bool had, counts;
++        Macro was;
++    };
++    Vec<Touched> touched;
++    Vec<u64> touched_bits;
++    Vec<u8> prefix_ids;
++    bool taint_on = false;
++    void ask(u32 sym) {
++        if (!lex_prefix_track || sym == ~0u) return;
++        if ((sym >> 6) >= lex_prefix_asked.size()) lex_prefix_asked.resize((sym >> 6) + 1024);
++        lex_prefix_asked[sym >> 6] |= u64{1} << (sym & 63);
++        if (program_files && cur_file < program_files->id.size()) lex_prefix_asks.push_back({program_files->id[cur_file], sym});
++    }
++    void taint_name(u32 name, bool keyword = false) {
++        if (!taint_on || name == ~0u) return;
++        if (touched_bits.size() <= (name >> 6)) touched_bits.resize((name >> 6) + 1024);
++        if (touched_bits[name >> 6] >> (name & 63) & 1) return;
++        touched_bits[name >> 6] |= u64{1} << (name & 63);
++        Macro* m = macros.find(name);
++        bool asked = keyword || ((name >> 6) < lex_prefix_asked.size() && (lex_prefix_asked[name >> 6] >> (name & 63) & 1));
++        // A name the prefix neither defined nor asked for is the source's own: remembered, so that a later
++        // change of it is not taken for a change of the prefix's state.
++        touched.push_back({name, m != nullptr, m || asked, m ? *m : Macro{}});
++    }
++    bool same_macro(const Macro& a, const Macro& b) {
++        if (a.function_like != b.function_like || a.variadic != b.variadic || a.params != b.params || a.body.size() != b.body.size())
++            return false;
++        for (usize k = 0; k < a.body.size(); ++k)
++            if (a.body[k].kind != b.body[k].kind || spell(a.body[k]) != spell(b.body[k]) || (k > 0 && a.body[k].space != b.body[k].space))
++                return false;
++        return true;
++    }
++    // The source meets a file of the prefix where it would have read it. With the macros as the prefix left
++    // them, that read and the reads of the files it includes are the prefix's: they are met too, and a later
++    // change of a macro is too late for them. 1: read by the prefix, 2: met.
++    Vec<Pair<u32, u32>> prefix_edges;
++    Vec<u32> edge_from, edge_to;
++    void taint_skip(u32 id, SrcLoc loc) {
++        if (id >= prefix_ids.size() || prefix_ids[id] != 1 || !lex_prefix_misfit.empty()) return;
++        // The macros that are not as the prefix left them. They matter to a file that asked for one of them.
++        Vec<u32> changed;
++        for (const Touched& t : touched) {
++            if (!t.counts) continue;
++            Macro* m = macros.find(t.name);
++            if ((m != nullptr) == t.had && (!m || same_macro(*m, t.was))) continue;
++            changed.push_back(t.name);
++        }
++        auto asks = [&](u32 f) -> u32 {
++            if (f + 1 >= lex_prefix_ask_from.size()) return ~0u;
++            const u32* b = lex_prefix_ask_syms.data() + lex_prefix_ask_from[f];
++            const u32* e = lex_prefix_ask_syms.data() + lex_prefix_ask_from[f + 1];
++            for (u32 name : changed)
++                if (std::binary_search(b, e, name)) return name;
++            return ~0u;
++        };
++        if (edge_from.empty()) {
++            edge_from.assign(prefix_ids.size() + 1, 0);
++            for (auto& [a, b] : prefix_edges)
++                if (a < prefix_ids.size()) ++edge_from[a + 1];
++            for (usize k = 1; k < edge_from.size(); ++k) edge_from[k] += edge_from[k - 1];
++            edge_to.resize(prefix_edges.size());
++            Vec<u32> at(edge_from.begin(), edge_from.end() - 1);
++            for (auto& [a, b] : prefix_edges)
++                if (a < prefix_ids.size()) edge_to[at[a]++] = b;
++        }
++        Vec<u32> work{id}, met{id};
++        prefix_ids[id] = 2;
++        u32 bad = ~0u;
++        while (!work.empty() && bad == ~0u) {
++            u32 f = take_back(work);
++            if (!changed.empty()) bad = asks(f);
++            for (u32 k = edge_from[f]; k < edge_from[f + 1]; ++k)
++                if (u32 g = edge_to[k]; g < prefix_ids.size() && prefix_ids[g] == 1) prefix_ids[g] = 2, work.push_back(g), met.push_back(g);
++        }
++        if (bad != ~0u)
++            lex_prefix_misfit = "the source changes the macro '" + String(interner().name(bad)) + "' before line "
++                + std::to_string(loc.line) + " includes a file of the prefix that reads it";
++    }
+     void next_rank(u32 line) const {
+         program_files->order.push_back({line, u32(program_files->order.size()) + rank_shift});
+         program_files->out_at.push_back(u32(dst->size()));
+@@ -4308,11 +4397,18 @@
+         if (f < 0) fatal(loc, "'{}' file not found", program_files->missing[-3 - f]);
+         if (in_args) fatal(loc, "#include among a macro's arguments is not supported by FTLC yet");
+         auto file = u32(f);
++        if (lex_prefix_track) [[unlikely]] prefix_edges.push_back({program_files->id[cur_file], program_files->id[file]});
+         program_files->taken.push_back({loc.line, file});
+         u32 twin = program_files->id_file[program_files->id[file]];
+         once.resize(program_files->id_file.size()), guards.resize(program_files->id.size(), ~u32{0});
+-        if (sharing() && !shared_include(file, twin)) return;
+-        if (once[program_files->id[file]] || (guard_of(twin) && macros.contains(guards[twin]))) return;
++        if (sharing() && !shared_include(file, twin)) {
++            if (continued) [[unlikely]] taint_skip(program_files->id[file], loc);
++            return;
++        }
++        if (once[program_files->id[file]] || (guard_of(twin) && macros.contains(guards[twin]))) {
++            if (continued) [[unlikely]] taint_skip(program_files->id[file], loc);
++            return;
++        }
+         if (frames.size() >= 200) fatal(loc, "#include nested too deeply (200 levels)");
+         if (sharing()) open_read(file);
+         frames.push_back({in, i, cur_file, open_ifs.size(), std::move(own)});
+diff -ruN a/src/front/sema_classes.cpp b/src/front/sema_classes.cpp
+--- a/src/front/sema_classes.cpp
++++ b/src/front/sema_classes.cpp
+@@ -7915,6 +7915,13 @@
+     if (!d) {
+         d = arena().make<Func>();
+         *d = *f;
++        // The copy takes what f had before the snapshot of a prefix wrote ahead into it.
++        if (u8 pre = d->preseed) {
++            d->preseed = 0;
++            if (pre & 1) d->external = pre & 2, d->mergeable = pre & 4;
++            if (pre & 8) d->link_name = 0;
++            if (pre & 16) d->may_throw = false;
++        }
+         d->name = interner().intern(String(interner().name(f->name)) + ".dispatch");
+         d->rare.own().dispatch_of = f;
+         d->inst_of = nullptr;
+diff -ruN a/src/front/sema_exceptions.cpp b/src/front/sema_exceptions.cpp
+--- a/src/front/sema_exceptions.cpp
++++ b/src/front/sema_exceptions.cpp
+@@ -593,6 +593,24 @@
+     });
+ }
+ 
++// A function defined in another object may throw.
++bool Parser::exc_seeds(Func* f) {
++    if (f->body || f->runtime || f->link || f->is_noexcept) return false;
++    // A C-linkage declaration can name C++ code in another object.
++    // Only explicit host imports bypass FTLC's exception protocol.
++    auto host = prog_.host_names.find(f);
++    return host == prog_.host_names.end() || !(host->second[0] || host->second[1]);
++}
++
++// At the end of a prefix, before its snapshot is continued: what finish_exceptions() would write into every
++// declared function of the prefix, written once here, so that the pages stay shared (FTLC_PREFIX_SEED=0: off).
++void Parser::preseed_exceptions() {
++    const char* e = std::getenv("FTLC_PREFIX_SEED");
++    if (!exc_active_ || !parse_setup.native_object || !lex_options.exceptions || (e && *e == '0')) return;
++    for (Func* f : prog_.funcs)
++        if (!f->may_throw && exc_seeds(f)) f->may_throw = true, f->preseed |= 16;
++}
++
+ void Parser::finish_exceptions() {
+     if (!exc_active_) return;
+     for (usize k = 0, a = 0; k < static_objs_.size() || a < exc_types_.size();) {
+@@ -717,8 +735,8 @@
+     if (has_coro_) {
+         u32 co_destroy = interner().intern("__ftl_co_destroy");
+         for (Func* f : prog_.funcs) {
+-            f->strict_noexcept = false;
+-            if (f->name == co_destroy && !f->body) f->exc_checks = true;
++            if (f->strict_noexcept) f->strict_noexcept = false;
++            if (f->name == co_destroy && !f->body && !f->exc_checks) f->exc_checks = true;
+         }
+     }
+     Vec<Pair<Func*, Vec<Func*>>> graph;
+@@ -730,12 +748,11 @@
+     };
+     if (parse_setup.native_object && lex_options.exceptions)
+         for (Func* f : prog_.funcs) {
+-            if (f->body || f->runtime || f->link || f->is_noexcept) continue;
+-            // A C-linkage declaration can name C++ code in another object.
+-            // Only explicit host imports bypass FTLC's exception protocol.
+-            auto host = prog_.host_names.find(f);
+-            if (host != prog_.host_names.end() && (host->second[0] || host->second[1])) continue;
+-            f->may_throw = true;
++            // A snapshot of a prefix has marked its functions already (preseed_exceptions): the source that
++            // continues it takes the mark back where it no longer holds, and does not write the others again.
++            if (f->preseed & 16) {
++                if (!exc_seeds(f)) f->may_throw = false;
++            } else if (!f->may_throw && exc_seeds(f)) f->may_throw = true;
+         }
+     for (Func* f : prog_.funcs)
+         if (f->body && !f->may_throw) {
+@@ -810,8 +827,8 @@
+     for (Func* f : prog_.funcs)
+         if (Func* t = f->link) {
+             while (t->link) t = t->link;
+-            f->may_throw |= t->may_throw;
+-            f->exc_checks |= t->exc_checks;
++            if (t->may_throw && !f->may_throw) f->may_throw = true;
++            if (t->exc_checks && !f->exc_checks) f->exc_checks = true;
+         }
+ }
+ 
+diff -ruN a/src/support/support.cpp b/src/support/support.cpp
+--- a/src/support/support.cpp
++++ b/src/support/support.cpp
+@@ -116,7 +116,14 @@
+         c.wanted.notify_one();
+         if (m) return m;
+     }
+-    return map_chunk();
++    void* m = map_chunk();
++    // FTLC_POPULATE=<bytes>: have the kernel map the start of each new chunk at once, not page by page.
++    static const usize populate = [] {
++        const char* e = std::getenv("FTLC_POPULATE");
++        return e ? min(usize(std::strtoull(e, nullptr, 10)), arena_chunk_size) : usize{0};
++    }();
++    if (populate) madvise(m, populate, 23 /* MADV_POPULATE_WRITE */);
++    return m;
+ }
+ 
+ namespace {

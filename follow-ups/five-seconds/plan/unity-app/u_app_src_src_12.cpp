@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/datastore/searchrepo.cpp"
+#include "<qt>/app/src/src/datastore/sqlitedatastore.cpp"
+#include "<qt>/app/src/src/datastore/stashrepo.cpp"
+#include "<qt>/app/src/src/datastore/userstore.cpp"
+#include "<qt>/app/src/src/ratelimit/networkcapture.cpp"
+#include "<qt>/app/src/src/ratelimit/ratelimit.cpp"
+#include "<qt>/app/src/src/ratelimit/ratelimitedrequest.cpp"
+#include "<qt>/app/src/src/ratelimit/ratelimitpolicy.cpp"

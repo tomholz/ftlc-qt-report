@@ -1,0 +1,8 @@
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdrawing.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxsharedstrings.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxworksheet.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxabstractsheet.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxchart.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdatetype.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxformat.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxsimpleooxmlfile.cpp"

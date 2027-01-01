@@ -1,0 +1,8 @@
+# final -O3 build, 24 jobs: huge pages on (as the compiler asks) and off (prctl PR_SET_THP_DISABLE), interleaved; uptime: 12:37:52 up 14:22
+# /sys/kernel/mm/transparent_hugepage: enabled=always [madvise] never defrag=always defer defer+madvise [madvise] never
+on-1: wall 5.69 s, user 98.9 s, sys 27.8 s, rc 0; pgfault +3875946, compact_stall +10145, thp_fault_alloc +15433, thp_fault_fallback +1949
+off-1: wall 5.05 s, user 90.8 s, sys 19.3 s, rc 0; pgfault +11518360, compact_stall +0, thp_fault_alloc +0, thp_fault_fallback +0
+on-2: wall 5.60 s, user 98.7 s, sys 25.9 s, rc 0; pgfault +3696908, compact_stall +9404, thp_fault_alloc +15774, thp_fault_fallback +1609
+off-2: wall 5.06 s, user 91.8 s, sys 19.3 s, rc 0; pgfault +11514409, compact_stall +0, thp_fault_alloc +0, thp_fault_fallback +0
+on-3: wall 5.54 s, user 98.9 s, sys 20.9 s, rc 0; pgfault +3354508, compact_stall +6283, thp_fault_alloc +16512, thp_fault_fallback +869
+off-3: wall 5.06 s, user 91.6 s, sys 18.9 s, rc 0; pgfault +11512113, compact_stall +0, thp_fault_alloc +0, thp_fault_fallback +0

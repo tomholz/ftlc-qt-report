@@ -1,0 +1,18 @@
+prefix groups: {'<qt>/scratch/forkbuild/quest5/pre2/prefix-app.h': 124, '-': 54, '<qt>/scratch/forkbuild/quest5/pre2/prefix-qxlsx.h': 35, '<qt>/scratch/forkbuild/quest5/pre2/prefix-qcoro.h': 11, '<qt>/scratch/forkbuild/quest5/pre2/prefix-spdlog.h': 7, '<qt>/scratch/forkbuild/quest5/pre2/prefix-netauth.h': 11, '<qt>/scratch/forkbuild/quest5/pre2/prefix-sql.h': 21, '<qt>/scratch/forkbuild/quest5/pre2/prefix-tls.h': 14, '<qt>/scratch/forkbuild/quest5/pre2/prefix-gui.h': 230, '<qt>/scratch/forkbuild/quest5/pre2/prefix-widgets.h': 169, '<qt>/scratch/forkbuild/quest5/pre2/prefix-network.h': 89, '<qt>/scratch/forkbuild/quest5/pre2/prefix-corelib.h': 228}
+ftlc: --prefix: '<qt>/app/src/src/application.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ratelimit/ratelimitdialog.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ui/mainwindow_bridge.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ui/mainwindow.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/ftlc3/acquisition_core_autogen/mocs_compilation.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/applybuyout.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/cacheload.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/currencymanager.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/itemsmanager.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/itemsmanagerworker.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/shop.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ratelimit/gate.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ratelimit/ratelimiter.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ratelimit/ratelimitmanager.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/ratelimit/stopsleep.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: --prefix: '<qt>/app/src/src/poe/poeapiclient.cpp' is compiled alone: the source uses coroutines and the prefix does not
+ftlc: 993/2146 compiled, scan 0.21 ms, compile 13035.82 ms, load 26.60 ms, link 123.35 ms

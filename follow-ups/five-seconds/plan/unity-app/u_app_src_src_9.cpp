@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/itemlegacy/scourged.cpp"
+#include "<qt>/app/src/src/itemlegacy/synthesised.cpp"
+#include "<qt>/app/src/src/itemlegacy/uniquevariant.cpp"
+#include "<qt>/app/src/src/itemlocation.cpp"
+#include "<qt>/app/src/src/items_model.cpp"
+#include "<qt>/app/src/src/itemsfromwire.cpp"
+#include "<qt>/app/src/src/legacyreference.cpp"
+#include "<qt>/app/src/src/modcatalogue.cpp"

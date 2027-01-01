@@ -1,0 +1,8 @@
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcolor.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdocpropscore.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxnumformatparser.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxtheme.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcelllocation.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxconditionalformatting.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdocument.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxrelationships.cpp"

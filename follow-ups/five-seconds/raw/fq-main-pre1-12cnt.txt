@@ -1,0 +1,2 @@
+prefix groups: {'<qt>/scratch/forkbuild/quest5/pre/prefix2.h': 119, '-': 161, '<qt>/scratch/forkbuild/quest5/pre/prefix-widgets.h': 169, '<qt>/scratch/forkbuild/quest5/pre/prefix-gui.h': 227, '<qt>/scratch/forkbuild/quest5/pre/prefix-network.h': 89, '<qt>/scratch/forkbuild/quest5/pre/prefix-corelib.h': 228}
+ftlc: 993/2146 compiled, scan 0.20 ms, compile 14272.86 ms, load 27.60 ms, link 123.59 ms

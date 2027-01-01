@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/influence.cpp"
+#include "<qt>/app/src/src/item.cpp"
+#include "<qt>/app/src/src/itemconstants.cpp"
+#include "<qt>/app/src/src/itemlegacy/baseimplicit.cpp"
+#include "<qt>/app/src/src/itemlegacy/catalyst.cpp"
+#include "<qt>/app/src/src/itemlegacy/crucible.cpp"
+#include "<qt>/app/src/src/itemlegacy/discontinued.cpp"
+#include "<qt>/app/src/src/itemlegacy/fracturedunique.cpp"

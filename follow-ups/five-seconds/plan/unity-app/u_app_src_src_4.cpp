@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/ui/itemtooltiptext.cpp"
+#include "<qt>/app/src/src/ui/logindialog.cpp"
+#include "<qt>/app/src/src/ui/logpanel.cpp"
+#include "<qt>/app/src/src/ui/mainwindowhelpers.cpp"
+#include "<qt>/app/src/src/ui/menuchoicebutton.cpp"
+#include "<qt>/app/src/src/ui/searchcombobox.cpp"
+#include "<qt>/app/src/src/ui/searchform.cpp"
+#include "<qt>/app/src/src/ui/shophistorydialog.cpp"

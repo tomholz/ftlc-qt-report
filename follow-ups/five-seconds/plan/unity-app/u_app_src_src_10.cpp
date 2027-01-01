@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/modlist.cpp"
+#include "<qt>/app/src/src/modnamelist.cpp"
+#include "<qt>/app/src/src/pseudomods.cpp"
+#include "<qt>/app/src/src/search.cpp"
+#include "<qt>/app/src/src/searchjson.cpp"
+#include "<qt>/app/src/src/search_tree.cpp"
+#include "<qt>/app/src/src/visibleindex.cpp"
+#include "<qt>/app/src/src/shoprender.cpp"

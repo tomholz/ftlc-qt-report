@@ -1,0 +1,8 @@
+#include "<qt>/app-libs/qcoro/qcoro/network/qcoroabstractsocket.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/network/qcorolocalsocket.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/network/qcoronetworkreply.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/network/qcorotcpserver.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/core/qcoroiodevice.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/core/qcoroiodevice_p.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/core/qcoroprocess.cpp"
+#include "<qt>/app-libs/qcoro/qcoro/core/qcorothread.cpp"

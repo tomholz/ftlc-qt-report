@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/shopupdate.cpp"
+#include "<qt>/app/src/src/sourceexclusiveitems.cpp"
+#include "<qt>/app/src/src/tradelink.cpp"
+#include "<qt>/app/src/src/datastore/buyoutrepo.cpp"
+#include "<qt>/app/src/src/datastore/characterrepo.cpp"
+#include "<qt>/app/src/src/datastore/datastore.cpp"
+#include "<qt>/app/src/src/datastore/datastore_utils.cpp"
+#include "<qt>/app/src/src/datastore/leaguesettings.cpp"

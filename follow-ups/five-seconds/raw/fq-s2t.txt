@@ -1,0 +1,6 @@
+../../t2/build/ftlc.s1 compile rc 0
+2000000 133
+run rc 0
+../../t2/build/ftlc compile rc 0
+2000000 133
+run rc 0

@@ -1,0 +1,8 @@
+#!/bin/bash
+# lim [CAP=9G] [PIN=12-23] <cmd...>: run a command on E-cores only, under a hard memory cap, at low priority (NICE=0: normal priority).
+# Refuses to start unless available memory is at least the cap plus 5 GB, so a running game keeps its room.
+cap=${CAP:-9G}; pin=${PIN:-12-23}
+need=$(( $(numfmt --from=iec ${cap}) / 1048576 + 5000 ))
+for i in $(seq 40); do a=$(free -m | awk '/^Mem/{print $7}'); [ $a -ge $need ] && break; sleep 3; done
+[ $a -ge $need ] || { echo "lim: not run: available ${a} MB, needed ${need} MB" >&2; exit 99; }
+exec systemd-run --user --scope -q -p MemoryMax=$cap -p MemorySwapMax=0 nice -n ${NICE:-10} taskset -c $pin "$@"

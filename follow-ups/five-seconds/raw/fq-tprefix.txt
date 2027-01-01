@@ -1,0 +1,1 @@
+o-1a3b7319df: 8 of 8 sources compile alone, prefix 329 of 488 headers, dropped ['hb-string-array.hh', 'shim.h', 'hb-shaper-list.hh', 'hb-ot-face-table-list.hh', 'hb-subset-plan-member-list.hh', 'hb-ot-cff1-std-str.hh', 'hb-ot-post-macroman.hh'], ok True

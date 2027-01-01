@@ -1,0 +1,104 @@
+groups that ended last: o-88fe5a6f44 (511 sources) 12.26 s, main (318 sources) 11.98 s, o-443b82cb4d (109 sources) 11.89 s, o-db294c9b0d (78 sources) 11.74 s, o-9b7e467fec (42 sources) 11.73 s
+FAILED o-9b7e467fec 1 t/openssl-src/src/openssl-3.5.10/ssl/statem/statem_local.h:250:14: error: redefinition of 'enum ext_return_en'
+ 250 │ typedef enum ext_return_en {
+     │              ^^^^^^^^^^^^^
+
+1 error
+<qt>/openssl-src/src/openssl-3.5.10/ssl/statem/statem_local.h:250:14: error: redefinition of 'enum ext_return_en'
+ 250 │ typedef enum ext_return_en {
+     │              ^^^^^^^^^^^^^
+
+1 error
+<qt>/openssl-src/src/openssl-3.5.10/ssl/statem/statem_local.h:250:14: error: redefinition of 'enum ext_return_en'
+ 250 │ typedef enum ext_return_en {
+     │              ^^^^^^^^^^^^^
+
+1 error
+
+FAILED o-a298fd24e2 1 LSIZE', defined here
+ 196 │ #define RGB_PIXELSIZE  EXT_XRGB_PIXELSIZE
+     │         -------------
+    note: 6 follow-on errors suppressed
+
+<qt>/build-ftlc24/src/3rdparty/libjpeg/jccolor.c:462:36: error: use of undeclared identifier 'rgb_pixelsize'
+ 462 │     if (cinfo->input_components != rgb_pixelsize[cinfo->in_color_space])
+     │                                    ^^^^^^^^^^^^^
+
+<qt>/build-ftlc24/src/3rdparty/libjpeg/jccolor.c:546:9: error: use of undeclared identifier 'rgb_red'
+ 546 │     if (rgb_red[cinfo->in_color_space] == 0 &&
+     │         ^^^^^^^
+
+14 errors
+
+FAILED o-88fe5a6f44 1 nssl-3.5.10/crypto/bio/bio_local.h:34:2: error: #error openssl/bio.h included before bio_local.h
+ 34 │ #error openssl/bio.h included before bio_local.h
+    │  ^^^^^
+
+2 errors
+<qt>/openssl-src/src/openssl-3.5.10/crypto/bio/bio_local.h:31:2: error: #error internal/cryptlib.h included before bio_local.h
+ 31 │ #error internal/cryptlib.h included before bio_local.h
+    │  ^^^^^
+
+<qt>/openssl-src/src/openssl-3.5.10/crypto/bio/bio_local.h:34:2: error: #error openssl/bio.h included before bio_local.h
+ 34 │ #error openssl/bio.h included before bio_local.h
+    │  ^^^^^
+
+2 errors
+
+FAILED o-e01ec89cfa 1 iles
+ 30 │ #  error Duplicate inclusion of pngpriv.h; please check the libpng source files
+    │    ^^^^^
+
+<qt>/qtbase/src/3rdparty/libpng/pngpriv.h:34:4: error: #error This file must not be included by applications; please include <png.h>
+ 34 │ #  error This file must not be included by applications; please include <png.h>
+    │    ^^^^^
+
+<qt>/qtbase/src/3rdparty/libpng/pngpriv.h:2283:16: error: redefinition of 'struct png_control'
+ 2283 │ typedef struct png_control
+      │                -----------^^^^^^^^^^^
+      │                previous definition here
+
+3 errors
+
+FAILED o-443b82cb4d 1 ^
+    note: first defined here
+ 26 │ static ossl_inline int ossl_param_is_empty(const OSSL_PARAM params[])
+    │                        -------------------
+
+1 error
+<qt>/openssl-src/src/openssl-3.5.10/providers/common/include/prov/providercommon.h:26:24: error: redefinition of 'ossl_param_is_empty'
+ 26 │ static ossl_inline int ossl_param_is_empty(const OSSL_PARAM params[])
+    │                        ^^^^^^^^^^^^^^^^^^^
+    note: first defined here
+ 26 │ static ossl_inline int ossl_param_is_empty(const OSSL_PARAM params[])
+    │                        -------------------
+
+1 error
+
+FAILED o-dc98b46a2d 1 <qt>/qtbase/src/3rdparty/zlib/src/inftrees.h:28:3: error: redefinition of 'code'
+ 28 │ } code;
+    │   ^^^^
+
+<qt>/qtbase/src/3rdparty/zlib/src/inflate.h:82:8: error: redefinition of 'struct inflate_state'
+ 82 │ struct inflate_state {
+    │        -------------^^^^^^^^^^^^^
+    │        previous definition here
+
+2 errors
+
+FAILED o-59a9501772 1 ined here
+ 197 │ #define RGB_PIXELSIZE  EXT_XRGB_PIXELSIZE
+     │         -------------
+    note: 6 follow-on errors suppressed
+
+<qt>/build-ftlc24/src/3rdparty/libjpeg/jdcolor_12.c:719:35: error: use of undeclared identifier 'rgb_pixelsize'
+ 719 │     cinfo->out_color_components = rgb_pixelsize[cinfo->out_color_space];
+     │                                   ^^^^^^^^^^^^^
+
+<qt>/build-ftlc24/src/3rdparty/libjpeg/jdcolor_12.c:783:11: error: use of undeclared identifier 'rgb_red'
+ 783 │       if (rgb_red[cinfo->out_color_space] == 0 &&
+     │           ^^^^^^^
+
+12 errors
+
+7 groups failed

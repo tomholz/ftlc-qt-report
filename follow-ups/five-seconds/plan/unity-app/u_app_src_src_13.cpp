@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/ratelimit/scheduler.cpp"
+#include "<qt>/app/src/src/repoe/repoe.cpp"
+#include "<qt>/app/src/src/poe/poe_utils.cpp"
+#include "<qt>/app/src/src/poe/realm.cpp"
+#include "<qt>/app/src/src/util/crashreporting.cpp"
+#include "<qt>/app/src/src/util/databackup.cpp"
+#include "<qt>/app/src/src/util/datadirlock.cpp"
+#include "<qt>/app/src/src/util/fatalerror.cpp"

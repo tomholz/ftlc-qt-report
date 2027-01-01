@@ -1,0 +1,14 @@
+993 sources, 993 compile alone
+app: 108 sources, prefix 403 of 1163 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qsharedpointer_impl.h', 'qobject_impl.h']
+app-co: 16 sources, prefix 566 of 1046 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qsharedpointer_impl.h', 'qobject_impl.h', 'qfuture_impl.h']
+corelib: 228 sources, prefix 311 of 842 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qsharedpointer_impl.h', 'qobject_impl.h']
+gui: 227 sources, prefix 514 of 1272 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h']
+widgets: 169 sources, prefix 614 of 1408 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h']
+network: 89 sources, prefix 367 of 738 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h']
+qxlsx: 35 sources, prefix 352 of 751 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h']
+tls: 14 sources, prefix 457 of 545 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qobject_impl.h', 'qsharedpointer_impl.h']
+sql: 19 sources, prefix 324 of 414 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qsharedpointer_impl.h', 'qobject_impl.h']
+netauth: 11 sources, prefix 381 of 454 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qsharedpointer_impl.h', 'qobject_impl.h']
+qcoro: 11 sources, prefix 288 of 388 headers, dropped ['shim.h', 'qobjectdefs_impl.h', 'qsharedpointer_impl.h', 'qobject_impl.h']
+spdlog: 7 sources, prefix 124 of 156 headers, dropped ['shim.h']
+sources in no group: 44 of which given an existing prefix: 5

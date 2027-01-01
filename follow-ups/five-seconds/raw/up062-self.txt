@@ -1,0 +1,43 @@
+# ftlc 0.6.2 building itself (docs/build.md, stage2 = stage3), 24 threads. Scripts: build3.sh, self.sh
+## --time
+ftlc --time  src/unity.cpp, -O3, library from image (embedded)
+  lex + preprocess     69457.7 us    4.2%  █
+    12 parallel loops, 12 threaded: work 151266.8 us, took 27654.3 us
+  parse + sema        933032.3 us   56.2%  █████████████
+  lower to IR          42558.0 us    2.6%  █
+    2 parallel loops, 1 threaded: work 244.5 us, took 36318.1 us
+  optimize + codegen  582549.2 us   35.1%  ████████
+    119 parallel loops, 94 threaded: work 4066878.1 us, took 506201.2 us
+  write object         32653.0 us    2.0%  
+    1 parallel loops, 1 threaded: work 6759.9 us, took 1951.8 us
+  total              1660250.2 us
+wall 1.66 s  user 11.41 s  sys 1.14 s  minor faults 50671  peak 1851600 KB
+## run 1, huge pages as the system has them (madvise)
+wall 1.56 s  user 11.35 s  sys 0.38 s  minor faults 24306  peak 1853440 KB
+## run 1, huge pages off for the process (prctl PR_SET_THP_DISABLE)
+wall 1.77 s  user 11.26 s  sys 0.83 s  minor faults 611063  peak 1746616 KB
+## run 1, allocator without the purge (__FTL_PURGE_BYTES 1<<40)
+wall 1.54 s  user 11.26 s  sys 0.32 s  minor faults 10010  peak 1919784 KB
+## run 1, -Os
+wall 1.44 s  user 9.29 s  sys 0.29 s  minor faults 21735  peak 1687360 KB
+## run 2, huge pages as the system has them (madvise)
+wall 1.54 s  user 11.31 s  sys 0.33 s  minor faults 25923  peak 1849380 KB
+## run 2, huge pages off for the process (prctl PR_SET_THP_DISABLE)
+wall 1.73 s  user 11.32 s  sys 0.76 s  minor faults 609468  peak 1736724 KB
+## run 2, allocator without the purge (__FTL_PURGE_BYTES 1<<40)
+wall 1.56 s  user 11.42 s  sys 0.27 s  minor faults 11214  peak 1919864 KB
+## run 2, -Os
+wall 1.45 s  user 9.36 s  sys 0.30 s  minor faults 21596  peak 1680372 KB
+## run 3, huge pages as the system has them (madvise)
+wall 1.54 s  user 11.37 s  sys 0.33 s  minor faults 24654  peak 1851428 KB
+## run 3, huge pages off for the process (prctl PR_SET_THP_DISABLE)
+wall 1.74 s  user 11.27 s  sys 0.83 s  minor faults 613078  peak 1734612 KB
+## run 3, allocator without the purge (__FTL_PURGE_BYTES 1<<40)
+wall 1.52 s  user 11.30 s  sys 0.30 s  minor faults 10881  peak 1915048 KB
+## run 3, -Os
+wall 1.45 s  user 9.31 s  sys 0.32 s  minor faults 21609  peak 1675132 KB
+## -j1
+wall 8.10 s  user 7.96 s  sys 0.11 s  minor faults 12625  peak 1454384 KB
+## -O0
+wall 1.08 s  user 2.67 s  sys 0.22 s  minor faults 10040  peak 1203064 KB
+## lines: all of src/ 369684

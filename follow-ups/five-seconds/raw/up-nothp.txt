@@ -1,0 +1,13 @@
+rc 0
+  lex + preprocess   6749193.3 us   19.9%  █████
+    20 parallel loops, 20 threaded: work 1131918.0 us, took 145660.2 us
+  parse + sema       21587620.2 us   63.7%  ███████████████
+  lower to IR        1057170.8 us    3.1%  █
+    1 parallel loops, 1 threaded: work 752283.8 us, took 336913.2 us
+  optimize + codegen 4018959.8 us   11.9%  ███
+    164 parallel loops, 131 threaded: work 23261725.4 us, took 2797856.3 us
+  write object        489751.9 us    1.4%  
+    1 parallel loops, 1 threaded: work 52822.4 us, took 6353.2 us
+  total              33902696.0 us
+WALL 34.43 s CPU 86.74 sys 9.73 PEAK 11590924 KB minflt 6835569 majflt 0
+

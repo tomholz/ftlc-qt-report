@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/ui/treeviewcontroller.cpp"
+#include "<qt>/app/src/src/ui/updateprompt.cpp"
+#include "<qt>/app/src/src/ui/verticalscrollarea.cpp"
+#include "<qt>/app/src/src/ui/widgetutil.cpp"
+#include "<qt>/app/src/src/legacy/legacybuyoutimporter.cpp"
+#include "<qt>/app/src/src/legacy/legacydatastore.cpp"
+#include "<qt>/app/src/src/legacy/legacyimportflow.cpp"
+#include "<qt>/app/src/src/legacy/legacyitem.cpp"

@@ -1,0 +1,4 @@
+prefix groups: {'<qt>/scratch/forkbuild/quest5/pre/prefix-widgets.h': 36}
+ftlc: error: no definition of 'main'
+
+1 error

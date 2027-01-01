@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/util/gunzip.cpp"
+#include "<qt>/app/src/src/util/json_readers.cpp"
+#include "<qt>/app/src/src/util/json_writers.cpp"
+#include "<qt>/app/src/src/util/logging.cpp"
+#include "<qt>/app/src/src/util/networkmanager.cpp"
+#include "<qt>/app/src/src/util/oauthmanager.cpp"
+#include "<qt>/app/src/src/util/oauthtoken.cpp"
+#include "<qt>/app/src/src/util/poecookiejar.cpp"

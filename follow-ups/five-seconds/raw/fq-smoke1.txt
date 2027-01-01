@@ -1,0 +1,17 @@
+[2027-01-01 10:22:54.304] [info] -------------------------------------------------------------------------------
+[2027-01-01 10:22:54.304] [info] acquisition 0.20.0-beta.2
+[2027-01-01 10:22:54.304] [info] Built with Qt 6.12.1 on Fri Jan 1 10:22:32 2027
+[2027-01-01 10:22:54.304] [info] Running on Qt 6.12.1
+[2027-01-01 10:22:54.304] [info] Crash reporting is enabled
+[2027-01-01 10:22:54.304] [info] Logging level will be info
+[2027-01-01 10:22:54.304] [info] Running application...
+QFontDatabase: Cannot find font directory /usr/local/Qt-6.12.1/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[2027-01-01 10:22:54.332] [error] Network error HostNotFoundError occurred while checking for an update: Host api.github.com not found
+[2027-01-01 10:22:54.332] [error] League reply was: 
+[2027-01-01 10:22:54.332] [error] LoginDialog: Error requesting leagues: Host api.pathofexile.com not found
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+exit 124

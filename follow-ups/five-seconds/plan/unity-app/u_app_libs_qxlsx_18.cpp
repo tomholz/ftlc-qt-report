@@ -1,0 +1,8 @@
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxzipreader.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcell.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxchartsheet.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxdocpropsapp.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxmediafile.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxstyles.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxzipwriter.cpp"
+#include "<qt>/app-libs/qxlsx/QXlsx/source/xlsxcellformula.cpp"

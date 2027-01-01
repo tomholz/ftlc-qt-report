@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/util/checkmsvc.cpp"
+#include "<qt>/app/src/src/ui/buyoutpanel.cpp"
+#include "<qt>/app/src/src/ui/currencydialog.cpp"
+#include "<qt>/app/src/src/ui/fieldvalidity.cpp"
+#include "<qt>/app/src/src/ui/fittedcombobox.cpp"
+#include "<qt>/app/src/src/ui/flowlayout.cpp"
+#include "<qt>/app/src/src/ui/itemdetailspanel.cpp"
+#include "<qt>/app/src/src/ui/itemtooltip.cpp"

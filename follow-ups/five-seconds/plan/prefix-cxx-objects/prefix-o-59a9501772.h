@@ -1,0 +1,9 @@
+#pragma once
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jinclude.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jconfig.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jconfigint.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jpeglib.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jmorecfg.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jpegint.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jerror.h"
+#include "<qt>/qtbase/src/3rdparty/libjpeg/src/jsamplecomp.h"

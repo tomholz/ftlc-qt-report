@@ -1,0 +1,3 @@
+ftlc 0.5.1 (x64-linux, pakompom fork)
+-rwxr-xr-x. 1 user user 27941344 Jan  1 11:09 build/ftlc
+-rwxr-xr-x. 1 user user 28199968 Jan  1 11:09 build/ftlc.pgo

@@ -1,0 +1,7 @@
+#include "<qt>/app/src/src/util/updatechecker.cpp"
+#include "<qt>/app/src/src/util/util.cpp"
+#include "<qt>/app/src/src/filters/fieldnumber.cpp"
+#include "<qt>/app/src/src/filters/filtermatchers.cpp"
+#include "<qt>/app/src/src/filters/filterstate.cpp"
+#include "<qt>/app/src/src/filters/filterspec.cpp"
+#include "<qt>/app/src/src/filters/itemcategories.cpp"

@@ -1,0 +1,8 @@
+#include "<qt>/app/src/src/application.cpp"
+#include "<qt>/app/src/src/ratelimit/ratelimitdialog.cpp"
+#include "<qt>/app/src/src/ui/mainwindow_bridge.cpp"
+#include "<qt>/app/src/src/ui/mainwindow.cpp"
+#include "<qt>/app/src/src/applybuyout.cpp"
+#include "<qt>/app/src/src/cacheload.cpp"
+#include "<qt>/app/src/src/currencymanager.cpp"
+#include "<qt>/app/src/src/itemsmanager.cpp"

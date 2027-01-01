@@ -1,0 +1,4 @@
+prefix groups: {'<qt>/scratch/forkbuild/quest5/pre/prefix-corelib.h': 2, '<qt>/scratch/forkbuild/quest5/pre/prefix-gui.h': 2, '<qt>/scratch/forkbuild/quest5/pre/prefix-widgets.h': 2, '<qt>/scratch/forkbuild/quest5/pre/prefix-network.h': 2, '<qt>/scratch/forkbuild/quest5/pre/prefix2.h': 2}
+ftlc: error: no definition of 'main'
+
+1 error
