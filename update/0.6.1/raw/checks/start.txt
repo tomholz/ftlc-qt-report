@@ -1,0 +1,385 @@
+b61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=387518 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Successfully activated service 'org.kde.NightTime'
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1001 pid=387665 comm="/usr/sbin/plasma-keyboard" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+error: fuse init failed: /run/user/1001/doc is in use by another instance
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:42.611: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.5 was not provided by any .service files
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:42.968: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:387751): Gtk-WARNING **: 09:33:42.986: cannot open display: 
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:42.987: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:42.987: Not providing Settings portal: No working backend
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.142: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.285: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.441: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.594: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.594: The location portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.594: The camera portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.594: The screenshot portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.594: The background portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.594: The wallpaper portal requires an access impl
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.762: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:43.916: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kwallet' failed: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.060: Failed to create global_shortcuts proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.211: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.360: Failed to create screen cast proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.517: Failed to create remote desktop proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.678: Failed to create clipboard: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.837: Failed to create input capture proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=387670 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.998: Failed to create USB proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[387511]: [session uid=1001 pid=387511 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+(/usr/libexec/xdg-desktop-portal:387670): xdg-desktop-portal-WARNING **: 09:33:44.999: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kwallet: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+screenshot rc 0
+app-b61.1 rc 124
+-rw-r--r--. 1 user user 31595 Jan  1 09:33 <qt>/scratch/report/v061/work/start/b61/shot/shot.png
+e61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=388284 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Successfully activated service 'org.kde.NightTime'
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1001 pid=388428 comm="/usr/sbin/plasma-keyboard" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+error: fuse init failed: /run/user/1001/doc is in use by another instance
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+error: fuse init failed: /run/user/1001/doc is in use by another instance
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:01.456: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:01.781: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:388513): Gtk-WARNING **: 09:34:01.788: cannot open display: 
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:01.789: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:01.789: Not providing Settings portal: No working backend
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:01.949: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.111: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.265: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.438: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.438: The location portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.438: The camera portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.438: The screenshot portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.438: The background portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.438: The wallpaper portal requires an access impl
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.599: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.759: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kwallet' failed: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:02.911: Failed to create global_shortcuts proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.072: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.238: Failed to create screen cast proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.402: Failed to create remote desktop proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.570: Failed to create clipboard: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.742: Failed to create input capture proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=388433 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.904: Failed to create USB proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388281]: [session uid=1001 pid=388281 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+(/usr/libexec/xdg-desktop-portal:388433): xdg-desktop-portal-WARNING **: 09:34:03.905: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kwallet: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+screenshot rc 0
+app-e61.1 rc 124
+-rw-r--r--. 1 user user 31595 Jan  1 09:34 <qt>/scratch/report/v061/work/start/e61/shot/shot.png
+qpb61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=388988 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Successfully activated service 'org.kde.NightTime'
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1001 pid=389130 comm="/usr/sbin/plasma-keyboard" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+error: fuse init failed: /run/user/1001/doc is in use by another instance
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:20.397: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.5 was not provided by any .service files
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:20.726: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:389215): Gtk-WARNING **: 09:34:20.733: cannot open display: 
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:20.734: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:20.734: Not providing Settings portal: No working backend
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:20.893: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.058: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.223: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.388: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.388: The location portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.388: The camera portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.388: The screenshot portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.388: The background portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.388: The wallpaper portal requires an access impl
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.539: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.696: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kwallet' failed: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:21.856: Failed to create global_shortcuts proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.024: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.178: Failed to create screen cast proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.340: Failed to create remote desktop proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.500: Failed to create clipboard: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.658: Failed to create input capture proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389135 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.819: Failed to create USB proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[388984]: [session uid=1001 pid=388984 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+(/usr/libexec/xdg-desktop-portal:389135): xdg-desktop-portal-WARNING **: 09:34:22.819: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kwallet: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+screenshot rc 0
+app-qpb61.1 rc 124
+-rw-r--r--. 1 user user 31595 Jan  1 09:34 <qt>/scratch/report/v061/work/start/qpb61/shot/shot.png
+qpe61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.0' (uid=1001 pid=389650 comm="kwin_wayland --virtual --width 1280 --height 900 -" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Successfully activated service 'org.kde.NightTime'
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1001 pid=389792 comm="/usr/sbin/plasma-keyboard" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+error: fuse init failed: /run/user/1001/doc is in use by another instance
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:39.358: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.5 was not provided by any .service files
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:39.684: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(xdg-desktop-portal-gtk:389873): Gtk-WARNING **: 09:34:39.691: cannot open display: 
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:39.692: Failed to create settings proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:39.692: Not providing Settings portal: No working backend
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:39.855: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.019: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.181: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.351: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.351: The location portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.351: The camera portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.351: The screenshot portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.351: The background portal requires an access impl
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.351: The wallpaper portal requires an access impl
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.515: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.675: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kwallet' failed: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.829: Failed to create global_shortcuts proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:40.991: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:41.144: Failed to create screen cast proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:41.303: Failed to create remote desktop proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:41.458: Failed to create clipboard: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:41.616: Failed to create input capture proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.3' (uid=1001 pid=389797 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.kde' failed: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:41.778: Failed to create USB proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kde: Process org.freedesktop.impl.portal.desktop.kde received signal 6
+
+(/usr/libexec/xdg-desktop-portal:389797): xdg-desktop-portal-WARNING **: 09:34:41.778: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.kwallet: Process org.freedesktop.impl.portal.desktop.kwallet received signal 6
+dbus-daemon[389647]: [session uid=1001 pid=389647 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+screenshot rc 0
+app-qpe61.1 rc 124
+-rw-r--r--. 1 user user 31595 Jan  1 09:34 <qt>/scratch/report/v061/work/start/qpe61/shot/shot.png
+## 0.5.11's program (everything on, built 2026-12-31) started again on 2027-01-01: the same picture file as the four above
+## (sha256 b747a6ae748b222a...). The picture of 2026-12-31 (101237dfddb15877...) differs in the window frame, which the desktop draws.

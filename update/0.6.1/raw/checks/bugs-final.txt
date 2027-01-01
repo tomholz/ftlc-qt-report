@@ -1,0 +1,20 @@
+## released 0.6.1
+lookup-before-declaration | <qt>/ftlc-0.6.1/ftlc | h.h:10:23: error: no matching constructor for initialization of 'X::R' (none takes 1 argument)
+enumerator-and-struct | <qt>/ftlc-0.6.1/ftlc | exit 0
+template-sees-other-files-function | <qt>/ftlc-0.6.1/ftlc | b.cpp:3:66: error: call to 'operator+' is ambiguous
+empty-base-constexpr | <qt>/ftlc-0.6.1/ftlc | 7 exit 0
+## baseline
+lookup-before-declaration | baseline/build/ftlc | exit 0
+enumerator-and-struct | baseline/build/ftlc | exit 0
+template-sees-other-files-function | baseline/build/ftlc | exit 0
+empty-base-constexpr | baseline/build/ftlc | 7 exit 0
+## everything, switches off
+lookup-before-declaration | everything/build/ftlc | exit 0
+enumerator-and-struct | everything/build/ftlc | exit 0
+template-sees-other-files-function | everything/build/ftlc | exit 0
+empty-base-constexpr | everything/build/ftlc | 7 exit 0
+## everything on
+lookup-before-declaration | everything/build/ftlc | exit 0
+enumerator-and-struct | everything/build/ftlc | exit 0
+template-sees-other-files-function | everything/build/ftlc | exit 0
+empty-base-constexpr | everything/build/ftlc | 7 exit 0

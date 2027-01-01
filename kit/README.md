@@ -4,19 +4,20 @@ The report's "Widgets program" measurements come from one ftlc command: 664 C++ 
 This folder makes that command from a plain checkout of Qt's `qtbase`, runs it with a compiler you choose, runs the program and
 prints the time per phase and the peak memory.
 
-**This kit follows the latest ftlc release we measured: 0.5.10.** ftlc releases come several a day and none is long-term, so since
+**This kit follows the latest ftlc release we measured: 0.6.1.** ftlc releases come several a day and none is long-term, so since
 2026-12-29 we keep patches for one release only. The patches and instructions for 0.4.28 to 0.5.4 are in the tag
 [`with-older-releases`](https://github.com/tomholz/ftlc-qt-report/tree/with-older-releases/kit); they contain the first version of
 our fix for #119, which rejects valid programs ([`../update/0.5.5/fix119/`](../update/0.5.5/fix119/README.md)). Those for 0.5.5 are
 in the tag [`with-0.5.5`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.5/kit), those for 0.5.6 in
 [`with-0.5.6`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.6/kit), those for 0.5.7 in
 [`with-0.5.7`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.7/kit), those for 0.5.9 in
-[`with-0.5.9`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.9/kit). None of them is maintained.
+[`with-0.5.9`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.9/kit), those for 0.5.10 in
+[`with-0.5.10`](https://github.com/tomholz/ftlc-qt-report/tree/with-0.5.10/kit). None of them is maintained.
 
 ## You need
 - Linux x86-64 (the options include `-march=haswell`: AVX2). About 10 GB of free memory and 1 GB of disk.
 - Python 3.8 or later, g++ and `ar` with C++17, `patch`, bash. **No CMake, no Qt, no network** once the inputs are there.
-- the released ftlc 0.5.10 binary and its source
+- the released ftlc 0.6.1 binary and its source
 - `git clone --depth 1 -b v6.12.1 https://code.qt.io/qt/qtbase.git`
 
 Tested with g++ 16.2.1, Python 3.15.3, GNU patch 2.8.1, Linux 7.3 only.
@@ -24,7 +25,7 @@ Tested with g++ 16.2.1, Python 3.15.3, GNU patch 2.8.1, Linux 7.3 only.
 ## Commands
 ```sh
 ./build_compilers.sh <ftlc source> <ftlc binary> compilers            # 15 s: makes sixfix and baseline
-./build_widgets.py --ftlc <ftlc binary>                     --qtbase qtbase --work w   # released 0.5.10: 3 errors
+./build_widgets.py --ftlc <ftlc binary>                     --qtbase qtbase --work w   # released 0.6.1: 3 errors
 ./build_widgets.py --ftlc compilers/sixfix/build/ftlc       --qtbase qtbase --work w
 ./build_widgets.py --ftlc compilers/baseline/build/ftlc     --qtbase qtbase --work w
 ```
@@ -42,9 +43,9 @@ To limit memory: `--wrap "systemd-run --user --scope -q -p MemoryMax=12G -p Memo
 
 | Name | Patches | What it is |
 |---|---|---|
-| `sixfix` | `widgets-fixes-0.5.10.patch` | the four fixes this program needs on 0.5.10 (the name is from 0.4.28, which needed six): #1670, #1671, #1672 and #1999 |
-| `baseline` | `baseline-0.5.10.patch` | all our correctness fixes: what the report calls "baseline" |
-| `everything` | `baseline` + `everything-on-baseline-0.5.10.patch` | every speed and memory change on top; all are off until their environment variables are set |
+| `sixfix` | `widgets-fixes-0.6.1.patch` | the four fixes this program needs on 0.6.1 (the name is from 0.4.28, which needed six): #1670, #1671, #1672 and #1999 |
+| `baseline` | `baseline-0.6.1.patch` | all our correctness fixes: what the report calls "baseline" |
+| `everything` | `baseline` + `everything-on-baseline-0.6.1.patch` | every speed and memory change on top; all are off until their environment variables are set |
 
 There is no `scanfix` any more: since 0.5.7 ftlc has the one-line fix for the slow loop of 0.5.5 and 0.5.6 (#1089) itself.
 
@@ -70,18 +71,18 @@ changes itself, like `FTLC_FAST_ACCESS`, `FTLC_FAST_COAWAIT` and `FTLC_AUTO_MEMO
 ([what and why](../update/0.5.10/README.md#fewer-re-reads-six-qt-headers)). It needs a `--work` folder of its own; the script refuses to mix the two.
 
 ## What you should see
-Our machine: Intel Core Ultra 7 270K Plus, 30 GB, CPUs 0-7, 12 GB cap, one build at a time, 2026-12-31, two runs each unless the table says otherwise.
+Our machine: Intel Core Ultra 7 270K Plus, 30 GB, CPUs 0-7, 12 GB cap, one build at a time, 2027-01-01, two runs each unless the table says otherwise.
 
 | Compiler | Result | Wall, s | Peak, GiB |
 |---|---|---|---|
-| released 0.5.10 | exit 1, 3 errors | 47.9 / 46.4 | 5.63 / 5.60 |
-| `sixfix` (one run) | runs, output as expected | 67.4 | 6.95 |
-| `baseline` | runs, output as expected | 67.1 / 66.9 | 6.66 / 6.69 |
-| `everything`, switches on | runs, output as expected | 31.0 / 30.0 | 6.38 / 6.41 |
-| `baseline`, `--qt-fewer-rereads` | runs, output as expected | 56.3 / 58.6 | 6.11 / 6.12 |
-| `everything`, switches on, `--qt-fewer-rereads` | runs, output as expected | 21.4 / 22.3 | 4.77 / 4.78 |
+| released 0.6.1 | exit 1, 3 errors | 33.9 / 31.6 | 5.83 / 5.85 |
+| `sixfix` (one run) | runs, output as expected | 46.5 | 7.03 |
+| `baseline` | runs, output as expected | 49.0 / 47.5 | 6.73 / 6.74 |
+| `everything`, switches on | runs, output as expected | 18.2 / 18.5 | 6.48 / 6.48 |
+| `baseline`, `--qt-fewer-rereads` | runs, output as expected | 42.0 / 42.8 | 6.18 / 6.19 |
+| `everything`, switches on, `--qt-fewer-rereads` | runs, output as expected | 12.8 / 12.7 | 4.83 / 4.83 |
 
-The compilers were built from the patches here with the released 0.5.10 binary ([`../update/0.5.10/`](../update/0.5.10/README.md)).
+The compilers were built from the patches here with the released 0.6.1 binary ([`../update/0.6.1/`](../update/0.6.1/README.md)).
 
 The program must print these two lines and exit with 0. It also writes a warning about a missing font folder to stderr.
 ```
@@ -91,7 +92,8 @@ color #223344
 
 **Compare times only between runs made close together, and look at the page faults, which the script prints.** On 0.4.28 the same
 build took 32 s on one day and 36 to 38 s on another, with page faults going from 1.7 to 3.2 million and system time rising with them.
-ftlc asks for huge pages (`support.cpp`, `madvise`); after days of use Linux probably had fewer free ones to give (estimated, not proven).
+ftlc asks for huge pages (`support.cpp`, `madvise`); after days of use Linux probably had fewer free ones to give. The times above are from a machine restarted the evening before.
+The day before, after 11 days without a restart, the same kind of build took 62 to 65 s with the baseline and 30 s with everything on, with 3 to 4 million page faults instead of 0.1 to 0.8 million ([more](../update/0.6.1/README.md#why-the-times-are-lower)).
 
 ## Earlier releases (history)
 Measured with the kit as it was then, same machine, two runs where two numbers are given. The patches behind these rows are in the tags named at the top.

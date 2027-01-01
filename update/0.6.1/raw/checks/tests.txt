@@ -1,0 +1,13 @@
+e61: 189 of 189 programs ok, 3424 checks passed
+qpe61: 189 of 189 programs ok, 3424 checks passed
+b61: 189 of 189 programs ok, 3424 checks passed
+qpb61: 189 of 189 programs ok, 3424 checks passed
+b61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+work/start/b61/shot/shot.png ../v0511/work/start/e511/shot/shot.png differ: byte 139, line 5
+e61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+work/start/e61/shot/shot.png ../v0511/work/start/e511/shot/shot.png differ: byte 139, line 5
+qpb61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+work/start/qpb61/shot/shot.png ../v0511/work/start/e511/shot/shot.png differ: byte 139, line 5
+qpe61: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+work/start/qpe61/shot/shot.png ../v0511/work/start/e511/shot/shot.png differ: byte 139, line 5
+TESTS DONE

@@ -1,0 +1,7 @@
+| issue | g++ | ftlc | ftlc-cuda |
+|---|---|---|---|
+| #1670 | exit 4 | use of undeclared identifier '(anonymous2)::twice' | exit 4 |
+| #1671 | exit 1 | no matching function for call to 'g(bool(char))' | exit 1 |
+| #1672 | exit 1 | redefinition of 'erase' | exit 1 |
+| #1673 | exit 6 | call to 'N::(anonymous3)::s1' is ambiguous | exit 6 |
+| #1999 | exit 5 | multiple definition of 'f(int)' | multiple definition of 'f(int)' |

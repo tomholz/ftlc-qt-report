@@ -1,0 +1,87 @@
+144 object files ready (144 compiled in 1 s)
+09:08:05 load 2.45, 25595 MB available
+## rel61.1
+exit code 1, 3 errors, wall 33.9 s, CPU 31.7 user + 2.2 system s, 0.73 million page faults, peak memory 5.83 GiB
+      1 redefinition of 'erase'
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+09:08:39 load 1.88, 25690 MB available
+## b511.1
+exit code 0, 0 errors, wall 48.9 s, CPU 59.1 user + 2.3 system s, 0.79 million page faults, peak memory 6.73 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:09:50 load 1.94, 25726 MB available
+## b61.1
+exit code 0, 0 errors, wall 49.0 s, CPU 59.2 user + 1.8 system s, 0.51 million page faults, peak memory 6.73 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:10:39 load 1.99, 25588 MB available
+## e511.1
+exit code 0, 0 errors, wall 18.3 s, CPU 29.1 user + 0.8 system s, 0.09 million page faults, peak memory 6.46 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:10:58 load 1.98, 25506 MB available
+## e61.1
+exit code 0, 0 errors, wall 18.2 s, CPU 29.1 user + 0.8 system s, 0.10 million page faults, peak memory 6.48 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:11:17 load 1.78, 25575 MB available
+## qpb61.1
+exit code 0, 0 errors, wall 42.0 s, CPU 52.8 user + 1.2 system s, 0.34 million page faults, peak memory 6.18 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:11:59 load 1.87, 25700 MB available
+## qpe61.1
+exit code 0, 0 errors, wall 12.8 s, CPU 23.8 user + 0.7 system s, 0.08 million page faults, peak memory 4.83 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:12:13 load 1.81, 25621 MB available
+## qpe61.2
+exit code 0, 0 errors, wall 12.7 s, CPU 23.7 user + 0.7 system s, 0.08 million page faults, peak memory 4.83 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:12:32 load 1.95, 25660 MB available
+## qpb61.2
+exit code 0, 0 errors, wall 42.8 s, CPU 53.4 user + 1.1 system s, 0.33 million page faults, peak memory 6.19 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:13:21 load 1.88, 25754 MB available
+## e61.2
+exit code 0, 0 errors, wall 18.5 s, CPU 29.4 user + 0.8 system s, 0.10 million page faults, peak memory 6.48 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:13:45 load 1.98, 25716 MB available
+## e511.2
+exit code 0, 0 errors, wall 18.7 s, CPU 29.7 user + 0.8 system s, 0.09 million page faults, peak memory 6.47 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:14:04 load 1.77, 25637 MB available
+## b61.2
+exit code 0, 0 errors, wall 47.5 s, CPU 58.4 user + 1.6 system s, 0.60 million page faults, peak memory 6.74 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:14:52 load 1.52, 25728 MB available
+## b511.2
+exit code 0, 0 errors, wall 47.3 s, CPU 58.1 user + 1.7 system s, 0.52 million page faults, peak memory 6.75 GiB
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
+09:15:39 load 1.31, 25701 MB available
+## rel61.2
+exit code 1, 3 errors, wall 31.6 s, CPU 30.6 user + 1.0 system s, 0.38 million page faults, peak memory 5.85 GiB
+      1 redefinition of 'erase'
+      1 no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
+      1 no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+WIDGETS DONE
+09:16:11 load 1.41, 25751 MB available
+e511.1    rc 0 err 0 wall   41.9 lex  6.82 parse  28.69 lower  0.87 opt  4.59 write  0.38 user   75.8 sys   5.7 peak  12.97 GiB Ginstr   559.5 load 1.41
+09:17:05 load 1.90, 25959 MB available
+e61.1     rc 0 err 0 wall   40.5 lex  6.63 parse  27.77 lower  0.81 opt  4.56 write  0.33 user   75.1 sys   4.3 peak  13.01 GiB Ginstr   559.5 load 1.90
+09:18:00 load 1.86, 25925 MB available
+qpe61.1   rc 0 err 0 wall   28.9 lex  4.95 parse  18.19 lower  0.76 opt  4.55 write  0.31 user   64.9 sys   2.1 peak  10.48 GiB Ginstr   450.8 load 1.97
+09:18:29 load 1.97, 25795 MB available
+b511.1    rc 0 err 0 wall   90.3 lex 32.40 parse  48.49 lower  0.62 opt  7.77 write  0.78 user  134.0 sys  10.4 peak  14.93 GiB Ginstr   975.9 load 1.97
+09:20:06 load 1.96, 25914 MB available
+b61.1     rc 0 err 0 wall   88.8 lex 31.63 parse  47.88 lower  0.61 opt  7.70 write  0.53 user  133.4 sys   8.1 peak  14.91 GiB Ginstr   976.0 load 1.96
+09:21:56 load 1.90, 26176 MB available
+qpb61.1   rc 0 err 0 wall   76.4 lex 25.61 parse  41.72 lower  0.60 opt  7.65 write  0.52 user  122.7 sys   6.2 peak  14.32 GiB Ginstr   876.0 load 1.61
+09:23:12 load 1.61, 25991 MB available
+qpb61.2   rc 0 err 0 wall   77.6 lex 26.38 parse  41.58 lower  0.70 opt  7.97 write  0.69 user  122.4 sys  10.9 peak  14.27 GiB Ginstr   876.1 load 1.80
+09:24:30 load 1.80, 26166 MB available
+b61.2     rc 0 err 0 wall   89.2 lex 32.17 parse  47.65 lower  0.67 opt  7.66 write  0.61 user  134.1 sys   7.5 peak  14.89 GiB Ginstr   975.9 load 1.80
+09:25:59 load 1.52, 26083 MB available
+b511.2    rc 0 err 0 wall   89.0 lex 31.99 parse  47.53 lower  0.60 opt  7.72 write  0.67 user  134.3 sys   7.4 peak  14.91 GiB Ginstr   975.9 load 1.52
+09:27:55 load 1.99, 26155 MB available
+qpe61.2   rc 0 err 0 wall   29.4 lex  5.04 parse  18.55 lower  0.76 opt  4.47 write  0.30 user   64.8 sys   2.0 peak  10.45 GiB Ginstr   450.8 load 2.61
+09:28:46 load 1.94, 26132 MB available
+e61.2     rc 0 err 0 wall   38.4 lex  6.43 parse  26.11 lower  0.78 opt  4.51 write  0.32 user   74.0 sys   2.6 peak  13.04 GiB Ginstr   559.4 load 1.94
+09:29:39 load 1.97, 26021 MB available
+e511.2    rc 0 err 0 wall   38.3 lex  6.42 parse  26.11 lower  0.78 opt  4.51 write  0.33 user   73.9 sys   2.6 peak  13.04 GiB Ginstr   559.4 load 1.97
+APP DONE

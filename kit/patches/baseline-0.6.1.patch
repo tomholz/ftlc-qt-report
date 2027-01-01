@@ -1,6 +1,6 @@
 --- a/src/driver/main.cpp
 +++ b/src/driver/main.cpp
-@@ -3144,6 +3144,7 @@
+@@ -3595,6 +3595,7 @@
              parse_setup.unit_reads = &plan.unit_read_sets;
              parse_setup.exact_reads = &plan.unit_exact_reads;
              parse_setup.read_after = &plan.unit_read_after;
@@ -8,10 +8,10 @@
              if (!spliced_known) spliced = scan_text(src), spliced_known = true;
              u32 line = 1;
              usize at = 0;
-@@ -3376,11 +3377,23 @@
-         emitters = Plugin::with_hook(lx.plugins_used, true);
-     Plugin::whole_program = !object;
+@@ -3882,11 +3883,23 @@
+ #else
      parse_setup.main_optional = opt.assembly || object || opt.reactor;
+ #endif
 +    static const bool memlog = std::getenv("FTLC_MEMLOG") != nullptr;
 +    auto mem = [](const char* what) {
 +        if (!memlog) return;
@@ -32,12 +32,16 @@
      if (!object && !lx.plugins_used.empty() && !diag_errors()) [[unlikely]] {
          Vec<const Plugin::Plugin*> checks = Plugin::with_hook(lx.plugins_used, false);
          if (!checks.empty()) Plugin::run_checks(checks, typed_view(prog));
-@@ -3484,7 +3497,14 @@
+@@ -4016,11 +4029,18 @@
      static const Program* linked = nullptr;
      linked = &prog;
      if (!dropped_members.empty()) IR::undefined_vars_hook = [] { link_again(*linked, {}); };
 +    usize front_end = arena().mark();
      IR::Module mod = IR::lower(prog, lo);
+ #if FTLC_CUDA
+     if (Cuda::device()) return finish_device_pass(opt, mod, write_deps, deps);
+     if (Cuda::on()) finish_host_pass(opt, mod, deps, system_deps, !emitters.empty());
+ #endif
 +    mem("lowered");
 +    if (memlog) {
 +        for (const IR::UndefinedUse& u : undefined_uses)
@@ -47,9 +51,9 @@
      if (opt.pgo != Options::Pgo::None) {
          String path = opt.profile.empty() ? opt.output + ".ftlprof" : opt.profile;
          if (String cwd = current_dir(); !path.starts_with("/") && !cwd.empty()) path = cwd + "/" + path;
-@@ -3517,6 +3537,11 @@
-     }
-     if (lo.reached) report_unused_functions(prog, reached);
+@@ -4062,6 +4082,11 @@
+     if (const Cuda::LinkWarnings said; lo.reached) report_unused_functions(prog, reached);
+ #endif
      if (undefined_uses.empty()) release_ast();
 +    if (undefined_uses.empty() && Ftl::free_parser && !opt.link.debug && opt.facts.empty() && !opt.emit_ir) {
 +        prog = Program();
@@ -59,7 +63,7 @@
      auto t3 = stamp();
      Ftl::LoopStats l3 = loops();
  
-@@ -3573,6 +3598,7 @@
+@@ -4122,6 +4147,7 @@
      }
      bool reuse_program = same_program && !cache_session->funcs.verify;
      if (!reuse_program) IR::optimize(mod, opt.opt_level, opt.emit_ir ? nullptr : &exe);
@@ -69,17 +73,17 @@
      if (facts) IR::Facts::write(opt.facts, mod, opt.opt_level);
 --- a/src/front/lexer.h
 +++ b/src/front/lexer.h
-@@ -414,6 +414,7 @@
-     Vec<Vec<u32>> unit_read_sets;
-     Vec<Vec<u32>> unit_exact_reads;
-     Vec<Vec<u32>> unit_read_after;
+@@ -453,6 +453,7 @@
+ #if FTLC_CUDA
+     Vec<Vec<String>> unit_includes;
+ #endif
 +    Vec<u8> unit_reads_partial;
      i32 target(u32 line) const {
          auto it = std::lower_bound(includes.begin(), includes.end(), line,
                                     [](const Pair<u32, i32>& a, u32 l) { return a.first < l; });
 --- a/src/front/parse_decls.cpp
 +++ b/src/front/parse_decls.cpp
-@@ -244,6 +244,7 @@
+@@ -248,6 +248,7 @@
                  type_lookup_ = false;
                  if (te && (te->kind == EntryKind::Type || te->kind == EntryKind::Template)) e = te;
              }
@@ -87,7 +91,7 @@
              if (e && e->kind == EntryKind::Type && static_cast<Type*>(e->p)->ntv) return false;
              if (member_hides_outer_name(e, t.sym)) return false;
              if (member_hides_base_type(e, t.sym)) return false;
-@@ -1649,6 +1650,9 @@
+@@ -1795,6 +1796,9 @@
          if ((!anon || td_anon) && file_tag && in_main) tu_tag(key, slot, loc);
      }
      Type* st = slot;
@@ -97,16 +101,16 @@
      if (view_filter_ && cxx() && !anon && class_body_depth_ > 0 && !st->sd->outer && !fn_ && !in_runtime())
          tu_view_decls_[st].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
      if (!anon && !lx_.attrs.empty()) {
-@@ -5934,7 +5938,7 @@
-     if (is(Tok::KwUsing)) {
-         next();
-         if (accept(Tok::KwNamespace)) {
+@@ -6498,7 +6502,7 @@
+ #if FTLC_CUDA
+             if (!in_runtime() && peek().kind == Tok::Ident && peek().sym == S_std && peek(1).kind == Tok::Semi) {
+ #else
 -            if (!in_runtime() && peek().kind == Tok::Ident && peek().sym == S_std)
 +            if (!in_runtime() && !cur_ns_ && peek().kind == Tok::Ident && peek().sym == S_std)
+ #endif
                  using_std_ = true, using_std_at_.push_back(pos_);
-             using_directive();
-             return;
-@@ -6783,6 +6787,11 @@
+ #if FTLC_CUDA
+@@ -7619,6 +7623,11 @@
                          gnu_inline_only_.insert(f);
                      }
                  }
@@ -118,7 +122,7 @@
                  if (f->body && tu_main_lines_) {
                      auto it = tu_defs_.find(f);
                      if (it != tu_defs_.end() && it->second.unit != tu_count_) {
-@@ -6795,7 +6804,7 @@
+@@ -7631,7 +7640,7 @@
                              f->lazy = nullptr;
                              tu_defs_.erase(it);
                              forget_labels(f);
@@ -127,23 +131,24 @@
                              tu_weak_later_.push_back({f, dloc, Types::signature(f)});
                              skip_braces();
                              return;
-@@ -6803,8 +6812,6 @@
+@@ -7639,8 +7648,6 @@
                      }
                  }
                  if (f->body || (f->lazy && !cxx() && !f->runtime)) {
 -                    bool inl = ds.is_inline || f->inline_friend
 -                        || (cxx() && (ds.is_constexpr || ds.is_consteval || f->inline_unit == tu_count_ + 1));
                      if (tu_main_lines_) tu_redefinition(f, inl, dloc);
-                     if (!(tu_main_lines_ && inl && (f->declared_inline || f->constexpr_kind >= 2))) {
-                         if (!diag_quiet() && f->loc.line) diag_secondary(f->loc, 0, "first defined here");
+ #if FTLC_CUDA
+                     const bool may_repeat = (inl && (f->declared_inline || f->constexpr_kind >= 2))
 --- a/src/front/parse_exprs.cpp
 +++ b/src/front/parse_exprs.cpp
-@@ -4495,13 +4495,13 @@
-         for (u32 k = ns; k && !nss_[k].sym; k = nss_[k].parent)
-             if (nss_[nss_[k].parent].sym) return false;
-         if (encloses(ns, cur_ns_)) return false;
+@@ -4939,14 +4939,14 @@
+ #if FTLC_CUDA
+         if (std_visible(id.sym)) return true;
+ #else
 -        if (using_std_) return true;
 +        if (std_open()) return true;
+ #endif
          const Entry* l = lookup_q(qual_std, id.sym);
          return l && l->rt
              && (l->kind == EntryKind::Func ? static_cast<Func*>(l->p)->c_runtime : rt_plain(l) || name == "abs");
@@ -154,25 +159,25 @@
          for (Func* f = static_cast<Func*>(x->p); f; f = f->next_overload)
              if (!f->hidden_in || !f->hidden_in->is_class()) return false;
          return true;
-@@ -4513,7 +4513,7 @@
-         const Entry* l = lookup_q(qual_std, id.sym);
-         if (!l || !l->rt) return false;
+@@ -4993,7 +4993,7 @@
+         return peek(1).kind == Tok::LParen && library_chosen(id.sym, l, args, nullptr);
+ #else
          if (l->kind == EntryKind::Template) {
 -            if (!using_std_) return false;
 +            if (!std_open()) return false;
              Vec<Func*> own;
              for (Func* f = f0; f; f = f->next_overload) own.push_back(f);
              Vec<Expr*> args = trial();
-@@ -4568,7 +4568,7 @@
-                 && !(static_cast<Func*>(e->p)->extern_c && !static_cast<Func*>(e->p)->body)));
-     if (!user_qualified && peek(1).kind == Tok::LParen) {
+@@ -5116,7 +5116,7 @@
+     if (!user_qualified && !own_named && peek(1).kind == Tok::LParen) {
+ #endif
          builtin_std_ = qualified && (qns == qual_std ? !(e && e->rt) || e->kind == EntryKind::Func : qns == 0 && !e);
 -        bool std_directive = !lib_using(id.sym) && using_std_;
 +        bool std_directive = !lib_using(id.sym) && std_open();
          if (!qualified && e && e->kind == EntryKind::Template && !e->rt
              && (lib_using(id.sym)
                  || (std_directive && static_cast<TemplateDef*>(e->p)->ns == 0 && lookup_q(qual_std, id.sym)
-@@ -4889,8 +4889,22 @@
+@@ -5556,8 +5556,22 @@
      }
      if ((e && e->kind == EntryKind::Type) || decl_ty) {
          from_qualifiers(true);
@@ -198,7 +203,7 @@
          if (ty->kind == TypeKind::TParam && (is(Tok::LParen) || is(Tok::LBrace))) {
 --- a/src/front/parser.cpp
 +++ b/src/front/parser.cpp
-@@ -1592,6 +1592,13 @@
+@@ -1774,6 +1774,13 @@
  bool Parser::fn_view_hides(Func* f) {
      if (f->view_exact) [[unlikely]]
          return foreign_pos() || class_inst_depth_ || (fn_ && fn_->inst_depth) ? f->exact_older : unseen_exact(f);
@@ -212,7 +217,7 @@
      if (foreign_pos() || class_inst_depth_ || (fn_ && fn_->inst_depth) || in_runtime()) return false;
      Vec<Pair<u32, u32>>& v = tu_view_decls_.find(f)->second;
      if (v.back().first == tu_count_) return false;
-@@ -1637,7 +1644,13 @@
+@@ -1829,7 +1836,13 @@
      return (*unit_langs_)[k - 1];
  }
  
@@ -226,9 +231,9 @@
      auto constructed = [](Type* c) {
          bool any = false, used = false;
          for (Func* k : c->sd->methods)
-@@ -1710,6 +1723,15 @@
-                 Func* kept = nullptr;
-                 bool fn = st[i].kind == EntryKind::Func;
+@@ -1956,6 +1969,15 @@
+                     tu_prev_names_[sym].push_back({k < own ? u32(tu_count_) : group_first_, u32(tu_count_), st[i]});
+ #endif
                  if (fn || st[i].kind == EntryKind::Template) {
 +                    // The rest of a template's list can belong to an earlier entry: that part stays as it is.
 +                    auto borrowed = [&](const Func* f) {
@@ -242,7 +247,7 @@
                      Func** tail = &kept;
                      Func* f = fn ? static_cast<Func*>(p) : static_cast<TemplateDef*>(p)->plain;
                      if (!fn && f && any_of(st.begin(), st.begin() + i, [&](const Entry& e) {
-@@ -1719,10 +1741,10 @@
+@@ -1965,10 +1987,10 @@
                          st.erase(st.begin() + i);
                          break;
                      }
@@ -256,7 +261,7 @@
                  }
                  if (kept) st[i].p = kept, st[i].kind = EntryKind::Func;
                  else st.erase(st.begin() + i);
-@@ -1915,14 +1937,16 @@
+@@ -2200,14 +2222,16 @@
              || f->inst_of || f->tmpl_inst)
              continue;
          auto& st = table_[sym];
@@ -278,7 +283,7 @@
              if (head == f) head = f->next_overload;
              else
                  for (Func* g = head; g; g = g->next_overload)
-@@ -1933,10 +1957,10 @@
+@@ -2218,10 +2242,10 @@
              if (!fn) static_cast<TemplateDef*>(st[i].p)->plain = head;
              else if (head) st[i].p = head;
              else st.erase(st.begin() + i);
@@ -292,14 +297,15 @@
      }
      tu_main_funcs_.clear();
      tu_hdr_redeclared_.clear();
-@@ -2033,13 +2057,14 @@
-     }
+@@ -2423,6 +2447,7 @@
  }
  
+ #endif
 +
  Program parse(LexResult& lx, usize user_start, bool cxx) {
      Types::init();
-     if (!lx.marks.covers(user_start, lx.tokens.size())) lx.marks.words = LexResult::WordsAll;
+ #if FTLC_CUDA
+@@ -2438,7 +2463,7 @@
      strip_attributes(lx, user_start, cxx);
      if (lx.plugin_attr_lists) lx.marks.words = LexResult::WordsAll;
      if (lx.plugin_attr_lists) plugin_attributes(lx, user_start);
@@ -310,17 +316,17 @@
      Types::enum_display = nullptr;
 --- a/src/front/parser.h
 +++ b/src/front/parser.h
-@@ -18,6 +18,7 @@
-     const Vec<Vec<u32>>* unit_reads = nullptr;
-     const Vec<Vec<u32>>* exact_reads = nullptr;
+@@ -24,6 +24,7 @@
      const Vec<Vec<u32>>* read_after = nullptr;
+     const Vec<Vec<String>>* unit_includes = nullptr;
+ #endif
 +    const Vec<u8>* reads_partial = nullptr;
      const Vec<u8>* unit_langs = nullptr;
-     usize c_lib_begin = 0, c_lib_end = 0;
-     bool main_optional = false;
+ #if FTLC_CUDA
+     const Vec<u8>* unit_cuda = nullptr;
 --- a/src/front/parser_impl.h
 +++ b/src/front/parser_impl.h
-@@ -1304,6 +1304,8 @@
+@@ -1495,6 +1495,8 @@
          for (usize i = 0; i < ps.size() && i < args.size(); ++i) bind_template_param(ps[i].sym, arg_at(args, i));
      }
      void drain_lazy();
@@ -328,17 +334,17 @@
 +    bool defer_dispatchers_ = false;
      void attach_late_template_definition(Func* f, bool same_params = false);
      bool same_requires_tokens(usize a, usize b, const TemplateDef* ta, const TemplateDef* tb);
-     void head_tokens(const TemplateDef* td, u32 name, Vec<const Token*>& out, Vec<const Token*>& ret);
-@@ -1603,6 +1605,8 @@
-     TemplateDef* alias_ctad_target(TemplateDef* td, Type** pattern);
-     Type* instantiate_partial(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* t = nullptr);
-     bool lib_instance_waits(const TemplateDef* td, const Vec<TArg>& args) const;
+ #if FTLC_CUDA
+@@ -1817,6 +1819,8 @@
+     Vec<Type*> waiting_insts_;
+     void make_waiting(bool all);
+ #endif
 +    UnorderedSet<StructDef*> early_pairs_;  // std::pair instances with a class of the program, see settle_pair
 +    void settle_pair(Type* t);
      usize defining_base(const TemplateDef* td) const;
      void instance_now(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* st);
      void partial_body(TemplateDef* td, TemplateDef* ps, const Vec<TArg>& out, const Vec<TArg>& args, Type* t);
-@@ -1982,6 +1986,13 @@
+@@ -2234,6 +2238,13 @@
      Func* fp_wide_[2] = {nullptr, nullptr};
      Vec<Func*> fp_wide_fns_, fp_data_fns_;
      usize fp_wide_built_ = 0;
@@ -352,7 +358,7 @@
      u64 fp_wide_inputs_ = 0;
      UnorderedMap<Func*, Type*> fp_wide_reach_;
      struct FpCastSite {
-@@ -2007,6 +2018,8 @@
+@@ -2259,6 +2270,8 @@
      int closure_accepts(Type* callee, ListRef<Type*> args, bool pred);
      int shape_concept(const ConceptDef* cd, const Vec<TArg>& args);
      bool eval_concept(ConceptDef* cd, Vec<TArg> args);
@@ -361,7 +367,7 @@
      bool concept_id_at(usize k);
      bool type_constraint(TArg first);
      Expr* requires_expr(SrcLoc loc);
-@@ -2296,7 +2309,12 @@
+@@ -2563,7 +2576,12 @@
      UnorderedMap<u64, u32> pack_elem_syms_;
      Type* friend_class_ = nullptr;
      bool ctor_guide_ = false;
@@ -373,25 +379,28 @@
 +        return using_std_;
 +    }
      Vec<usize> using_std_at_;
-     bool inline_nss_ = false;
-     bool req_plain_ = false;
-@@ -3346,10 +3364,14 @@
+ #if FTLC_CUDA
+     Vec<usize> using_std_top_;
+@@ -3809,13 +3827,17 @@
              td->view_unit = tu_count_ + 1;
              td->view_ok = sees(td) || (td->def && sees(td->def));
          }
 -        return !td->view_ok && unit_sees(pos_);
 +        return !td->view_ok && unit_sees(pos_) && !(*parse_setup.reads_partial)[tu_count_];
+ #endif
      }
+ #if FTLC_CUDA
+ #else
      bool fn_name_hidden(u32 sym, const Entry& x) const;
      bool fn_view_hides(Func* f);
 +    // A `static` function of a header has one copy for each file that read it; the name stands for this file's copy only.
 +    bool other_file_copy(const Func* f) const {
 +        return f->view_exact && (foreign_pos() || class_inst_depth_ || (fn_ && fn_->inst_depth) ? f->exact_older : unseen_exact(f));
 +    }
+ #endif
      UnorderedMap<const Func*, Vec<Pair<u32, u32>>> c_fn_views_;
      Vec<usize> tu_starts_;
-     bool adl_unit_hides(const Func* f, const Vec<Type*>& classes) const;
-@@ -3556,11 +3578,22 @@
+@@ -4076,11 +4098,22 @@
          String sk{}, c_key{};
          Vec<Func*> open_fns{};
          usize open_scanned = 0, open_epoch = 0;
@@ -414,15 +423,15 @@
      };
      struct FpCand {
          Func* f;
-@@ -4191,6 +4224,7 @@
-     }
-     [[gnu::noinline]] u32 seq_at_search(usize pos) const;
-     u32 two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, TemplateDef* ts, usize found, SrcLoc loc);
+@@ -4820,6 +4853,7 @@
+ #if FTLC_CUDA
+     bool declared_later(u32 seq) const { return seq > seq_at(pos_) && !stands_for_later_file(seq); }
+ #endif
 +    UnorderedMap<const StructDef*, Pair<usize, u32>> class_copy_seq_;  // a class defined again in a later file: that file, and where
      bool late_overload(u32 seq, u32 ns, u32 at, const Vec<Expr*>& args);
-     void drop_unassociated_friends(Vec<Func*>& cands, const Vec<Expr*>& args);
-     bool declared_late(u32 sym, const Entry* e, bool probe = false);
-@@ -4243,7 +4277,16 @@
+ #if FTLC_CUDA
+     bool constants_in_call() const;
+@@ -4878,7 +4912,16 @@
      [[gnu::always_inline]] const Entry* lookup_table(u32 sym) const;
      bool hidden_locally(u32 sym) const;
      mutable bool type_lookup_ = false;
@@ -439,7 +448,7 @@
          return type_lookup_ && (e.kind == EntryKind::Var || e.kind == EntryKind::Func || e.kind == EntryKind::EnumConst);
      }
      [[gnu::noinline]] const Entry* lookup_global(const Vec<Entry>& st, u32 sym) const;
-@@ -4312,6 +4355,16 @@
+@@ -4977,6 +5020,16 @@
      bool in_demand_range(usize p) const;
  
      Expr* mk(ExprKind k, Type* ty, SrcLoc loc);
@@ -458,10 +467,10 @@
      Expr* select(Type* t, Expr* c, Expr* a, Expr* b, SrcLoc loc);
 --- a/src/front/parser_state.cpp
 +++ b/src/front/parser_state.cpp
-@@ -742,6 +742,14 @@
-     if (view_filter_ && !skip && sym < ns_dup_syms_.size() && ns_dup_syms_[sym] && best && best->kind == EntryKind::Namespace
+@@ -984,6 +984,14 @@
          && !best->rt && ns_view_hides(u64(best->value)))
          if (const Entry* other = lookup_ns(st, sym, nullptr, best)) return other;
+ #if !FTLC_CUDA
 +    // Before fn_name_hidden, which notes a function as seen in this file.
 +    if (fn_views_ && !skip && best && best->kind == EntryKind::Func && !best->rt && best->ns && !class_inst_depth_
 +        && !(fn_ && fn_->inst_depth) && !in_runtime()) [[unlikely]] {
@@ -475,7 +484,7 @@
          for (const Entry& x : st)
 --- a/src/front/preprocess.cpp
 +++ b/src/front/preprocess.cpp
-@@ -5574,6 +5574,10 @@
+@@ -5895,6 +5895,10 @@
      UnorderedSet<u32> unit_files, unit_reads_all;
      UnorderedMap<u32, u32> read_after;
      usize unit_out_from = 0;
@@ -486,15 +495,15 @@
      Vec<u8> pragma_once;
      Vec<u32> ns_open;
      u32 ns_pending = 0, ns_line = 0;
-@@ -5891,6 +5895,7 @@
+@@ -6664,6 +6668,7 @@
          u32 line = ~0u;
          while (!work.empty()) {
              u32 m = take_back(work);
 +            if (auto e = empty_reads.find(m); e != empty_reads.end() && !is_defined(e->second)) reads_partial = true;
              if (u32 u = unit_read_of.of(read_file[m]); m != n && u && u != m) continue;
              if (!unit_reads_all.insert(m).second) continue;
-             if (line == ~0u) line = unit_out_line();
-@@ -6071,6 +6076,7 @@
+ #if FTLC_CUDA
+@@ -6878,6 +6883,7 @@
          u32 guard = g ? g : po ? 0 : bg;
          if (guard)
              for (OpenRead& r : open_reads) r.defined.insert(guard);
@@ -502,17 +511,17 @@
          if (bg && is_defined(bg)) unit_read_of.note(id, n), open_reads.back().kept = false;
          else unit_read_of[id] = n;
          if (open_reads.size() > 1) reads_inside[open_reads[open_reads.size() - 2].n].push_back(n);
-@@ -6158,6 +6164,7 @@
+@@ -6998,6 +7004,7 @@
              after.push_back(it == read_after.end() ? 0 : it->second);
          }
          read_after.clear(), unit_out_from = dst->size();
 +        program_files->unit_reads_partial.push_back(exchange(reads_partial, false));
-         unit_reads_all.clear(), unit_files.clear(), unit_read_of.clear(), shadows.clear(), shadowed.clear();
-         open_reads.clear(), unit_reads.clear();
-     }
+ #if FTLC_CUDA
+         unit_files.clear();
+         unit_reads_all.clear(), unit_read_of.clear(), shadows.clear(), shadowed.clear();
 --- a/src/front/sema_arith_ext.cpp
 +++ b/src/front/sema_arith_ext.cpp
-@@ -1011,6 +1011,10 @@
+@@ -1021,6 +1021,10 @@
      }
  
      if (to->kind == TypeKind::Ptr && to->base && to->base->kind == TypeKind::Func && !to->mem_of && !in_runtime()
@@ -525,7 +534,7 @@
          if (!e->ty->mem_of) {
 --- a/src/front/sema_classes.cpp
 +++ b/src/front/sema_classes.cpp
-@@ -5401,6 +5401,7 @@
+@@ -6239,6 +6239,7 @@
  
  Expr* Parser::list_init(Type* cls, Expr* obj, Expr* list, SrcLoc loc, InitKind k) {
      complete_lazy(cls);
@@ -622,7 +631,7 @@
  
  static bool into_ret_slot(Expr* e, Type* rt) {
      return e->kind == ExprKind::Comma && e->b->kind == ExprKind::Var && e->b->var->prvalue && rt->is_struct()
-@@ -960,11 +963,12 @@
+@@ -1069,11 +1072,12 @@
      Vec<Expr*> out;
      usize next[4] = {};
      for (usize i = from; i < ps.size(); ++i) {
@@ -638,7 +647,7 @@
          k += k < args.size();
      }
      return out;
-@@ -1755,10 +1759,23 @@
+@@ -1907,10 +1911,23 @@
          Func* w = fp_wide_[sse];
          if (!w) continue;
          Override in_w(fn_, w);
@@ -665,7 +674,7 @@
              Stmt* cs = mk_stmt(StmtKind::Case, loc);
              cs->case_value = func_ids_[f];
              sw->list().push_back(cs);
-@@ -1773,9 +1790,10 @@
+@@ -1925,9 +1942,10 @@
                                  ? abi_value(var_ref(w->params[1 + (fl ? fp_wide_ints : 0) + k], loc), p)
                                  : cast(int_lit(0, int_type, loc), p));
              }
@@ -678,7 +687,7 @@
          Stmt* outer = block_of({sw}, loc);
          outer->list().push_back(return_of(cast(int_lit(0, int_type, loc), w->ty->base), loc));
          w->body = outer;
-@@ -1787,7 +1805,7 @@
+@@ -1939,7 +1957,7 @@
      if (from->variadic || to->variadic) return false;
      bool ok = from->params.size() == to->params.size() && same_result_kind(from, to);
      for (usize i = 0; ok && i < from->params.size(); ++i)
@@ -687,10 +696,10 @@
      return ok || (fp_words(from) && fp_words(to));
  }
  
-@@ -1864,6 +1882,17 @@
-             info.sk = sig_key(&t);
-         }
+@@ -2047,6 +2065,17 @@
+ #endif
          const String& sk = info.sk;
+ #if !FTLC_CUDA
 +        auto member_fn = [](const Func* f) { return f->cls && !f->is_static; };
 +        UnorderedSet<const Func*> taken_set;
 +        usize taken_seen = 0;
@@ -703,9 +712,9 @@
 +            return member_fn(f) ? !taken(f) : vt_key(visible_func_type(f)) != sk;
 +        };
          bool open = info.noproto || (!info.wrapper && !info.fty->variadic && fp_open_.contains(sk));
-         bool data_in = !info.wrapper && data_sigs != fp_cast_from_.end() && data_sigs->second.contains(sk);
-         if (open) {
-@@ -1877,30 +1906,43 @@
+ #endif
+ #if FTLC_CUDA
+@@ -2069,30 +2098,43 @@
                  for (FpCand& c : fp_cands_)
                      if (c.ty != c.f->ty) fp_cands_epoch_ += c.ty != nullptr, c.vt = visible_func_type(c.f), c.ty = c.f->ty;
              cands_checked = true;
@@ -760,15 +769,15 @@
              Vec<Pair<const MfpBase*, Vec<Type*>>> steps;
              for (const MfpBase& b : mb->second) steps.push_back({&b, {b.base}});
              for (usize w = 0; w < steps.size(); ++w) {
-@@ -1920,6 +1962,7 @@
+@@ -2112,6 +2154,7 @@
              }
          }
          Vec<Func*> merged;
 +        UnorderedSet<const Func*> in_merged;
          if (unit_langs_ && !open && via_base.empty()) {
+ #if !FTLC_CUDA
              if (info.c_key.empty()) {
-                 Type c_view = plain();
-@@ -1929,12 +1972,12 @@
+@@ -2123,12 +2166,12 @@
                  for (const String& k : it->second)
                      if (k != sk)
                          for (Func* f : addr_taken_[k])
@@ -784,7 +793,7 @@
          auto this_to = [&](Expr* v, Type* cls) {
              u32 off = 0;
              if (Type* b = v->ty->base; b->is_class() && b->sd != cls->sd && is_base_of(b, cls, &off))
-@@ -1954,7 +1997,7 @@
+@@ -2153,7 +2196,7 @@
          if (data_arms) {
              ext = fns;
              for (Func* f : fp_data_fns_)
@@ -793,7 +802,7 @@
                      ext.push_back(f);
              all = &ext;
          }
-@@ -1964,6 +2007,8 @@
+@@ -2169,6 +2212,8 @@
          info.built_raw = from_data;
          changed = true;
          Func* d = info.fn;
@@ -802,19 +811,22 @@
          SrcLoc loc{};
          Override in_d(fn_, d);
          Override keep_ret(ret_slot_, ret_slot_);
-@@ -2057,8 +2102,9 @@
-         }
-         d->rare.own().fp_table.clear();
-         auto unknown = [](const Func* f) { return !f->body && f->ty->noproto; };
+@@ -2267,10 +2312,11 @@
+             if (info.fty->variadic || (f->cls && !f->is_static)) return false;
+             if (!open && !data_arms && merged.empty()) return false;
+             return info.noproto || vt_key(visible_func_type(f)) != sk;
+-#else
 -        auto other_type = [&](Func* f) {
 -            return (open || data_arms) && !(f->cls && !f->is_static) && (info.noproto || vt_key(visible_func_type(f)) != sk);
++        };
+ #endif
 +        auto abi_arg = [&](Var* p) {
 +            Expr* v = var_ref(p, loc);
 +            return abi_ref(p->ty) ? addr_of(v) : v;
          };
          auto fitted = [&](Func* f, Vec<Expr*> a) {
              Expr* c = call_func(f, unknown(f) ? std::move(a) : abi_args(f->ty->params, f->hidden, a, loc), loc);
-@@ -2070,7 +2116,7 @@
+@@ -2282,7 +2328,7 @@
          auto target_call = [&](Func* f, Func* in, bool convert) {
              if (convert) {
                  Vec<Expr*> a;
@@ -823,7 +835,7 @@
                  return fitted(f, std::move(a));
              }
              Expr* c = mk(ExprKind::Call, f->ty->base, loc);
-@@ -2150,7 +2196,7 @@
+@@ -2366,7 +2412,7 @@
              u8 mode = u8(1 + wide + 2 * (raw_fn != nullptr));
              if (t && (f || info.null_arm_mode == mode)) return t;
              if (!f) info.null_arm_mode = mode;
@@ -832,7 +844,7 @@
              t = arena().make<Func>();
              t->name = interner().intern(String(interner().name(f ? f->name : d->name)) + ".fnptr."
                                          + std::to_string(info.thunks.size()));
-@@ -2171,7 +2217,7 @@
+@@ -2387,7 +2433,7 @@
              return t;
          };
          if (table) d->rare.own().fp_table.push_back({0, arm_of(nullptr)});
@@ -841,7 +853,7 @@
              if (table && (open || data_arms || cxx() || f->ty->params.size() - f->hidden == args_end - first)) {
                  Func* t = arm_of(f);
                  Expr* c = mk(ExprKind::Call, info.fty->base, loc);
-@@ -2180,15 +2226,18 @@
+@@ -2396,15 +2442,18 @@
                  add_case(func_ids_[f]);
                  returned(body, c);
                  d->rare.own().fp_table.push_back({func_ids_[f], t});
@@ -865,7 +877,7 @@
              if (!info.wrapper) {
                  Expr* c = mk(ExprKind::Call, sret ? void_type : f->ty->base, loc);
                  c->fn = f;
-@@ -2206,10 +2255,30 @@
+@@ -2422,10 +2471,30 @@
                  if (sret || f->ty->base->kind == TypeKind::Void) body->list().push_back(expr_stmt(c, loc));
                  else r->expr = c;
                  body->list().push_back(r);
@@ -897,7 +909,7 @@
          }
          if (info.wrapper) {
              for (Type* c : cls) {
-@@ -2227,6 +2296,7 @@
+@@ -2443,6 +2512,7 @@
              }
          }
          sw->body = body;
@@ -907,18 +919,18 @@
          if (info.wrapper)
 --- a/src/front/sema_library.cpp
 +++ b/src/front/sema_library.cpp
-@@ -4351,7 +4351,7 @@
-         Expr* x = rvalue(builtin_operand(arg_at(a, 0), false, loc));
+@@ -4632,7 +4632,7 @@
+ #else
          auto has = [&](const char* h) { return contains(lx_.includes, StringView(h)); };
          bool cpp = cxx()
 -            && (std_named || using_std_ || lib_using(sym) || in_runtime()
 +            && (std_named || std_open() || lib_using(sym) || in_runtime()
                  || global_lib_usings_.contains(sym) || ns_used_lib_at_.contains(u64(cur_ns_) << 32 | sym)
                  || !(x->ty->is_arith() || is_sf(x->ty)) || has("math.h") || (name == "abs" && has("stdlib.h")));
-         if (is_ld(x->ty) && (name == "abs" || name == "fabs") && cpp == cxx())
+ #endif
 --- a/src/front/sema_overload.cpp
 +++ b/src/front/sema_overload.cpp
-@@ -458,6 +458,7 @@
+@@ -470,6 +470,7 @@
  
  void Parser::note_fn_view(Func* f, u32 sym, SrcLoc loc, bool first) {
      note_fn_place(sym, loc);
@@ -926,7 +938,7 @@
      if (!view_filter_ || !cxx() || f->cls || in_runtime() || f->runtime) return;
      if ((f->extern_c || f->c_linkage) && !decl_internal_) {
          c_fn_views_[f].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
-@@ -560,8 +561,10 @@
+@@ -621,8 +622,10 @@
          t.params.erase(t.params.begin(), t.params.begin() + (f->hidden - hidden));
          return same_signature(&t, ty);
      };
@@ -939,20 +951,23 @@
          auto declares = [&](const Entry& x) {
              TemplateDef* td = x.kind == EntryKind::Template ? static_cast<TemplateDef*>(x.p) : nullptr;
              for (Func* f = td ? (td->is_class ? nullptr : td->plain) : static_cast<Func*>(x.p); f; f = f->next_overload)
-@@ -616,7 +619,11 @@
-         for (const Entry& o : table_[name])
+@@ -714,15 +717,11 @@
              if (o.kind == EntryKind::Func && o.ns == cur_ns_ && &o != e && o.depth == e->depth)
+ #endif
                  for (Func* f = static_cast<Func*>(o.p); f; f = f->next_overload)
+-#if FTLC_CUDA
+                     if (f->ns == cur_ns_ && same_redecl_signature(f) && !cv_differs(f)) {
+                         set_defaults(f, params);
+                         if (tu_main_lines_) note_fn_view(f, name, loc);
+                         return f;
+                     }
+-#else
 -                    if (f->ns == cur_ns_ && same_redecl_signature(f) && !cv_differs(f)) return set_defaults(f, params), f;
-+                    if (f->ns == cur_ns_ && same_redecl_signature(f) && !cv_differs(f)) {
-+                        set_defaults(f, params);
-+                        if (tu_main_lines_) note_fn_view(f, name, loc);
-+                        return f;
-+                    }
+-#endif
      Func** chain = nullptr;
      bool used_chain = false;
      bool lib_set = false;
-@@ -782,7 +789,7 @@
+@@ -930,7 +929,7 @@
          if (!index && cxx() && e->ns == cur_ns_ && depth() == 0 && !force_global_ && !in_runtime() && !head->runtime)
              for (Func* g = head; g && !used_chain; g = g->next_overload) used_chain = g->ns != cur_ns_;
      } else if (e && e->kind == EntryKind::Template && !static_cast<TemplateDef*>(e->p)->is_class
@@ -961,31 +976,38 @@
                      && !static_cast<TemplateDef*>(e->p)->plain && !interner().name(name).starts_with("operator"))) {
          TemplateDef* td = static_cast<TemplateDef*>(e->p);
          for (Func* f = indexed(td->plain) ? nullptr : td->plain; f; f = f->next_overload)
-@@ -826,6 +833,7 @@
-         }
+@@ -987,6 +986,7 @@
      }
+ #endif
      if (chain) {
 +        if (decl_internal_ && e->kind == EntryKind::Func && static_cast<Func*>(e->p)->own_entry) f->own_entry = true;
          if (used_chain && static_cast<Func*>(e->p)->ns != cur_ns_)
              f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
          else if (used_chain) {
-@@ -837,11 +845,13 @@
+@@ -998,11 +998,7 @@
          } else {
              Func* head = e->kind == EntryKind::Func ? static_cast<Func*>(e->p) : static_cast<TemplateDef*>(e->p)->plain;
              if (index) overload_index_.erase(head);
+-#if FTLC_CUDA
+             bool used = used_decl_funcs_.contains(head), any = !used_decl_funcs_.empty();
+-#else
 -            bool used = used_decl_funcs_.contains(static_cast<Func*>(e->p)), any = !used_decl_funcs_.empty();
-+            bool used = used_decl_funcs_.contains(head), any = !used_decl_funcs_.empty();
+-#endif
              usize n = 0;
              for (; *chain; ++n) used |= any && used_decl_funcs_.contains(*chain), chain = &(*chain)->next_overload;
              if (n >= 32 && !(n & (n - 1)) && !used && cxx()) index_overloads(head, f);
+@@ -1012,7 +1008,9 @@
+             if (used && e->kind == EntryKind::Template) static_cast<TemplateDef*>(e->p)->plain = f;
+             else if (used) const_cast<Entry*>(e)->p = f, forget_lookup(name);
+ #else
 -            if (used) f->next_overload = static_cast<Func*>(e->p), const_cast<Entry*>(e)->p = f, forget_lookup(name);
 +            if (used && e->kind == EntryKind::Template)
 +                f->next_overload = head, static_cast<TemplateDef*>(e->p)->plain = f, f->own_entry |= file_static;
 +            else if (used) f->next_overload = head, const_cast<Entry*>(e)->p = f, forget_lookup(name);
              else *chain = f;
+ #endif
          }
-         if (cxx() && depth() == 0 && !in_runtime() && pos_ >= first_pass_end_)
-@@ -1349,6 +1359,7 @@
+@@ -1526,6 +1524,7 @@
  bool Parser::list_converts(Type* b, Expr* a) {
      complete_lazy(b);
      if (!b->sd->complete) return false;
@@ -993,7 +1015,7 @@
      bool desig = false;
      const Field* last = nullptr;
      for (Expr* x : a->args())
-@@ -3798,7 +3809,7 @@
+@@ -4135,7 +4134,7 @@
          const auto& st = table_[sym];
          bool latest = true;
          for (usize i = st.size(); i-- > 0;) {
@@ -1002,7 +1024,7 @@
              u32 n = st[i].ns;
              while (n != ns && n && nss_[n].inl) n = nss_[n].parent;
              if (n != ns) continue;
-@@ -3892,11 +3903,47 @@
+@@ -4237,11 +4236,47 @@
          return body_file && d.line >= toks_[tu_start_].line && diag_line_file(d.line, &f, &l) && l < body_line && f
              && std::strcmp(f, body_file) == 0;
      };
@@ -1052,7 +1074,7 @@
      if (visible == all) return UINT32_MAX;
      if (visible > 0) return at;
      if (soft_depth > 0) return UINT32_MAX;
-@@ -3991,7 +4038,7 @@
+@@ -4425,7 +4460,7 @@
                  t = Types::unqual(t->base);
              return t->is_owning() || (t->is_struct() && t->sd && !t->sd->user_class);
          };
@@ -1061,7 +1083,7 @@
              && any_of(cands, [](Func* f) { return !f->runtime; }) && none_of(args, lib_arg))
              user_tmpl = true;
      }
-@@ -4723,6 +4770,14 @@
+@@ -5413,6 +5448,14 @@
      };
      if (nss_.size() > 1 || !friend_tmpls_.empty() || in_runtime() || (e && !e->rt && any_of(operands, befriends)))
          adl_cands(sym, operands, e, nullptr, cands);
@@ -1078,10 +1100,11 @@
              for (usize i = table_[sym].size(); i-- > 0;)
 --- a/src/front/sema_templates.cpp
 +++ b/src/front/sema_templates.cpp
-@@ -3019,6 +3019,24 @@
-         }
-     }
-     const Entry* e = lookup(name);
+@@ -3777,6 +3777,26 @@
+     if (view_filter_ && depth() == 0 && !in_runtime()) e = entry_of_scope(name, td->ns, e);
+     auto again = [&](TemplateDef* f) { note_template_view(f, toks_[td->pos].loc(), false); };
+ #endif
++#if !FTLC_CUDA
 +    // The function templates of an earlier file are hidden from this file until it declares them itself, which is now:
 +    // without this, a library template of the same name is found here and the declaration is taken for a new entity.
 +    if (tu_main_lines_ && view_filter_ && !in_runtime() && depth() == 0 && e && e->rt && e->kind == EntryKind::Template
@@ -1100,23 +1123,24 @@
 +                break;
 +            }
 +        }
++#endif
      if (demand_reading_ && in_runtime() && e && !e->rt && name < table_.size())
          for (usize i = table_[name].size(); i-- > 0;)
              if (table_[name][i].rt && table_[name][i].depth == 0) {
-@@ -5473,7 +5491,11 @@
-     if (!grows && owner == defining_.size() && !td->runtime)
-         for (const TArg& a : args)
-             if (a.ty && a.ty->is_class() && a.ty->sd && !a.ty->sd->complete && !a.ty->sd->lazy) grows = true;
+@@ -6719,7 +6739,11 @@
+     bool on_demand = !grows && (((decl_types_lazy_ || decl_ptr_lazy_) && !td->runtime)
+                                 || lib_instance_waits(td, args) || open_traits()
+ #else
 -    bool on_demand = !grows && (((decl_types_lazy_ || decl_ptr_lazy_) && !td->runtime) || lib_instance_waits(td, args)
 +    // std::pair's explicit(...) asks about its members: wait while a member's class is not defined yet.
 +    static const u32 pair_sym = interner().intern("pair");
 +    bool pair_waits = td->runtime && td->name == pair_sym && decl_types_lazy_ && !in_runtime()
 +        && any_of(args, [](const TArg& a) { return a.ty && a.ty->is_struct() && a.ty->sd && !a.ty->sd->complete; });
 +    bool on_demand = !grows && (((decl_types_lazy_ || decl_ptr_lazy_) && !td->runtime) || pair_waits || lib_instance_waits(td, args)
+ #endif
                                  || (td->runtime && td->is_class && !defining_.empty() && lazy_mark(td) == 2)
                                  || (td->runtime && td->is_class && !in_runtime() && empty_pack_only(args)));
-     if (on_demand && owner == defining_.size()) grows = true;
-@@ -6291,8 +6313,30 @@
+@@ -7569,12 +7593,34 @@
      return td->lazy_marked;
  }
  
@@ -1138,7 +1162,11 @@
 +    if (!undecided) early_pairs_.erase(t->sd);
 +}
 +
+ #if FTLC_CUDA
+ void Parser::instance_body(TemplateDef* td, TemplateDef* ps, Type* st, const Vec<MemberText>* more) {
+ #else
  void Parser::instance_body(TemplateDef* td, TemplateDef* ps, Type* st) {
+ #endif
      StructDef* sd = st->sd;
 +    static const u32 pair_sym = interner().intern("pair");
 +    if (td->runtime && td->name == pair_sym)
@@ -1147,18 +1175,21 @@
      SavedState s = enter_template(td->ns);
      cur_class_ = nullptr;
      this_var_ = nullptr;
-@@ -7493,7 +7537,9 @@
-     if (auto o = overload_refs_.find(e); o != overload_refs_.end()) {
-         set = o->second;
+@@ -8998,7 +9044,13 @@
+ #else
      } else {
--        for (Func* g = e->fn; g; g = g->next_overload) set.push_back(g);
+ #endif
++#if FTLC_CUDA
+         for (Func* g = e->fn; g; g = g->next_overload) set.push_back(g);
++#else
 +        for (Func* g = e->fn; g; g = g->next_overload)
 +            if (!other_file_copy(g)) set.push_back(g);
 +        if (set.empty()) set.push_back(e->fn);
++#endif
          if (any_of(set, [](Func* g) { return !g->runtime; }))
              erase_if(set, [](Func* g) { return g->runtime; });
          if (set.size() == 1) return visible_func_type(set[0]);
-@@ -7951,6 +7997,33 @@
+@@ -9474,6 +9526,33 @@
      return r;
  }
  
@@ -1192,13 +1223,18 @@
  bool Parser::concept_id_at(usize k) {
      usize start = k;
      while (peek(k).kind == Tok::Ident && peek(k + 1).kind == Tok::ColonColon) k += 2;
-@@ -7984,9 +8057,14 @@
-         if (const Entry* e = lookup(peek(k).sym);
+@@ -9508,7 +9587,8 @@
              e
              && ((e->kind == EntryKind::Var && e->depth > 0)
+ #if !FTLC_CUDA
 -                || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace))) {
 +                || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace))
 +            && !concept_hides_outer(peek(k).sym)) {
+ #endif
+ #if FTLC_CUDA
+                 || (!e->rt && e->kind != EntryKind::Type && e->kind != EntryKind::Namespace
+@@ -9516,6 +9596,10 @@
+ #endif
              return in_runtime();
          }
 +        // A library class named like a concept of the program (glaze: glz::...::span), here or in library code.
@@ -1208,7 +1244,7 @@
      }
      return true;
  }
-@@ -8020,6 +8098,7 @@
+@@ -9549,6 +9633,7 @@
  }
  
  Expr* Parser::requires_expr(SrcLoc loc) {
@@ -1216,7 +1252,7 @@
      next();
      push_scope();
      Func* sv_fn = fn_;
-@@ -8175,6 +8254,7 @@
+@@ -9704,6 +9789,7 @@
      fn_ = sv_fn;
      lambdas_ = std::move(sv_lambdas);
      pop_scope();
@@ -1224,7 +1260,7 @@
      return int_lit(ok, bool_type, loc);
  }
  
-@@ -8182,9 +8262,9 @@
+@@ -9711,9 +9797,9 @@
      auto library_c = [](const Func* f) { return f->runtime && f->c_runtime; };
      auto with_others = [&](const Func* f) {
          if (library_c(f)) return f->next_overload != nullptr;
@@ -1235,9 +1271,9 @@
 +        for (const Func* o = f->next_overload; o && n < 2; o = o->next_overload) n += !library_c(o) && !other_file_copy(o);
 +        return n > 1;
      };
-     return mfp_overloads_.contains(e)
-         || (e->kind == ExprKind::FuncRef
-@@ -10118,6 +10198,7 @@
+ #if FTLC_CUDA
+     if (mfp_overloads_.contains(e)) return true;
+@@ -11902,6 +11988,7 @@
      if (unit_langs_) set_lang(saved_cxx);
  }
  
@@ -1245,7 +1281,7 @@
  void Parser::drain_lazy() {
      do {
          while (!lazy_queue_.empty()) {
-@@ -10125,9 +10206,18 @@
+@@ -11909,9 +11996,18 @@
              lazy_queue_.pop_back();
              if (!f->body) parse_lazy(f);
          }

@@ -1,0 +1,5 @@
+kit sixfix = measured six
+kit baseline = measured baseline
+kit everything = measured everything
+older issue texts: 145 same, 0 changed
+AFTER DONE

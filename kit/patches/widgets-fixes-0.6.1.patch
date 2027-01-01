@@ -1,6 +1,6 @@
 --- a/src/front/parse_decls.cpp
 +++ b/src/front/parse_decls.cpp
-@@ -1649,6 +1649,9 @@
+@@ -1795,6 +1795,9 @@
          if ((!anon || td_anon) && file_tag && in_main) tu_tag(key, slot, loc);
      }
      Type* st = slot;
@@ -10,7 +10,7 @@
      if (view_filter_ && cxx() && !anon && class_body_depth_ > 0 && !st->sd->outer && !fn_ && !in_runtime())
          tu_view_decls_[st].push_back({static_cast<u32>(tu_count_), read_of_line(loc.line)});
      if (!anon && !lx_.attrs.empty()) {
-@@ -6783,6 +6786,11 @@
+@@ -7619,6 +7622,11 @@
                          gnu_inline_only_.insert(f);
                      }
                  }
@@ -22,7 +22,7 @@
                  if (f->body && tu_main_lines_) {
                      auto it = tu_defs_.find(f);
                      if (it != tu_defs_.end() && it->second.unit != tu_count_) {
-@@ -6795,7 +6803,7 @@
+@@ -7631,7 +7639,7 @@
                              f->lazy = nullptr;
                              tu_defs_.erase(it);
                              forget_labels(f);
@@ -31,39 +31,39 @@
                              tu_weak_later_.push_back({f, dloc, Types::signature(f)});
                              skip_braces();
                              return;
-@@ -6803,8 +6811,6 @@
+@@ -7639,8 +7647,6 @@
                      }
                  }
                  if (f->body || (f->lazy && !cxx() && !f->runtime)) {
 -                    bool inl = ds.is_inline || f->inline_friend
 -                        || (cxx() && (ds.is_constexpr || ds.is_consteval || f->inline_unit == tu_count_ + 1));
                      if (tu_main_lines_) tu_redefinition(f, inl, dloc);
-                     if (!(tu_main_lines_ && inl && (f->declared_inline || f->constexpr_kind >= 2))) {
-                         if (!diag_quiet() && f->loc.line) diag_secondary(f->loc, 0, "first defined here");
+ #if FTLC_CUDA
+                     const bool may_repeat = (inl && (f->declared_inline || f->constexpr_kind >= 2))
 --- a/src/front/parser_impl.h
 +++ b/src/front/parser_impl.h
-@@ -3350,6 +3350,10 @@
-     }
+@@ -3816,6 +3816,10 @@
+ #else
      bool fn_name_hidden(u32 sym, const Entry& x) const;
      bool fn_view_hides(Func* f);
 +    // A `static` function of a header has one copy for each file that read it; the name stands for this file's copy only.
 +    bool other_file_copy(const Func* f) const {
 +        return f->view_exact && (foreign_pos() || class_inst_depth_ || (fn_ && fn_->inst_depth) ? f->exact_older : unseen_exact(f));
 +    }
+ #endif
      UnorderedMap<const Func*, Vec<Pair<u32, u32>>> c_fn_views_;
      Vec<usize> tu_starts_;
-     bool adl_unit_hides(const Func* f, const Vec<Type*>& classes) const;
-@@ -4191,6 +4195,7 @@
+@@ -4817,6 +4821,7 @@
      }
      [[gnu::noinline]] u32 seq_at_search(usize pos) const;
      u32 two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, TemplateDef* ts, usize found, SrcLoc loc);
 +    UnorderedMap<const StructDef*, Pair<usize, u32>> class_copy_seq_;  // a class defined again in a later file: that file, and where
-     bool late_overload(u32 seq, u32 ns, u32 at, const Vec<Expr*>& args);
-     void drop_unassociated_friends(Vec<Func*>& cands, const Vec<Expr*>& args);
-     bool declared_late(u32 sym, const Entry* e, bool probe = false);
+ #if FTLC_CUDA
+     bool declared_later(u32 seq) const { return seq > seq_at(pos_) && !stands_for_later_file(seq); }
+ #endif
 --- a/src/front/sema_overload.cpp
 +++ b/src/front/sema_overload.cpp
-@@ -3892,11 +3892,47 @@
+@@ -4237,11 +4237,47 @@
          return body_file && d.line >= toks_[tu_start_].line && diag_line_file(d.line, &f, &l) && l < body_line && f
              && std::strcmp(f, body_file) == 0;
      };
@@ -115,7 +115,7 @@
      if (soft_depth > 0) return UINT32_MAX;
 --- a/src/front/sema_templates.cpp
 +++ b/src/front/sema_templates.cpp
-@@ -3019,6 +3019,24 @@
+@@ -3773,6 +3773,24 @@
          }
      }
      const Entry* e = lookup(name);
@@ -137,13 +137,13 @@
 +                break;
 +            }
 +        }
-     if (demand_reading_ && in_runtime() && e && !e->rt && name < table_.size())
-         for (usize i = table_[name].size(); i-- > 0;)
-             if (table_[name][i].rt && table_[name][i].depth == 0) {
-@@ -7493,7 +7511,9 @@
-     if (auto o = overload_refs_.find(e); o != overload_refs_.end()) {
-         set = o->second;
+ #if FTLC_CUDA
+     if (view_filter_ && depth() == 0 && !in_runtime()) e = entry_of_scope(name, td->ns, e);
+     auto again = [&](TemplateDef* f) { note_template_view(f, toks_[td->pos].loc(), false); };
+@@ -8998,7 +9016,9 @@
+ #else
      } else {
+ #endif
 -        for (Func* g = e->fn; g; g = g->next_overload) set.push_back(g);
 +        for (Func* g = e->fn; g; g = g->next_overload)
 +            if (!other_file_copy(g)) set.push_back(g);
@@ -151,7 +151,7 @@
          if (any_of(set, [](Func* g) { return !g->runtime; }))
              erase_if(set, [](Func* g) { return g->runtime; });
          if (set.size() == 1) return visible_func_type(set[0]);
-@@ -8182,9 +8202,9 @@
+@@ -9711,9 +9731,9 @@
      auto library_c = [](const Func* f) { return f->runtime && f->c_runtime; };
      auto with_others = [&](const Func* f) {
          if (library_c(f)) return f->next_overload != nullptr;
@@ -162,5 +162,5 @@
 +        for (const Func* o = f->next_overload; o && n < 2; o = o->next_overload) n += !library_c(o) && !other_file_copy(o);
 +        return n > 1;
      };
-     return mfp_overloads_.contains(e)
-         || (e->kind == ExprKind::FuncRef
+ #if FTLC_CUDA
+     if (mfp_overloads_.contains(e)) return true;

@@ -1,0 +1,7 @@
+144 object files ready (0 compiled in 0 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 3 errors, wall 31.6 s, CPU 30.6 user + 1.0 system s, 0.38 million page faults, peak memory 5.85 GiB
+full output: <qt>/scratch/report/v061/work/wk/widgets-rel61.2.log
+  qtbase/src/corelib/text/qbytearray.h:839:1: error: redefinition of 'erase'
+  qtbase/src/corelib/kernel/qmetaobject.cpp:1375:12: error: no matching function for call to 'find_if_not(const char*, const char*, bool(char))'
+  qtbase/src/corelib/kernel/qmetaobject.cpp:1380:16: error: no matching function for call to 'find_if_not(std::reverse_iterator<const char*>, std::reverse_iterator<const char*>, bool(char))'
