@@ -1,0 +1,13 @@
+e63: 189 of 189 programs ok, 3424 checks passed
+qpe63: 189 of 189 programs ok, 3424 checks passed
+b63: 189 of 189 programs ok, 3424 checks passed
+qpb63: 189 of 189 programs ok, 3424 checks passed
+b63: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+b63: same picture as 0.6.1
+e63: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+e63: same picture as 0.6.1
+qpb63: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+qpb63: same picture as 0.6.1
+qpe63: iso exit 124 (124 = still running after 10 s, stopped by the script), 14 lines
+qpe63: same picture as 0.6.1
+TESTS DONE

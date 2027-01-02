@@ -3,7 +3,7 @@
 
   build_widgets.py --ftlc FTLC --qtbase QTBASE --work DIR [options]
 
-FTLC    the compiler to measure (see build_compilers.sh; released 0.6.1 stops with 3 errors)
+FTLC    the compiler to measure (see build_compilers.sh; released 0.6.3 stops with 3 errors)
 QTBASE  a checkout of Qt's qtbase at tag v6.12.1. It is only read: the script works on a patched copy in DIR.
 DIR     work folder, created if missing. Steps already done there are not repeated, so several compilers can share it.
 

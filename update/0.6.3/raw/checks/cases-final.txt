@@ -1,0 +1,51 @@
+## released 0.6.3
+DIFF | 1 nested header | h.h:4:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: ok, exit 4
+DIFF | 2 template, nested header | h.h:4:32: error: use of undeclared identifier 'twice' | gcc: ok, exit 4
+same | 3 second file declares it after the class | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+DIFF | 4 sibling header before, both files | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: ok, exit 4
+DIFF | 4b with tokens before | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: ok, exit 4
+same | 3b after, with tokens before | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+DIFF | 9 declared in the second file itself, before | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: ok, exit 5
+same | 10 declared in the second file itself, after | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+DIFF | 5 a better overload after the class in the second file | h.h:4:32: error: use of undeclared identifier '(anonymous2)::pick' | gcc: ok, exit 1
+DIFF | 5b a better overload before the class in the second file | h.h:4:32: error: use of undeclared identifier '(anonymous2)::pick' | gcc: ok, exit 2
+DIFF | 6 member of a nested class in a namespace | h.h:4:43: error: use of undeclared identifier '(anonymous3)::twice' | gcc: ok, exit 4
+DIFF | 7 three files | h.h:4:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: ok, exit 9
+same | 12 member defined outside the class | ok, exit 4 | gcc: ok, exit 4
+same | 13 member of a class template | ok, exit 4 | gcc: ok, exit 4
+DIFF | 14 default member initializer | h.h:4:13: error: use of undeclared identifier '(anonymous2)::twice' | gcc: ok, exit 4
+same | 15 static function and a constant of an unnamed namespace | ok, exit 7 | gcc: ok, exit 7
+## baseline
+same | 1 nested header | ok, exit 4 | gcc: ok, exit 4
+same | 2 template, nested header | ok, exit 4 | gcc: ok, exit 4
+same | 3 second file declares it after the class | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+same | 4 sibling header before, both files | ok, exit 4 | gcc: ok, exit 4
+same | 4b with tokens before | ok, exit 4 | gcc: ok, exit 4
+same | 3b after, with tokens before | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+same | 9 declared in the second file itself, before | ok, exit 5 | gcc: ok, exit 5
+same | 10 declared in the second file itself, after | h.h:3:32: error: use of undeclared identifier '(anonymous2)::twice' | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+DIFF | 5 a better overload after the class in the second file | h.h:4:32: error: no matching function for call to '(anonymous2)::pick( | gcc: ok, exit 1
+same | 5b a better overload before the class in the second file | ok, exit 2 | gcc: ok, exit 2
+same | 6 member of a nested class in a namespace | ok, exit 4 | gcc: ok, exit 4
+same | 7 three files | ok, exit 9 | gcc: ok, exit 9
+same | 12 member defined outside the class | ok, exit 4 | gcc: ok, exit 4
+same | 13 member of a class template | ok, exit 4 | gcc: ok, exit 4
+same | 14 default member initializer | ok, exit 4 | gcc: ok, exit 4
+same | 15 static function and a constant of an unnamed namespace | ok, exit 7 | gcc: ok, exit 7
+## everything on
+same | 1 nested header | ok, exit 4 | gcc: ok, exit 4
+same | 2 template, nested header | ok, exit 4 | gcc: ok, exit 4
+DIFF | 3 second file declares it after the class | ok, exit 4 | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+same | 4 sibling header before, both files | ok, exit 4 | gcc: ok, exit 4
+same | 4b with tokens before | ok, exit 4 | gcc: ok, exit 4
+DIFF | 3b after, with tokens before | ok, exit 4 | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+DIFF | 9 declared in the second file itself, before | ok, exit 4 | gcc: ok, exit 5
+DIFF | 10 declared in the second file itself, after | ok, exit 4 | gcc: h.h:3:32: error: ‘twice’ was not declared in this 
+same | 5 a better overload after the class in the second file | ok, exit 1 | gcc: ok, exit 1
+DIFF | 5b a better overload before the class in the second file | ok, exit 1 | gcc: ok, exit 2
+same | 6 member of a nested class in a namespace | ok, exit 4 | gcc: ok, exit 4
+same | 7 three files | ok, exit 9 | gcc: ok, exit 9
+same | 12 member defined outside the class | ok, exit 4 | gcc: ok, exit 4
+same | 13 member of a class template | ok, exit 4 | gcc: ok, exit 4
+same | 14 default member initializer | ok, exit 4 | gcc: ok, exit 4
+same | 15 static function and a constant of an unnamed namespace | ok, exit 7 | gcc: ok, exit 7

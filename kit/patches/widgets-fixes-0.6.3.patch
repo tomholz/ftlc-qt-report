@@ -42,7 +42,7 @@
                      const bool may_repeat = (inl && (f->declared_inline || f->constexpr_kind >= 2))
 --- a/src/front/parser_impl.h
 +++ b/src/front/parser_impl.h
-@@ -3816,6 +3816,10 @@
+@@ -3817,6 +3817,10 @@
  #else
      bool fn_name_hidden(u32 sym, const Entry& x) const;
      bool fn_view_hides(Func* f);
@@ -53,7 +53,7 @@
  #endif
      UnorderedMap<const Func*, Vec<Pair<u32, u32>>> c_fn_views_;
      Vec<usize> tu_starts_;
-@@ -4817,6 +4821,7 @@
+@@ -4818,6 +4822,7 @@
      }
      [[gnu::noinline]] u32 seq_at_search(usize pos) const;
      u32 two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, TemplateDef* ts, usize found, SrcLoc loc);

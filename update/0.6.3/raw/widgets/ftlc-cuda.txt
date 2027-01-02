@@ -1,0 +1,7 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+exit code 1, 7 errors, wall 122.7 s, CPU 114.2 user + 8.6 system s, 1.32 million page faults, peak memory 11.72 GiB
+full output: <qt>/scratch/report/v063/work/wk/widgets-cuda63.s.log
+  qtbase/src/widgets/styles/qstylehelper.cpp:44:23: error: invalid operands 'QStringBuilder<QStringBuilder<QStringBuilder<const QString&, HexString<unsigned int>>, HexString<unsigned int>>, HexString<un
+  qtbase/src/widgets/widgets/qlabel.cpp:1090:48: error: invalid operands 'QLatin1String' and 'HexString<unsigned long long>' to binary 'operator%'
+  qtbase/src/gui/image/qicon.cpp:361:19: error: invalid operands 'QLatin1String' and 'HexString<unsigned long long>' to binary 'operator%'

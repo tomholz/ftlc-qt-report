@@ -326,7 +326,7 @@
      const Vec<u8>* unit_cuda = nullptr;
 --- a/src/front/parser_impl.h
 +++ b/src/front/parser_impl.h
-@@ -1495,6 +1495,8 @@
+@@ -1496,6 +1496,8 @@
          for (usize i = 0; i < ps.size() && i < args.size(); ++i) bind_template_param(ps[i].sym, arg_at(args, i));
      }
      void drain_lazy();
@@ -335,7 +335,7 @@
      void attach_late_template_definition(Func* f, bool same_params = false);
      bool same_requires_tokens(usize a, usize b, const TemplateDef* ta, const TemplateDef* tb);
  #if FTLC_CUDA
-@@ -1817,6 +1819,8 @@
+@@ -1818,6 +1820,8 @@
      Vec<Type*> waiting_insts_;
      void make_waiting(bool all);
  #endif
@@ -344,7 +344,7 @@
      usize defining_base(const TemplateDef* td) const;
      void instance_now(TemplateDef* td, const Vec<TArg>& args, const String& key, Type* st);
      void partial_body(TemplateDef* td, TemplateDef* ps, const Vec<TArg>& out, const Vec<TArg>& args, Type* t);
-@@ -2234,6 +2238,13 @@
+@@ -2235,6 +2239,13 @@
      Func* fp_wide_[2] = {nullptr, nullptr};
      Vec<Func*> fp_wide_fns_, fp_data_fns_;
      usize fp_wide_built_ = 0;
@@ -358,7 +358,7 @@
      u64 fp_wide_inputs_ = 0;
      UnorderedMap<Func*, Type*> fp_wide_reach_;
      struct FpCastSite {
-@@ -2259,6 +2270,8 @@
+@@ -2260,6 +2271,8 @@
      int closure_accepts(Type* callee, ListRef<Type*> args, bool pred);
      int shape_concept(const ConceptDef* cd, const Vec<TArg>& args);
      bool eval_concept(ConceptDef* cd, Vec<TArg> args);
@@ -367,7 +367,7 @@
      bool concept_id_at(usize k);
      bool type_constraint(TArg first);
      Expr* requires_expr(SrcLoc loc);
-@@ -2563,7 +2576,12 @@
+@@ -2564,7 +2577,12 @@
      UnorderedMap<u64, u32> pack_elem_syms_;
      Type* friend_class_ = nullptr;
      bool ctor_guide_ = false;
@@ -381,7 +381,7 @@
      Vec<usize> using_std_at_;
  #if FTLC_CUDA
      Vec<usize> using_std_top_;
-@@ -3809,13 +3827,17 @@
+@@ -3810,13 +3828,17 @@
              td->view_unit = tu_count_ + 1;
              td->view_ok = sees(td) || (td->def && sees(td->def));
          }
@@ -400,7 +400,7 @@
  #endif
      UnorderedMap<const Func*, Vec<Pair<u32, u32>>> c_fn_views_;
      Vec<usize> tu_starts_;
-@@ -4076,11 +4098,22 @@
+@@ -4077,11 +4099,22 @@
          String sk{}, c_key{};
          Vec<Func*> open_fns{};
          usize open_scanned = 0, open_epoch = 0;
@@ -423,7 +423,7 @@
      };
      struct FpCand {
          Func* f;
-@@ -4820,6 +4853,7 @@
+@@ -4821,6 +4854,7 @@
  #if FTLC_CUDA
      bool declared_later(u32 seq) const { return seq > seq_at(pos_) && !stands_for_later_file(seq); }
  #endif
@@ -431,7 +431,7 @@
      bool late_overload(u32 seq, u32 ns, u32 at, const Vec<Expr*>& args);
  #if FTLC_CUDA
      bool constants_in_call() const;
-@@ -4878,7 +4912,16 @@
+@@ -4879,7 +4913,16 @@
      [[gnu::always_inline]] const Entry* lookup_table(u32 sym) const;
      bool hidden_locally(u32 sym) const;
      mutable bool type_lookup_ = false;
@@ -448,7 +448,7 @@
          return type_lookup_ && (e.kind == EntryKind::Var || e.kind == EntryKind::Func || e.kind == EntryKind::EnumConst);
      }
      [[gnu::noinline]] const Entry* lookup_global(const Vec<Entry>& st, u32 sym) const;
-@@ -4977,6 +5020,16 @@
+@@ -4978,6 +5021,16 @@
      bool in_demand_range(usize p) const;
  
      Expr* mk(ExprKind k, Type* ty, SrcLoc loc);
@@ -919,7 +919,7 @@
          if (info.wrapper)
 --- a/src/front/sema_library.cpp
 +++ b/src/front/sema_library.cpp
-@@ -4632,7 +4632,7 @@
+@@ -4638,7 +4638,7 @@
  #else
          auto has = [&](const char* h) { return contains(lx_.includes, StringView(h)); };
          bool cpp = cxx()

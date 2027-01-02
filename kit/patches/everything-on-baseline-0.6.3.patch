@@ -949,7 +949,7 @@
              || unit_has_read_of(toks_[at].line);
      }
      Vec<Pair<usize, usize>> copies_;
-@@ -1084,7 +1089,9 @@
+@@ -1085,7 +1090,9 @@
      bool using_overloads(const Entry* e, Func* head, Vec<Expr*>& args, Vec<Func*>& cands);
  #endif
      void add_template_cands(TemplateDef* first, Vec<Expr*>& args, const Vec<TArg>* explicit_args, Vec<Func*>& cands);
@@ -960,7 +960,7 @@
      struct AdlSet {
          Vec<Type*> tys;
          Vec<u32> nss;
-@@ -1097,6 +1104,42 @@
+@@ -1098,6 +1105,42 @@
      };
      UnorderedMap<u64, AdlSet*> adl_sets_;
      const AdlSet& adl_set(const Vec<Expr*>& args);
@@ -1003,7 +1003,7 @@
      bool adl_ = false;
      u32 adl_sym_ = 0;
      Expr* adl_ref_ = nullptr;
-@@ -2259,6 +2302,19 @@
+@@ -2260,6 +2303,19 @@
      static bool same_result_kind(const Type* from, const Type* to);
      void warn_fp_casts();
      UnorderedMap<String, Func*> thunks_;
@@ -1023,7 +1023,7 @@
      UnorderedMap<u32, ConceptDef*> concept_defs_;
      Vec<u8> concept_sym_;
      bool is_concept_sym(u32 s) const { return s < concept_sym_.size() && concept_sym_[s]; }
-@@ -3816,8 +3872,8 @@
+@@ -3817,8 +3873,8 @@
          return places_seen(it->second, unit);
  #else
      bool template_hidden(TemplateDef* td) const {
@@ -1034,7 +1034,7 @@
              || (td->is_ctor && !td->guide_ret))
              return false;
          if (td->view_unit != tu_count_ + 1) {
-@@ -4794,6 +4850,17 @@
+@@ -4795,6 +4851,17 @@
          bool same(const NoUserOp& o) const;
      };
      UnorderedMap<u64, NoUserOp> no_user_op_;
@@ -1052,7 +1052,7 @@
      UnorderedMap<u64, Pair<NoUserOp, i8>> cmp_memo_;
      Vec<usize> user_using_pos_;
      struct UsingSpan {
-@@ -4914,14 +4981,25 @@
+@@ -4915,14 +4982,25 @@
      mutable bool type_lookup_ = false;
      // A body of an earlier unit, compiled late, uses that unit's `static` functions, not a later unit's copies of them.
      bool later_units_copy(const Entry& e) const {
@@ -1079,7 +1079,7 @@
          return type_lookup_ && (e.kind == EntryKind::Var || e.kind == EntryKind::Func || e.kind == EntryKind::EnumConst);
      }
      [[gnu::noinline]] const Entry* lookup_global(const Vec<Entry>& st, u32 sym) const;
-@@ -6628,6 +6706,7 @@
+@@ -6629,6 +6707,7 @@
      bool pointer_offsets(Type* t, u32 base, Vec<u32>& out);
      bool plain_data(Type* t);
      void parse_lazy_for_eval(Func* f);
@@ -1087,7 +1087,7 @@
      Type* type_name();
      Type* type_name_before(usize stop) {
          if (rename_pos_ != SIZE_MAX) {
-@@ -6830,6 +6909,56 @@
+@@ -6831,6 +6910,56 @@
      [[nodiscard]] UnorderedMap<StringView, const Func*> missing_c_functions() const;
  #endif
      void function_body(Func* f, Vec<Var*>& params);
@@ -1922,7 +1922,7 @@
  
 --- a/src/front/sema_consteval.cpp
 +++ b/src/front/sema_consteval.cpp
-@@ -2588,6 +2588,7 @@
+@@ -2598,6 +2598,7 @@
          if (!ok) return 0;
          if (!f->body && f->dispatch_of() && !(f = devirtualize(f->dispatch_of(), vals()))) return fail(), 0;
          if (!f->body && f->constexpr_kind == 1 && !p->defining_.empty()) return fail(), 0;

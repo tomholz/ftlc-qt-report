@@ -1,0 +1,12 @@
+144 object files ready (144 compiled in 1 s)
+one command: 664 C++ files + 144 objects
+  lex + preprocess         1.4 s
+  parse + sema             8.2 s
+  lower to IR              0.4 s
+  optimize + codegen       2.6 s
+  write object             0.1 s
+  total                   12.7 s
+exit code 0, 0 errors, wall 12.8 s, CPU 23.8 user + 0.7 system s, 0.08 million page faults, peak memory 4.84 GiB
+full output: <qt>/scratch/report/v063/work/wkq/widgets-qpe63.1.log
+program: <qt>/scratch/report/v063/work/wkq/widgets-qpe63.1, 31951040 bytes
+it prints: 'label 1\ncolor #223344\n', exit code 0: as expected
